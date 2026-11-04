@@ -10,7 +10,7 @@ import { applyFieldErrors } from "@/shared/lib/forms";
 import { Button } from "@/shared/ui/Button";
 import { Field, inputClass } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
-import { createRestaurant, fetchOwners, fetchRestaurants } from "../api/adminApi";
+import { createRestaurant, fetchOwners, fetchRestaurants, type Restaurant } from "../api/adminApi";
 import { restaurantSchema, type RestaurantValues } from "../schemas/admin";
 import { RestaurantRow, RESTAURANTS_KEY } from "./RestaurantRow";
 
@@ -36,8 +36,10 @@ export function AdminRestaurants() {
   const submit = form.handleSubmit(async (values) => {
     setError(null);
     try {
-      await createRestaurant(values);
-      form.reset();
+      const created = await createRestaurant(values);
+      // Put the row in the cache immediately so the list does not wait on a refetch race.
+      client.setQueryData<Restaurant[]>(RESTAURANTS_KEY, (current) => [...(current ?? []), created]);
+      form.reset({ name: "", slug: "", ownerId: "", timeZone: DEFAULT_ZONE });
       await client.invalidateQueries({ queryKey: RESTAURANTS_KEY });
     } catch (failure) {
       if (!applyFieldErrors(failure, form.setError, ["name", "slug", "ownerId", "timeZone"])) {

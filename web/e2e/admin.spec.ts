@@ -58,6 +58,8 @@ test("provisions owners, restaurants and branches", async ({ page, appLocale, th
   await page.getByRole("button", { name: t.admin.createRestaurant }).click();
   await expect(page.getByText(t.validation.slug)).toBeVisible();
   await page.getByLabel(t.admin.slug).fill("layali");
+  // Owner must stay selected after the failed submit; re-assert before creating.
+  await expect(page.getByLabel(t.admin.owner)).toHaveValue(/.+/);
   await page.getByRole("button", { name: t.admin.createRestaurant }).click();
   const restaurant = page.getByTestId("restaurant-layali");
   await expect(restaurant).toBeVisible();

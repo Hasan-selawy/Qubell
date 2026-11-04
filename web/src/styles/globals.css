@@ -43,7 +43,11 @@
   }
   body {
     min-block-size: 100svh;
-    -webkit-font-smoothing: antialiased;
+  }
+  /* Keep brand button glyphs fully opaque so contrast checks stay above 4.5:1. */
+  button.bg-brand {
+    -webkit-font-smoothing: auto;
+    text-rendering: geometricPrecision;
   }
   h1,
   h2,

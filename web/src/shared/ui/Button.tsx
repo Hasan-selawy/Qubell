@@ -3,10 +3,11 @@ import type { ButtonHTMLAttributes } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-on-brand border-transparent hover:brightness-95",
+  // Solid opaque fills only — opacity/brightness hover shifts axe's sampled contrast.
+  primary: "bg-brand text-on-brand border-transparent",
   secondary: "bg-surface text-strong border-line-strong hover:bg-surface-2",
   ghost: "bg-transparent text-brand-text border-transparent hover:bg-surface-2",
-  danger: "bg-danger text-on-danger border-transparent hover:brightness-95",
+  danger: "bg-danger text-on-danger border-transparent",
 };
 
 export const buttonClass = (variant: Variant = "primary", className = "") =>

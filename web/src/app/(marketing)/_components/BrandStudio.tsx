@@ -60,7 +60,12 @@ export function BrandStudio({ copy, locale }: { copy: Copy; locale: string }) {
             <legend className="text-sm font-semibold">{copy.chooseColor}</legend>
             <div className="brand-swatches">
               {palettes.map((option, index) => (
-                <label key={option.background} className={`brand-swatch ${option.classes}`}>
+                <label
+                  key={option.background}
+                  className={`brand-swatch ${option.classes}`}
+                  // Label click (not force-clicking the clipped radio) is what guests use; keep React in sync.
+                  onClick={() => setSelected(index)}
+                >
                   <input
                     type="radio"
                     className="sr-only"
@@ -78,7 +83,9 @@ export function BrandStudio({ copy, locale }: { copy: Copy; locale: string }) {
           </fieldset>
           <p className="mt-4 flex items-center justify-between text-sm">
             <span className="font-semibold">{copy.paletteNames[selected]}</span>
-            <span className="text-muted-foreground">{palette.background.toUpperCase()}</span>
+            <span className="text-muted-foreground" data-testid="brand-palette-hex">
+              {palette.background.toUpperCase()}
+            </span>
           </p>
         </div>
         <p className="brand-note">{copy.note}</p>
