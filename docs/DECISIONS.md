@@ -17,7 +17,7 @@ Record product and technical choices here as they are made. See `docs/PLAN.md` f
 
 **Context:** Section 1 listed waiting games under "To decide."
 
-**Consequence:** Guest experience retains waiting games; implement in a later phase when guest UI is built.
+**Consequence:** Guest experience retains waiting games. In pager.Net they are pure client-side JS (Memory Match, Catch It!) with no database tables. Phase 2 adds no game schema; guest UI mounts them in phase 5.
 
 ## 2026-11-04 — Order numbering mode
 
@@ -27,7 +27,20 @@ Record product and technical choices here as they are made. See `docs/PLAN.md` f
 
 **Consequence:**
 
-- Each restaurant stores a numbering mode (auto vs manual receipt entry).
-- Admin UI exposes a one-click switch between modes.
-- Counter create-order flow follows the restaurant's current mode.
-- Schema and API for this setting land with restaurants/orders work (phases 2–3), not in the skeleton.
+- `restaurants.order_numbering_mode` stores `AUTO` or `MANUAL` (CHECK-constrained text).
+- Auto: numbers come from `branch_counters` per branch; reset rules still apply (`run` / `last_number`).
+- Manual: counter enters the receipt number; uniqueness among active (`PREPARING`/`READY`) orders per branch is enforced by `ux_orders_branch_active_number`. Historical uniqueness within a run remains `ux_orders_branch_run_number`.
+- Admin one-click switch and counter create flow land in phase 3.
+
+## 2026-11-04 — Phase 2 database
+
+**Decision:** Ship the full §4 schema in one named migration (`InitialCreate`), using `IdentityUserContext` (no roles table), Restrict FKs by default, and Cascade only for logo / guest links / push subscriptions.
+
+**Context:** Phase 2 done-when is migration on Postgres 18 plus green constraint tests.
+
+**Consequence:**
+
+- Constraint tests use Testcontainers `postgres:18.6-alpine` (section 11 image).
+- `Qubell.Migrator` applies migrations then optionally bootstraps the first admin from `Admin__Email` / `Admin__Password` under a Postgres advisory lock.
+- `deploy/postgres/init.sql` creates `qubell_owner` and `qubell_app`.
+- No packages beyond section 11 were added. TestSupport avoids `xunit.v3` so it need not be an executable test project; IntegrationTests wrap the fixture for assembly lifetime.

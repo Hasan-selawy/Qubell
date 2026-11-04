@@ -28,10 +28,23 @@ Each of Application and Infrastructure exposes a `Startup.cs` with one extension
 
 Production root domain: `qubell.store`. Staging: `qubell-stg.com`.
 
+## Database (Phase 2)
+
+PostgreSQL 18, EF Core code-first, snake_case via EFCore.NamingConventions.
+
+- **Ids:** uuid v7 for entity tables; `bigint` identity for `order_events`, `push_deliveries`, and `admin_audit_logs`.
+- **Tenancy:** restaurant-owned tables carry `restaurant_id` (and `branch_id` where needed). `QubellDbContext` applies global query filters via `ICurrentTenant` (bypass for migrator/admin).
+- **Concurrency:** `orders.revision` is the optimistic concurrency token.
+- **Numbering:** `branch_counters` holds per-branch `run` / `last_number` / `queue_revision`. Restaurants store `order_numbering_mode` (`AUTO` or `MANUAL`).
+- **Roles:** `qubell_owner` (migrations) and `qubell_app` (DML only), created by `deploy/postgres/init.sql`.
+- **Migrations:** applied only by `Qubell.Migrator` (`InitialCreate`). The running API never migrates.
+
+Schema tables follow `docs/PLAN.md` §4.2. Waiting games need no tables (client-only guest UI).
+
 ## Frontend
 
 Next.js in `web/` is UI only. Caddy routes `/api/*` and `/hubs/*` to .NET and everything else to Next. No Route Handlers or Server Actions for data.
 
 ## Status
 
-Phase 1 (skeleton): empty solution and repo layout. Business logic and database models arrive in later phases. See `docs/PLAN.md`.
+Phase 2 (database): models, configurations, `InitialCreate` migration, Migrator, and Postgres constraint tests. Application services and API land in phase 3. See `docs/PLAN.md`.
