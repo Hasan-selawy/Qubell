@@ -15,3 +15,5 @@ Use the existing phase plan in docs/PLAN.md; execute inline as the assigned impl
 [Codex 2026-11-04] Restaurant/branch management journey passes with PostgreSQL 18, including archive/restore and cross-tenant owner branch access. Next: order lifecycle and concurrency tests.
 
 [Codex 2026-11-04] Order integration tests pass: parallel create/idempotency, manual reservation, lifecycle/revisions, reset, QR and cross-tenant access. Exact undo boundary service tests added. Next: guest/push and reports.
+
+[Codex 2026-11-04] Guest and push integration tests pass: token expiry/revocation, cross-tenant GET/subscribe/unsubscribe, review link after collection, cap/upsert and cleanup. Next: reports and final verification.

@@ -36,6 +36,8 @@ public static class Startup
         services.AddScoped<Integrations.Images.Abstractions.IImageNormalizer, Integrations.Images.SkiaImageNormalizer>();
         services.AddScoped<Repositories.Abstractions.IOrderRepository, Repositories.OrderRepository>();
         services.AddScoped<Integrations.Qr.Abstractions.IQrRenderer, Integrations.Qr.QrCoderRenderer>();
+        services.AddScoped<Repositories.Abstractions.IGuestLinkRepository, Repositories.GuestLinkRepository>();
+        services.AddScoped<Repositories.Abstractions.IPushSubscriptionRepository, Repositories.PushSubscriptionRepository>();
         services.AddQubellIdentity();
         services.AddScoped<AdminBootstrapper>();
 

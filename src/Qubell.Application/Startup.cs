@@ -19,6 +19,9 @@ public static class Startup
         services.AddScoped<Services.Abstractions.IBranchService, Services.BranchService>();
         services.AddScoped<Services.Abstractions.IOrderService, Services.OrderService>();
         services.AddScoped<Services.Abstractions.IOrderQueryService, Services.OrderQueryService>();
+        services.AddScoped<Services.GuestService>();
+        services.AddScoped<Services.Abstractions.IGuestService>(sp => sp.GetRequiredService<Services.GuestService>());
+        services.AddScoped<Services.Abstractions.IPushSubscriptionService, Services.PushSubscriptionService>();
         return services;
     }
 }

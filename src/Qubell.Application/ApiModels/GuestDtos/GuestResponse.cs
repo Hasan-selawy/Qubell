@@ -1,0 +1,2 @@
+namespace Qubell.Application.ApiModels.GuestDtos;
+public sealed record GuestResponse(Guid OrderId,int Number,string Status,long Revision,string RestaurantName,string? ReviewUrl);
