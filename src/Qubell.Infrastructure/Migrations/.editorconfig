@@ -1,0 +1,7 @@
+# EF Core generates block-scoped namespaces and inline column arrays.
+# Nested file so analyzers pick this up on Windows even when **/ globs are flaky.
+[*.cs]
+generated_code = true
+csharp_style_namespace_declarations = block_scoped:silent
+dotnet_diagnostic.IDE0161.severity = none
+dotnet_diagnostic.CA1861.severity = none
