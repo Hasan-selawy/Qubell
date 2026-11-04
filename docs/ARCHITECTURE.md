@@ -43,11 +43,23 @@ Schema tables follow `docs/PLAN.md` §4.2. Waiting games need no tables (client-
 
 ## Frontend
 
-Next.js in `web/` is UI only. Caddy routes `/api/*` and `/hubs/*` to .NET and everything else to Next. No Route Handlers or Server Actions for data.
+Next.js App Router in `web/` is UI only (`output: "standalone"`, `images.unoptimized`). Caddy sends `/api/*` and `/hubs/*` to .NET and everything else to Next. There are no Route Handlers or Server Actions for data.
+
+`src/proxy.ts` reads the host and rewrites internally: the apex to the marketing page, `admin.` to `/admin`, and `{slug}.` to `/t/[tenant]`. The browser address never shows `/t/`. The same proxy sets a per-request CSP nonce and the usual security headers.
+
+Server Components render the landing page, the tenant layout's branding, and the guest shell. Signed-in pages are Client Components. They call the API through `openapi-fetch` and the generated `src/shared/api/schema.d.ts` (`pnpm api:types`). Writes send `X-XSRF-TOKEN`; the browser adds `Origin`. The tenant layout loads branding with `node:http` so the restaurant's Host header reaches the API. `fetch` drops that header, and `TenantHostOnly` would answer 404.
+
+The browser connects to `/hubs/orders`. Counters call `JoinBranch`, guests call `FollowOrder`, and `Changed` refetches the TanStack Query cache. A short poll is the safety net when the socket is down.
+
+`next-intl` keeps the language out of the URL. Arabic is the default; the choice is the `qubell-locale` cookie. `<html lang dir>` follows it, and layout uses logical Tailwind properties. Light and dark follow the `qubell-theme` cookie and `data-theme`.
+
+`public/sw.js` handles only `push` and `notificationclick`. The payload may include `orderId`, `tag`, `orderNumber`, `locale`, `title`, `body`, `icon`, and `badge`. It never includes the guest URL. Subscribing writes `orderId` → token in IndexedDB (`qubell` / `orders`) so a click can focus or open that guest page.
+
+Waiting games (Memory Match, Catch It!) stay on the guest page while the order is preparing. They are client-only and have no tables.
 
 ## Status
 
-Phases 1–4 are implemented: skeleton, database, application/API, and real-time workers. SignalR hub, Postgres outbox notify, NotificationWorker (Web Push), and MaintenanceWorker are live in tests. Frontend remains Phase 5. See `docs/PLAN.md`.
+Phases 1–5 are implemented. Playwright covers guest, counter, owner, and admin in Arabic and English, light and dark, at phone width, against the gateway described in `docs/RUNBOOK.md`. See `docs/PLAN.md`.
 
 ## Phase 4 real-time and workers
 

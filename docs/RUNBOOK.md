@@ -80,12 +80,45 @@ Needs Docker. Tests start `postgres:18.6-alpine` via Testcontainers, migrate a t
 
 ## Local run
 
-Not fully wired yet. After later phases:
-
 1. Start Postgres (see `deploy/docker-compose.yml`) so `init.sh` creates roles from `QUBELL_*_PASSWORD`.
 2. Run `Qubell.Migrator` with `ConnectionStrings__QubellMigrations`.
 3. Run `Qubell.API` and the workers with `ConnectionStrings__Qubell` (`qubell_app`).
-4. Run the Next.js app in `web/`.
+4. Run the Next.js app as in the frontend section below. Point it at the API with `API_INTERNAL_URL` and the same `ROOT_DOMAIN` the API uses (`App__RootDomain`).
+
+## Frontend
+
+Requires Node 26 (`engines` is `26.x`) and pnpm 12.16.1 (`packageManager` in `web/package.json`). From a machine that still has an older Node, install Node 26.13.0 and enable that pnpm with Corepack.
+
+```bash
+cd web
+corepack enable
+corepack prepare pnpm@12.16.1 --activate
+pnpm install --frozen-lockfile
+pnpm api:types   # regenerates src/shared/api/schema.d.ts from ../openapi/v1.json
+pnpm dev
+```
+
+| Variable | Purpose |
+|---|---|
+| `ROOT_DOMAIN` | Apex the proxy treats as marketing. Default `qubell.store`. Local and Playwright use `qubell.localhost`. |
+| `API_INTERNAL_URL` | Where the server-side branding fetch connects. Default `http://api:8080`. The request's Host header is `{slug}.{ROOT_DOMAIN}`. |
+| `WebPush__PublicKey` | VAPID public key the guest page passes to `pushManager.subscribe`. Same value as the API. Never put the private key in `web/`. |
+
+`pnpm dev` is the local UI. Production shape is `pnpm build` then the standalone server (`node .next/standalone/server.js`) with `HOSTNAME=0.0.0.0`. Caddy still owns `/api` and `/hubs`.
+
+Language is the `qubell-locale` cookie (`ar` or `en`), not a URL prefix. `/?lang=en` on the marketing host sets the cookie and redirects back to a clean URL. Theme is the `qubell-theme` cookie.
+
+### Playwright
+
+Journeys live in `web/e2e`. They do not boot Postgres or the API. `e2e/support/gateway.mjs` listens on `127.0.0.1:4300`, answers `/api/v1` and `/hubs/orders`, and proxies everything else to the standalone app on port 3100 with the caller's Host intact. `e2e/support/start-web.mjs` serves the production build the way the web container will. `pnpm build` has to run first.
+
+```bash
+cd web
+pnpm build
+pnpm e2e
+```
+
+The matrix is Arabic/English × light/dark, Chromium at 390×844, with axe on the pages the journeys stop on. Each test creates a tenant through `POST /__test/tenants` on the gateway (that path is not part of the product API). Node on Windows does not resolve `*.qubell.localhost`, so anything the test process fetches itself uses `127.0.0.1`. The browser does resolve those names, which is what the product's host routing needs. The gateway's control routes are how a test marks an order ready, bumps a revision, or reads stored push subscriptions without a guest URL in the payload.
 
 ## Deploy
 

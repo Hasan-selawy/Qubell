@@ -1,0 +1,115 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
+import { applyFieldErrors } from "@/shared/lib/forms";
+import { Button } from "@/shared/ui/Button";
+import { Field, inputClass } from "@/shared/ui/Field";
+import { Notice } from "@/shared/ui/Notice";
+import { createRestaurant, fetchOwners, fetchRestaurants } from "../api/adminApi";
+import { restaurantSchema, type RestaurantValues } from "../schemas/admin";
+import { RestaurantRow, RESTAURANTS_KEY } from "./RestaurantRow";
+
+const DEFAULT_ZONE = "Asia/Amman";
+
+export function AdminRestaurants() {
+  const t = useTranslations("admin");
+  const common = useTranslations("common");
+  const tv = useTranslations("validation");
+  const errorText = useApiErrorText();
+  const client = useQueryClient();
+  const restaurants = useQuery({ queryKey: RESTAURANTS_KEY, queryFn: fetchRestaurants });
+  const owners = useQuery({ queryKey: ["admin", "owners"], queryFn: fetchOwners });
+  const [error, setError] = useState<string | null>(null);
+
+  const form = useForm<RestaurantValues>({
+    resolver: zodResolver(restaurantSchema),
+    defaultValues: { name: "", slug: "", ownerId: "", timeZone: DEFAULT_ZONE },
+  });
+  const message = (key: string | undefined) => (key ? (tv.has(key) ? tv(key) : key) : undefined);
+  const ownerError = message(form.formState.errors.ownerId?.message);
+
+  const submit = form.handleSubmit(async (values) => {
+    setError(null);
+    try {
+      await createRestaurant(values);
+      form.reset();
+      await client.invalidateQueries({ queryKey: RESTAURANTS_KEY });
+    } catch (failure) {
+      if (!applyFieldErrors(failure, form.setError, ["name", "slug", "ownerId", "timeZone"])) {
+        setError(errorText(failure));
+      }
+    }
+  });
+
+  return (
+    <div className="grid gap-8">
+      <form
+        className="grid gap-4 rounded-card border border-line bg-surface p-5"
+        noValidate
+        onSubmit={(event) => void submit(event)}
+      >
+        <h2 className="text-xl font-bold">{t("newRestaurant")}</h2>
+        {error ? <Notice>{error}</Notice> : null}
+        <div className="grid gap-4 md:grid-cols-2">
+          <Field label={t("name")} error={message(form.formState.errors.name?.message)} {...form.register("name")} />
+          <Field
+            label={t("slug")}
+            dir="ltr"
+            autoComplete="off"
+            hint={t("slugHint")}
+            error={message(form.formState.errors.slug?.message)}
+            {...form.register("slug")}
+          />
+          <div className="grid gap-2">
+            <label htmlFor="restaurant-owner" className="font-semibold text-strong">
+              {t("owner")}
+            </label>
+            <select
+              id="restaurant-owner"
+              className={inputClass}
+              aria-invalid={ownerError ? true : undefined}
+              {...form.register("ownerId")}
+            >
+              <option value="">{t("chooseOwner")}</option>
+              {owners.data
+                ?.filter((owner) => !owner.disabled)
+                .map((owner) => (
+                  <option key={owner.id} value={owner.id}>
+                    {owner.name}
+                  </option>
+                ))}
+            </select>
+            {ownerError ? <p className="text-sm text-danger-text">{ownerError}</p> : null}
+          </div>
+          <Field
+            label={t("timeZone")}
+            dir="ltr"
+            error={message(form.formState.errors.timeZone?.message)}
+            {...form.register("timeZone")}
+          />
+        </div>
+        <Button type="submit" className="justify-self-start" disabled={form.formState.isSubmitting}>
+          {t("createRestaurant")}
+        </Button>
+      </form>
+
+      {restaurants.isError ? <Notice>{errorText(restaurants.error)}</Notice> : null}
+      {restaurants.data && restaurants.data.length > 0 ? (
+        <ul className="grid gap-4">
+          {restaurants.data.map((restaurant) => (
+            <RestaurantRow key={restaurant.id} restaurant={restaurant} />
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-card border border-dashed border-line-strong p-4 text-sm text-muted">
+          {restaurants.isPending ? common("loading") : t("noRestaurants")}
+        </p>
+      )}
+    </div>
+  );
+}

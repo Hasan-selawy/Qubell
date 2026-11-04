@@ -1,0 +1,5 @@
+allowBuilds:
+  sharp: false
+  msw: false
+  "@parcel/watcher": false
+  "@swc/core": false

@@ -1,0 +1,22 @@
+"use client";
+
+import { createContext, use, type ReactNode } from "react";
+
+export interface TenantContextValue {
+  slug: string;
+  name: string;
+  branded: boolean;
+  twoTone: boolean;
+}
+
+const TenantContext = createContext<TenantContextValue | null>(null);
+
+export function TenantProvider({ value, children }: { value: TenantContextValue; children: ReactNode }) {
+  return <TenantContext value={value}>{children}</TenantContext>;
+}
+
+export function useTenant(): TenantContextValue {
+  const value = use(TenantContext);
+  if (!value) throw new Error("useTenant requires a tenant layout");
+  return value;
+}

@@ -104,3 +104,28 @@ Phase 3 verification (2026-11-04): exact CI restore, warning-as-error build, for
 - Push click URL does not embed the guest token (tokens are hashed only); the service worker (Phase 5) opens/focuses the existing `/o/{token}` client using payload `orderId`/`tag`.
 - Hub FollowOrder/JoinBranch behaviour is covered with unit tests (pager.Net style). WebApplicationFactory SignalR clients rewrite Host to localhost, which breaks tenant resolution; broadcast targeting is covered by `SignalROrderSignals` unit tests plus READY signal recording integration tests.
 - No new package versions beyond section 11; `Lib.Net.Http.WebPush` is referenced from Infrastructure.
+
+## 2026-11-04 — Phase 5 frontend
+
+**Decision:** Ship the Next.js app in `web/` as UI only. `proxy.ts` does the host rewrites. Data goes through the generated OpenAPI client. Playwright runs the guest, counter, owner, and admin journeys in Arabic and English, light and dark, at phone width.
+
+**Context:** Phase 5 is done when those journeys pass. Waiting games stay. Admin numbering stays a single `PUT /api/v1/admin/restaurants/{id}/numbering-mode`. The landing page keeps the pager.net Index layout, copy, colours, and imagery.
+
+**Consequence:**
+
+- No Route Handlers or Server Actions for data. Server Components fetch only public branding.
+- That branding call uses `node:http`. `fetch` drops a custom Host header, and the API's `TenantHostOnly` filter resolves the restaurant from Host, so a dropped header is a 404 in production as well as in the test gateway.
+- Controls are hand-built on native elements. `@radix-ui` is not in plan §11, so the shadcn Radix layer was not added. Two packages sit outside that list because the listed ones require them: `@tailwindcss/postcss` 4.3.3 and `@types/react-dom` 19.3.0. No version uses a range.
+- Playwright does not start Postgres or the .NET process. `web/e2e/support/gateway.mjs` answers `/api` and `/hubs` and proxies every other request to the standalone Next server. It enforces host tenancy, Origin + XSRF, revisions, idempotency keys, and the SignalR JSON protocol over server-sent events. Each test creates its own tenant, so the matrix can run in parallel. axe checks the same pages.
+- Windows Node does not resolve `*.localhost`. `e2e/support/dns.mjs` maps `*.qubell.localhost` to `127.0.0.1` for Playwright's APIRequestContext; Chromium already special-cases `*.localhost`.
+- `public/sw.js` stores the guest token in IndexedDB and does not read a guest URL from the push payload.
+- Owner branding applies CSS variables via `documentElement.style` after save so CSP (`style-src` nonce) is not broken by injecting a `<style>` tag from the client.
+- `.github/workflows/ci.yml` gains a `frontend` job: pnpm 12.16.1, Node 26.13.0, lint, typecheck, `next build`, then Playwright.
+
+## 2026-11-04 — Windows line endings and Migrations analyzers
+
+**Decision:** `* text=auto eol=lf` in `.gitattributes`, plus a nested `src/Qubell.Infrastructure/Migrations/.editorconfig` that disables CA1861/IDE0161.
+
+**Context:** With `core.autocrlf=true`, `dotnet format --verify-no-changes` reported ENDOFLINE on Windows, and Roslyn sometimes missed the root `**/Migrations/*.cs` glob so CA1861 failed `-warnaserror`.
+
+**Consequence:** Working trees and CI agree on LF. Migrations stay generated-code silent for namespace style and CA1861 on Windows and Linux.
