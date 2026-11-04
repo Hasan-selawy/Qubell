@@ -52,3 +52,7 @@ Record product and technical choices here as they are made. See `docs/PLAN.md` f
 **Context:** §4.2 does not give these tables their own `restaurant_id`. Without a filter, a careless query could read another tenant's rows by id.
 
 **Consequence:** Filters use `e.Order.RestaurantId` / `e.Outbox.RestaurantId` (EF joins the parent). Guest token lookups in phase 3 still must resolve the host restaurant first and bypass or scope accordingly. Direct raw SQL bypasses filters and must stay restaurant-scoped in repositories.
+
+## Phase 3 foundation
+
+API uses versioned controllers and common result envelopes. Application registers infrastructure and FluentValidation. UnitOfWork owns commits; repositories never save. HTTP tenant adapters replace the migrator default. Signals remain no-op until Phase 4. Run the API with ConnectionStrings__Qubell and App__RootDomain; API never migrates.

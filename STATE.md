@@ -1,0 +1,11 @@
+# Goal
+Implement Phase 3 Application + API on phase-3-api, without pushing.
+
+# Done
+[Codex 2026-11-04] Read plan and pager.Net business rules. Added common results, repository and transaction foundation, scoped HTTP adapters, versioned controllers and health/OpenAPI wiring.
+
+# Next
+Accounts, restaurants/branches, orders, guest/push, reports; feature tests and exact CI commands.
+
+# Decisions
+Use the existing phase plan in docs/PLAN.md; execute inline as the assigned implementation sub-agent. No .planning scaffold exists. Phase 4 signals remain no-op. Usage allowance is unavailable in this host.

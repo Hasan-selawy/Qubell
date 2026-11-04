@@ -94,3 +94,7 @@ Staging and production deploy via GitHub Actions (`deploy.yml`) to Oracle Always
 ## Backups and rollback
 
 Documented in the plan; scripts live under `deploy/scripts/` once added.
+
+## Phase 3 foundation
+
+API uses versioned controllers and common result envelopes. Application registers infrastructure and FluentValidation. UnitOfWork owns commits; repositories never save. HTTP tenant adapters replace the migrator default. Signals remain no-op until Phase 4. Run the API with ConnectionStrings__Qubell and App__RootDomain; API never migrates.

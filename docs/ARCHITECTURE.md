@@ -48,3 +48,7 @@ Next.js in `web/` is UI only. Caddy routes `/api/*` and `/hubs/*` to .NET and ev
 ## Status
 
 Phase 2 (database): models, configurations, `InitialCreate` migration, Migrator, and Postgres constraint tests. Application services and API land in phase 3. See `docs/PLAN.md`.
+
+## Phase 3 foundation
+
+API uses versioned controllers and common result envelopes. Application registers infrastructure and FluentValidation. UnitOfWork owns commits; repositories never save. HTTP tenant adapters replace the migrator default. Signals remain no-op until Phase 4. Run the API with ConnectionStrings__Qubell and App__RootDomain; API never migrates.

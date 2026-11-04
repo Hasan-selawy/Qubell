@@ -30,6 +30,7 @@ public static class Startup
                 .AddInterceptors(sp.GetRequiredService<AuditFieldsInterceptor>());
         });
 
+        services.AddScoped<UnitOfWork.Abstractions.IUnitOfWork, UnitOfWork.UnitOfWork>();
         services.AddQubellIdentity();
         services.AddScoped<AdminBootstrapper>();
 
