@@ -47,6 +47,7 @@ if (!string.IsNullOrEmpty(certificateBase64))
     dataProtection.ProtectKeysWithCertificate(certificate);
 }
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+builder.Services.AddSignalR();
 builder.Services.AddHealthChecks().AddDbContextCheck<QubellDbContext>();
 var app = builder.Build();
 app.UseMiddleware<Qubell.API.Middleware.ExceptionHandler>();
@@ -57,6 +58,7 @@ app.UseAuthentication();
 app.UseMiddleware<Qubell.API.Middleware.SecurityHeadersMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<Qubell.API.Hubs.OrdersHub>("/hubs/orders");
 app.MapHealthChecks("/health", new() { ResponseWriter = async (context, report) => await context.Response.WriteAsJsonAsync(new ResponseModel<object>(report.Status == Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Healthy, new { status = report.Status.ToString() }, null, context.TraceIdentifier), context.RequestAborted) });
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 {

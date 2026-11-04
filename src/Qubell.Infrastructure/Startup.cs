@@ -4,6 +4,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Qubell.Infrastructure.Abstractions;
 using Qubell.Infrastructure.Context;
 using Qubell.Infrastructure.Identity;
+using Qubell.Infrastructure.Integrations.WebPush;
+using Qubell.Infrastructure.Integrations.WebPush.Abstractions;
 using Qubell.Infrastructure.Interceptors;
 using Qubell.Infrastructure.Seed;
 
@@ -18,6 +20,7 @@ public static class Startup
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<ICurrentTenant, NullCurrentTenant>();
         services.AddSingleton<AuditFieldsInterceptor>();
+        services.AddOptions<WebPushVapidOptions>().Bind(configuration.GetSection("WebPush"));
 
         services.AddDbContext<QubellDbContext>((sp, options) =>
         {
@@ -38,7 +41,13 @@ public static class Startup
         services.AddScoped<Integrations.Qr.Abstractions.IQrRenderer, Integrations.Qr.QrCoderRenderer>();
         services.AddScoped<Repositories.Abstractions.IGuestLinkRepository, Repositories.GuestLinkRepository>();
         services.AddScoped<Repositories.Abstractions.IPushSubscriptionRepository, Repositories.PushSubscriptionRepository>();
+        services.AddScoped<Repositories.Abstractions.IOutboxRepository, Repositories.OutboxRepository>();
+        services.AddScoped<Repositories.Abstractions.ICleanupRepository, Repositories.CleanupRepository>();
         services.AddScoped<Repositories.Abstractions.IReportRepository, Repositories.ReportRepository>();
+        services.AddHttpClient<IWebPushSender, WebPushSender>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(10);
+        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         services.AddQubellIdentity();
         services.AddScoped<AdminBootstrapper>();
 

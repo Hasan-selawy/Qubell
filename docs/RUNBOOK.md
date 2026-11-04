@@ -132,3 +132,32 @@ Owner reports use Today, Last7Days or Last30Days in the restaurant IANA time zon
 IdentitySetup registers Data Protection for standalone consumers as well as API. The admin bootstrap integration test exercises this real service graph and verifies idempotent TOTP enrollment. Active queue responses include numbering run and queue revision even when no active order remains.
 
 Phase 3 verification (2026-11-04): exact CI restore, warning-as-error build, format verification, 26 unit tests, 25 Postgres integration tests, and 3 architecture tests all pass. OpenAPI exports 42 operations. No schema migration or package-version change was required. Phase 4 delivery remains deferred. See `docs/PHASE3-SUMMARY.md` for output tails and implementation notes.
+
+## Phase 4 real-time and workers
+
+### Run API + workers locally
+
+1. Postgres with roles from `deploy/postgres/init.sh`.
+2. Migrator with `ConnectionStrings__QubellMigrations`.
+3. API with `ConnectionStrings__Qubell`, `App__RootDomain`, and Data Protection settings as in Phase 3.
+4. NotificationWorker and MaintenanceWorker with the same app connection string plus VAPID:
+
+| Variable | Used by | Purpose |
+|---|---|---|
+| `WebPush__PublicKey` | API (options), NotificationWorker | VAPID public key |
+| `WebPush__PrivateKey` | NotificationWorker | VAPID private key (never log) |
+| `WebPush__Subject` | NotificationWorker | `mailto:` contact for push services |
+
+Generate VAPID keys once per environment and keep them. Changing them invalidates every subscription.
+
+```bash
+dotnet run --project src/Qubell.API
+dotnet run --project src/Workers/Qubell.NotificationWorker
+dotnet run --project src/Workers/Qubell.MaintenanceWorker
+```
+
+Hub endpoint: `/hubs/orders` (also routed by Caddy). Counters join `branch:{id}`; guests `FollowOrder` with their token into `order:{id}`.
+
+### Verify READY → push
+
+Integration coverage: mark READY → outbox row → `IOutboxDispatchService` (NotificationWorker path) → fake `IWebPushSender`, plus hub tenant-isolation tests under `tests/Qubell.IntegrationTests/Realtime`.

@@ -1,7 +1,14 @@
+using Microsoft.AspNetCore.SignalR;
+using Qubell.API.Hubs;
 using Qubell.Application.Services.Abstractions;
+
 namespace Qubell.API.Services;
-// Phase 4 supplies the SignalR implementation. Keep the after-commit boundary now.
-public sealed class SignalROrderSignals : IOrderSignals
+
+public sealed class SignalROrderSignals(IHubContext<OrdersHub, IOrdersHubClient> hub) : IOrderSignals
 {
-    public Task ChangedAsync(Guid restaurantId, Guid branchId, Guid orderId, long revision, CancellationToken ct) => Task.CompletedTask;
+    public async Task ChangedAsync(Guid restaurantId, Guid branchId, Guid orderId, long revision, CancellationToken ct)
+    {
+        await hub.Clients.Group(HubGroups.Branch(branchId)).Changed(orderId, revision);
+        await hub.Clients.Group(HubGroups.Order(orderId)).Changed(orderId, revision);
+    }
 }
