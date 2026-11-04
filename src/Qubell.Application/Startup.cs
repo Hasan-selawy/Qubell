@@ -17,6 +17,8 @@ public static class Startup
         services.AddScoped<Services.Abstractions.IAdminService, Services.AdminService>();
         services.AddScoped<Services.Abstractions.IRestaurantService, Services.RestaurantService>();
         services.AddScoped<Services.Abstractions.IBranchService, Services.BranchService>();
+        services.AddScoped<Services.Abstractions.IOrderService, Services.OrderService>();
+        services.AddScoped<Services.Abstractions.IOrderQueryService, Services.OrderQueryService>();
         return services;
     }
 }
