@@ -32,6 +32,8 @@ public static class Startup
         services.AddScoped<UnitOfWork.Abstractions.IUnitOfWork, UnitOfWork.UnitOfWork>();
         services.AddScoped<Repositories.Abstractions.IAccountRepository, Repositories.AccountRepository>();
         services.AddScoped<Repositories.Abstractions.IRestaurantRepository, Repositories.RestaurantRepository>();
+        services.AddScoped<Repositories.Abstractions.IBranchRepository, Repositories.BranchRepository>();
+        services.AddScoped<Integrations.Images.Abstractions.IImageNormalizer, Integrations.Images.SkiaImageNormalizer>();
         services.AddQubellIdentity();
         services.AddScoped<AdminBootstrapper>();
 

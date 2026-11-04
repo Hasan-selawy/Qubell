@@ -15,6 +15,8 @@ public static class Startup
         services.AddValidatorsFromAssemblyContaining<AppOptions>();
         services.AddScoped<Services.Abstractions.IAuthService, Services.AuthService>();
         services.AddScoped<Services.Abstractions.IAdminService, Services.AdminService>();
+        services.AddScoped<Services.Abstractions.IRestaurantService, Services.RestaurantService>();
+        services.AddScoped<Services.Abstractions.IBranchService, Services.BranchService>();
         return services;
     }
 }
