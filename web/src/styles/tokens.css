@@ -1,0 +1,136 @@
+/* Qubell design tokens. Theme follows the device unless <html data-theme> forces one. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --qb-teal: #14bba6;
+  --qb-navy: #0b1220;
+
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --line: #e5e7eb;
+  --line-strong: #76859b;
+
+  --text-strong: #0b1220;
+  --text: #1f2937;
+  --text-muted: #5a6679;
+
+  /* Button brand is deep enough that white 16px labels clear WCAG AA (incl. antialias). */
+  --brand: #0b5f56;
+  --on-brand: #ffffff;
+  --brand-text: #0f766e;
+  --brand-soft: #d7f5f0;
+  --focus: #0f766e;
+
+  --preparing-fg: #92400e;
+  --preparing-bg: #fef3c7;
+  --ready-fg: #0b1220;
+  --ready-bg: #14bba6;
+  --collected-fg: #475569;
+  --collected-line: #94a3b8;
+
+  --warn-fg: #92400e;
+  --warn-bg: #fef3c7;
+  --danger-fg: #b91c1c;
+  --danger-bg: #fee2e2;
+  --danger: #b91c1c;
+  --on-danger: #ffffff;
+
+  --shadow-1: 0 1px 2px rgb(11 18 32 / 0.06), 0 4px 16px rgb(11 18 32 / 0.06);
+  --shadow-2: 0 12px 40px rgb(11 18 32 / 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --surface: #121b2d;
+    --surface-2: #1a2438;
+    --line: #253047;
+    --line-strong: #5b6b85;
+    --text-strong: #ffffff;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --brand-text: #2dd4bf;
+    --brand-soft: #0d3534;
+    --focus: #22d3ee;
+    --preparing-fg: #fcd34d;
+    --preparing-bg: #3a2a0a;
+    --collected-fg: #cbd5e1;
+    --collected-line: #5b6b85;
+    --warn-fg: #fcd34d;
+    --warn-bg: #3a2a0a;
+    --danger-fg: #fca5a5;
+    --danger-bg: #3a1518;
+    --danger: #f87171;
+    --on-danger: #0b1220;
+    --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-2: 0 12px 40px rgb(0 0 0 / 0.5);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #121b2d;
+  --surface-2: #1a2438;
+  --line: #253047;
+  --line-strong: #5b6b85;
+  --text-strong: #ffffff;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --brand: #14bba6;
+  --on-brand: #042f2e;
+  --brand-text: #2dd4bf;
+  --brand-soft: #0d3534;
+  --focus: #22d3ee;
+  --preparing-fg: #fcd34d;
+  --preparing-bg: #3a2a0a;
+  --collected-fg: #cbd5e1;
+  --collected-line: #5b6b85;
+  --warn-fg: #fcd34d;
+  --warn-bg: #3a2a0a;
+  --danger-fg: #fca5a5;
+  --danger-bg: #3a1518;
+  --danger: #f87171;
+  --on-danger: #0b1220;
+  --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-2: 0 12px 40px rgb(0 0 0 / 0.5);
+}
+
+:root {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+
+  --fs-hero: 5.5rem;
+  --fs-display: 3rem;
+  --fs-h1: 2rem;
+  --fs-h2: 1.5rem;
+  --fs-h3: 1.25rem;
+  --fs-lead: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+
+  --r-sm: 0.5rem;
+  --r-md: 0.75rem;
+  --r-lg: 1rem;
+  --r-xl: 1.5rem;
+  --r-pill: 999px;
+
+  --tap: 3rem;
+  --tap-lg: 3.5rem;
+
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

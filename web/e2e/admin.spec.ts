@@ -1,0 +1,110 @@
+import { adminUrl, expect, expectAccessible, expectDocument, PASSWORDS, test } from "./support/fixtures";
+import { copy } from "./support/text";
+
+test("provisions owners, restaurants and branches", async ({ page, appLocale, theme }) => {
+  const t = copy(appLocale);
+  await page.goto(adminUrl("/"));
+  await page.waitForURL("**/login");
+  await expect(page.getByRole("heading", { name: t.auth.adminTitle })).toBeVisible();
+  await expectDocument(page, appLocale, theme);
+  await expectAccessible(page);
+
+  await page.getByLabel(t.auth.adminLogin).fill("admin@qubell.store");
+  await page.getByLabel(t.auth.password).fill(PASSWORDS.admin);
+  await page.getByRole("button", { name: t.auth.signIn }).click();
+
+  await page.getByLabel(t.auth.code).fill("000000");
+  await page.getByRole("button", { name: t.auth.verify }).click();
+  await expect(page.getByTestId("notice")).toHaveText(t.errors.auth.invalid_login);
+  await page.getByLabel(t.auth.code).fill("123456");
+  await page.getByRole("button", { name: t.auth.verify }).click();
+  await expect(page.getByRole("heading", { level: 1, name: t.admin.tabs.restaurants })).toBeVisible();
+  await expectDocument(page, appLocale, theme);
+
+  const nav = page.getByRole("navigation", { name: t.admin.navigation });
+
+  // Owners.
+  await nav.getByRole("link", { name: t.admin.tabs.owners }).click();
+  await expect(page.getByTestId("admin-owner")).toHaveCount(1);
+  await expectAccessible(page);
+  await page.getByLabel(t.admin.name).fill("Salem");
+  await page.getByLabel(t.admin.login, { exact: true }).fill("salem");
+  await page.getByLabel(t.common.newPassword).fill("short");
+  await page.getByRole("button", { name: t.admin.createOwner, exact: true }).click();
+  await expect(page.getByText(t.validation.password)).toBeVisible();
+  await page.getByRole("button", { name: t.common.generate, exact: true }).click();
+  await page.getByRole("button", { name: t.admin.createOwner, exact: true }).click();
+  await expect(page.getByTestId("admin-owner")).toHaveCount(2);
+  await expect(page.getByRole("status")).toContainText("salem");
+  await expectAccessible(page);
+
+  const owner = page.getByTestId("admin-owner").nth(1);
+  await owner.getByRole("button", { name: t.common.resetPassword }).click();
+  let dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: t.common.generate, exact: true }).click();
+  await dialog.getByRole("button", { name: t.common.save }).click();
+  await expect(dialog.getByText(t.common.passwordSaved)).toBeVisible();
+  await dialog.getByRole("button", { name: t.common.close }).first().click();
+
+  await owner.getByRole("button", { name: t.admin.disable }).click();
+  await page.getByRole("dialog").getByRole("button", { name: t.admin.disable }).click();
+  await expect(owner.getByText(t.admin.disabled)).toBeVisible();
+
+  // Restaurants, with one-click numbering.
+  await nav.getByRole("link", { name: t.admin.tabs.restaurants }).click();
+  await page.getByLabel(t.admin.name).fill("Layali Cafe");
+  await page.getByLabel(t.admin.slug).fill("NOT valid");
+  await page.getByLabel(t.admin.owner).selectOption({ label: "Rana" });
+  await page.getByRole("button", { name: t.admin.createRestaurant }).click();
+  await expect(page.getByText(t.validation.slug)).toBeVisible();
+  await page.getByLabel(t.admin.slug).fill("layali");
+  await page.getByRole("button", { name: t.admin.createRestaurant }).click();
+  const restaurant = page.getByTestId("restaurant-layali");
+  await expect(restaurant).toBeVisible();
+  await expectAccessible(page);
+
+  const numbering = restaurant.getByTestId("numbering-toggle");
+  await expect(numbering).toHaveAttribute("data-mode", "MANUAL");
+  await numbering.click();
+  await expect(numbering).toHaveAttribute("data-mode", "AUTO");
+  await numbering.click();
+  await expect(numbering).toHaveAttribute("data-mode", "MANUAL");
+
+  await restaurant.getByRole("button", { name: t.admin.edit }).click();
+  await restaurant.getByLabel(t.admin.name).fill("Layali Roastery");
+  await restaurant.getByRole("button", { name: t.common.save }).click();
+  await expect(restaurant.getByRole("heading", { name: "Layali Roastery" })).toBeVisible();
+
+  await restaurant.getByRole("button", { name: t.admin.archive }).click();
+  await expect(restaurant.getByText(t.admin.archived)).toBeVisible();
+  await expectAccessible(page);
+  await restaurant.getByRole("button", { name: t.admin.restore }).click();
+  await expect(restaurant.getByText(t.admin.archived)).toHaveCount(0);
+
+  // Branches.
+  await nav.getByRole("link", { name: t.admin.tabs.branches }).click();
+  await page.getByLabel(t.admin.restaurant).selectOption({ label: "Layali Roastery" });
+  await page.getByLabel(t.admin.name).fill("Abdoun");
+  await page.getByLabel(t.admin.login, { exact: true }).fill("abdoun");
+  await page.getByRole("button", { name: t.common.generate, exact: true }).click();
+  await page.getByRole("button", { name: t.admin.createBranch }).click();
+  const branch = page.getByTestId("admin-branch");
+  await expect(branch).toHaveCount(1);
+  await expectAccessible(page);
+
+  await branch.getByRole("button", { name: t.admin.archive }).click();
+  await expect(branch.getByText(t.admin.archived)).toBeVisible();
+  await branch.getByRole("button", { name: t.admin.restore }).click();
+  await expect(branch.getByText(t.admin.archived)).toHaveCount(0);
+
+  await branch.getByRole("button", { name: t.common.resetPassword }).click();
+  dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: t.common.generate, exact: true }).click();
+  await dialog.getByRole("button", { name: t.common.save }).click();
+  await expect(dialog.getByText(t.common.passwordSaved)).toBeVisible();
+  await dialog.getByRole("button", { name: t.common.close }).first().click();
+
+  await page.getByLabel(t.admin.branchId).fill("0195f7a0-1111-7000-8000-000000000001");
+  await page.getByRole("button", { name: t.admin.addBranchId }).click();
+  await expect(branch).toHaveCount(2);
+});

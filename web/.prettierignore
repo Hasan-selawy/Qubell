@@ -1,0 +1,9 @@
+.next
+node_modules
+pnpm-lock.yaml
+public
+playwright-report
+test-results
+src/shared/api/schema.d.ts
+src/styles/landing.css
+src/styles/fonts.css

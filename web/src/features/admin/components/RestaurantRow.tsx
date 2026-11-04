@@ -1,0 +1,121 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
+import { Button } from "@/shared/ui/Button";
+import { Field } from "@/shared/ui/Field";
+import { Notice } from "@/shared/ui/Notice";
+import { archiveRestaurant, restoreRestaurant, setNumberingMode, updateRestaurant, type Restaurant } from "../api/adminApi";
+import { restaurantEditSchema, type RestaurantEditValues } from "../schemas/admin";
+
+export const RESTAURANTS_KEY = ["admin", "restaurants"];
+
+export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
+  const t = useTranslations("admin");
+  const common = useTranslations("common");
+  const tv = useTranslations("validation");
+  const errorText = useApiErrorText();
+  const client = useQueryClient();
+  const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const automatic = restaurant.orderNumberingMode === "AUTO";
+
+  const refresh = () => client.invalidateQueries({ queryKey: RESTAURANTS_KEY });
+  const onError = (failure: unknown) => setError(errorText(failure));
+
+  const numbering = useMutation({
+    mutationFn: () => setNumberingMode(restaurant.id, automatic ? "MANUAL" : "AUTO"),
+    onSuccess: refresh,
+    onError,
+  });
+  const archive = useMutation({
+    mutationFn: () => (restaurant.archived ? restoreRestaurant(restaurant.id) : archiveRestaurant(restaurant.id)),
+    onSuccess: refresh,
+    onError,
+  });
+
+  const form = useForm<RestaurantEditValues>({
+    resolver: zodResolver(restaurantEditSchema),
+    values: { name: restaurant.name, timeZone: restaurant.timeZone },
+  });
+  const message = (key: string | undefined) => (key ? (tv.has(key) ? tv(key) : key) : undefined);
+  const submit = form.handleSubmit(async (values) => {
+    setError(null);
+    try {
+      await updateRestaurant(restaurant.id, values);
+      setEditing(false);
+      await refresh();
+    } catch (failure) {
+      onError(failure);
+    }
+  });
+
+  return (
+    <li className="grid gap-3 rounded-card border border-line bg-surface p-5" data-testid={`restaurant-${restaurant.slug}`}>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h2 className="text-xl font-bold [overflow-wrap:anywhere]">{restaurant.name}</h2>
+        <span className="text-sm text-muted" dir="ltr">
+          {restaurant.slug}
+        </span>
+        <span className="text-sm text-muted" dir="ltr">
+          {restaurant.timeZone}
+        </span>
+        {restaurant.archived ? (
+          <span className="status-badge" data-status="CANCELLED">
+            {t("archived")}
+          </span>
+        ) : null}
+      </div>
+      {error ? <Notice>{error}</Notice> : null}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          variant="secondary"
+          disabled={numbering.isPending}
+          data-testid="numbering-toggle"
+          data-mode={restaurant.orderNumberingMode}
+          title={t("numberingSwitch", {
+            current: t(automatic ? "auto" : "manual"),
+            next: t(automatic ? "manual" : "auto"),
+          })}
+          onClick={() => {
+            setError(null);
+            numbering.mutate();
+          }}
+        >
+          {t("numbering")}: {t(automatic ? "auto" : "manual")}
+        </Button>
+        <Button variant="secondary" onClick={() => setEditing((open) => !open)} aria-expanded={editing}>
+          {t("edit")}
+        </Button>
+        <Button
+          variant="secondary"
+          disabled={archive.isPending}
+          onClick={() => {
+            setError(null);
+            archive.mutate();
+          }}
+        >
+          {restaurant.archived ? t("restore") : t("archive")}
+        </Button>
+      </div>
+      {editing ? (
+        <form className="grid gap-3 md:grid-cols-2" noValidate onSubmit={(event) => void submit(event)}>
+          <Field label={t("name")} error={message(form.formState.errors.name?.message)} {...form.register("name")} />
+          <Field
+            label={t("timeZone")}
+            dir="ltr"
+            error={message(form.formState.errors.timeZone?.message)}
+            {...form.register("timeZone")}
+          />
+          <Button type="submit" className="justify-self-start" disabled={form.formState.isSubmitting}>
+            {common("save")}
+          </Button>
+        </form>
+      ) : null}
+    </li>
+  );
+}
