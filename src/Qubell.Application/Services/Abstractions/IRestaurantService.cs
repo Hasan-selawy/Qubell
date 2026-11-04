@@ -1,7 +1,9 @@
 using Qubell.Application.ApiModels.RestaurantDtos;
 using Qubell.Shared.Common;
 namespace Qubell.Application.Services.Abstractions;
-public interface IRestaurantService {
+
+public interface IRestaurantService
+{
     Task<ServiceResult<IReadOnlyList<RestaurantResponse>>> ListAsync(CancellationToken ct);
     Task<ServiceResult<RestaurantResponse>> CreateAsync(RestaurantRequest request, CancellationToken ct);
     Task<ServiceResult<RestaurantResponse>> UpdateAsync(Guid id, UpdateRestaurantRequest request, CancellationToken ct);

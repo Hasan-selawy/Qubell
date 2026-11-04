@@ -1,9 +1,12 @@
 using Qubell.Application.ApiModels.OrderDtos;
 using Qubell.Infrastructure.Models;
+using Qubell.Infrastructure.Models.Enums;
 using Riok.Mapperly.Abstractions;
 namespace Qubell.Application.Mappers;
-[Mapper]
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public static partial class OrderMapper
 {
-    public static OrderResponse Map(Order o) => new(o.Id,o.BranchId,o.Run,o.Number,o.Status.ToString().ToUpperInvariant(),o.Revision,o.QueueSequence,o.CreatedAt,o.ReadyAt,o.CollectedAt,o.CancelledAt);
+    public static partial OrderResponse Map(Order order);
+    private static string MapStatus(OrderStatus status) => status.ToString().ToUpperInvariant();
 }

@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Qubell.Application.Services.Abstractions;
 namespace Qubell.API.Services;
+
 public sealed class HttpCurrentUser(IHttpContextAccessor accessor) : ICurrentUser
 {
     private ClaimsPrincipal? User => accessor.HttpContext?.User;

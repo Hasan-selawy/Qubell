@@ -1,6 +1,7 @@
 using Qubell.Application.ApiModels.AuthDtos;
 using Qubell.Shared.Common;
 namespace Qubell.Application.Services.Abstractions;
+
 public interface IAuthService
 {
     Task<ServiceResult<LoginResponse>> LoginAsync(LoginRequest request, CancellationToken ct);

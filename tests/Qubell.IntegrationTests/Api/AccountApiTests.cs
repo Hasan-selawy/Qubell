@@ -7,6 +7,7 @@ using Qubell.TestSupport;
 using Shouldly;
 using Xunit;
 namespace Qubell.IntegrationTests.Api;
+
 public sealed class AccountApiTests(Database.PostgresAssemblyFixture postgres)
 {
     [Fact]
@@ -20,17 +21,18 @@ public sealed class AccountApiTests(Database.PostgresAssemblyFixture postgres)
             var b = new Restaurant { Id = Guid.CreateVersion7(), Name = "B", Slug = "bbb" };
             var user = new AppUser { Id = Guid.CreateVersion7(), Kind = AccountKind.Owner, UserName = "owner", NormalizedUserName = "OWNER", SecurityStamp = "stamp" };
             user.PasswordHash = new PasswordHasher<AppUser>().HashPassword(user, "GoodPassword123!");
-            db.AddRange(a,b,user,new RestaurantOwner { RestaurantId = a.Id, UserId = user.Id }); await db.SaveChangesAsync(ct);
+            db.AddRange(a, b, user, new RestaurantOwner { RestaurantId = a.Id, UserId = user.Id }); await db.SaveChangesAsync(ct);
         }
         await using var factory = new ApiFactory(connection);
         using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://aaa.qubell.test"), AllowAutoRedirect = false });
         (await client.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         await PrepareAsync(client, ct);
-        (await client.PostAsJsonAsync("/api/v1/auth/login", new { identifier="owner", password="GoodPassword123!" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        var signedIn = await client.PostAsJsonAsync("/api/v1/auth/login", new { identifier = "owner", password = "GoodPassword123!" }, ct);
+        signedIn.StatusCode.ShouldBe(HttpStatusCode.OK);
         (await client.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         // Replay A's cookie on B to test server-side membership validation, beyond host-only cookie protection.
         using var other = factory.CreateClient(new() { BaseAddress = new Uri("https://bbb.qubell.test"), HandleCookies = false });
-        var login = await client.GetAsync("/api/v1/auth/me", ct);
+        other.DefaultRequestHeaders.Add("Cookie", signedIn.Headers.GetValues("Set-Cookie").Single(c => c.StartsWith("__Host-qubell=", StringComparison.Ordinal)).Split(';')[0]);
         (await other.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
         await PrepareAsync(client, ct);
         (await client.PostAsync("/api/v1/auth/logout", null, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);

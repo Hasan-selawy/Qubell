@@ -2,7 +2,9 @@ using Qubell.Application.ApiModels.AdminDtos;
 using Qubell.Application.ApiModels.BranchDtos;
 using Qubell.Shared.Common;
 namespace Qubell.Application.Services.Abstractions;
-public interface IBranchService {
+
+public interface IBranchService
+{
     Task<ServiceResult<IReadOnlyList<BranchResponse>>> ListAsync(CancellationToken ct);
     Task<ServiceResult<BranchResponse>> CreateAsync(BranchRequest request, CancellationToken ct);
     Task<ServiceResult<BranchResponse>> ArchiveAsync(Guid restaurantId, Guid id, bool archive, CancellationToken ct);

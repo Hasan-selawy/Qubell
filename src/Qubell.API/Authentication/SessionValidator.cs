@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Qubell.Application.Services.Abstractions;
 namespace Qubell.API.Authentication;
+
 public sealed class SessionValidator(IAuthService auth) : CookieAuthenticationEvents
 {
     public override async Task ValidatePrincipal(CookieValidatePrincipalContext context)

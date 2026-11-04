@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Qubell.Application.Services.Abstractions;
 using Qubell.Shared.Common;
 namespace Qubell.API.Filters;
+
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 public sealed class TenantHostOnlyAttribute : Attribute, IAuthorizationFilter
 {

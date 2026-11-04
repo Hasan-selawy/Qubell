@@ -4,6 +4,7 @@ using Qubell.Infrastructure.Models;
 using Qubell.Infrastructure.Models.Enums;
 using Qubell.Infrastructure.Repositories.Abstractions;
 namespace Qubell.Infrastructure.Repositories;
+
 public sealed class BranchRepository(QubellDbContext db) : Repository<Branch>(db), IBranchRepository
 {
     public Task<Branch?> FindAsync(Guid restaurantId, Guid id, bool admin, CancellationToken ct) => (admin ? Db.Branches.IgnoreQueryFilters() : Db.Branches).SingleOrDefaultAsync(b => b.RestaurantId == restaurantId && b.Id == id, ct);

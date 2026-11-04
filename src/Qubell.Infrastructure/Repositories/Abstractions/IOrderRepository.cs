@@ -1,7 +1,9 @@
 using Qubell.Infrastructure.Models;
 namespace Qubell.Infrastructure.Repositories.Abstractions;
+
 public interface IOrderRepository : IRepository<Order>
 {
+    Task<BranchCounter?> CounterAsync(Guid restaurantId, Guid branchId, CancellationToken ct);
     Task<BranchCounter?> LockCounterAsync(Guid restaurantId, Guid branchId, CancellationToken ct);
     Task<Order?> FindAsync(Guid restaurantId, Guid branchId, Guid id, CancellationToken ct);
     Task<Order?> CreationAsync(Guid restaurantId, Guid branchId, Guid key, CancellationToken ct);

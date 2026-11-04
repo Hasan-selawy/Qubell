@@ -1,7 +1,8 @@
 using FluentValidation;
-using Qubell.Application.ApiModels.RestaurantDtos;
 using Qubell.Application.ApiModels.BranchDtos;
-using Qubell.Shared.Utilities;
+using Qubell.Application.ApiModels.RestaurantDtos;
 using Qubell.Shared.Constants;
+using Qubell.Shared.Utilities;
 namespace Qubell.Application.Validators;
-public sealed class UpdateRestaurantRequestValidator : AbstractValidator<UpdateRestaurantRequest> { public UpdateRestaurantRequestValidator() { RuleFor(x => x.Name).NotEmpty().MaximumLength(120); RuleFor(x => x.TimeZone).Must(ValidZone); }  private static bool ValidZone(string value) { try { return TimeZoneInfo.TryConvertIanaIdToWindowsId(value, out _) && TimeZoneInfo.FindSystemTimeZoneById(value) is not null; } catch (TimeZoneNotFoundException) { return false; } } }
+
+public sealed class UpdateRestaurantRequestValidator : AbstractValidator<UpdateRestaurantRequest> { public UpdateRestaurantRequestValidator() { RuleFor(x => x.Name).NotEmpty().MaximumLength(120); RuleFor(x => x.TimeZone).Must(ValidZone); } private static bool ValidZone(string value) { try { return TimeZoneInfo.TryConvertIanaIdToWindowsId(value, out _) && TimeZoneInfo.FindSystemTimeZoneById(value) is not null; } catch (TimeZoneNotFoundException) { return false; } } }

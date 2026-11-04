@@ -1,11 +1,17 @@
-using Qubell.Application.ApiModels.RestaurantDtos;
 using Qubell.Application.ApiModels.BranchDtos;
+using Qubell.Application.ApiModels.RestaurantDtos;
 using Qubell.Infrastructure.Models;
+using Qubell.Infrastructure.Models.Enums;
 using Riok.Mapperly.Abstractions;
 namespace Qubell.Application.Mappers;
-[Mapper]
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public static partial class RestaurantMapper
 {
-    public static RestaurantResponse Map(Restaurant r) => new(r.Id, r.Name, r.Slug, r.TimeZone, r.PrimaryColor, r.SecondaryColor, r.DefaultLanguage.ToString(), r.OrderNumberingMode.ToString().ToUpperInvariant(), r.ArchivedAt is not null);
-    public static BranchResponse Map(Branch b) => new(b.Id, b.RestaurantId, b.Name, b.ReviewUrl, b.ArchivedAt is not null);
+    [MapProperty(nameof(Restaurant.ArchivedAt), nameof(RestaurantResponse.Archived))]
+    public static partial RestaurantResponse Map(Restaurant restaurant);
+    [MapProperty(nameof(Branch.ArchivedAt), nameof(BranchResponse.Archived))]
+    public static partial BranchResponse Map(Branch branch);
+    private static bool IsArchived(DateTimeOffset? value) => value.HasValue;
+    private static string Mode(OrderNumberingMode value) => value.ToString().ToUpperInvariant();
 }

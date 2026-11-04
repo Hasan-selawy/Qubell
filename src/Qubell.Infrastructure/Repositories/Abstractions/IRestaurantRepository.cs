@@ -1,5 +1,6 @@
 using Qubell.Infrastructure.Models;
 namespace Qubell.Infrastructure.Repositories.Abstractions;
+
 public interface IRestaurantRepository : IRepository<Restaurant>
 {
     Task<List<Restaurant>> ListAdminAsync(CancellationToken ct);

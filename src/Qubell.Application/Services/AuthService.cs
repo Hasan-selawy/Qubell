@@ -9,6 +9,7 @@ using Qubell.Infrastructure.UnitOfWork.Abstractions;
 using Qubell.Shared.Common;
 using Qubell.Shared.Utilities;
 namespace Qubell.Application.Services;
+
 public sealed class AuthService(IAccountRepository accounts, IUnitOfWork uow, ICurrentTenant tenant,
     ICurrentUser current, ICookieSession cookies, IPasswordHasher<AppUser> passwords, UserManager<AppUser> users,
     IValidator<LoginRequest> loginValidator, IValidator<TwoFactorRequest> factorValidator, TimeProvider clock, IRestaurantRepository restaurantRepository) : IAuthService
@@ -27,7 +28,7 @@ public sealed class AuthService(IAccountRepository accounts, IUnitOfWork uow, IC
     {
         var now = clock.GetUtcNow();
         await uow.BeginAsync(ct);
-        var keys = new[] { Convert.ToHexStringLower(Sha256.Hash("identifier:" + identifier.Trim().ToUpperInvariant())), Convert.ToHexStringLower(Sha256.Hash("ip:" + current.IpAddress)) }.Order(StringComparer.Ordinal).ToArray();
+        var keys = new[] { Convert.ToHexStringLower(Sha256.Hash("identifier:" + tenant.RestaurantId + ":" + identifier.Trim().ToUpperInvariant())), Convert.ToHexStringLower(Sha256.Hash("ip:" + current.IpAddress)) }.Order(StringComparer.Ordinal).ToArray();
         var throttles = new List<LoginThrottle>();
         foreach (var key in keys)
         {
@@ -43,8 +44,7 @@ public sealed class AuthService(IAccountRepository accounts, IUnitOfWork uow, IC
         if (tenant.RestaurantId is { } restaurantId)
         {
             // Short branch names are always resolved inside the current restaurant.
-            var branchName = await users.FindByNameAsync(identifier.Trim());
-            if (branchName is null || branchName.Kind == AccountKind.Branch) { user = await accounts.FindAsync(await ScopedBranchNameAsync(identifier, restaurantId, ct), ct); }
+            if (user is null || user.Kind == AccountKind.Branch) { user = await accounts.FindAsync(await ScopedBranchNameAsync(identifier, restaurantId, ct), ct); }
         }
         bool matches;
         if (user?.PasswordHash is { } hash) { matches = passwords.VerifyHashedPassword(user, hash, password) != PasswordVerificationResult.Failed; }
@@ -77,7 +77,8 @@ public sealed class AuthService(IAccountRepository accounts, IUnitOfWork uow, IC
     private async Task<string> ScopedBranchNameAsync(string identifier, Guid restaurantId, CancellationToken ct)
     {
         var slug = await restaurantRepository.FindAsync(restaurantId, false, ct);
-        return $"{slug?.Slug}.{identifier.Trim()}".ToUpperInvariant();
+        var value = identifier.Trim();
+        return (value.StartsWith(slug?.Slug + ".", StringComparison.OrdinalIgnoreCase) ? value : $"{slug?.Slug}.{value}").ToUpperInvariant();
     }
     public async Task<SessionResponse?> ValidateSessionAsync(Guid sessionId, CancellationToken ct)
     {

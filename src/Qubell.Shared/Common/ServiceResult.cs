@@ -1,4 +1,5 @@
 namespace Qubell.Shared.Common;
+
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1000", Justification = "Typed result factories keep service call sites explicit.")]
 public sealed record ServiceResult<T>(T? Data, ServiceError? Error = null, ErrorType? ErrorType = null)
 {

@@ -1,6 +1,7 @@
 using FluentValidation;
 using Qubell.Shared.Common;
 namespace Qubell.Application.Services;
+
 public static class ServiceValidation
 {
     public static async Task<ServiceResult<T>?> CheckAsync<TRequest, T>(TRequest request, IValidator<TRequest> validator, CancellationToken ct)

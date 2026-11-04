@@ -1,6 +1,7 @@
 using Qubell.Application.ApiModels.AdminDtos;
 using Qubell.Shared.Common;
 namespace Qubell.Application.Services.Abstractions;
+
 public interface IAdminService
 {
     Task<ServiceResult<IReadOnlyList<OwnerResponse>>> ListOwnersAsync(CancellationToken ct);

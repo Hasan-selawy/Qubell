@@ -4,10 +4,11 @@ using Qubell.Infrastructure.Models;
 using Qubell.Infrastructure.Models.Enums;
 using Qubell.Infrastructure.Repositories.Abstractions;
 namespace Qubell.Infrastructure.Repositories;
+
 public sealed class AccountRepository(QubellDbContext db) : Repository<AppUser>(db), IAccountRepository
 {
-    public Task<AppUser?> FindAsync(string normalizedName, CancellationToken ct) => Db.Users.SingleOrDefaultAsync(u => u.NormalizedUserName == normalizedName, ct);
-    public Task<AppUser?> FindAsync(Guid id, CancellationToken ct) => Db.Users.SingleOrDefaultAsync(u => u.Id == id, ct);
+    public Task<AppUser?> FindAsync(string normalizedName, CancellationToken ct) => Db.Users.FromSqlInterpolated($"SELECT * FROM users WHERE normalized_user_name={normalizedName} OR normalized_email={normalizedName} FOR UPDATE").SingleOrDefaultAsync(ct);
+    public Task<AppUser?> FindAsync(Guid id, CancellationToken ct) => Db.Users.FromSqlInterpolated($"SELECT * FROM users WHERE id={id} FOR UPDATE").SingleOrDefaultAsync(ct);
     public Task<bool> BelongsAsync(Guid userId, Guid restaurantId, CancellationToken ct) => Db.RestaurantOwners.AsNoTracking().AnyAsync(o => o.UserId == userId && o.RestaurantId == restaurantId, ct);
     public Task<BranchAccount?> BranchAsync(Guid userId, Guid restaurantId, CancellationToken ct) => Db.BranchAccounts.AsNoTracking().Where(a => a.UserId == userId && a.RestaurantId == restaurantId).Join(Db.Branches.Where(b => b.ArchivedAt == null), a => a.BranchId, b => b.Id, (a, b) => a).SingleOrDefaultAsync(ct);
     public Task<List<AppUser>> ListOwnersAsync(CancellationToken ct) => Db.Users.AsNoTracking().Where(u => u.Kind == AccountKind.Owner).OrderBy(u => u.UserName).ToListAsync(ct);

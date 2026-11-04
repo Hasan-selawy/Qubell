@@ -9,6 +9,8 @@ public static class IdentitySetup
 {
     public static IdentityBuilder AddQubellIdentity(this IServiceCollection services)
     {
+        // Identity token providers are also resolved by the standalone Migrator.
+        services.AddDataProtection();
         return services
             .AddIdentityCore<AppUser>(options =>
             {

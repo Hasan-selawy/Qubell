@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Qubell.Shared.Common;
 namespace Qubell.API.Middleware;
+
 public sealed partial class ExceptionHandler(RequestDelegate next, ILogger<ExceptionHandler> logger)
 {
     [LoggerMessage(Level = LogLevel.Error, Message = "Request failed with exception type {ExceptionType}")]

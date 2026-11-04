@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 using Qubell.Infrastructure.Context;
 using Qubell.Infrastructure.UnitOfWork.Abstractions;
 namespace Qubell.Infrastructure.UnitOfWork;
+
 public sealed class UnitOfWork(QubellDbContext db) : IUnitOfWork
 {
     public async Task BeginAsync(CancellationToken ct) => await db.Database.BeginTransactionAsync(ct);

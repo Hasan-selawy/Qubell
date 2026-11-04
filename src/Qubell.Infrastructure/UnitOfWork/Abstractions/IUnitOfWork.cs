@@ -1,4 +1,5 @@
 namespace Qubell.Infrastructure.UnitOfWork.Abstractions;
+
 public interface IUnitOfWork
 {
     Task BeginAsync(CancellationToken ct);

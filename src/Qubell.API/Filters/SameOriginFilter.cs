@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Qubell.Shared.Common;
 namespace Qubell.API.Filters;
+
 public sealed class SameOriginFilter(IAntiforgery antiforgery) : IAsyncAuthorizationFilter
 {
     public async Task OnAuthorizationAsync(AuthorizationFilterContext context)

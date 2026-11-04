@@ -1,5 +1,6 @@
 using Qubell.Infrastructure.Models;
 namespace Qubell.Infrastructure.Repositories.Abstractions;
+
 public interface IAccountRepository : IRepository<AppUser>
 {
     Task<AppUser?> FindAsync(string normalizedName, CancellationToken ct);

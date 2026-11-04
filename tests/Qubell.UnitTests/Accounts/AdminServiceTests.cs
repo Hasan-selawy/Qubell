@@ -12,9 +12,11 @@ using Qubell.Shared.Common;
 using Shouldly;
 using Xunit;
 namespace Qubell.UnitTests.Accounts;
+
 public sealed class AdminServiceTests
 {
-    [Fact] public async Task Owner_cannot_provision_accounts()
+    [Fact]
+    public async Task Owner_cannot_provision_accounts()
     {
         var current = Substitute.For<ICurrentUser>(); current.Kind.Returns("Owner");
         var repo = Substitute.For<IAccountRepository>(); var uow = Substitute.For<IUnitOfWork>();

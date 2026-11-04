@@ -8,6 +8,7 @@ using Qubell.Infrastructure.Repositories.Abstractions;
 using Qubell.Infrastructure.UnitOfWork.Abstractions;
 using Qubell.Shared.Common;
 namespace Qubell.Application.Services;
+
 public sealed class AdminService(IAccountRepository accounts, IUnitOfWork uow, ICurrentUser current,
     ICurrentTenant tenant, IPasswordHasher<AppUser> passwords, IValidator<CreateOwnerRequest> createValidator,
     IValidator<PasswordRequest> passwordValidator, TimeProvider clock) : IAdminService

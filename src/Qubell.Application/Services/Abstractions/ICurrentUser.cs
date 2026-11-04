@@ -1,4 +1,5 @@
 namespace Qubell.Application.Services.Abstractions;
+
 public interface ICurrentUser
 {
     Guid? UserId { get; }

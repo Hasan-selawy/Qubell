@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
-using Qubell.API.Services;
 using Microsoft.AspNetCore.DataProtection;
+using Qubell.API.Services;
 using Qubell.Application;
 using Qubell.Application.Services.Abstractions;
 using Qubell.Infrastructure.Context;
@@ -32,11 +32,25 @@ builder.Services.AddControllers(o => o.Filters.Add<Qubell.API.Filters.SameOrigin
 builder.Services.Configure<Microsoft.AspNetCore.Mvc.ApiBehaviorOptions>(o => o.InvalidModelStateResponseFactory = context => new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(new ResponseModel<object>(false, null, new("validation.failed", "Invalid request."), context.HttpContext.TraceIdentifier)));
 builder.Services.AddApiVersioning(o => o.ApiVersionReader = new Asp.Versioning.UrlSegmentApiVersionReader()).AddMvc();
 builder.Services.AddOpenApi();
-builder.Services.AddDataProtection().PersistKeysToDbContext<QubellDbContext>();
+var generatingContract = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name == "GetDocument.Insider";
+var dataProtection = builder.Services.AddDataProtection().SetApplicationName("Qubell");
+if (!generatingContract) { dataProtection.PersistKeysToDbContext<QubellDbContext>(); }
+var certificateBase64 = builder.Configuration["DataProtection:CertificateBase64"];
+if (!generatingContract && !builder.Environment.IsDevelopment() && !builder.Environment.IsEnvironment("Testing") && string.IsNullOrEmpty(certificateBase64))
+{
+    throw new InvalidOperationException("DataProtection:CertificateBase64 is required outside Development and Testing.");
+}
+if (!string.IsNullOrEmpty(certificateBase64))
+{
+    var certificate = System.Security.Cryptography.X509Certificates.X509CertificateLoader.LoadPkcs12(Convert.FromBase64String(certificateBase64), builder.Configuration["DataProtection:CertificatePassword"]);
+    builder.Services.AddSingleton(certificate);
+    dataProtection.ProtectKeysWithCertificate(certificate);
+}
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddHealthChecks().AddDbContextCheck<QubellDbContext>();
 var app = builder.Build();
 app.UseMiddleware<Qubell.API.Middleware.ExceptionHandler>();
+app.UseStatusCodePages(async context => await context.HttpContext.Response.WriteAsJsonAsync(new ResponseModel<object>(false, null, new("http.error", "Request could not be completed."), context.HttpContext.TraceIdentifier), context.HttpContext.RequestAborted));
 app.UseHsts();
 app.UseMiddleware<Qubell.API.Middleware.TenantResolutionMiddleware>();
 app.UseAuthentication();

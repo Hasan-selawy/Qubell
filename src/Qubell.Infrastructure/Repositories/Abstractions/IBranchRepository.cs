@@ -1,5 +1,6 @@
 using Qubell.Infrastructure.Models;
 namespace Qubell.Infrastructure.Repositories.Abstractions;
+
 public interface IBranchRepository : IRepository<Branch>
 {
     Task<Branch?> FindAsync(Guid restaurantId, Guid id, bool admin, CancellationToken ct);

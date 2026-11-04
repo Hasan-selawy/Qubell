@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Antiforgery;
 namespace Qubell.API.Middleware;
+
 public sealed class SecurityHeadersMiddleware(RequestDelegate next)
 {
     public async Task InvokeAsync(HttpContext context, IAntiforgery antiforgery)

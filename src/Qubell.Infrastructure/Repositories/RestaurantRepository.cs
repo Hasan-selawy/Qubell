@@ -3,6 +3,7 @@ using Qubell.Infrastructure.Context;
 using Qubell.Infrastructure.Models;
 using Qubell.Infrastructure.Repositories.Abstractions;
 namespace Qubell.Infrastructure.Repositories;
+
 public sealed class RestaurantRepository(QubellDbContext db) : Repository<Restaurant>(db), IRestaurantRepository
 {
     public Task<List<Restaurant>> ListAdminAsync(CancellationToken ct) => Db.Restaurants.IgnoreQueryFilters().AsNoTracking().OrderBy(r => r.Name).ToListAsync(ct);
