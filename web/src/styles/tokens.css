@@ -15,8 +15,8 @@
   --text: #1f2937;
   --text-muted: #5a6679;
 
-  /* Button brand is deep enough that white 16px labels clear WCAG AA (incl. antialias). */
-  --brand: #0b5f56;
+  /* Deep teal + pure white: axe still sees ~4.2 on lighter fills under antialias on Linux. */
+  --brand: #034f46;
   --on-brand: #ffffff;
   --brand-text: #0f766e;
   --brand-soft: #d7f5f0;
@@ -51,6 +51,8 @@
     --text-strong: #ffffff;
     --text: #e2e8f0;
     --text-muted: #94a3b8;
+    --brand: #034f46;
+    --on-brand: #ffffff;
     --brand-text: #2dd4bf;
     --brand-soft: #0d3534;
     --focus: #22d3ee;
@@ -79,8 +81,8 @@
   --text-strong: #ffffff;
   --text: #e2e8f0;
   --text-muted: #94a3b8;
-  --brand: #14bba6;
-  --on-brand: #042f2e;
+  --brand: #034f46;
+  --on-brand: #ffffff;
   --brand-text: #2dd4bf;
   --brand-soft: #0d3534;
   --focus: #22d3ee;

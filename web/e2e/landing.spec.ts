@@ -21,8 +21,10 @@ test("presents the product and its questions", async ({ page, appLocale }) => {
   await studio.fill("Beit Salma");
   await expect(page.getByRole("img", { name: t.brandPreview })).toContainText("Beit Salma");
 
-  await page.getByRole("radio", { name: t.palettes[2]! }).click({ force: true });
-  await expect(page.locator("#brand").getByText("#3053B5")).toBeVisible();
+  // Click the visible swatch label; force-clicking the clipped radio is flaky on Linux Chromium.
+  await page.locator("#brand .brand-swatch").nth(2).click();
+  await expect(page.getByRole("radio", { name: t.palettes[2]! })).toBeChecked();
+  await expect(page.getByTestId("brand-palette-hex")).toHaveText("#3053B5");
 });
 
 test("switches language through the URL-free cookie", async ({ page, appLocale }) => {
