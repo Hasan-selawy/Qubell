@@ -19,11 +19,10 @@ public static class Startup
         services.AddSingleton<ICurrentTenant, NullCurrentTenant>();
         services.AddSingleton<AuditFieldsInterceptor>();
 
-        var connectionString = configuration.GetConnectionString("Qubell")
-            ?? configuration.GetConnectionString("QubellMigrations");
-
         services.AddDbContext<QubellDbContext>((sp, options) =>
         {
+            var settings = sp.GetRequiredService<IConfiguration>();
+            var connectionString = settings.GetConnectionString("Qubell") ?? settings.GetConnectionString("QubellMigrations");
             options
                 .UseNpgsql(connectionString)
                 .UseSnakeCaseNamingConvention()
@@ -31,6 +30,8 @@ public static class Startup
         });
 
         services.AddScoped<UnitOfWork.Abstractions.IUnitOfWork, UnitOfWork.UnitOfWork>();
+        services.AddScoped<Repositories.Abstractions.IAccountRepository, Repositories.AccountRepository>();
+        services.AddScoped<Repositories.Abstractions.IRestaurantRepository, Repositories.RestaurantRepository>();
         services.AddQubellIdentity();
         services.AddScoped<AdminBootstrapper>();
 

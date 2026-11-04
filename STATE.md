@@ -9,3 +9,5 @@ Accounts, restaurants/branches, orders, guest/push, reports; feature tests and e
 
 # Decisions
 Use the existing phase plan in docs/PLAN.md; execute inline as the assigned implementation sub-agent. No .planning scaffold exists. Phase 4 signals remain no-op. Usage allowance is unavailable in this host.
+
+[Codex 2026-11-04] Accounts and auth implemented. Owner login/me/logout integration journey passes against PostgreSQL 18; service authorization and password validator tests added. Admin TOTP enrollment remains an operator setup requirement. Next: restaurant/branch management.

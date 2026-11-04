@@ -52,3 +52,7 @@ Phase 2 (database): models, configurations, `InitialCreate` migration, Migrator,
 ## Phase 3 foundation
 
 API uses versioned controllers and common result envelopes. Application registers infrastructure and FluentValidation. UnitOfWork owns commits; repositories never save. HTTP tenant adapters replace the migrator default. Signals remain no-op until Phase 4. Run the API with ConnectionStrings__Qubell and App__RootDomain; API never migrates.
+
+## Phase 3 accounts
+
+Cookie contains only a session id; each request revalidates account and tenant membership. Login failures use serialized, hashed identifier/IP throttle rows. Admin authentication requires existing Identity TOTP enrollment; unenrolled admins fail closed. GET /auth/me issues XSRF-TOKEN; all writes require Origin and X-XSRF-TOKEN. Account password resets revoke all sessions atomically. Request URLs and EF exception details are excluded from API logs.

@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Qubell.API.Services;
+using Microsoft.AspNetCore.DataProtection;
 using Qubell.Application;
 using Qubell.Application.Services.Abstractions;
 using Qubell.Infrastructure.Context;
@@ -8,7 +9,7 @@ using Scalar.AspNetCore;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Host.UseSerilog((context, config) => config.ReadFrom.Configuration(context.Configuration).WriteTo.Console(formatProvider: System.Globalization.CultureInfo.InvariantCulture));
+builder.Host.UseSerilog((context, config) => config.ReadFrom.Configuration(context.Configuration).MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning).MinimumLevel.Override("Microsoft.EntityFrameworkCore", Serilog.Events.LogEventLevel.Fatal).WriteTo.Console(formatProvider: System.Globalization.CultureInfo.InvariantCulture));
 builder.Services.AddApplicationLayer(builder.Configuration);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<HttpCurrentTenant>();
@@ -16,12 +17,31 @@ builder.Services.AddScoped<ICurrentTenant>(sp => sp.GetRequiredService<HttpCurre
 builder.Services.AddScoped<Qubell.Infrastructure.Abstractions.ICurrentTenant>(sp => sp.GetRequiredService<HttpCurrentTenant>());
 builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddScoped<IOrderSignals, SignalROrderSignals>();
-builder.Services.AddControllers().AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddScoped<Qubell.API.Authentication.SessionValidator>();
+builder.Services.AddScoped<ICookieSession, Qubell.API.Authentication.CookieSetup>();
+builder.Services.AddAuthentication("Cookies").AddCookie(o =>
+{
+    o.Cookie.Name = "__Host-qubell"; o.Cookie.HttpOnly = true; o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    o.Cookie.SameSite = SameSiteMode.Strict; o.Cookie.Path = "/"; o.SlidingExpiration = false;
+    o.EventsType = typeof(Qubell.API.Authentication.SessionValidator);
+});
+builder.Services.AddAuthorization(o => { foreach (var kind in (string[])["Admin", "Owner", "Branch"]) { o.AddPolicy(kind, p => p.RequireRole(kind)); } });
+builder.Services.AddAntiforgery(o => { o.HeaderName = "X-XSRF-TOKEN"; o.Cookie.SecurePolicy = CookieSecurePolicy.Always; o.Cookie.SameSite = SameSiteMode.Strict; });
+builder.Services.AddScoped<Qubell.API.Filters.SameOriginFilter>();
+builder.Services.AddControllers(o => o.Filters.Add<Qubell.API.Filters.SameOriginFilter>()).AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.Configure<Microsoft.AspNetCore.Mvc.ApiBehaviorOptions>(o => o.InvalidModelStateResponseFactory = context => new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(new ResponseModel<object>(false, null, new("validation.failed", "Invalid request."), context.HttpContext.TraceIdentifier)));
-builder.Services.AddApiVersioning().AddMvc();
+builder.Services.AddApiVersioning(o => o.ApiVersionReader = new Asp.Versioning.UrlSegmentApiVersionReader()).AddMvc();
 builder.Services.AddOpenApi();
+builder.Services.AddDataProtection().PersistKeysToDbContext<QubellDbContext>();
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddHealthChecks().AddDbContextCheck<QubellDbContext>();
 var app = builder.Build();
+app.UseMiddleware<Qubell.API.Middleware.ExceptionHandler>();
+app.UseHsts();
+app.UseMiddleware<Qubell.API.Middleware.TenantResolutionMiddleware>();
+app.UseAuthentication();
+app.UseMiddleware<Qubell.API.Middleware.SecurityHeadersMiddleware>();
+app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health", new() { ResponseWriter = async (context, report) => await context.Response.WriteAsJsonAsync(new ResponseModel<object>(report.Status == Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Healthy, new { status = report.Status.ToString() }, null, context.TraceIdentifier), context.RequestAborted) });
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
