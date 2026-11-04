@@ -27,4 +27,7 @@
   <ItemGroup>
     <PackageReference Include="QRCoder" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Lib.Net.Http.WebPush" />
+  </ItemGroup>
 </Project>

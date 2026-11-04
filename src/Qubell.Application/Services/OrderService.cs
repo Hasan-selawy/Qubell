@@ -10,6 +10,7 @@ using Qubell.Infrastructure.Models.Enums;
 using Qubell.Infrastructure.Repositories.Abstractions;
 using Qubell.Infrastructure.UnitOfWork.Abstractions;
 using Qubell.Shared.Common;
+using Qubell.Shared.Events;
 using Qubell.Shared.Utilities;
 namespace Qubell.Application.Services;
 
@@ -75,7 +76,7 @@ public sealed class OrderService(IOrderRepository orders, IRestaurantRepository 
             case "cancel": order.Status = OrderStatus.Cancelled; order.CancelledAt = now; evt = OrderEventType.OrderCancelled; break;
         }
         order.Revision++; counter.QueueRevision++; Event(order, from, evt);
-        if (action == "ready") { orders.AddOutbox(new NotificationOutboxItem { Id = Guid.CreateVersion7(), RestaurantId = rid, BranchId = bid, OrderId = id, OrderRevision = order.Revision, Topic = OutboxTopic.OrderReady, AvailableAt = now, Payload = System.Text.Json.JsonSerializer.Serialize(new { orderId = id, revision = order.Revision }) }); }
+        if (action == "ready") { orders.AddOutbox(new NotificationOutboxItem { Id = Guid.CreateVersion7(), RestaurantId = rid, BranchId = bid, OrderId = id, OrderRevision = order.Revision, Topic = OutboxTopic.OrderReady, AvailableAt = now, Payload = System.Text.Json.JsonSerializer.Serialize(new OrderReadyPayload(id, order.Revision, order.Number)) }); }
         if (action is "undo-ready" or "cancel" or "collect") { await orders.ExpireOutboxAsync(rid, bid, id, ct); }
         if (action is "cancel" or "collect") { await orders.ClearPushAsync(rid, bid, id, ct); }
         if (action == "cancel") { await orders.RevokeLinksAsync(rid, bid, id, now, ct); }

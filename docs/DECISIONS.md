@@ -90,3 +90,17 @@ Owner reports use Today, Last7Days or Last30Days in the restaurant IANA time zon
 IdentitySetup registers Data Protection for standalone consumers as well as API. The admin bootstrap integration test exercises this real service graph and verifies idempotent TOTP enrollment. Active queue responses include numbering run and queue revision even when no active order remains.
 
 Phase 3 verification (2026-11-04): exact CI restore, warning-as-error build, format verification, 26 unit tests, 25 Postgres integration tests, and 3 architecture tests all pass. OpenAPI exports 42 operations. No schema migration or package-version change was required. Phase 4 delivery remains deferred. See `docs/PHASE3-SUMMARY.md` for output tails and implementation notes.
+
+## 2026-11-04 — Phase 4 real-time and workers
+
+**Decision:** Ship SignalR `/hubs/orders` with revisioned `Changed` signals, Postgres `pg_notify('outbox')` plus `FOR UPDATE SKIP LOCKED` claiming, Lib.Net.Http.WebPush via `IWebPushSender`, and separate Notification/Maintenance workers. Retry backoff is 5s/15s/45s (max 5) with a 10-minute stale expiry per plan §8 (stricter than pager.Net).
+
+**Context:** Phase 4 done-when is READY → push end to end in tests, with hub tenant isolation.
+
+**Consequence:**
+
+- Outbox/cleanup repositories ignore tenant query filters and take explicit restaurant ids so workers can run with `NullCurrentTenant` bypass.
+- Claim uses `Database.SqlQuery` for `UPDATE … RETURNING` because EF cannot compose global filters over non-composable SQL.
+- Push click URL does not embed the guest token (tokens are hashed only); the service worker (Phase 5) opens/focuses the existing `/o/{token}` client using payload `orderId`/`tag`.
+- Hub FollowOrder/JoinBranch behaviour is covered with unit tests (pager.Net style). WebApplicationFactory SignalR clients rewrite Host to localhost, which breaks tenant resolution; broadcast targeting is covered by `SignalROrderSignals` unit tests plus READY signal recording integration tests.
+- No new package versions beyond section 11; `Lib.Net.Http.WebPush` is referenced from Infrastructure.

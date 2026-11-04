@@ -47,7 +47,15 @@ Next.js in `web/` is UI only. Caddy routes `/api/*` and `/hubs/*` to .NET and ev
 
 ## Status
 
-Phase 3 implements accounts, restaurants/branches, orders, guest tracking/push subscriptions, and owner reports. PostgreSQL migrations remain owned by Migrator. SignalR delivery and workers remain Phase 4. See `docs/PLAN.md` and `docs/PHASE3-SUMMARY.md`.
+Phases 1–4 are implemented: skeleton, database, application/API, and real-time workers. SignalR hub, Postgres outbox notify, NotificationWorker (Web Push), and MaintenanceWorker are live in tests. Frontend remains Phase 5. See `docs/PLAN.md`.
+
+## Phase 4 real-time and workers
+
+- **Hub:** `/hubs/orders`. Counters call `JoinBranch` (cookie Branch role) into `branch:{id}`. Guests call `FollowOrder(token)` into `order:{id}` on the tenant host. Clients receive `Changed(orderId, revision)` and reload from the API (waiting games stay driven by those live updates).
+- **Signals:** `SignalROrderSignals` publishes to both the branch and order groups after each order commit.
+- **Outbox:** READY writes the order, event, and outbox row in one transaction; `UnitOfWork` issues `pg_notify('outbox')` before commit. Claim uses `FOR UPDATE SKIP LOCKED`. Dispatch re-checks READY + revision, sends Web Push, records `push_deliveries`, deletes 404/410 subscriptions, retries 5s/15s/45s up to 5 attempts, and expires after 10 minutes.
+- **Workers:** NotificationWorker listens for notify (15s poll fallback) and runs `IOutboxDispatchService`. MaintenanceWorker runs hourly cleanup for old deliveries, expired subscriptions/guest links/sessions, old throttles, and processed outbox rows.
+- **Push payload:** title = restaurant name; body from `PushTexts` resx; icon = public logo URL when present; badge = `/icons/badge-96.png`; tag = order id. Endpoints are never logged.
 
 ## Phase 3 foundation
 
@@ -63,11 +71,11 @@ Admin provisions tenants and branch accounts, archives/restores, and changes num
 
 ## Phase 3 orders
 
-Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 180 seconds. READY saves event and outbox atomically; Phase 4 dispatch is deferred. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
+Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 180 seconds. READY saves event and outbox atomically; NotificationWorker dispatches Web Push. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
 
 ## Phase 3 guests and push subscriptions
 
-Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery remains Phase 4.
+Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery is handled in Phase 4.
 
 ## Phase 3 reports
 
