@@ -22,6 +22,7 @@ public static class Startup
         services.AddScoped<Services.GuestService>();
         services.AddScoped<Services.Abstractions.IGuestService>(sp => sp.GetRequiredService<Services.GuestService>());
         services.AddScoped<Services.Abstractions.IPushSubscriptionService, Services.PushSubscriptionService>();
+        services.AddScoped<Services.Abstractions.IReportService, Services.ReportService>();
         return services;
     }
 }

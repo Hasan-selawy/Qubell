@@ -17,3 +17,5 @@ Use the existing phase plan in docs/PLAN.md; execute inline as the assigned impl
 [Codex 2026-11-04] Order integration tests pass: parallel create/idempotency, manual reservation, lifecycle/revisions, reset, QR and cross-tenant access. Exact undo boundary service tests added. Next: guest/push and reports.
 
 [Codex 2026-11-04] Guest and push integration tests pass: token expiry/revocation, cross-tenant GET/subscribe/unsubscribe, review link after collection, cap/upsert and cleanup. Next: reports and final verification.
+
+[Codex 2026-11-04] Reports implemented and tested for all periods, aggregates, CSV injection and cross-tenant branch filters. Resolved SQL alias casing mismatch with EF snake_case conventions. Current unit suite: 27 passing; current integration suite: 23 passing. Completing OpenAPI contract and exact final gates.

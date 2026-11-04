@@ -8,7 +8,8 @@ namespace Qubell.API.Controllers.V1;
 [Route("api/v{version:apiVersion}/[controller]")]
 public abstract class BaseApiController : ControllerBase
 {
-    protected IActionResult FileResponse(Qubell.Shared.Common.ServiceResult<Qubell.Application.ApiModels.RestaurantDtos.LogoResponse> result) => result is { IsSuccess: true, Data: {} logo } ? File(logo.Content, logo.ContentType) : ApiResponse(result);
+    protected IActionResult FileResponse(Qubell.Shared.Common.ServiceResult<Qubell.Application.ApiModels.RestaurantDtos.LogoResponse> result) => result is { IsSuccess: true, Data: { } logo } ? File(logo.Content, logo.ContentType) : ApiResponse(result);
+    protected IActionResult CsvResponse(ServiceResult<string> result) => result.IsSuccess ? File(System.Text.Encoding.UTF8.GetBytes(result.Data!), "text/csv; charset=utf-8", "reports.csv") : ApiResponse(result);
     protected ObjectResult ApiResponse<T>(ServiceResult<T> result) => StatusCode(result.ErrorType switch
     {
         ErrorType.Validation => 400,

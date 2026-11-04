@@ -38,6 +38,7 @@ public static class Startup
         services.AddScoped<Integrations.Qr.Abstractions.IQrRenderer, Integrations.Qr.QrCoderRenderer>();
         services.AddScoped<Repositories.Abstractions.IGuestLinkRepository, Repositories.GuestLinkRepository>();
         services.AddScoped<Repositories.Abstractions.IPushSubscriptionRepository, Repositories.PushSubscriptionRepository>();
+        services.AddScoped<Repositories.Abstractions.IReportRepository, Repositories.ReportRepository>();
         services.AddQubellIdentity();
         services.AddScoped<AdminBootstrapper>();
 
