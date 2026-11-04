@@ -31,3 +31,10 @@ csharp_style_var_elsewhere = false:suggestion
 csharp_prefer_braces = true:suggestion
 csharp_style_prefer_primary_constructors = true:suggestion
 csharp_using_directive_placement = outside_namespace:warning
+
+# EF Core migrations are generated (block namespaces, inline column arrays).
+[**/Migrations/*.cs]
+generated_code = true
+csharp_style_namespace_declarations = block_scoped:silent
+dotnet_diagnostic.IDE0161.severity = none
+dotnet_diagnostic.CA1861.severity = none
