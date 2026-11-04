@@ -20,7 +20,7 @@ Names (no values) live in `deploy/.env.example`. Never commit real passwords.
 | `QUBELL_OWNER_PASSWORD` | `deploy/postgres/init.sh` | `qubell_owner` login (required; script exits if unset) |
 | `QUBELL_APP_PASSWORD` | `deploy/postgres/init.sh` | `qubell_app` login (required; script exits if unset) |
 | `ConnectionStrings__Qubell` | API, workers | App DML connection (`qubell_app`) |
-| `ConnectionStrings__QubellMigrations` | Migrator, design-time EF | Owner connection (`qubell_owner`) |
+| `ConnectionStrings__QubellMigrations` | Migrator (required), design-time EF | Owner connection (`qubell_owner`); Migrator does not fall back to the app connection string |
 | `Admin__Email` / `Admin__Password` | Migrator only | First admin bootstrap; remove after use |
 
 Local alternatives: user-secrets on the Migrator project, or exporting the vars in your shell. `appsettings.json` does not store passwords.

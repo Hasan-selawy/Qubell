@@ -10,9 +10,8 @@ var builder = Host.CreateApplicationBuilder(args);
 
 builder.Configuration.AddEnvironmentVariables();
 
-// Migrator uses the owner role connection string.
-var migrationsConnection = builder.Configuration.GetConnectionString("QubellMigrations")
-    ?? builder.Configuration.GetConnectionString("Qubell");
+// Migrator must use the owner role only — never the app DML connection string.
+var migrationsConnection = builder.Configuration.GetConnectionString("QubellMigrations");
 if (string.IsNullOrWhiteSpace(migrationsConnection))
 {
     throw new InvalidOperationException(

@@ -18,7 +18,8 @@ DB="${POSTGRES_DB:-qubell}"
 
 psql -v ON_ERROR_STOP=1 --username "${POSTGRES_USER}" --dbname "${DB}" \
   -v owner_password="${QUBELL_OWNER_PASSWORD}" \
-  -v app_password="${QUBELL_APP_PASSWORD}" <<'EOSQL'
+  -v app_password="${QUBELL_APP_PASSWORD}" \
+  -v db_name="${DB}" <<'EOSQL'
 SELECT format('CREATE ROLE qubell_owner LOGIN PASSWORD %L', :'owner_password')
 WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'qubell_owner')
 \gexec
@@ -27,16 +28,12 @@ SELECT format('CREATE ROLE qubell_app LOGIN PASSWORD %L', :'app_password')
 WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'qubell_app')
 \gexec
 
-DO $$
-BEGIN
-  IF EXISTS (SELECT FROM pg_database WHERE datname = 'qubell') THEN
-    EXECUTE 'ALTER DATABASE qubell OWNER TO qubell_owner';
-  END IF;
-END
-$$;
+SELECT format('ALTER DATABASE %I OWNER TO qubell_owner', :'db_name')
+WHERE EXISTS (SELECT FROM pg_database WHERE datname = :'db_name')
+\gexec
 
-GRANT CONNECT ON DATABASE qubell TO qubell_app;
-GRANT CONNECT ON DATABASE qubell TO qubell_owner;
+GRANT CONNECT ON DATABASE :"db_name" TO qubell_app;
+GRANT CONNECT ON DATABASE :"db_name" TO qubell_owner;
 
 GRANT USAGE ON SCHEMA public TO qubell_app;
 GRANT USAGE ON SCHEMA public TO qubell_owner;
