@@ -1,0 +1,25 @@
+# Goal
+Implement Phase 3 Application + API on phase-3-api, without pushing.
+
+# Done
+[Codex 2026-11-04] Read plan and pager.Net business rules. Added common results, repository and transaction foundation, scoped HTTP adapters, versioned controllers and health/OpenAPI wiring.
+
+# Next
+Accounts, restaurants/branches, orders, guest/push, reports; feature tests and exact CI commands.
+
+# Decisions
+Use the existing phase plan in docs/PLAN.md; execute inline as the assigned implementation sub-agent. No .planning scaffold exists. Phase 4 signals remain no-op. Usage allowance is unavailable in this host.
+
+[Codex 2026-11-04] Accounts and auth implemented. Owner login/me/logout integration journey passes against PostgreSQL 18; service authorization and password validator tests added. Admin TOTP enrollment remains an operator setup requirement. Next: restaurant/branch management.
+
+[Codex 2026-11-04] Restaurant/branch management journey passes with PostgreSQL 18, including archive/restore and cross-tenant owner branch access. Next: order lifecycle and concurrency tests.
+
+[Codex 2026-11-04] Order integration tests pass: parallel create/idempotency, manual reservation, lifecycle/revisions, reset, QR and cross-tenant access. Exact undo boundary service tests added. Next: guest/push and reports.
+
+[Codex 2026-11-04] Guest and push integration tests pass: token expiry/revocation, cross-tenant GET/subscribe/unsubscribe, review link after collection, cap/upsert and cleanup. Next: reports and final verification.
+
+[Codex 2026-11-04] Reports implemented and tested for all periods, aggregates, CSV injection and cross-tenant branch filters. Resolved SQL alias casing mismatch with EF snake_case conventions. Current unit suite: 27 passing; current integration suite: 23 passing. Completing OpenAPI contract and exact final gates.
+
+[Codex 2026-11-04] Added generated OpenAPI, Mapperly mappings, complete endpoint cookie-replay access matrix, TOTP success/cookie flags, logo normalization/scoping and session revocation tests. Admin email lookup and password-reset/login serialization fixed. Final gates pending.
+
+[Codex 2026-11-04] Phase 3 complete. Exact CI sequence passes: restore, build -warnaserror, format --verify-no-changes, 26 unit, 25 integration and 3 architecture tests. Fixed standalone Identity Data Protection registration via bootstrap regression. Generated OpenAPI has 42 operations. Implementation commits end at 7b77e3385fc052ffb94c915977454a04376f2d7a; evidence is in docs/PHASE3-SUMMARY.md (summary commit e45b908). Branch phase-3-api; no push or merge. Next: parent review, then Phase 4 only when authorized. Admin TOTP bootstrap and Data Protection certificate setup are documented in RUNBOOK.md. No package-version or schema changes. Usage allowance data remains unavailable.

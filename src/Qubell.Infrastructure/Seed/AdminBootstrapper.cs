@@ -11,6 +11,7 @@ namespace Qubell.Infrastructure.Seed;
 public sealed class AdminBootstrapper(
     QubellDbContext db,
     UserManager<AppUser> users,
+    IUserStore<AppUser> userStore,
     IConfiguration configuration,
     TimeProvider timeProvider)
 {
@@ -69,6 +70,18 @@ public sealed class AdminBootstrapper(
                         : $"Admin bootstrap failed. ({codes})");
             }
 
+            // Operator supplies this once through secrets; enrollment is never exposed over a public API.
+            var authenticatorKey = configuration["Admin:AuthenticatorKey"];
+            if (!string.IsNullOrEmpty(authenticatorKey))
+            {
+                if (authenticatorKey.Length != 32 || authenticatorKey.Any(c => c is not (>= 'A' and <= 'Z') and not (>= '2' and <= '7')) || userStore is not IUserAuthenticatorKeyStore<AppUser> keyStore)
+                {
+                    throw new InvalidOperationException("Admin authenticator bootstrap failed.");
+                }
+                await keyStore.SetAuthenticatorKeyAsync(user, authenticatorKey, cancellationToken);
+                var enabled = await users.SetTwoFactorEnabledAsync(user, true);
+                if (!enabled.Succeeded) { throw new InvalidOperationException("Admin authenticator bootstrap failed."); }
+            }
             await transaction.CommitAsync(cancellationToken);
         }
         catch (InvalidOperationException)

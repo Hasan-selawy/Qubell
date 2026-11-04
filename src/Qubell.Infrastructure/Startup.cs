@@ -19,17 +19,26 @@ public static class Startup
         services.AddSingleton<ICurrentTenant, NullCurrentTenant>();
         services.AddSingleton<AuditFieldsInterceptor>();
 
-        var connectionString = configuration.GetConnectionString("Qubell")
-            ?? configuration.GetConnectionString("QubellMigrations");
-
         services.AddDbContext<QubellDbContext>((sp, options) =>
         {
+            var settings = sp.GetRequiredService<IConfiguration>();
+            var connectionString = settings.GetConnectionString("Qubell") ?? settings.GetConnectionString("QubellMigrations");
             options
                 .UseNpgsql(connectionString)
                 .UseSnakeCaseNamingConvention()
                 .AddInterceptors(sp.GetRequiredService<AuditFieldsInterceptor>());
         });
 
+        services.AddScoped<UnitOfWork.Abstractions.IUnitOfWork, UnitOfWork.UnitOfWork>();
+        services.AddScoped<Repositories.Abstractions.IAccountRepository, Repositories.AccountRepository>();
+        services.AddScoped<Repositories.Abstractions.IRestaurantRepository, Repositories.RestaurantRepository>();
+        services.AddScoped<Repositories.Abstractions.IBranchRepository, Repositories.BranchRepository>();
+        services.AddScoped<Integrations.Images.Abstractions.IImageNormalizer, Integrations.Images.SkiaImageNormalizer>();
+        services.AddScoped<Repositories.Abstractions.IOrderRepository, Repositories.OrderRepository>();
+        services.AddScoped<Integrations.Qr.Abstractions.IQrRenderer, Integrations.Qr.QrCoderRenderer>();
+        services.AddScoped<Repositories.Abstractions.IGuestLinkRepository, Repositories.GuestLinkRepository>();
+        services.AddScoped<Repositories.Abstractions.IPushSubscriptionRepository, Repositories.PushSubscriptionRepository>();
+        services.AddScoped<Repositories.Abstractions.IReportRepository, Repositories.ReportRepository>();
         services.AddQubellIdentity();
         services.AddScoped<AdminBootstrapper>();
 
