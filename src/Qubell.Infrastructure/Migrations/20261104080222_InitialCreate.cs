@@ -54,7 +54,7 @@ namespace Qubell.Infrastructure.Migrations
                     secondary_color = table.Column<string>(type: "text", nullable: true),
                     time_zone = table.Column<string>(type: "text", nullable: false, defaultValue: "UTC"),
                     default_language = table.Column<string>(type: "text", nullable: false, defaultValue: "ar"),
-                    order_numbering_mode = table.Column<string>(type: "text", nullable: false, defaultValue: "MANUAL"),
+                    order_numbering_mode = table.Column<string>(type: "text", nullable: false, defaultValue: "AUTO"),
                     archived_at = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
                     created_at = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
                     updated_at = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()")

@@ -16,7 +16,7 @@ public sealed class Restaurant : EntityBase
 
     public Language DefaultLanguage { get; set; } = Language.Ar;
 
-    public OrderNumberingMode OrderNumberingMode { get; set; } = OrderNumberingMode.Manual;
+    public OrderNumberingMode OrderNumberingMode { get; set; } = OrderNumberingMode.Auto;
 
     public DateTimeOffset? ArchivedAt { get; set; }
 }

@@ -102,5 +102,10 @@ public sealed class QubellDbContext(
             e => currentTenant.BypassTenantFilter || e.RestaurantId == currentTenant.RestaurantId);
         builder.Entity<NotificationOutboxItem>().HasQueryFilter(
             e => currentTenant.BypassTenantFilter || e.RestaurantId == currentTenant.RestaurantId);
+        // No restaurant_id column (§4.2); scope through the filtered parent.
+        builder.Entity<GuestLink>().HasQueryFilter(
+            e => currentTenant.BypassTenantFilter || e.Order.RestaurantId == currentTenant.RestaurantId);
+        builder.Entity<PushDelivery>().HasQueryFilter(
+            e => currentTenant.BypassTenantFilter || e.Outbox.RestaurantId == currentTenant.RestaurantId);
     }
 }

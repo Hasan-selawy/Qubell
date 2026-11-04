@@ -33,7 +33,7 @@ internal sealed class RestaurantConfiguration : IEntityTypeConfiguration<Restaur
         builder.Property(r => r.Slug).HasMaxLength(40);
         builder.Property(r => r.TimeZone).IsRequired().HasDefaultValue("UTC");
         builder.Property(r => r.DefaultLanguage).HasDefaultValue(Language.Ar);
-        builder.Property(r => r.OrderNumberingMode).HasDefaultValue(OrderNumberingMode.Manual);
+        builder.Property(r => r.OrderNumberingMode).HasDefaultValue(OrderNumberingMode.Auto);
         builder.Property(r => r.CreatedAt).HasDefaultValueSql("now()");
         builder.Property(r => r.UpdatedAt).HasDefaultValueSql("now()");
         builder.HasIndex(r => r.Slug).IsUnique();

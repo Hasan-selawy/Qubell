@@ -59,16 +59,26 @@ public sealed class AdminBootstrapper(
                 UpdatedAt = now,
             };
 
-            if (!(await users.CreateAsync(user, password)).Succeeded)
+            var createResult = await users.CreateAsync(user, password);
+            if (!createResult.Succeeded)
             {
-                throw new InvalidOperationException("Admin bootstrap failed.");
+                var codes = string.Join(", ", createResult.Errors.Select(error => error.Code));
+                throw new InvalidOperationException(
+                    string.IsNullOrEmpty(codes)
+                        ? "Admin bootstrap failed."
+                        : $"Admin bootstrap failed. ({codes})");
             }
 
             await transaction.CommitAsync(cancellationToken);
         }
-        catch (Exception) when (!cancellationToken.IsCancellationRequested)
+        catch (InvalidOperationException)
         {
-            throw new InvalidOperationException("Admin bootstrap failed.");
+            throw;
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            // Generic message; never include credentials. Preserve cause for diagnostics.
+            throw new InvalidOperationException("Admin bootstrap failed.", ex);
         }
     }
 }

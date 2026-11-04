@@ -10,24 +10,39 @@ dotnet build Qubell.slnx
 
 Requires the SDK version in `global.json` (`10.0.402`, `rollForward: latestPatch`).
 
+## Secrets and environment
+
+Names (no values) live in `deploy/.env.example`. Never commit real passwords.
+
+| Variable | Used by | Purpose |
+|---|---|---|
+| `POSTGRES_PASSWORD` | Postgres image | Superuser on first start |
+| `QUBELL_OWNER_PASSWORD` | `deploy/postgres/init.sh` | `qubell_owner` login (required; script exits if unset) |
+| `QUBELL_APP_PASSWORD` | `deploy/postgres/init.sh` | `qubell_app` login (required; script exits if unset) |
+| `ConnectionStrings__Qubell` | API, workers | App DML connection (`qubell_app`) |
+| `ConnectionStrings__QubellMigrations` | Migrator, design-time EF | Owner connection (`qubell_owner`) |
+| `Admin__Email` / `Admin__Password` | Migrator only | First admin bootstrap; remove after use |
+
+Local alternatives: user-secrets on the Migrator project, or exporting the vars in your shell. `appsettings.json` does not store passwords.
+
+Design-time (`dotnet ef`): set `ConnectionStrings__QubellMigrations`. If unset, the factory falls back to a clearly marked local-dev placeholder string.
+
 ## Database (Phase 2)
 
 ### Roles
 
-`deploy/postgres/init.sql` creates:
+`deploy/postgres/init.sh` (mounted into the Postgres init directory) creates:
 
 | Role | Purpose |
 |---|---|
 | `qubell_owner` | Runs migrations (DDL) |
 | `qubell_app` | App/workers DML only |
 
-Default local passwords in that script are placeholders; replace before any shared environment.
-
 ### Apply migrations
 
 ```bash
-# Connection string for the owner role
-set ConnectionStrings__QubellMigrations=Host=localhost;Database=qubell;Username=qubell_owner;Password=...
+# Connection string for the owner role (env or user-secrets)
+export ConnectionStrings__QubellMigrations='Host=localhost;Database=qubell;Username=qubell_owner;Password=...'
 
 dotnet run --project src/Tools/Qubell.Migrator
 ```
@@ -35,8 +50,8 @@ dotnet run --project src/Tools/Qubell.Migrator
 Optional first-admin bootstrap (Migrator only):
 
 ```bash
-set Admin__Email=...
-set Admin__Password=...
+export Admin__Email=...
+export Admin__Password=...
 ```
 
 Remove those secrets after the first admin exists.
@@ -44,6 +59,8 @@ Remove those secrets after the first admin exists.
 ### Add a migration
 
 ```bash
+export ConnectionStrings__QubellMigrations='Host=localhost;Database=qubell;Username=qubell_owner;Password=...'
+
 dotnet ef migrations add <Name> \
   --project src/Qubell.Infrastructure \
   --startup-project src/Tools/Qubell.Migrator \
@@ -65,9 +82,9 @@ Needs Docker. Tests start `postgres:18.6-alpine` via Testcontainers, migrate a t
 
 Not fully wired yet. After later phases:
 
-1. Start Postgres (see `deploy/docker-compose.yml`) so `init.sql` creates roles.
-2. Run `Qubell.Migrator`.
-3. Run `Qubell.API` and the workers with the `qubell_app` connection string.
+1. Start Postgres (see `deploy/docker-compose.yml`) so `init.sh` creates roles from `QUBELL_*_PASSWORD`.
+2. Run `Qubell.Migrator` with `ConnectionStrings__QubellMigrations`.
+3. Run `Qubell.API` and the workers with `ConnectionStrings__Qubell` (`qubell_app`).
 4. Run the Next.js app in `web/`.
 
 ## Deploy

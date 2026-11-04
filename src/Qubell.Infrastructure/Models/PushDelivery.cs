@@ -8,6 +8,8 @@ public sealed class PushDelivery
 
     public Guid OutboxId { get; set; }
 
+    public NotificationOutboxItem Outbox { get; set; } = null!;
+
     public Guid? SubscriptionId { get; set; }
 
     public DeliveryStatus Status { get; set; } = DeliveryStatus.Queued;

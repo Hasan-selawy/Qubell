@@ -36,7 +36,7 @@ PostgreSQL 18, EF Core code-first, snake_case via EFCore.NamingConventions.
 - **Tenancy:** restaurant-owned tables carry `restaurant_id` (and `branch_id` where needed). `QubellDbContext` applies global query filters via `ICurrentTenant` (bypass for migrator/admin).
 - **Concurrency:** `orders.revision` is the optimistic concurrency token.
 - **Numbering:** `branch_counters` holds per-branch `run` / `last_number` / `queue_revision`. Restaurants store `order_numbering_mode` (`AUTO` or `MANUAL`).
-- **Roles:** `qubell_owner` (migrations) and `qubell_app` (DML only), created by `deploy/postgres/init.sql`.
+- **Roles:** `qubell_owner` (migrations) and `qubell_app` (DML only), created by `deploy/postgres/init.sh` from env passwords.
 - **Migrations:** applied only by `Qubell.Migrator` (`InitialCreate`). The running API never migrates.
 
 Schema tables follow `docs/PLAN.md` §4.2. Waiting games need no tables (client-only guest UI).

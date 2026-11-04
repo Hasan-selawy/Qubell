@@ -1013,7 +1013,7 @@ namespace Qubell.Infrastructure.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAdd()
                         .HasColumnType("text")
-                        .HasDefaultValue("MANUAL")
+                        .HasDefaultValue("AUTO")
                         .HasColumnName("order_numbering_mode");
 
                     b.Property<string>("PrimaryColor")
@@ -1278,12 +1278,14 @@ namespace Qubell.Infrastructure.Migrations
 
             modelBuilder.Entity("Qubell.Infrastructure.Models.GuestLink", b =>
                 {
-                    b.HasOne("Qubell.Infrastructure.Models.Order", null)
+                    b.HasOne("Qubell.Infrastructure.Models.Order", "Order")
                         .WithMany()
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_guest_links_orders_order_id");
+
+                    b.Navigation("Order");
                 });
 
             modelBuilder.Entity("Qubell.Infrastructure.Models.NotificationOutboxItem", b =>
@@ -1321,7 +1323,7 @@ namespace Qubell.Infrastructure.Migrations
 
             modelBuilder.Entity("Qubell.Infrastructure.Models.PushDelivery", b =>
                 {
-                    b.HasOne("Qubell.Infrastructure.Models.NotificationOutboxItem", null)
+                    b.HasOne("Qubell.Infrastructure.Models.NotificationOutboxItem", "Outbox")
                         .WithMany()
                         .HasForeignKey("OutboxId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1333,6 +1335,8 @@ namespace Qubell.Infrastructure.Migrations
                         .HasForeignKey("SubscriptionId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("fk_push_deliveries_push_subscriptions_subscription_id");
+
+                    b.Navigation("Outbox");
                 });
 
             modelBuilder.Entity("Qubell.Infrastructure.Models.PushSubscription", b =>

@@ -31,7 +31,7 @@ internal sealed class PushDeliveryConfiguration : IEntityTypeConfiguration<PushD
         builder.HasIndex(d => new { d.OutboxId, d.SubscriptionId }).IsUnique();
         builder.HasIndex(d => d.SubscriptionId);
 
-        builder.HasOne<NotificationOutboxItem>().WithMany()
+        builder.HasOne(d => d.Outbox).WithMany()
             .HasForeignKey(d => d.OutboxId)
             .OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<PushSubscription>().WithMany()

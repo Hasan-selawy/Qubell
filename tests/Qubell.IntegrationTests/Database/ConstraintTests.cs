@@ -168,6 +168,24 @@ public sealed class ConstraintTests(PostgresAssemblyFixture fixture) : IAsyncLif
         ex.SqlState.ShouldBe(PostgresErrorCodes.CheckViolation);
     }
 
+    [Fact]
+    public async Task Restaurant_Order_Numbering_Mode_Defaults_To_Auto()
+    {
+        await using var connection = new NpgsqlConnection(_connectionString);
+        await connection.OpenAsync(Ct);
+        await using var cmd = new NpgsqlCommand(
+            """
+            INSERT INTO restaurants (id, name, slug, time_zone, default_language, created_at, updated_at)
+            VALUES ($1, 'Auto Default', 'auto-default', 'UTC', 'ar', now(), now())
+            RETURNING order_numbering_mode
+            """,
+            connection);
+        cmd.Parameters.AddWithValue(Guid.CreateVersion7());
+
+        var mode = (string)(await cmd.ExecuteScalarAsync(Ct))!;
+        mode.ShouldBe("AUTO");
+    }
+
     private static async Task<(Restaurant Restaurant, Branch Branch)> SeedBranchAsync(QubellDbContext db)
     {
         var restaurant = ValidRestaurant();
@@ -193,7 +211,7 @@ public sealed class ConstraintTests(PostgresAssemblyFixture fixture) : IAsyncLif
         Slug = slug,
         TimeZone = "Asia/Riyadh",
         DefaultLanguage = Language.Ar,
-        OrderNumberingMode = OrderNumberingMode.Manual,
+        OrderNumberingMode = OrderNumberingMode.Auto,
         CreatedAt = DateTimeOffset.UtcNow,
         UpdatedAt = DateTimeOffset.UtcNow,
     };

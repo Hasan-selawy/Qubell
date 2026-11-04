@@ -19,6 +19,6 @@ internal sealed class GuestLinkConfiguration : IEntityTypeConfiguration<GuestLin
         builder.Property(g => g.UpdatedAt).HasDefaultValueSql("now()");
         builder.HasIndex(g => g.TokenHash).IsUnique();
         builder.HasIndex(g => g.OrderId);
-        builder.HasOne<Order>().WithMany().HasForeignKey(g => g.OrderId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(g => g.Order).WithMany().HasForeignKey(g => g.OrderId).OnDelete(DeleteBehavior.Cascade);
     }
 }

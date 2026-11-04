@@ -21,13 +21,13 @@ Record product and technical choices here as they are made. See `docs/PLAN.md` f
 
 ## 2026-11-04 — Order numbering mode
 
-**Decision:** Order numbering is a **per-restaurant setting**. Admin chooses **Auto** or **Manual receipt entry** and can switch with one click.
+**Decision:** Order numbering is a **per-restaurant setting**. **Auto is the default**; manual receipt-number entry is the per-restaurant opt-in. Admin can switch with one click.
 
-**Context:** Section 1 recommended dropping automatic order numbering for v1; that recommendation is superseded.
+**Context:** Section 1 recommended dropping automatic order numbering for v1; that recommendation is superseded. Product direction: automatic numbering is the norm.
 
 **Consequence:**
 
-- `restaurants.order_numbering_mode` stores `AUTO` or `MANUAL` (CHECK-constrained text).
+- `restaurants.order_numbering_mode` stores `AUTO` or `MANUAL` (CHECK-constrained text); column and CLR default are `AUTO`.
 - Auto: numbers come from `branch_counters` per branch; reset rules still apply (`run` / `last_number`).
 - Manual: counter enters the receipt number; uniqueness among active (`PREPARING`/`READY`) orders per branch is enforced by `ux_orders_branch_active_number`. Historical uniqueness within a run remains `ux_orders_branch_run_number`.
 - Admin one-click switch and counter create flow land in phase 3.
@@ -42,5 +42,13 @@ Record product and technical choices here as they are made. See `docs/PLAN.md` f
 
 - Constraint tests use Testcontainers `postgres:18.6-alpine` (section 11 image).
 - `Qubell.Migrator` applies migrations then optionally bootstraps the first admin from `Admin__Email` / `Admin__Password` under a Postgres advisory lock.
-- `deploy/postgres/init.sql` creates `qubell_owner` and `qubell_app`.
+- `deploy/postgres/init.sh` creates `qubell_owner` and `qubell_app` using `QUBELL_OWNER_PASSWORD` / `QUBELL_APP_PASSWORD` (fails if unset). No passwords in repo files.
 - No packages beyond section 11 were added. TestSupport avoids `xunit.v3` so it need not be an executable test project; IntegrationTests wrap the fixture for assembly lifetime.
+
+## 2026-11-04 — GuestLink and PushDelivery tenant scope
+
+**Decision:** Apply global query filters on `GuestLink` and `PushDelivery` through their parent navigations (`Order` and `NotificationOutboxItem`), which already carry `restaurant_id`.
+
+**Context:** §4.2 does not give these tables their own `restaurant_id`. Without a filter, a careless query could read another tenant's rows by id.
+
+**Consequence:** Filters use `e.Order.RestaurantId` / `e.Outbox.RestaurantId` (EF joins the parent). Guest token lookups in phase 3 still must resolve the host restaurant first and bypass or scope accordingly. Direct raw SQL bypasses filters and must stay restaurant-scoped in repositories.

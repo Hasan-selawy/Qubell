@@ -12,8 +12,12 @@ builder.Configuration.AddEnvironmentVariables();
 
 // Migrator uses the owner role connection string.
 var migrationsConnection = builder.Configuration.GetConnectionString("QubellMigrations")
-    ?? builder.Configuration.GetConnectionString("Qubell")
-    ?? throw new InvalidOperationException("Connection string QubellMigrations is required.");
+    ?? builder.Configuration.GetConnectionString("Qubell");
+if (string.IsNullOrWhiteSpace(migrationsConnection))
+{
+    throw new InvalidOperationException(
+        "Connection string QubellMigrations is required (env ConnectionStrings__QubellMigrations or user-secrets).");
+}
 
 builder.Configuration["ConnectionStrings:Qubell"] = migrationsConnection;
 

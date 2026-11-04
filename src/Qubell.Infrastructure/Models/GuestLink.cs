@@ -5,6 +5,8 @@ public sealed class GuestLink : EntityBase
 {
     public Guid OrderId { get; set; }
 
+    public Order Order { get; set; } = null!;
+
     public byte[] TokenHash { get; set; } = [];
 
     public DateTimeOffset ExpiresAt { get; set; }
