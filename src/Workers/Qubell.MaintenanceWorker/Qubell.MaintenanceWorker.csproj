@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Qubell.Application\Qubell.Application.csproj" />
+    <ProjectReference Include="..\..\Qubell.Shared\Qubell.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

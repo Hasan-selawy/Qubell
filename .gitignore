@@ -1,0 +1,81 @@
+## .NET
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.vspscc
+*.vssscc
+.vs/
+*.ncrunch*
+*.dotCover
+*.pidb
+*.svclog
+*.ncb
+*.sdf
+*.opensdf
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+project.lock.json
+project.fragment.lock.json
+artifacts/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+BenchmarkDotNet.Artifacts/
+
+## NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+## Node / Next.js
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+## Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+user-secrets/
+
+## OS / IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+*.swp
+*~
+
+## Docker
+docker-compose.override.yml
+
+## Misc
+*.log
+.tmp/
+.temp/
+coverage/
+playwright-report/
+test-results/
+.vercel/

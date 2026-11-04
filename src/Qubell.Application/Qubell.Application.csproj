@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Qubell.Infrastructure\Qubell.Infrastructure.csproj" />
+    <ProjectReference Include="..\Qubell.Shared\Qubell.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

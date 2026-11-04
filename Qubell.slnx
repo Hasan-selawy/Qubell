@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Qubell.API/Qubell.API.csproj" />
+    <Project Path="src/Qubell.Application/Qubell.Application.csproj" />
+    <Project Path="src/Qubell.Infrastructure/Qubell.Infrastructure.csproj" />
+    <Project Path="src/Qubell.Shared/Qubell.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/Tools/">
+    <Project Path="src/Tools/Qubell.Migrator/Qubell.Migrator.csproj" />
+  </Folder>
+  <Folder Name="/src/Workers/">
+    <Project Path="src/Workers/Qubell.MaintenanceWorker/Qubell.MaintenanceWorker.csproj" />
+    <Project Path="src/Workers/Qubell.NotificationWorker/Qubell.NotificationWorker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Qubell.ArchitectureTests/Qubell.ArchitectureTests.csproj" />
+    <Project Path="tests/Qubell.IntegrationTests/Qubell.IntegrationTests.csproj" />
+    <Project Path="tests/Qubell.TestSupport/Qubell.TestSupport.csproj" />
+    <Project Path="tests/Qubell.UnitTests/Qubell.UnitTests.csproj" />
+  </Folder>
+</Solution>
