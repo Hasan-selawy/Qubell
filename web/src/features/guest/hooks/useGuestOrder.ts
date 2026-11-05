@@ -7,8 +7,10 @@ import { useOrdersHub } from "@/shared/hooks/useOrdersHub";
 import { UNDO_COLLECT_SECONDS } from "@/shared/lib/orders";
 import { fetchGuestOrder, type GuestOrder } from "../api/guestApi";
 
+import { demoRequest } from "@/features/demo/api/demoApi";
+
 const POLL_MS = 15000;
-const guestKey = (token: string) => ["guest", token];
+const guestKey = (token: string, demo: boolean) => ["guest", token, demo];
 
 export type GuestProblem = "invalid" | "offline" | "temporary" | null;
 
@@ -22,22 +24,23 @@ const subscribeOnline = (notify: () => void) => {
 };
 
 /** Live order state: SignalR when connected, a 15-second poll as the safety net. Older revisions are ignored. */
-export function useGuestOrder(token: string) {
+export function useGuestOrder(token: string, demo = false) {
   const client = useQueryClient();
-  const key = guestKey(token);
+  const key = guestKey(token, demo);
   const collectedSince = useRef<number | undefined>(undefined);
 
   const query = useQuery({
-    queryKey: guestKey(token),
+    queryKey: guestKey(token, demo),
     queryFn: async () => {
-      const next = await fetchGuestOrder(token);
-      const previous = client.getQueryData<GuestOrder>(guestKey(token));
+      const next = await (demo ? demoRequest<GuestOrder>(`guest/orders/${token}`) : fetchGuestOrder(token));
+      const previous = client.getQueryData<GuestOrder>(guestKey(token, demo));
       return previous && next.revision < previous.revision ? previous : next;
     },
     refetchOnWindowFocus: true,
     refetchInterval: (current) => {
       const { data, error } = current.state;
       if (error instanceof ApiError && error.status === 404) return false;
+      if (demo) return 3000;
       if (data?.status === "CANCELLED") return false;
       // Collection can still be undone at the counter, so keep watching until that window has passed.
       if (data?.status === "COLLECTED") {
@@ -64,7 +67,7 @@ export function useGuestOrder(token: string) {
   const invalid = query.error instanceof ApiError && query.error.status === 404;
 
   useOrdersHub({
-    enabled: Boolean(order) && !invalid && status !== "CANCELLED",
+    enabled: !demo && Boolean(order) && !invalid && status !== "CANCELLED",
     join: ["FollowOrder", token],
     onChanged: (_orderId, revision) => {
       const current = client.getQueryData<GuestOrder>(key);

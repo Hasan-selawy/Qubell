@@ -287,6 +287,8 @@
     "continue": "Continue"
   },
   "landing": {
+    "tryNow": "Try it now",
+    "demoNav": "Demo",
     "metaTitle": "Qubell: Restaurant pickup, on your phone",
     "metaDescription": "Turn any receipt into a live order page. Guests scan, relax, and their phone rings when the order is ready.",
     "place": "Layali Café",
@@ -440,5 +442,19 @@
     "download": "Download PNG",
     "alt": "Branch order lookup QR code",
     "close": "Close"
+  },
+  "demo": {
+    "title": "Try Qubell",
+    "intro": "Your own demo: 30 minutes, up to 20 orders. No login needed.",
+    "back": "Back to Qubell",
+    "end": "End demo",
+    "start": "Try it now",
+    "cashier": "Cashier",
+    "phone": "Guest phone preview",
+    "hint": "Create an order at the cashier to see the guest screen here.",
+    "select": "Preview order",
+    "openGuest": "No second phone? Open the guest page",
+    "ended": "This demo ended or expired. Start a new demo.",
+    "failed": "Could not complete that action. Refresh, check the receipt number, or start a new demo if the limit was reached."
   }
 }

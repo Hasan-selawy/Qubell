@@ -4,7 +4,7 @@ import { classifyHost, internalPath, isInternalPath } from "@/shared/lib/hosts";
 
 const development = process.env.NODE_ENV === "development";
 
-function contentSecurityPolicy(nonce: string): string {
+function contentSecurityPolicy(nonce: string, demoGuest: boolean): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}'${development ? " 'unsafe-eval'" : ""}`,
@@ -19,13 +19,13 @@ function contentSecurityPolicy(nonce: string): string {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'none'",
+    demoGuest ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
   ].join("; ");
 }
 
 export function proxy(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
-  const policy = contentSecurityPolicy(nonce);
+  const policy = contentSecurityPolicy(nonce, /^\/demo\/o\/[a-f0-9]{64}$/.test(request.nextUrl.pathname));
   const { pathname } = request.nextUrl;
   const target = classifyHost(request.headers.get("host"), process.env.ROOT_DOMAIN ?? "qubell.store");
 

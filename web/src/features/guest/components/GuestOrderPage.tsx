@@ -23,12 +23,26 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-export function GuestOrderPage({ token, vapidPublicKey }: { token: string; vapidPublicKey: string }) {
+export function GuestOrderPage({
+  token,
+  vapidPublicKey,
+  demo = false,
+}: {
+  token: string;
+  vapidPublicKey: string;
+  demo?: boolean;
+}) {
   const t = useTranslations("guest");
   const locale = useLocale();
   const tenant = useTenant();
-  const { order, problem, checking, retry } = useGuestOrder(token);
-  const alerts = useFollowAlerts({ token, order, locale, vapidPublicKey: order?.vapidPublicKey ?? vapidPublicKey });
+  const { order, problem, checking, retry } = useGuestOrder(token, demo);
+  const alerts = useFollowAlerts({
+    token,
+    order,
+    locale,
+    demo,
+    vapidPublicKey: order?.vapidPublicKey ?? vapidPublicKey,
+  });
   const [gamesOpen, setGamesOpen] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const status = order?.status;

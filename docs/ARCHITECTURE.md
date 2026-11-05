@@ -114,3 +114,9 @@ GuestResponse supplies only the API's configured public VAPID key. Follow reques
 Tenant /b/{branchId} is fixed branch receipt entry. BranchGuestService normalizes ASCII, Arabic-Indic and Persian digits, serializes against numbering changes, resolves only current-run PREPARING/READY orders, and issues a fresh hashed 24-hour bearer. Durable IP/branch buckets count lookup attempts. No guest branch picker. Authorized owner/admin QR endpoints use IQrRenderer and PublicOrigin including PublicHttpsPort. Owner branch rows and admin restaurant/branch rows open a bilingual printable poster with PNG download. Admin restaurant rows use an authoritative branch list.
 
 Workers register AddWorkerLayer, containing background dependencies only, avoiding HTTP identity/cookie dependencies during Development startup validation.
+
+## Public demo
+
+The root-host `/demo?start=1` page starts an anonymous counter only after client navigation using an antiforgery-protected POST. Marketing links neither mint tokens nor create sessions. `/api/v1/demo` uses DemoService, an HttpOnly host-only Strict capability cookie, SHA-256 hashes and HMAC-derived per-order guest bearers. DemoRepository accesses only demo_sessions, demo_orders and demo_budgets; there are no production entity foreign keys, outbox writes, push subscriptions or SignalR groups. Row locks serialize each counter and atomic hourly budgets bound starts, reads and writes. Ending deletes the session with cascading orders; expiry rejects both counter and guest capabilities.
+
+The demo board reuses NewOrderDialog, OrderCard and QrDialog. A separate small phone bezel embeds the real GuestOrderPage at `/demo/o/{token}`. It polls the demo projection every three seconds, supports sound-only Follow, and never calls push APIs. CSP permits same-origin frames only on demo guest URLs. Guest URLs use AppOptions.PublicOrigin, including the configured local HTTPS port.

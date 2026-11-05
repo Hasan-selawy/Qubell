@@ -27,6 +27,7 @@ public static class Startup
         services.AddOptions<PushOptions>().Bind(configuration.GetSection("WebPush"));
         services.AddOptions<CleanupOptions>().Bind(configuration.GetSection("Cleanup"));
         services.AddValidatorsFromAssemblyContaining<AppOptions>();
+        services.AddScoped<Services.Abstractions.IDemoService, Services.DemoService>();
         services.AddScoped<Services.Abstractions.IAuthService, Services.AuthService>();
         services.AddScoped<Services.Abstractions.IAdminService, Services.AdminService>();
         services.AddScoped<Services.Abstractions.IRestaurantService, Services.RestaurantService>();

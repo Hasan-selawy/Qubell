@@ -137,3 +137,9 @@ Keep per-order slip QRs and add fixed /b/{branchId} URLs per branch. No restaura
 The API supplies the public VAPID key so API/web environment divergence cannot silently disable push. Private keys stay server-side. Validate key-pair correspondence locally and replace browser subscriptions with obsolete keys. Do not gate ordinary-browser push on standalone mode. Unsupported iOS tabs retain in-page sound; installation remains an optional platform-specific alternative. READY notifications only; no reminders or pairing.
 
 Preserve PublicOrigin/PublicHttpsPort, HTTPS GET /api CSRF behavior and forwarded headers. Keys remain in ignored .env.local-run. Background hosts register only background services.
+
+## 2026-11-05: Open isolated cashier demo
+
+Port pager.Net public-demo business rules into the current frontend phase as explicitly requested: 30 minutes, manual receipt numbers, 20 orders, revisions, three-minute collection undo, no login and no real Web Push. Keep three dedicated demo tables rather than creating fake restaurants or accounts. Budgets: 5 starts/address/hour, 100 globally/hour, 200 writes/session/hour and 8,000 reads/capability/hour. Store only capability hashes; derive guest links with HMAC so idempotent create and session reload return the same URL. Order keys are scoped by session.
+
+Use existing product cards and the real guest screen in a same-origin iframe, with polling instead of a separate demo hub. The phone follows a newly created order; its selector can revisit previous orders. Keep external guest-tab access. Additive AddIsolatedPublicDemo migration creates only demo tables/indexes/constraints; reviewed for no existing-table changes and a cascade confined to demo data. Downgrade drops only demo tables. No packages added.
