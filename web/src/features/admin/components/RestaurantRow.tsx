@@ -1,15 +1,23 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
+import { api, unwrap } from "@/shared/api/client";
+import { BranchQrButton } from "@/shared/ui/BranchQrButton";
 import { Button } from "@/shared/ui/Button";
 import { Field } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
-import { archiveRestaurant, restoreRestaurant, setNumberingMode, updateRestaurant, type Restaurant } from "../api/adminApi";
+import {
+  archiveRestaurant,
+  restoreRestaurant,
+  setNumberingMode,
+  updateRestaurant,
+  type Restaurant,
+} from "../api/adminApi";
 import { restaurantEditSchema, type RestaurantEditValues } from "../schemas/admin";
 
 export const RESTAURANTS_KEY = ["admin", "restaurants"];
@@ -22,6 +30,11 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
   const client = useQueryClient();
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  const branchList = useQuery({
+    queryKey: ["admin-restaurant-branches", restaurant.id],
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/admin/branches/{restaurantId}", { params: { path: { restaurantId: restaurant.id } } })),
+  });
   const automatic = restaurant.orderNumberingMode === "AUTO";
 
   const refresh = () => client.invalidateQueries({ queryKey: RESTAURANTS_KEY });
@@ -55,7 +68,10 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
   });
 
   return (
-    <li className="grid gap-3 rounded-card border border-line bg-surface p-5" data-testid={`restaurant-${restaurant.slug}`}>
+    <li
+      className="grid gap-3 rounded-card border border-line bg-surface p-5"
+      data-testid={`restaurant-${restaurant.slug}`}
+    >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 className="text-xl font-bold [overflow-wrap:anywhere]">{restaurant.name}</h2>
         <span className="text-sm text-muted" dir="ltr">
@@ -102,6 +118,22 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
           {restaurant.archived ? t("restore") : t("archive")}
         </Button>
       </div>
+      {branchList.isError ? <Notice>{errorText(branchList.error)}</Notice> : null}
+      {!restaurant.archived
+        ? branchList.data
+            ?.filter((b) => !b.archived)
+            .map((branch) => (
+              <div key={branch.id} className="flex flex-wrap items-center gap-3">
+                <span>{branch.name}</span>
+                <BranchQrButton
+                  id={branch.id}
+                  name={branch.name}
+                  restaurantId={restaurant.id}
+                  restaurantName={restaurant.name}
+                />
+              </div>
+            ))
+        : null}
       {editing ? (
         <form className="grid gap-3 md:grid-cols-2" noValidate onSubmit={(event) => void submit(event)}>
           <Field label={t("name")} error={message(form.formState.errors.name?.message)} {...form.register("name")} />

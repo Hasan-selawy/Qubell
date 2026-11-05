@@ -43,6 +43,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/branches/{restaurantId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    restaurantId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResponseModelOfIReadOnlyListOfBranchResponse"];
+                        "text/json": components["schemas"]["ResponseModelOfIReadOnlyListOfBranchResponse"];
+                        "text/plain": components["schemas"]["ResponseModelOfIReadOnlyListOfBranchResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/branches/{restaurantId}/{id}/archive": {
         parameters: {
             query?: never;
@@ -77,6 +116,46 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/branches/{restaurantId}/{id}/qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    restaurantId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResponseModelOfQrResponse"];
+                        "text/json": components["schemas"]["ResponseModelOfQrResponse"];
+                        "text/plain": components["schemas"]["ResponseModelOfQrResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1145,6 +1224,88 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/guest/branches/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResponseModelOfBranchGuestResponse"];
+                        "text/json": components["schemas"]["ResponseModelOfBranchGuestResponse"];
+                        "text/plain": components["schemas"]["ResponseModelOfBranchGuestResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/branches/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/*+json": components["schemas"]["BranchLookupRequest"];
+                    "application/json": components["schemas"]["BranchLookupRequest"];
+                    "text/json": components["schemas"]["BranchLookupRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResponseModelOfBranchLookupResponse"];
+                        "text/json": components["schemas"]["ResponseModelOfBranchLookupResponse"];
+                        "text/plain": components["schemas"]["ResponseModelOfBranchLookupResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/guest/orders/{token}": {
         parameters: {
             query?: never;
@@ -1294,6 +1455,45 @@ export interface paths {
                         "application/json": components["schemas"]["ResponseModelOfIReadOnlyListOfBranchResponse"];
                         "text/json": components["schemas"]["ResponseModelOfIReadOnlyListOfBranchResponse"];
                         "text/plain": components["schemas"]["ResponseModelOfIReadOnlyListOfBranchResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/owner/branches/{id}/qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResponseModelOfQrResponse"];
+                        "text/json": components["schemas"]["ResponseModelOfQrResponse"];
+                        "text/plain": components["schemas"]["ResponseModelOfQrResponse"];
                     };
                 };
             };
@@ -1728,6 +1928,18 @@ export interface components {
             numbering: components["schemas"]["RunResponse"];
             orders: components["schemas"]["PagedResponseOfOrderResponse"];
         };
+        BranchGuestResponse: {
+            branchName: string;
+            restaurantName: string;
+        };
+        BranchLookupRequest: {
+            /** Format: uuid */
+            branchId: string;
+            number: string;
+        };
+        BranchLookupResponse: {
+            guestUrl: string;
+        };
         BranchReportResponse: {
             /** Format: int64 */
             active: number;
@@ -1794,6 +2006,7 @@ export interface components {
             /** Format: int64 */
             revision: number;
             status: string;
+            vapidPublicKey?: null | string;
         };
         LoginRequest: {
             identifier: string;
@@ -1907,6 +2120,18 @@ export interface components {
         };
         ResponseModelOfboolean: {
             data: boolean;
+            error: null | components["schemas"]["ServiceError"];
+            isSuccess: boolean;
+            traceId: string;
+        };
+        ResponseModelOfBranchGuestResponse: {
+            data: null | components["schemas"]["BranchGuestResponse"];
+            error: null | components["schemas"]["ServiceError"];
+            isSuccess: boolean;
+            traceId: string;
+        };
+        ResponseModelOfBranchLookupResponse: {
+            data: null | components["schemas"]["BranchLookupResponse"];
             error: null | components["schemas"]["ServiceError"];
             isSuccess: boolean;
             traceId: string;

@@ -7,6 +7,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
 import { applyFieldErrors } from "@/shared/lib/forms";
+import { BranchQrButton } from "@/shared/ui/BranchQrButton";
+import { useTenant } from "@/shared/ui/TenantProvider";
 import { Button } from "@/shared/ui/Button";
 import { Field } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
@@ -16,6 +18,7 @@ import { useBranches } from "../hooks/useOwner";
 import { reviewUrlSchema, type ReviewUrlValues } from "../schemas/owner";
 
 function BranchRow({ branch, onResetPassword }: { branch: Branch; onResetPassword: () => void }) {
+  const { name: restaurantName } = useTenant();
   const t = useTranslations("owner");
   const common = useTranslations("common");
   const tv = useTranslations("validation");
@@ -44,6 +47,7 @@ function BranchRow({ branch, onResetPassword }: { branch: Branch; onResetPasswor
   return (
     <li className="grid gap-4 rounded-card border border-line bg-surface p-5" data-testid="owner-branch">
       <h2 className="text-xl font-bold [overflow-wrap:anywhere]">{branch.name}</h2>
+      {!branch.archived ? <BranchQrButton id={branch.id} name={branch.name} restaurantName={restaurantName} /> : null}
       {branch.archived ? <Notice tone="warning">{t("branchArchived")}</Notice> : null}
       <form className="grid gap-3" noValidate onSubmit={(event) => void submit(event)}>
         {error ? <Notice>{error}</Notice> : null}

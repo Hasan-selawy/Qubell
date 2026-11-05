@@ -15,6 +15,7 @@ public sealed class OrderRepository(QubellDbContext db) : Repository<Order>(db),
         if (!await Db.Branches.AnyAsync(b => b.RestaurantId == restaurantId && b.Id == branchId && b.ArchivedAt == null, ct)) { return null; }
         return await Db.BranchCounters.FromSqlInterpolated($"SELECT * FROM branch_counters WHERE branch_id={branchId} FOR UPDATE").SingleOrDefaultAsync(ct);
     }
+    public Task<Order?> LookupAsync(Guid restaurantId, Guid branchId, long run, int number, CancellationToken ct) => Db.Orders.SingleOrDefaultAsync(o => o.RestaurantId == restaurantId && o.BranchId == branchId && o.Run == run && o.Number == number && (o.Status == OrderStatus.Preparing || o.Status == OrderStatus.Ready), ct);
     public Task<Order?> FindAsync(Guid restaurantId, Guid branchId, Guid id, CancellationToken ct) => Db.Orders.SingleOrDefaultAsync(o => o.RestaurantId == restaurantId && o.BranchId == branchId && o.Id == id, ct);
     public Task<Order?> CreationAsync(Guid restaurantId, Guid branchId, Guid key, CancellationToken ct) => Db.Orders.SingleOrDefaultAsync(o => o.RestaurantId == restaurantId && o.BranchId == branchId && o.CreationRequestId == key, ct);
     public Task<bool> ReservedAsync(Guid restaurantId, Guid branchId, long run, int number, Guid? except, CancellationToken ct) => Db.Orders.AnyAsync(o => o.RestaurantId == restaurantId && o.BranchId == branchId && o.Number == number && (except == null || o.Id != except) && (o.Run == run || o.Status == OrderStatus.Preparing || o.Status == OrderStatus.Ready), ct);

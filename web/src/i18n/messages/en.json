@@ -424,5 +424,21 @@
     "cashier": "Cashier",
     "language": "Language",
     "backToTop": "Back to top"
+  },
+  "branchQr": {
+    "title": "Branch QR",
+    "instructions": "Enter the number on your receipt to follow your order.",
+    "number": "Order number",
+    "receiptHint": "Use the number printed on your receipt.",
+    "view": "View my order",
+    "unavailable": "Branch unavailable. Ask the counter for help.",
+    "notFound": "No active order with this number. Check your receipt or ask the counter.",
+    "throttled": "Too many attempts. Try again in a minute.",
+    "failed": "Could not find your order. Check the number and your connection, then try again.",
+    "loading": "Loading...",
+    "print": "Print",
+    "download": "Download PNG",
+    "alt": "Branch order lookup QR code",
+    "close": "Close"
   }
 }

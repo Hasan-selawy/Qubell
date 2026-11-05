@@ -133,6 +133,22 @@
 }
 
 @media print {
+  body:has(dialog[open]) *:not(dialog):not(dialog *):not(:has(dialog[open])) {
+    display: none !important;
+  }
+  dialog[open] {
+    position: static;
+    max-height: none;
+    width: 100%;
+    max-width: 180mm;
+    border: 0;
+    box-shadow: none;
+    color: black;
+    background: white;
+  }
+  dialog[open]::backdrop {
+    background: white;
+  }
   body:has(dialog[open]) > *:not(:has(dialog[open])),
   dialog[open] .no-print {
     display: none !important;

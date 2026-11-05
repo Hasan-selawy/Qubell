@@ -129,3 +129,11 @@ Phase 3 verification (2026-11-04): exact CI restore, warning-as-error build, for
 **Context:** With `core.autocrlf=true`, `dotnet format --verify-no-changes` reported ENDOFLINE on Windows, and Roslyn sometimes missed the root `**/Migrations/*.cs` glob so CA1861 failed `-warnaserror`.
 
 **Consequence:** Working trees and CI agree on LF. Migrations stay generated-code silent for namespace style and CA1861 on Windows and Linux.
+
+## 2026-11-05: Ordinary-browser push and static branch QR
+
+Keep per-order slip QRs and add fixed /b/{branchId} URLs per branch. No restaurant QR or guest branch picker. Receipt numbers intentionally provide limited guest access; only current-run active orders resolve, with durable rate limits. Lookup issues a fresh bearer without revoking earlier slips. No schema or package change.
+
+The API supplies the public VAPID key so API/web environment divergence cannot silently disable push. Private keys stay server-side. Validate key-pair correspondence locally and replace browser subscriptions with obsolete keys. Do not gate ordinary-browser push on standalone mode. Unsupported iOS tabs retain in-page sound; installation remains an optional platform-specific alternative. READY notifications only; no reminders or pairing.
+
+Preserve PublicOrigin/PublicHttpsPort, HTTPS GET /api CSRF behavior and forwarded headers. Keys remain in ignored .env.local-run. Background hosts register only background services.

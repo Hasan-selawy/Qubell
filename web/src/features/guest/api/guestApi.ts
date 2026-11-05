@@ -12,3 +12,7 @@ export const savePushSubscription = (token: string, body: PushRequest) =>
 
 export const deletePushSubscription = (token: string, id: string) =>
   unwrap(api.DELETE("/api/v1/guest/orders/{token}/push-subscriptions/{id}", { params: { path: { token, id } } }));
+
+export const fetchBranch = (id: string) => unwrap(api.GET("/api/v1/guest/branches/{id}", { params: { path: { id } } }));
+export const lookupBranchOrder = (branchId: string, number: string) =>
+  unwrap(api.POST("/api/v1/guest/branches/lookup", { body: { branchId, number } }));

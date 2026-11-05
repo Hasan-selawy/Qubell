@@ -28,7 +28,7 @@ export function GuestOrderPage({ token, vapidPublicKey }: { token: string; vapid
   const locale = useLocale();
   const tenant = useTenant();
   const { order, problem, checking, retry } = useGuestOrder(token);
-  const alerts = useFollowAlerts({ token, order, locale, vapidPublicKey });
+  const alerts = useFollowAlerts({ token, order, locale, vapidPublicKey: order?.vapidPublicKey ?? vapidPublicKey });
   const [gamesOpen, setGamesOpen] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const status = order?.status;

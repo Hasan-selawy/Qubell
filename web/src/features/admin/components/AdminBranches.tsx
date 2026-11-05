@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
 import { applyFieldErrors } from "@/shared/lib/forms";
 import { generatePassword } from "@/shared/lib/password";
+import { BranchQrButton } from "@/shared/ui/BranchQrButton";
 import { Button } from "@/shared/ui/Button";
 import { Field, inputClass } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
@@ -144,6 +145,14 @@ export function AdminBranches() {
                       <span className="status-badge" data-status="CANCELLED">
                         {t("archived")}
                       </span>
+                    ) : null}
+                    {!branch.archived ? (
+                      <BranchQrButton
+                        id={branch.id}
+                        name={branch.name}
+                        restaurantId={branch.restaurantId}
+                        restaurantName={restaurants.data?.find((r) => r.id === branch.restaurantId)?.name}
+                      />
                     ) : null}
                     <Button variant="secondary" disabled={toggle.isPending} onClick={() => toggle.mutate(branch)}>
                       {branch.archived ? t("restore") : t("archive")}

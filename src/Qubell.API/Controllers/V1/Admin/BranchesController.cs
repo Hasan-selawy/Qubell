@@ -10,8 +10,10 @@ namespace Qubell.API.Controllers.V1.Admin;
 
 [Authorize(Policy = "Admin"), AdminHostOnly]
 [Route("api/v{version:apiVersion}/admin/branches")]
-public sealed class BranchesController(IBranchService service) : BaseApiController
+public sealed class BranchesController(IBranchService service, IBranchGuestService guest) : BaseApiController
 {
+    [ProducesResponseType<ResponseModel<IReadOnlyList<BranchResponse>>>(StatusCodes.Status200OK)]
+    [HttpGet("{restaurantId:guid}")] public async Task<IActionResult> List(Guid restaurantId, CancellationToken ct) => ApiResponse(await guest.ListAsync(restaurantId, ct));
     [ProducesResponseType<ResponseModel<BranchResponse>>(StatusCodes.Status200OK)]
     [HttpPost] public async Task<IActionResult> Create(BranchRequest request, CancellationToken ct) => ApiResponse(await service.CreateAsync(request, ct));
     [ProducesResponseType<ResponseModel<BranchResponse>>(StatusCodes.Status200OK)]
@@ -21,4 +23,6 @@ public sealed class BranchesController(IBranchService service) : BaseApiControll
     [ProducesResponseType<ResponseModel<bool>>(StatusCodes.Status200OK)]
     [HttpPost("{restaurantId:guid}/{id:guid}/reset-password")] public async Task<IActionResult> Reset(Guid restaurantId, Guid id, PasswordRequest request, CancellationToken ct) => ApiResponse(await service.ResetAsync(restaurantId, id, request, ct));
 
+    [ProducesResponseType<ResponseModel<Qubell.Application.ApiModels.OrderDtos.QrResponse>>(StatusCodes.Status200OK)]
+    [HttpGet("{restaurantId:guid}/{id:guid}/qr")] public async Task<IActionResult> Qr(Guid restaurantId, Guid id, CancellationToken ct) => ApiResponse(await guest.QrAsync(new(restaurantId, id), ct));
 }

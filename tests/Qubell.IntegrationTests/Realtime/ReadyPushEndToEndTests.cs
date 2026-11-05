@@ -38,6 +38,7 @@ public sealed class ReadyPushEndToEndTests(Database.PostgresAssemblyFixture post
             item.OrderRevision.ShouldBe(1);
         }
 
+        guest.Dispose(); // No guest HTTP client/tab remains when the worker dispatches.
         await using (var scope = app.Factory.Services.CreateAsyncScope())
         {
             var processed = await scope.ServiceProvider.GetRequiredService<IOutboxDispatchService>().ProcessDueAsync(10, ct);

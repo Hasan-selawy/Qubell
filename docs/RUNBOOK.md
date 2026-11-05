@@ -194,3 +194,17 @@ Hub endpoint: `/hubs/orders` (also routed by Caddy). Counters join `branch:{id}`
 ### Verify READY → push
 
 Integration coverage: mark READY → outbox row → `IOutboxDispatchService` (NotificationWorker path) → fake `IWebPushSender`, plus hub tenant-isolation tests under `tests/Qubell.IntegrationTests/Realtime`.
+
+## Local browser push and branch QR (2026-11-05)
+
+Stack: qubell-postgres:5432, API:5062, Next:3001, HTTPS proxy:3443; root domain qubell.localhost, App__PublicHttpsPort=3443. Preserve ASPNETCORE_FORWARDEDHEADERS_ENABLED=true when launching the local API. Tenant /sw.js must return JavaScript through HTTPS at root scope; proxy routes it to Next.
+
+API and notification worker require matching WebPush__PublicKey, WebPush__PrivateKey and WebPush__Subject. Ignored .env.local-run also keeps WEB_PUSH_PUBLIC/WEB_PUSH_PRIVATE launcher aliases. An invalid pair was replaced: reload old guest pages and Follow again to replace their subscriptions. Keep keys stable afterward. Never publish the env file/private key. Guest snapshots now supply the public key, so Next needs no duplicate key setting.
+
+Local helper: `. .\.tmp\local-run\start-backend.ps1`, after stopping existing local API/worker processes. It starts API and both workers hidden without rebuilding and loads ignored env settings. Build first with `dotnet build Qubell.slnx` after backend changes. Existing `pnpm dev --port 3001` reloads frontend edits. Helper is workspace-local and gitignored.
+
+Print from tenant /owner/branches: each branch -> Branch QR -> Print or Download PNG. Admin /restaurants lists each restaurant's branches with individual Branch QR buttons; admin /branches also has the control. Posters show names, bilingual instructions and readable URL. PNG encodes only https://{slug}.qubell.localhost:3443/b/{branchId}. Scan opens that branch's receipt entry directly. Per-order slips still open /o/{token}.
+
+Phone retest: fresh order -> Follow my order -> grant permission -> wait for notifications-on -> close guest tab -> mark READY at counter. OS notification should appear; clicking should open that order. Use trusted HTTPS and allow browser/OS notifications. Ordinary-browser Web Push needs no installation on supported platforms; iOS platform restrictions remain. Physical delivery is not established by automated tests or push-service acceptance.
+
+Automated coverage includes real VAPID signing/encryption, subscription persistence, independent dispatch after guest disposal, worker showNotification without a window, scoped receipt lookup, and bilingual phone-width journeys. Local HTTPS smoke confirms health, /sw.js, lookup, :3443 bearer URLs and public VAPID propagation.

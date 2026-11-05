@@ -7,7 +7,7 @@ using Qubell.Shared.Common;
 using Qubell.Shared.Utilities;
 namespace Qubell.Application.Services;
 
-public sealed class GuestService(IGuestLinkRepository links, IRestaurantRepository restaurants, IBranchRepository branches, ICurrentTenant tenant, TimeProvider clock) : IGuestService
+public sealed class GuestService(IGuestLinkRepository links, IRestaurantRepository restaurants, IBranchRepository branches, ICurrentTenant tenant, TimeProvider clock, Microsoft.Extensions.Options.IOptions<Qubell.Application.Options.PushOptions>? push = null) : IGuestService
 {
     public async Task<GuestLink?> ResolveAsync(string token, CancellationToken ct)
     {
@@ -22,6 +22,6 @@ public sealed class GuestService(IGuestLinkRepository links, IRestaurantReposito
         if (link is null || await restaurants.FindAsync(link.Order.RestaurantId, false, ct) is not { ArchivedAt: null } r) { return ServiceResult<GuestResponse>.Fail(ErrorType.NotFound, "guest.not_found", "Not found."); }
         var branch = await branches.FindAsync(r.Id, link.Order.BranchId, false, ct);
         var o = link.Order;
-        return ServiceResult<GuestResponse>.Success(new(o.Id, o.Number, o.Status.ToString().ToUpperInvariant(), o.Revision, r.Name, o.Status == OrderStatus.Collected ? branch?.ReviewUrl : null));
+        return ServiceResult<GuestResponse>.Success(new(o.Id, o.Number, o.Status.ToString().ToUpperInvariant(), o.Revision, r.Name, o.Status == OrderStatus.Collected ? branch?.ReviewUrl : null, push?.Value.IsConfigured == true ? push.Value.PublicKey : null));
     }
 }

@@ -462,6 +462,54 @@
         }
       }
     },
+    "/api/v{version}/owner/branches/{id}/qr": {
+      "get": {
+        "tags": [
+          "Branches"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfQrResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfQrResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfQrResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v{version}/owner/orders": {
       "get": {
         "tags": [
@@ -781,6 +829,113 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ResponseModelOfLogoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/guest/branches/{id}": {
+      "get": {
+        "tags": [
+          "GuestBranches"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchGuestResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchGuestResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchGuestResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/guest/branches/lookup": {
+      "post": {
+        "tags": [
+          "GuestBranches"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BranchLookupRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BranchLookupRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BranchLookupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchLookupResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchLookupResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchLookupResponse"
                 }
               }
             }
@@ -1628,6 +1783,54 @@
         }
       }
     },
+    "/api/v{version}/admin/branches/{restaurantId}": {
+      "get": {
+        "tags": [
+          "Branches"
+        ],
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfIReadOnlyListOfBranchResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfIReadOnlyListOfBranchResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfIReadOnlyListOfBranchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v{version}/admin/branches": {
       "post": {
         "tags": [
@@ -1871,6 +2074,63 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ResponseModelOfboolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/admin/branches/{restaurantId}/{id}/qr": {
+      "get": {
+        "tags": [
+          "Branches"
+        ],
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfQrResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfQrResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfQrResponse"
                 }
               }
             }
@@ -2466,6 +2726,48 @@
           }
         }
       },
+      "BranchGuestResponse": {
+        "required": [
+          "restaurantName",
+          "branchName"
+        ],
+        "type": "object",
+        "properties": {
+          "restaurantName": {
+            "type": "string"
+          },
+          "branchName": {
+            "type": "string"
+          }
+        }
+      },
+      "BranchLookupRequest": {
+        "required": [
+          "branchId",
+          "number"
+        ],
+        "type": "object",
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": "string"
+          }
+        }
+      },
+      "BranchLookupResponse": {
+        "required": [
+          "guestUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "guestUrl": {
+            "type": "string"
+          }
+        }
+      },
       "BranchReportResponse": {
         "required": [
           "branchId",
@@ -2725,6 +3027,12 @@
             "type": "string"
           },
           "reviewUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "vapidPublicKey": {
             "type": [
               "null",
               "string"
@@ -3186,6 +3494,80 @@
           },
           "data": {
             "type": "boolean"
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ServiceError"
+              }
+            ]
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseModelOfBranchGuestResponse": {
+        "required": [
+          "isSuccess",
+          "data",
+          "error",
+          "traceId"
+        ],
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BranchGuestResponse"
+              }
+            ]
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ServiceError"
+              }
+            ]
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "ResponseModelOfBranchLookupResponse": {
+        "required": [
+          "isSuccess",
+          "data",
+          "error",
+          "traceId"
+        ],
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BranchLookupResponse"
+              }
+            ]
           },
           "error": {
             "oneOf": [
@@ -3991,6 +4373,9 @@
     },
     {
       "name": "Restaurant"
+    },
+    {
+      "name": "GuestBranches"
     },
     {
       "name": "GuestOrders"

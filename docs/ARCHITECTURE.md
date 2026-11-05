@@ -106,3 +106,11 @@ Owner reports use Today, Last7Days or Last30Days in the restaurant IANA time zon
 IdentitySetup registers Data Protection for standalone consumers as well as API. The admin bootstrap integration test exercises this real service graph and verifies idempotent TOTP enrollment. Active queue responses include numbering run and queue revision even when no active order remains.
 
 Phase 3 verification (2026-11-04): exact CI restore, warning-as-error build, format verification, 26 unit tests, 25 Postgres integration tests, and 3 architecture tests all pass. OpenAPI exports 42 operations. No schema migration or package-version change was required. Phase 4 delivery remains deferred. See `docs/PHASE3-SUMMARY.md` for output tails and implementation notes.
+
+## Browser push and branch receipt entry (2026-11-05)
+
+GuestResponse supplies only the API's configured public VAPID key. Follow requests permission synchronously, unlocks audio, registers /sw.js at root scope, replaces subscriptions using an obsolete applicationServerKey, and persists endpoint/keys. READY commits the outbox item with the order. NotificationWorker leases it, reads scoped targets, sends encrypted Web Push, and records outcomes independently of guest tabs. The worker displays notifications without any window; IndexedDB maps order IDs to guest bearers for clicks.
+
+Tenant /b/{branchId} is fixed branch receipt entry. BranchGuestService normalizes ASCII, Arabic-Indic and Persian digits, serializes against numbering changes, resolves only current-run PREPARING/READY orders, and issues a fresh hashed 24-hour bearer. Durable IP/branch buckets count lookup attempts. No guest branch picker. Authorized owner/admin QR endpoints use IQrRenderer and PublicOrigin including PublicHttpsPort. Owner branch rows and admin restaurant/branch rows open a bilingual printable poster with PNG download. Admin restaurant rows use an authoritative branch list.
+
+Workers register AddWorkerLayer, containing background dependencies only, avoiding HTTP identity/cookie dependencies during Development startup validation.
