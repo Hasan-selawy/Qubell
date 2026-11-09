@@ -14,7 +14,6 @@ const QR_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAA
 
 const PASSWORDS = { owner: "Owner-Pass-123!", counter: "Counter-Pass-123!", admin: "Admin-Pass-1234!" };
 const ADMIN_LOGIN = "admin@qubell.store";
-const TOTP = "123456";
 
 const tenants = new Map();
 const sessions = new Map();
@@ -506,27 +505,18 @@ async function handleApi(req, res, url) {
   }
   if (lowered === "/auth/login" && req.method === "POST") {
     if (scope.admin) {
-      if (body.identifier === ADMIN_LOGIN && body.password === PASSWORDS.admin) {
-        return ok(res, { requiresTwoFactor: true, account: null });
-      }
-      return fail(res, 400, "auth.invalid_login");
+      if (body.identifier !== ADMIN_LOGIN || body.password !== PASSWORDS.admin)
+        return fail(res, 400, "auth.invalid_login");
+      const account = { id: randomUUID(), kind: "Admin", name: "Admin", branchId: null };
+      const newSid = randomUUID();
+      sessions.set(newSid, { ...account, adminWorld: newAdminWorld() });
+      return ok(
+        res,
+        { requiresTwoFactor: false, account },
+        { "set-cookie": `qubell-session=${newSid}; Path=/; HttpOnly; SameSite=Strict` },
+      );
     }
     return login(res, scope, body, randomUUID());
-  }
-  if (lowered === "/auth/2fa/verify" && req.method === "POST") {
-    if (!scope.admin || body.code !== TOTP || body.password !== PASSWORDS.admin) {
-      return fail(res, 400, "auth.invalid_login");
-    }
-    const account = { id: randomUUID(), kind: "Admin", name: "Admin", branchId: null };
-    const newSid = randomUUID();
-    sessions.set(newSid, { ...account, adminWorld: newAdminWorld() });
-    return ok(
-      res,
-      { requiresTwoFactor: false, account },
-      {
-        "set-cookie": `qubell-session=${newSid}; Path=/; HttpOnly; SameSite=Strict`,
-      },
-    );
   }
   if (lowered === "/auth/logout" && req.method === "POST") {
     sessions.delete(sid);

@@ -628,49 +628,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/Auth/2fa/verify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/*+json": components["schemas"]["TwoFactorRequest"];
-                    "application/json": components["schemas"]["TwoFactorRequest"];
-                    "text/json": components["schemas"]["TwoFactorRequest"];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ResponseModelOfLoginResponse"];
-                        "text/json": components["schemas"]["ResponseModelOfLoginResponse"];
-                        "text/plain": components["schemas"]["ResponseModelOfLoginResponse"];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/Auth/login": {
         parameters: {
             query?: never;
@@ -2544,11 +2501,6 @@ export interface components {
                 [key: string]: string[];
             };
             message: string;
-        };
-        TwoFactorRequest: {
-            code: string;
-            identifier: string;
-            password: string;
         };
         UpdateRestaurantRequest: {
             name: string;

@@ -64,65 +64,6 @@
         }
       }
     },
-    "/api/v{version}/Auth/2fa/verify": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "parameters": [
-          {
-            "name": "version",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TwoFactorRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TwoFactorRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/TwoFactorRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseModelOfLoginResponse"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseModelOfLoginResponse"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseModelOfLoginResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v{version}/Auth/logout": {
       "post": {
         "tags": [
@@ -4715,25 +4656,6 @@
                 "type": "string"
               }
             }
-          }
-        }
-      },
-      "TwoFactorRequest": {
-        "required": [
-          "identifier",
-          "password",
-          "code"
-        ],
-        "type": "object",
-        "properties": {
-          "identifier": {
-            "type": "string"
-          },
-          "password": {
-            "type": "string"
-          },
-          "code": {
-            "type": "string"
           }
         }
       },
