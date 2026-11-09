@@ -13,6 +13,33 @@ public sealed class GuestApiTests(Database.PostgresAssemblyFixture postgres)
 {
     internal static PushRequest Push(int device) => new($"https://fcm.googleapis.com/send/device{device}", Convert.ToBase64String(new byte[] { 4 }.Concat(new byte[64]).ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_'), Convert.ToBase64String(new byte[16]).TrimEnd('=').Replace('+', '-').Replace('/', '_'));
     [Fact]
+    public async Task Queue_counts_preparing_orders_by_sequence_and_excludes_other_branches_and_restaurants()
+    {
+        var ct = TestContext.Current.CancellationToken; await using var app = await ApiTestContext.CreateAsync(postgres, ct);
+        using var counter = await app.ClientAsync("Branch", ct: ct);
+        var earlier = await OrderApiTests.CreatedAsync(counter, Guid.NewGuid(), null, ct);
+        var target = await OrderApiTests.CreatedAsync(counter, Guid.NewGuid(), null, ct);
+        await OrderApiTests.CreatedAsync(counter, Guid.NewGuid(), null, ct);
+        await using (var db = PostgresFixture.CreateDbContext(app.ConnectionString))
+        {
+            var branch = new Qubell.Infrastructure.Models.Branch { Id = Guid.CreateVersion7(), RestaurantId = app.RestaurantId, Name = "Other A" };
+            db.Add(branch);
+            db.AddRange(new Qubell.Infrastructure.Models.Order { Id = Guid.CreateVersion7(), RestaurantId = app.RestaurantId, BranchId = branch.Id, Number = 77, QueueSequence = 0 },
+                new Qubell.Infrastructure.Models.Order { Id = Guid.CreateVersion7(), RestaurantId = app.OtherRestaurantId, BranchId = app.OtherBranchId, Number = 77, QueueSequence = 0 });
+            await db.SaveChangesAsync(ct);
+        }
+        using var guest = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://aaa.qubell.test") });
+        using var other = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://bbb.qubell.test") });
+        var path = "/api/v1/guest/orders/" + target.GuestUrl!.Split('/')[^1];
+        (await other.GetAsync(path, ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        (await guest.GetFromJsonAsync<ResponseModel<GuestResponse>>(path, ct))!.Data!.OrdersAhead.ShouldBe(1);
+        (await counter.PostAsJsonAsync($"/api/v1/counter/orders/{earlier.Order.Id}/ready", new OrderChangeRequest(0), ct)).EnsureSuccessStatusCode();
+        var next = (await guest.GetFromJsonAsync<ResponseModel<GuestResponse>>(path, ct))!.Data!;
+        next.OrdersAhead.ShouldBe(0); next.Revision.ShouldBe(target.Order.Revision);
+        (await counter.PostAsJsonAsync($"/api/v1/counter/orders/{target.Order.Id}/ready", new OrderChangeRequest(0), ct)).EnsureSuccessStatusCode();
+        (await guest.GetFromJsonAsync<ResponseModel<GuestResponse>>(path, ct))!.Data!.OrdersAhead.ShouldBeNull();
+    }
+    [Fact]
     public async Task Guest_links_push_cap_upsert_unsubscribe_and_collection()
     {
         var ct = TestContext.Current.CancellationToken; await using var app = await ApiTestContext.CreateAsync(postgres, ct);

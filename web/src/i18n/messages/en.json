@@ -91,6 +91,8 @@
     "wrongAccount": "This account can't use this page. Sign out and use the right login."
   },
   "guest": {
+    "next": "You're next",
+    "ordersAhead": "{count, plural, one {# order before you} other {# orders before you}}",
     "pageTitle": "Your order | Qubell",
     "readyTab": "Ready: order",
     "yourOrder": "Your order",
@@ -287,6 +289,8 @@
     "continue": "Continue"
   },
   "landing": {
+    "tryNow": "Try it now",
+    "demoNav": "Demo",
     "metaTitle": "Qubell: Restaurant pickup, on your phone",
     "metaDescription": "Turn any receipt into a live order page. Guests scan, relax, and their phone rings when the order is ready.",
     "place": "Layali Café",
@@ -424,5 +428,35 @@
     "cashier": "Cashier",
     "language": "Language",
     "backToTop": "Back to top"
+  },
+  "branchQr": {
+    "title": "Branch QR",
+    "instructions": "Enter the number on your receipt to follow your order.",
+    "number": "Order number",
+    "receiptHint": "Use the number printed on your receipt.",
+    "view": "View my order",
+    "unavailable": "Branch unavailable. Ask the counter for help.",
+    "notFound": "No active order with this number. Check your receipt or ask the counter.",
+    "throttled": "Too many attempts. Try again in a minute.",
+    "failed": "Could not find your order. Check the number and your connection, then try again.",
+    "loading": "Loading...",
+    "print": "Print",
+    "download": "Download PNG",
+    "alt": "Branch order lookup QR code",
+    "close": "Close"
+  },
+  "demo": {
+    "title": "Try Qubell",
+    "intro": "Your own demo: 30 minutes, up to 20 orders. No login needed.",
+    "back": "Back to Qubell",
+    "end": "End demo",
+    "start": "Try it now",
+    "cashier": "Cashier",
+    "phone": "Guest phone preview",
+    "hint": "Create an order at the cashier to see the guest screen here.",
+    "select": "Preview order",
+    "openGuest": "No second phone? Open the guest page",
+    "ended": "This demo ended or expired. Start a new demo.",
+    "failed": "Could not complete that action. Refresh, check the receipt number, or start a new demo if the limit was reached."
   }
 }

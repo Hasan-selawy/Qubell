@@ -13,9 +13,9 @@ import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
 import { Notice } from "@/shared/ui/Notice";
 import { QubellMark } from "@/shared/ui/QubellMark";
 import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
-import { login, verifyTwoFactor, type Account } from "../api/authApi";
+import { login, type Account } from "../api/authApi";
 import { ACCOUNT_KEY } from "../hooks/useAccount";
-import { codeSchema, loginSchema, type CodeValues, type LoginValues } from "../schemas/login";
+import { loginSchema, type LoginValues } from "../schemas/login";
 
 const toolClass = "inline-flex min-h-tap min-w-tap items-center justify-center rounded-control px-3 font-semibold";
 
@@ -33,13 +33,11 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel }: Prop
   const client = useQueryClient();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
-  const [pendingLogin, setPendingLogin] = useState<LoginValues | null>(null);
 
   const credentials = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { identifier: "", password: "" },
   });
-  const twoFactor = useForm<CodeValues>({ resolver: zodResolver(codeSchema), defaultValues: { code: "" } });
 
   function finish(account: Account | null) {
     client.setQueryData(ACCOUNT_KEY, account);
@@ -50,18 +48,7 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel }: Prop
     setError(null);
     try {
       const result = await login(values);
-      if (result.requiresTwoFactor) setPendingLogin(values);
-      else finish(result.account);
-    } catch (failure) {
-      setError(errorText(failure));
-    }
-  });
-
-  const submitCode = twoFactor.handleSubmit(async ({ code }) => {
-    if (!pendingLogin) return;
-    setError(null);
-    try {
-      finish((await verifyTwoFactor({ ...pendingLogin, code })).account);
+      finish(result.account);
     } catch (failure) {
       setError(errorText(failure));
     }
@@ -82,40 +69,24 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel }: Prop
           {subtitle ? <p className="text-muted">{subtitle}</p> : null}
         </div>
         {error ? <Notice>{error}</Notice> : null}
-        {pendingLogin ? (
-          <form className="grid gap-4" onSubmit={(event) => void submitCode(event)} noValidate>
-            <Field
-              label={t("code")}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              autoFocus
-              error={message(twoFactor.formState.errors.code?.message)}
-              {...twoFactor.register("code")}
-            />
-            <Button type="submit" disabled={twoFactor.formState.isSubmitting}>
-              {t("verify")}
-            </Button>
-          </form>
-        ) : (
-          <form className="grid gap-4" onSubmit={(event) => void submitCredentials(event)} noValidate>
-            <Field
-              label={identifierLabel}
-              autoComplete="username"
-              error={message(credentials.formState.errors.identifier?.message)}
-              {...credentials.register("identifier")}
-            />
-            <Field
-              label={t("password")}
-              type="password"
-              autoComplete="current-password"
-              error={message(credentials.formState.errors.password?.message)}
-              {...credentials.register("password")}
-            />
-            <Button type="submit" disabled={credentials.formState.isSubmitting}>
-              {t("signIn")}
-            </Button>
-          </form>
-        )}
+        <form className="grid gap-4" onSubmit={(event) => void submitCredentials(event)} noValidate>
+          <Field
+            label={identifierLabel}
+            autoComplete="username"
+            error={message(credentials.formState.errors.identifier?.message)}
+            {...credentials.register("identifier")}
+          />
+          <Field
+            label={t("password")}
+            type="password"
+            autoComplete="current-password"
+            error={message(credentials.formState.errors.password?.message)}
+            {...credentials.register("password")}
+          />
+          <Button type="submit" disabled={credentials.formState.isSubmitting}>
+            {t("signIn")}
+          </Button>
+        </form>
       </section>
     </main>
   );

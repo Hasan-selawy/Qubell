@@ -10,17 +10,16 @@ test("provisions owners, restaurants and branches", async ({ page, appLocale, th
   await expectAccessible(page);
 
   await page.getByLabel(t.auth.adminLogin).fill("admin@qubell.store");
+  await page.getByLabel(t.auth.password).fill("Wrong-password-123!");
+  await page.getByRole("button", { name: t.auth.signIn }).click();
+  await expect(page.getByTestId("notice")).toHaveText(t.errors.auth.invalid_login);
   await page.getByLabel(t.auth.password).fill(PASSWORDS.admin);
   await page.getByRole("button", { name: t.auth.signIn }).click();
 
-  await page.getByLabel(t.auth.code).fill("000000");
-  await page.getByRole("button", { name: t.auth.verify }).click();
-  await expect(page.getByTestId("notice")).toHaveText(t.errors.auth.invalid_login);
-  await page.getByLabel(t.auth.code).fill("123456");
-  await page.getByRole("button", { name: t.auth.verify }).click();
   await expect(page.getByRole("heading", { level: 1, name: t.admin.tabs.restaurants })).toBeVisible();
   await expectDocument(page, appLocale, theme);
 
+  await expect(page.getByLabel(t.auth.code)).toHaveCount(0);
   const nav = page.getByRole("navigation", { name: t.admin.navigation });
 
   // Owners.

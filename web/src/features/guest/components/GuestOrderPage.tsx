@@ -23,12 +23,26 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-export function GuestOrderPage({ token, vapidPublicKey }: { token: string; vapidPublicKey: string }) {
+export function GuestOrderPage({
+  token,
+  vapidPublicKey,
+  demo = false,
+}: {
+  token: string;
+  vapidPublicKey: string;
+  demo?: boolean;
+}) {
   const t = useTranslations("guest");
   const locale = useLocale();
   const tenant = useTenant();
-  const { order, problem, checking, retry } = useGuestOrder(token);
-  const alerts = useFollowAlerts({ token, order, locale, vapidPublicKey });
+  const { order, problem, checking, retry } = useGuestOrder(token, demo);
+  const alerts = useFollowAlerts({
+    token,
+    order,
+    locale,
+    demo,
+    vapidPublicKey: order?.vapidPublicKey ?? vapidPublicKey,
+  });
   const [gamesOpen, setGamesOpen] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const status = order?.status;
@@ -110,6 +124,11 @@ export function GuestOrderPage({ token, vapidPublicKey }: { token: string; vapid
                 <h2 ref={title} className="customer-state-title" tabIndex={-1}>
                   {ready ? t("ready") : collected ? t("collected") : cancelled ? t("cancelled") : t("preparing")}
                 </h2>
+                {preparing && order.ordersAhead != null ? (
+                  <p className="customer-queue-count" data-testid="orders-ahead">
+                    {order.ordersAhead === 0 ? t("next") : t("ordersAhead", { count: order.ordersAhead })}
+                  </p>
+                ) : null}
                 <p className="customer-state-line">
                   {ready
                     ? t("collectAtCounter")

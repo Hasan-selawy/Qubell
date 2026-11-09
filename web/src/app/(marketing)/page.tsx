@@ -94,6 +94,7 @@ export default async function LandingPage() {
             <Logo />
           </a>
           <nav aria-label={t("mainNav")} className="hidden items-center gap-7 text-[15px] font-medium md:flex">
+            <a href="/demo?start=1">{t("demoNav")}</a>
             <a href="#guests">{t("howItWorks")}</a>
             <a href="#advantages">{t("advantagesNav")}</a>
             <a href="#faq">{t("questions")}</a>
@@ -110,10 +111,10 @@ export default async function LandingPage() {
               {t("signIn")}
             </a>
             <a
-              href={CONTACT}
+              href="/demo?start=1"
               className="rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground sm:px-6 sm:text-[15px]"
             >
-              {t("cta")}
+              {t("tryNow")}
             </a>
           </div>
         </div>
@@ -132,10 +133,10 @@ export default async function LandingPage() {
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-secondary-foreground">{t("heroBody")}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a
-                href={CONTACT}
+                href="/demo?start=1"
                 className="inline-flex items-center justify-center rounded-xl bg-primary px-7 py-3.5 font-semibold text-primary-foreground"
               >
-                {t("cta")}
+                {t("tryNow")}
               </a>
               <a
                 href="#guests"
