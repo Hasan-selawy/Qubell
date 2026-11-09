@@ -1,4 +1,4 @@
-﻿namespace Qubell.Application.Options;
+namespace Qubell.Application.Options;
 
 public sealed class AppOptions
 {

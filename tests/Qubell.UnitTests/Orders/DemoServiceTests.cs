@@ -54,6 +54,7 @@ public sealed class DemoServiceTests
         (await service.StartAsync(ct)).IsSuccess.ShouldBeTrue();
         var order = new DemoOrder { Id = Guid.NewGuid(), SessionId = session.Id, Number = 142 };
         repo.GuestAsync(Arg.Any<string>(), ct).Returns(order); repo.SessionByIdAsync(session.Id, ct).Returns(session);
+        repo.OrdersAsync(session.Id, ct).Returns(new List<DemoOrder> { order });
         var guest = await service.GuestAsync(new string('b', 64), ct); guest.Data!.Number.ShouldBe(142); guest.Data.VapidPublicKey.ShouldBeNull();
         session.ExpiresAt = clock.GetUtcNow(); (await service.GuestAsync(new string('b', 64), ct)).ErrorType.ShouldBe(ErrorType.NotFound);
         session.ExpiresAt = clock.GetUtcNow().AddMinutes(30);

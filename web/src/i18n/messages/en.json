@@ -91,6 +91,8 @@
     "wrongAccount": "This account can't use this page. Sign out and use the right login."
   },
   "guest": {
+    "next": "You're next",
+    "ordersAhead": "{count, plural, one {# order before you} other {# orders before you}}",
     "pageTitle": "Your order | Qubell",
     "readyTab": "Ready: order",
     "yourOrder": "Your order",

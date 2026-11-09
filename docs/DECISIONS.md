@@ -147,3 +147,8 @@ Use existing product cards and the real guest screen in a same-origin iframe, wi
 ## 2026-11-09: Admin sign-in uses email and password only
 
 User explicitly requested removal of the admin authenticator-code requirement. This supersedes the original TOTP login/bootstrap choice in Phase 3. Remove the code UI, verification endpoint and bootstrap key handling; keep the existing credential and session protections. Preserve the RequiresTwoFactor response field as false for compatibility. Existing enrolled and unenrolled admins follow the same login path. No packages or migration.
+
+
+## Queue position and local verification - 2026-11-09
+
+Queue position follows pager.Net rules: count earlier PREPARING orders by sequence, independent of receipt number. READY, COLLECTED and CANCELLED predecessors do not count; zero displays "You're next". Use existing guest GETs and three-second waiting polling rather than exposing branch groups to anonymous guests. Demo remains isolated and sends no push.

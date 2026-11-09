@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Microsoft.Extensions.Options;
 using Qubell.Application.Options;
 using Qubell.Application.Services.Abstractions;

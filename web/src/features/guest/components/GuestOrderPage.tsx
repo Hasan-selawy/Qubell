@@ -124,6 +124,11 @@ export function GuestOrderPage({
                 <h2 ref={title} className="customer-state-title" tabIndex={-1}>
                   {ready ? t("ready") : collected ? t("collected") : cancelled ? t("cancelled") : t("preparing")}
                 </h2>
+                {preparing && order.ordersAhead != null ? (
+                  <p className="customer-queue-count" data-testid="orders-ahead">
+                    {order.ordersAhead === 0 ? t("next") : t("ordersAhead", { count: order.ordersAhead })}
+                  </p>
+                ) : null}
                 <p className="customer-state-line">
                   {ready
                     ? t("collectAtCounter")

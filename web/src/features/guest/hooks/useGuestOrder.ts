@@ -41,6 +41,8 @@ export function useGuestOrder(token: string, demo = false) {
       const { data, error } = current.state;
       if (error instanceof ApiError && error.status === 404) return false;
       if (demo) return 3000;
+      // Other orders change the queue without changing this order's revision.
+      if (data?.status === "PREPARING") return 3000;
       if (data?.status === "CANCELLED") return false;
       // Collection can still be undone at the counter, so keep watching until that window has passed.
       if (data?.status === "COLLECTED") {

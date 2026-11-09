@@ -124,3 +124,8 @@ The demo board reuses NewOrderDialog, OrderCard and QrDialog. A separate small p
 ## Admin password sign-in (2026-11-09)
 
 Admin login and per-request session validation no longer depend on Identity two-factor flags or an authenticator key. The client submits email/password directly to /auth/login and opens the dashboard. The unused /auth/2fa/verify route, request validator and UI step were removed. LoginResponse retains RequiresTwoFactor=false for client compatibility. Password hashes, 8-hour admin sessions, hashed identifier/IP throttles, lockout, CSRF, host/role checks and revocation remain enforced. Existing Identity two-factor fields may remain stored but are ignored; no schema change is needed.
+
+
+## Queue position and local verification - 2026-11-09
+
+Guest responses now expose nullable ordersAhead, counted by earlier queue sequence among PREPARING orders in the same restaurant and branch. Demo counts use only its isolated session. Waiting clients poll every three seconds because a predecessor can change without changing the guest order revision; existing SignalR continues to update its own status. No schema or package changes.

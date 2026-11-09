@@ -27,4 +27,10 @@ test("landing opens anonymous cashier and live guest phone", async ({ page, appL
     name: appLocale === "ar" ? "ليس لديك هاتف آخر؟ افتح صفحة الزائر" : "No second phone? Open the guest page",
   });
   await expect(guestLink).toHaveAttribute("href", /\/demo\/o\/[a-f0-9]{64}$/);
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    const layout = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
+    expect(layout.width).toBe(width);
+    expect(layout.scroll).toBeLessThanOrEqual(width);
+  }
 });

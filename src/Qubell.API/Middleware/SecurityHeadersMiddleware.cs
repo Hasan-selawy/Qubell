@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Antiforgery;
 namespace Qubell.API.Middleware;
 
 public sealed class SecurityHeadersMiddleware(RequestDelegate next)

@@ -128,7 +128,7 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
           </Button>
         </div>
       </header>
-      <main aria-label={t("cashier")} className="mx-auto grid max-w-[1500px] gap-6 p-4 lg:p-6">
+      <main aria-label={t("cashier")} className="mx-auto grid min-w-0 max-w-[1500px] grid-cols-1 gap-6 p-4 lg:p-6">
         <div>
           <h1 className="text-3xl font-extrabold">{t("title")}</h1>
           <p className="mt-2 text-muted">{t("intro")}</p>
@@ -200,12 +200,12 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
                   ))}
               </ul>
             </section>
-            <aside className="mx-auto grid w-full max-w-[340px] gap-3" aria-label={t("phone")}>
+            <aside className="mx-auto grid min-w-0 w-full max-w-[340px] grid-cols-1 gap-3" aria-label={t("phone")}>
               <h2 className="text-xl font-bold">{t("phone")}</h2>
-              <label className="grid gap-2 text-sm font-semibold">
+              <label className="grid min-w-0 gap-2 text-sm font-semibold">
                 {t("select")}
                 <select
-                  className="min-h-11 rounded-control border border-line bg-surface p-2 text-strong"
+                  className="min-h-11 min-w-0 w-full rounded-control border border-line bg-surface p-2 text-strong"
                   value={current?.order.id ?? ""}
                   onChange={(e) => setSelected(e.target.value)}
                 >

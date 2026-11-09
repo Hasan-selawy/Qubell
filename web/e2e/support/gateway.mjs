@@ -207,6 +207,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
       status: order.status,
       revision: order.revision,
       restaurantName: tenant.restaurant.name,
+      ordersAhead: order.status === "PREPARING" ? tenant.orders.filter(o => o.branchId === order.branchId && o.status === "PREPARING" && o.queueSequence < order.queueSequence).length : null,
       reviewUrl: order.status === "COLLECTED" ? tenant.branches[0].reviewUrl : null,
     });
   }
@@ -428,6 +429,7 @@ async function handleDemo(req, res, url) {
           status: row.order.status,
           revision: row.order.revision,
           restaurantName: "Layali Caf\u00e9",
+            ordersAhead: row.order.status === "PREPARING" ? demo.orders.filter(o => o.order.status === "PREPARING" && o.order.queueSequence < row.order.queueSequence).length : null,
           reviewUrl: null,
         });
     }

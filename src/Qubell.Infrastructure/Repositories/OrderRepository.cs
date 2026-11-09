@@ -7,6 +7,7 @@ namespace Qubell.Infrastructure.Repositories;
 
 public sealed class OrderRepository(QubellDbContext db) : Repository<Order>(db), IOrderRepository
 {
+    public Task<int> CountPreparingBeforeAsync(Guid restaurantId, Guid branchId, long sequence, CancellationToken ct) => Db.Orders.CountAsync(o => o.RestaurantId == restaurantId && o.BranchId == branchId && o.QueueSequence < sequence && o.Status == OrderStatus.Preparing, ct);
     public Task<BranchCounter?> CounterAsync(Guid restaurantId, Guid branchId, CancellationToken ct) => Db.BranchCounters.AsNoTracking().Where(c => c.BranchId == branchId).Join(Db.Branches.Where(b => b.RestaurantId == restaurantId && b.ArchivedAt == null), c => c.BranchId, b => b.Id, (c, b) => c).SingleOrDefaultAsync(ct);
     public async Task<BranchCounter?> LockCounterAsync(Guid restaurantId, Guid branchId, CancellationToken ct)
     {

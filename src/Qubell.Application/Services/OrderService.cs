@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using Microsoft.Extensions.Options;
 using Qubell.Application.ApiModels.OrderDtos;
 using Qubell.Application.Mappers;

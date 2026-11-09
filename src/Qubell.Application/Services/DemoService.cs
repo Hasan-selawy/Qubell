@@ -1,12 +1,12 @@
 using System.Security.Cryptography;
 using System.Text;
-using Qubell.Infrastructure.Integrations.Qr.Abstractions;
 using FluentValidation;
 using Microsoft.Extensions.Options;
 using Qubell.Application.ApiModels.GuestDtos;
 using Qubell.Application.ApiModels.OrderDtos;
 using Qubell.Application.Options;
 using Qubell.Application.Services.Abstractions;
+using Qubell.Infrastructure.Integrations.Qr.Abstractions;
 using Qubell.Infrastructure.Models;
 using Qubell.Infrastructure.Repositories.Abstractions;
 using Qubell.Infrastructure.UnitOfWork.Abstractions;
@@ -103,7 +103,8 @@ public sealed class DemoService(IDemoRepository repository, IUnitOfWork uow, IDe
         var session = order is null ? null : await repository.SessionByIdAsync(order.SessionId, ct);
         if (order is null || session is null || session.ExpiresAt <= Now) { await uow.RollbackAsync(ct); return Fail<GuestResponse>(ErrorType.NotFound, "guest.invalid"); }
         if (!await repository.BudgetAsync("guest:" + session.Id + ":" + order.Id, Window, 8000, ct)) { await uow.CommitAsync(ct); return Fail<GuestResponse>(ErrorType.Throttled, "demo.rate_limit"); }
-        await uow.CommitAsync(ct); return ServiceResult<GuestResponse>.Success(new(order.Id, order.Number, order.Status, order.Revision, "Layali Caf\u00e9", null));
+        int? ahead = order.Status == "PREPARING" ? (await repository.OrdersAsync(session.Id, ct)).Count(o => o.Status == "PREPARING" && o.Sequence < order.Sequence) : null;
+        await uow.CommitAsync(ct); return ServiceResult<GuestResponse>.Success(new(order.Id, order.Number, order.Status, order.Revision, "Layali Caf\u00e9", null, OrdersAhead: ahead));
     }
     private CreatedOrderResponse Created(DemoOrder o) => new(Map(o), $"{options.Value.PublicOrigin()}/demo/o/{GuestToken(context.Token!, o.Id)}");
     private static OrderResponse Map(DemoOrder o) => new(o.Id, o.SessionId, 1, o.Number, o.Status, o.Revision, o.Sequence, o.CreatedAt, o.ReadyAt, o.CollectedAt, o.CancelledAt);

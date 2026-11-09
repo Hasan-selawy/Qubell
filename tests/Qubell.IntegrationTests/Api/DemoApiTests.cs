@@ -21,6 +21,22 @@ public sealed class DemoApiTests(Database.PostgresAssemblyFixture postgres)
         return (await response.Content.ReadFromJsonAsync<ResponseModel<CreatedOrderResponse>>(ct))!.Data!;
     }
     [Fact]
+    public async Task Demo_queue_is_session_scoped_and_changes_without_order_revision()
+    {
+        var ct = TestContext.Current.CancellationToken; await using var context = await ApiTestContext.CreateAsync(postgres, ct);
+        using var a = await Visitor(context.Factory, ct); using var b = await Visitor(context.Factory, ct);
+        (await a.PostAsync("/api/v1/demo/start", null, ct)).EnsureSuccessStatusCode();
+        (await b.PostAsync("/api/v1/demo/start", null, ct)).EnsureSuccessStatusCode();
+        await Create(b, 1, ct);
+        var first = await Create(a, 99, ct); var target = await Create(a, 2, ct);
+        var path = "/api/v1/demo/guest/orders/" + target.GuestUrl!.Split('/')[^1];
+        var before = (await a.GetFromJsonAsync<ResponseModel<Qubell.Application.ApiModels.GuestDtos.GuestResponse>>(path, ct))!.Data!;
+        before.OrdersAhead.ShouldBe(1);
+        (await a.PostAsJsonAsync($"/api/v1/demo/orders/{first.Order.Id}/ready", new { expectedRevision = first.Order.Revision }, ct)).EnsureSuccessStatusCode();
+        var after = (await a.GetFromJsonAsync<ResponseModel<Qubell.Application.ApiModels.GuestDtos.GuestResponse>>(path, ct))!.Data!;
+        after.OrdersAhead.ShouldBe(0); after.Revision.ShouldBe(before.Revision);
+    }
+    [Fact]
     public async Task Anonymous_lifecycle_isolation_and_end_revocation()
     {
         var ct = TestContext.Current.CancellationToken; await using var context = await ApiTestContext.CreateAsync(postgres, ct);

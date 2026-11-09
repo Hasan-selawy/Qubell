@@ -91,6 +91,8 @@
     "wrongAccount": "لا يمكن لهذا الحساب استخدام هذه الصفحة. سجّل الخروج واستخدم الحساب الصحيح."
   },
   "guest": {
+    "next": "طلبك التالي",
+    "ordersAhead": "{count, plural, zero {لا طلبات قبلك} one {طلب واحد قبلك} two {طلبان قبلك} few {# طلبات قبلك} many {# طلباً قبلك} other {# طلب قبلك}}",
     "pageTitle": "طلبك | Qubell",
     "readyTab": "جاهز: الطلب",
     "yourOrder": "طلبك",

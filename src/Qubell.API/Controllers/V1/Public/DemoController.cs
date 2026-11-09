@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using Qubell.Application.ApiModels.OrderDtos;
 using Qubell.Application.ApiModels.GuestDtos;
-using Qubell.Shared.Common;
+using Qubell.Application.ApiModels.OrderDtos;
 using Qubell.Application.Services.Abstractions;
+using Qubell.Shared.Common;
 namespace Qubell.API.Controllers.V1.PublicEndpoints;
 
 [Route("api/v{version:apiVersion}/demo")]

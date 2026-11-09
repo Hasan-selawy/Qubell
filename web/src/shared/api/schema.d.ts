@@ -2226,6 +2226,8 @@ export interface components {
             number: number;
             /** Format: uuid */
             orderId: string;
+            /** Format: int32 */
+            ordersAhead?: null | number;
             restaurantName: string;
             reviewUrl: null | string;
             /** Format: int64 */
