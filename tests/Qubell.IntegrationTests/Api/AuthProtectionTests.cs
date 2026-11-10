@@ -1,9 +1,5 @@
-using System.Buffers.Binary;
-using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
-using System.Security.Cryptography;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Qubell.TestSupport;
 using Shouldly;
@@ -12,8 +8,10 @@ namespace Qubell.IntegrationTests.Api;
 
 public sealed class AuthProtectionTests(Database.PostgresAssemblyFixture postgres)
 {
-    [Fact]
-    public async Task Throttle_generic_failures_csrf_and_admin_two_factor()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Admin_email_password_login_preserves_protections(bool previouslyEnrolled)
     {
         var ct = TestContext.Current.CancellationToken; await using var app = await ApiTestContext.CreateAsync(postgres, ct);
         using var client = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://aaa.qubell.test") });
@@ -21,31 +19,25 @@ public sealed class AuthProtectionTests(Database.PostgresAssemblyFixture postgre
         await AccountApiTests.PrepareAsync(client, ct);
         for (var i = 0; i < 5; i++) { (await client.PostAsJsonAsync("/api/v1/auth/login", new { identifier = "missing", password = "wrong" }, ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized); }
         (await client.PostAsJsonAsync("/api/v1/auth/login", new { identifier = "missing", password = "wrong" }, ct)).StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
-        // Different address avoids the intentionally global IP throttle for the admin exercise.
+        // Reset the intentionally global IP throttle before exercising admin sign-in.
         await using (var db = PostgresFixture.CreateDbContext(app.ConnectionString))
         {
             await db.LoginThrottles.ExecuteDeleteAsync(ct);
             var user = await db.Users.SingleAsync(u => u.Id == app.AdminId, ct); user.Email = "admin@example.test"; user.NormalizedEmail = "ADMIN@EXAMPLE.TEST";
-            db.Add(new IdentityUserToken<Guid> { UserId = user.Id, LoginProvider = "[AspNetUserStore]", Name = "AuthenticatorKey", Value = new string('A', 32) }); await db.SaveChangesAsync(ct);
+            user.TwoFactorEnabled = previouslyEnrolled; await db.SaveChangesAsync(ct);
         }
         using var admin = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://admin.qubell.test") }); await AccountApiTests.PrepareAsync(admin, ct);
         var first = await admin.PostAsJsonAsync("/api/v1/auth/login", new { identifier = "admin@example.test", password = "GoodPassword123!" }, ct); first.StatusCode.ShouldBe(HttpStatusCode.OK);
-        (await first.Content.ReadAsStringAsync(ct)).ShouldContain("requiresTwoFactor");
-        (await admin.PostAsJsonAsync("/api/v1/auth/2fa/verify", new { identifier = "admin@example.test", password = "GoodPassword123!", code = "000000" }, ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
-        (await admin.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
-        var verified = await admin.PostAsJsonAsync("/api/v1/auth/2fa/verify", new { identifier = "admin@example.test", password = "GoodPassword123!", code = Totp() }, ct);
-        verified.StatusCode.ShouldBe(HttpStatusCode.OK);
-        var cookie = verified.Headers.GetValues("Set-Cookie").Single(c => c.StartsWith("__Host-qubell=", StringComparison.Ordinal));
+        (await first.Content.ReadAsStringAsync(ct)).ShouldContain("\"requiresTwoFactor\":false");
+        var cookie = first.Headers.GetValues("Set-Cookie").Single(c => c.StartsWith("__Host-qubell=", StringComparison.Ordinal));
         cookie.ShouldContain("secure"); cookie.ShouldContain("httponly"); cookie.ShouldContain("samesite=strict");
         (await admin.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
-    }
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "CA5350", Justification = "Identity authenticator uses RFC 6238 HMAC-SHA1; this test must generate the matching standard code.")]
-    private static string Totp()
-    {
-        Span<byte> counter = stackalloc byte[8]; BinaryPrimitives.WriteInt64BigEndian(counter, TimeProvider.System.GetUtcNow().ToUnixTimeSeconds() / 30);
-        var hash = HMACSHA1.HashData(new byte[20], counter); var offset = hash[^1] & 15;
-        var code = (BinaryPrimitives.ReadInt32BigEndian(hash.AsSpan(offset, 4)) & int.MaxValue) % 1000000;
-        return code.ToString("D6", CultureInfo.InvariantCulture);
+        using var wrongHost = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://aaa.qubell.test"), HandleCookies = false, AllowAutoRedirect = false });
+        wrongHost.DefaultRequestHeaders.Add("Cookie", cookie.Split(';')[0]);
+        (await wrongHost.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+        await using (var db = PostgresFixture.CreateDbContext(app.ConnectionString))
+        { var user = await db.Users.SingleAsync(u => u.Id == app.AdminId, ct); user.DisabledAt = TimeProvider.System.GetUtcNow(); await db.SaveChangesAsync(ct); }
+        (await admin.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
     [Fact]
     public async Task Password_reset_and_archiving_revoke_counter_sessions()

@@ -10,12 +10,10 @@ const WEB_PORT = Number(process.env.WEB_PORT ?? 3100);
 const ROOT = process.env.ROOT_DOMAIN ?? "qubell.localhost";
 const portless = (host) => host?.split(":")[0]?.toLowerCase() ?? "";
 const UNDO_MS = 180000;
-const QR_PNG =
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+const QR_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
 const PASSWORDS = { owner: "Owner-Pass-123!", counter: "Counter-Pass-123!", admin: "Admin-Pass-1234!" };
 const ADMIN_LOGIN = "admin@qubell.store";
-const TOTP = "123456";
 
 const tenants = new Map();
 const sessions = new Map();
@@ -37,7 +35,13 @@ function provision({ numbering = "MANUAL", primaryColor = null, secondaryColor =
       archived: false,
     },
     branches: [
-      { id: randomUUID(), restaurantId: id, name: "Abdoun", reviewUrl: "https://g.page/r/layali/review", archived: false },
+      {
+        id: randomUUID(),
+        restaurantId: id,
+        name: "Abdoun",
+        reviewUrl: "https://g.page/r/layali/review",
+        archived: false,
+      },
       { id: randomUUID(), restaurantId: id, name: "Sweifieh", reviewUrl: null, archived: false },
     ],
     orders: [],
@@ -86,7 +90,10 @@ const transitions = {
     o.status === "COLLECTED" &&
     Date.now() - Date.parse(o.collectedAt) < UNDO_MS && { status: "READY", collectedAt: null },
   cancel: (o) =>
-    (o.status === "PREPARING" || o.status === "READY") && { status: "CANCELLED", cancelledAt: new Date().toISOString() },
+    (o.status === "PREPARING" || o.status === "READY") && {
+      status: "CANCELLED",
+      cancelledAt: new Date().toISOString(),
+    },
 };
 
 function applyTransition(tenant, order, action) {
@@ -154,9 +161,13 @@ function login(res, scope, body, sid) {
   const { identifier, password } = body;
   const respond = (account) => {
     sessions.set(sid, { ...account, tenant: scope.tenant, adminWorld: scope.admin ? newAdminWorld() : undefined });
-    ok(res, { requiresTwoFactor: false, account }, {
-      "set-cookie": `qubell-session=${sid}; Path=/; HttpOnly; SameSite=Strict`,
-    });
+    ok(
+      res,
+      { requiresTwoFactor: false, account },
+      {
+        "set-cookie": `qubell-session=${sid}; Path=/; HttpOnly; SameSite=Strict`,
+      },
+    );
   };
   if (scope.tenant && identifier === "owner" && password === PASSWORDS.owner) {
     return respond({ id: randomUUID(), kind: "Owner", name: "Rana", branchId: null });
@@ -196,6 +207,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
       status: order.status,
       revision: order.revision,
       restaurantName: tenant.restaurant.name,
+      ordersAhead: order.status === "PREPARING" ? tenant.orders.filter(o => o.branchId === order.branchId && o.status === "PREPARING" && o.queueSequence < order.queueSequence).length : null,
       reviewUrl: order.status === "COLLECTED" ? tenant.branches[0].reviewUrl : null,
     });
   }
@@ -269,9 +281,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
     if (method === "GET" && path === "/owner/orders") {
       const branch = query.get("BranchId");
       const status = query.get("Status");
-      const items = tenant.orders.filter(
-        (o) => (!branch || o.branchId === branch) && (!status || o.status === status),
-      );
+      const items = tenant.orders.filter((o) => (!branch || o.branchId === branch) && (!status || o.status === status));
       return ok(res, page(items, query));
     }
     if (method === "GET" && path === "/owner/reports") {
@@ -326,7 +336,8 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
 
 function adminApi(req, res, path, session, body) {
   const { method } = req;
-  if (!session || session.kind !== "Admin") return fail(res, session ? 403 : 401, session ? "auth.forbidden" : "auth.required");
+  if (!session || session.kind !== "Admin")
+    return fail(res, session ? 403 : 401, session ? "auth.forbidden" : "auth.required");
   const world = session.adminWorld;
   let match;
   if (path === "/admin/owners" && method === "GET") return ok(res, world.owners);
@@ -389,6 +400,79 @@ function adminApi(req, res, path, session, body) {
   return fail(res, 404, "http.error");
 }
 
+// Isolated demo fixture. Real persistence, budgets and tenant boundaries are tested in DemoApiTests.
+const demos = new Map();
+async function handleDemo(req, res, url) {
+  const jar = Object.fromEntries((req.headers.cookie ?? "").split(";").map((x) => x.trim().split("=")));
+  let session = demos.get(jar["qubell-demo"]);
+  const path = url.pathname.slice("/api/v1/demo/".length);
+  const raw = await readBody(req);
+  const body = raw ? JSON.parse(raw) : {};
+  if (req.method !== "GET" && !req.headers["x-xsrf-token"]) return fail(res, 403, "auth.csrf");
+  if (path === "start") {
+    if (!session) {
+      const token = randomUUID();
+      session = { orders: [], links: new Map() };
+      demos.set(token, session);
+      res.setHeader("Set-Cookie", `qubell-demo=${token}; Path=/; HttpOnly; SameSite=Strict`);
+    }
+    return ok(res, true);
+  }
+  if (path.startsWith("guest/orders/")) {
+    const token = path.split("/").at(-1);
+    for (const demo of demos.values()) {
+      const row = demo.orders.find((r) => demo.links.get(token) === r.order.id);
+      if (row)
+        return ok(res, {
+          orderId: row.order.id,
+          number: row.order.number,
+          status: row.order.status,
+          revision: row.order.revision,
+          restaurantName: "Layali Caf\u00e9",
+            ordersAhead: row.order.status === "PREPARING" ? demo.orders.filter(o => o.order.status === "PREPARING" && o.order.queueSequence < row.order.queueSequence).length : null,
+          reviewUrl: null,
+        });
+    }
+    return fail(res, 404, "guest.invalid");
+  }
+  if (!session) return fail(res, 401, "demo.ended");
+  if (path === "end") {
+    demos.delete(jar["qubell-demo"]);
+    return ok(res, true);
+  }
+  if (path === "orders" && req.method === "GET") return ok(res, session.orders);
+  if (path === "orders") {
+    const token = randomBytes(32).toString("hex");
+    const order = {
+      id: body.key,
+      branchId: randomUUID(),
+      run: 1,
+      number: body.number,
+      status: "PREPARING",
+      revision: 1,
+      queueSequence: session.orders.length + 1,
+      createdAt: new Date().toISOString(),
+      readyAt: null,
+      collectedAt: null,
+      cancelledAt: null,
+    };
+    const row = { order, guestUrl: `http://${ROOT}:${PORT}/demo/o/${token}` };
+    session.orders.push(row);
+    session.links.set(token, order.id);
+    return ok(res, row);
+  }
+  const [, id, action] = path.split("/");
+  const order = session.orders.find((r) => r.order.id === id)?.order;
+  if (!order) return fail(res, 404, "order.not_found");
+  if (action === "qr")
+    return ok(res, { guestUrl: session.orders.find((r) => r.order.id === id).guestUrl, image: QR_PNG });
+  const change = transitions[action]?.(order);
+  if (!change) return fail(res, 409, "INVALID_TRANSITION");
+  Object.assign(order, change);
+  order.revision++;
+  return ok(res, order);
+}
+
 async function handleApi(req, res, url) {
   const path = url.pathname.slice("/api/v1".length);
   const lowered = path.toLowerCase();
@@ -423,23 +507,18 @@ async function handleApi(req, res, url) {
   }
   if (lowered === "/auth/login" && req.method === "POST") {
     if (scope.admin) {
-      if (body.identifier === ADMIN_LOGIN && body.password === PASSWORDS.admin) {
-        return ok(res, { requiresTwoFactor: true, account: null });
-      }
-      return fail(res, 400, "auth.invalid_login");
+      if (body.identifier !== ADMIN_LOGIN || body.password !== PASSWORDS.admin)
+        return fail(res, 400, "auth.invalid_login");
+      const account = { id: randomUUID(), kind: "Admin", name: "Admin", branchId: null };
+      const newSid = randomUUID();
+      sessions.set(newSid, { ...account, adminWorld: newAdminWorld() });
+      return ok(
+        res,
+        { requiresTwoFactor: false, account },
+        { "set-cookie": `qubell-session=${newSid}; Path=/; HttpOnly; SameSite=Strict` },
+      );
     }
     return login(res, scope, body, randomUUID());
-  }
-  if (lowered === "/auth/2fa/verify" && req.method === "POST") {
-    if (!scope.admin || body.code !== TOTP || body.password !== PASSWORDS.admin) {
-      return fail(res, 400, "auth.invalid_login");
-    }
-    const account = { id: randomUUID(), kind: "Admin", name: "Admin", branchId: null };
-    const newSid = randomUUID();
-    sessions.set(newSid, { ...account, adminWorld: newAdminWorld() });
-    return ok(res, { requiresTwoFactor: false, account }, {
-      "set-cookie": `qubell-session=${newSid}; Path=/; HttpOnly; SameSite=Strict`,
-    });
   }
   if (lowered === "/auth/logout" && req.method === "POST") {
     sessions.delete(sid);
@@ -574,6 +653,7 @@ createServer((req, res) => {
   };
   if (url.pathname.startsWith("/__test/")) return void handleControl(req, res, url).catch(failed);
   if (url.pathname === "/health") return json(res, 200, { status: "Healthy" });
+  if (url.pathname.startsWith("/api/v1/demo/")) return void handleDemo(req, res, url).catch(failed);
   if (url.pathname.startsWith("/api/v1")) return void handleApi(req, res, url).catch(failed);
   if (url.pathname.startsWith("/hubs/")) return void handleHub(req, res, url).catch(failed);
   return proxyToWeb(req, res);

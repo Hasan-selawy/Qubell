@@ -333,7 +333,7 @@ Identity's claims and logins tables exist but aren't used. There is no roles tab
 
 | Area | Host | Endpoints (under `/api/v1`) |
 |---|---|---|
-| Auth | any | `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `POST /auth/2fa/verify` (admin) |
+| Auth | any | `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` |
 | Public | restaurant | `GET /public/tenants/{slug}/branding`, `GET /public/logos/{restaurantId}/{hash}` |
 | Admin | admin | owners (list, create, reset password, disable), restaurants (list, create, update, archive), branches (create, archive, restore, reset password) |
 | Owner | restaurant | `GET /owner/restaurant`, `PUT /owner/branding`, `PUT /owner/logo`, `GET /owner/branches`, `PUT /owner/branches/{id}/review-url`, `POST /owner/branches/{id}/reset-password`, `GET /owner/orders`, `GET /owner/reports`, `GET /owner/reports.csv` |
@@ -365,7 +365,7 @@ Staging is identical on `qubell-stg.com`; the only config difference is `App__Ro
 - `ICurrentTenant` gives the restaurant id to repositories and query filters.
 
 **Logins and sessions**
-- **Identity:** ASP.NET Core Identity (`IdentityUserContext<AppUser, Guid>`) handles password hashing, lockout, and TOTP two-factor login. There's no roles table; the `kind` column says Admin, Owner, or Branch.
+- **Identity:** ASP.NET Core Identity (`IdentityUserContext<AppUser, Guid>`) handles password hashing and lockout. Admin login uses email and password only (user decision, 2026-11-09). There's no roles table; the `kind` column says Admin, Owner, or Branch.
 - **Cookie:** `__Host-qubell`, HttpOnly, Secure, SameSite=Strict, and tied to one host, so each subdomain has its own login. An owner of two restaurants signs in on each one.
 - **Sessions:**
   - The cookie holds a session id, and every request checks it against `user_sessions`.

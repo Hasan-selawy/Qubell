@@ -12,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, config) => config.ReadFrom.Configuration(context.Configuration).MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning).MinimumLevel.Override("Microsoft.EntityFrameworkCore", Serilog.Events.LogEventLevel.Fatal).WriteTo.Console(formatProvider: System.Globalization.CultureInfo.InvariantCulture));
 builder.Services.AddApplicationLayer(builder.Configuration);
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IDemoContext, HttpDemoContext>();
 builder.Services.AddScoped<HttpCurrentTenant>();
 builder.Services.AddScoped<ICurrentTenant>(sp => sp.GetRequiredService<HttpCurrentTenant>());
 builder.Services.AddScoped<Qubell.Infrastructure.Abstractions.ICurrentTenant>(sp => sp.GetRequiredService<HttpCurrentTenant>());

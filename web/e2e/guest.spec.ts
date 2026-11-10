@@ -130,3 +130,16 @@ test("keeps the last status on screen when the connection drops", async ({ page,
   await page.context().setOffline(false);
   await expect(page.getByText(t.guest.offline)).toHaveCount(0);
 });
+
+test("queue position updates when earlier orders change without revising the guest order", async ({ page, request, appLocale }) => {
+  const t = copy(appLocale);
+  const slug = await createTenant(request);
+  const earlier = await seedOrder(request, slug, 90);
+  const target = await seedOrder(request, slug, 2);
+  await page.goto(tenantUrl(slug, target.guestPath));
+  await expect(page.getByTestId("orders-ahead")).toContainText(appLocale === "ar" ? "طلب واحد قبلك" : "1 order before you");
+  await transition(request, slug, earlier.order.id, "ready");
+  await expect(page.getByTestId("orders-ahead")).toHaveText(t.guest.next);
+  await transition(request, slug, target.order.id, "ready");
+  await expect(page.getByTestId("orders-ahead")).toHaveCount(0);
+});

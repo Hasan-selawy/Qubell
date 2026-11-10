@@ -10,22 +10,22 @@ test("provisions owners, restaurants and branches", async ({ page, appLocale, th
   await expectAccessible(page);
 
   await page.getByLabel(t.auth.adminLogin).fill("admin@qubell.store");
+  await page.getByLabel(t.auth.password).fill("Wrong-password-123!");
+  await page.getByRole("button", { name: t.auth.signIn }).click();
+  await expect(page.getByTestId("notice")).toHaveText(t.errors.auth.invalid_login);
   await page.getByLabel(t.auth.password).fill(PASSWORDS.admin);
   await page.getByRole("button", { name: t.auth.signIn }).click();
 
-  await page.getByLabel(t.auth.code).fill("000000");
-  await page.getByRole("button", { name: t.auth.verify }).click();
-  await expect(page.getByTestId("notice")).toHaveText(t.errors.auth.invalid_login);
-  await page.getByLabel(t.auth.code).fill("123456");
-  await page.getByRole("button", { name: t.auth.verify }).click();
   await expect(page.getByRole("heading", { level: 1, name: t.admin.tabs.restaurants })).toBeVisible();
   await expectDocument(page, appLocale, theme);
 
+  await expect(page.getByLabel(t.auth.code)).toHaveCount(0);
   const nav = page.getByRole("navigation", { name: t.admin.navigation });
 
   // Owners.
   await nav.getByRole("link", { name: t.admin.tabs.owners }).click();
   await expect(page.getByTestId("admin-owner")).toHaveCount(1);
+  await expect(page.getByLabel(t.admin.name)).toHaveCount(1);
   await expectAccessible(page);
   await page.getByLabel(t.admin.name).fill("Salem");
   await page.getByLabel(t.admin.login, { exact: true }).fill("salem");
@@ -52,6 +52,9 @@ test("provisions owners, restaurants and branches", async ({ page, appLocale, th
 
   // Restaurants, with one-click numbering.
   await nav.getByRole("link", { name: t.admin.tabs.restaurants }).click();
+  // The owners form also has a Name field; wait until only the restaurant form remains before typing.
+  await expect(page.getByRole("heading", { level: 2, name: t.admin.newRestaurant })).toBeVisible();
+  await expect(page.getByLabel(t.admin.name)).toHaveCount(1);
   await page.getByLabel(t.admin.name).fill("Layali Cafe");
   await page.getByLabel(t.admin.slug).fill("NOT valid");
   await page.getByLabel(t.admin.owner).selectOption({ label: "Rana" });
@@ -86,6 +89,9 @@ test("provisions owners, restaurants and branches", async ({ page, appLocale, th
   // Branches.
   await nav.getByRole("link", { name: t.admin.tabs.branches }).click();
   await page.getByLabel(t.admin.restaurant).selectOption({ label: "Layali Roastery" });
+  // The branch form appears once a restaurant is chosen; the restaurant form's Name field must be gone first.
+  await expect(page.getByRole("heading", { level: 2, name: t.admin.newBranch })).toBeVisible();
+  await expect(page.getByLabel(t.admin.name)).toHaveCount(1);
   await page.getByLabel(t.admin.name).fill("Abdoun");
   await page.getByLabel(t.admin.login, { exact: true }).fill("abdoun");
   await page.getByRole("button", { name: t.common.generate, exact: true }).click();

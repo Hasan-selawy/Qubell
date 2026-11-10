@@ -32,6 +32,7 @@ public static class Startup
                 .AddInterceptors(sp.GetRequiredService<AuditFieldsInterceptor>());
         });
 
+        services.AddScoped<Repositories.Abstractions.IDemoRepository, Repositories.DemoRepository>();
         services.AddScoped<UnitOfWork.Abstractions.IUnitOfWork, UnitOfWork.UnitOfWork>();
         services.AddScoped<Repositories.Abstractions.IAccountRepository, Repositories.AccountRepository>();
         services.AddScoped<Repositories.Abstractions.IRestaurantRepository, Repositories.RestaurantRepository>();

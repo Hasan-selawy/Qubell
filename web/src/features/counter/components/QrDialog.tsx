@@ -1,6 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { demoRequest } from "@/features/demo/api/demoApi";
+import type { components } from "@/shared/api/schema";
 import { useQuery } from "@tanstack/react-query";
 import { Printer } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -12,14 +14,23 @@ import { useTenant } from "@/shared/ui/TenantProvider";
 import { fetchOrderQr, type Order } from "../api/counterApi";
 
 /** A QR read issues a fresh guest link, so each opening is fetched once and never cached. */
-export function QrDialog({ order, onClose }: { order: Order | null; onClose: () => void }) {
+export function QrDialog({
+  order,
+  onClose,
+  demo = false,
+}: {
+  order: Order | null;
+  onClose: () => void;
+  demo?: boolean;
+}) {
   const t = useTranslations("counter");
   const common = useTranslations("common");
   const errorText = useApiErrorText();
   const { name } = useTenant();
   const qr = useQuery({
-    queryKey: ["counter-qr", order?.id],
-    queryFn: () => fetchOrderQr(order!.id),
+    queryKey: ["counter-qr", order?.id, demo],
+    queryFn: () =>
+      demo ? demoRequest<components["schemas"]["QrResponse"]>(`orders/${order!.id}/qr`) : fetchOrderQr(order!.id),
     enabled: Boolean(order),
     gcTime: 0,
     staleTime: Infinity,

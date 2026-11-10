@@ -18,18 +18,29 @@ function urlBase64ToBytes(value: string): Uint8Array<ArrayBuffer> {
 export const pushSupported = (vapidPublicKey: string): boolean =>
   Boolean(vapidPublicKey) && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 
-/** iPhone browsers fall out at pushSupported; those guests keep the in-page sound. */
+/** Permission is requested in the Follow tap before any asynchronous work. */
 export async function enablePush({ token, orderId, language, vapidPublicKey }: Target): Promise<PushState> {
   if (!pushSupported(vapidPublicKey)) return "unsupported";
-  if ((await Notification.requestPermission()) !== "granted") return "denied";
-  await navigator.serviceWorker.register("/sw.js");
+  const permission = new Promise<NotificationPermission>((resolve, reject) => {
+    const result = Notification.requestPermission(resolve);
+    result?.then(resolve, reject);
+  });
+  if ((await permission) !== "granted") return "denied";
+  await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
   const registration = await navigator.serviceWorker.ready;
-  const subscription =
-    (await registration.pushManager.getSubscription()) ??
-    (await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToBytes(vapidPublicKey),
-    }));
+  const key = urlBase64ToBytes(vapidPublicKey);
+  let subscription = await registration.pushManager.getSubscription();
+  const currentKey = subscription?.options.applicationServerKey;
+  if (
+    subscription &&
+    (!currentKey ||
+      new Uint8Array(currentKey).length !== key.length ||
+      !new Uint8Array(currentKey).every((value, index) => value === key[index]))
+  ) {
+    await subscription.unsubscribe();
+    subscription = null;
+  }
+  subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
   // Saved first: a READY right after subscribing must already find its way back to this order.
   await saveOrderLink({ orderId, token, savedAt: Date.now() });
   const keys = subscription.toJSON().keys ?? {};

@@ -293,9 +293,9 @@ public sealed class OutboxDispatchService(
         var language = target.Language == Language.Ar ? "ar" : "en";
         var title = state.RestaurantName;
         var body = PushTextLookup.OrderReadyBody(language, state.Number);
-        var badge = $"https://{app.Value.RootDomain}/icons/badge-96.png";
+        var badge = $"{app.Value.PublicOrigin()}/icons/badge-96.png";
         var icon = state.LogoHash is { } hash
-            ? $"https://{state.RestaurantSlug}.{app.Value.RootDomain}/api/v1/public/logos/{lease.RestaurantId}/{hash}"
+            ? $"{app.Value.PublicOrigin(state.RestaurantSlug)}/api/v1/public/logos/{lease.RestaurantId}/{hash}"
             : badge;
         var tag = lease.OrderId.ToString("N");
         var payload = new

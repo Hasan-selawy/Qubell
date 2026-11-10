@@ -7,6 +7,7 @@ import { forgetOrderLink, readOrderLink } from "../lib/orderStore";
 import { startSound, stopSound, unlockSound } from "../lib/readySound";
 
 interface Options {
+  demo?: boolean;
   token: string;
   order: GuestOrder | undefined;
   locale: string;
@@ -16,7 +17,7 @@ interface Options {
 const READY_VIBRATION = [250, 120, 250, 120, 400];
 
 /** One Follow tap unlocks sound, asks for notifications and subscribes to push. Nothing runs on page load. */
-export function useFollowAlerts({ token, order, locale, vapidPublicKey }: Options) {
+export function useFollowAlerts({ token, order, locale, vapidPublicKey, demo = false }: Options) {
   const [armed, setArmed] = useState(false);
   const [push, setPush] = useState<PushState>("off");
   const previousStatus = useRef<string | undefined>(undefined);
@@ -55,11 +56,12 @@ export function useFollowAlerts({ token, order, locale, vapidPublicKey }: Option
     if (!orderId) return;
     unlockSound();
     setArmed(true);
+    if (demo) return;
     setPush("working");
     enablePush({ token, orderId, language: locale === "ar" ? "Ar" : "En", vapidPublicKey })
       .then(setPush)
       .catch(() => setPush("failed"));
-  }, [token, orderId, locale, vapidPublicKey]);
+  }, [token, orderId, locale, vapidPublicKey, demo]);
 
   const stop = useCallback(() => {
     if (!orderId) return;
@@ -68,8 +70,8 @@ export function useFollowAlerts({ token, order, locale, vapidPublicKey }: Option
     setPush("off");
     navigator.vibrate?.(0);
     void closeOrderNotification(orderId).catch(() => undefined);
-    void disablePush(token, orderId).catch(() => undefined);
-  }, [token, orderId]);
+    if (!demo) void disablePush(token, orderId).catch(() => undefined);
+  }, [token, orderId, demo]);
 
   return { armed, push, follow, stop };
 }
