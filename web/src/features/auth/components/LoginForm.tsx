@@ -11,7 +11,6 @@ import { Button } from "@/shared/ui/Button";
 import { Field } from "@/shared/ui/Field";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
 import { Notice } from "@/shared/ui/Notice";
-import { QubellMark } from "@/shared/ui/QubellMark";
 import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { login, type Account } from "../api/authApi";
 import { ACCOUNT_KEY } from "../hooks/useAccount";
@@ -62,8 +61,10 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel }: Prop
         <ThemeSwitch className={toolClass} />
         <LanguageSwitch className={toolClass} />
       </div>
-      <section className="grid w-full max-w-md gap-5 rounded-card border border-line bg-surface p-6 shadow-card">
-        <QubellMark className="size-12" />
+      <section className="grid w-full max-w-md gap-5 rounded-card border-2 border-strong bg-surface p-6">
+        <span className="qb-mark" data-z="lg" role="img" aria-label="Qubell">
+          Qubell
+        </span>
         <div className="grid gap-1">
           <h1 className="text-2xl font-extrabold">{title}</h1>
           {subtitle ? <p className="text-muted">{subtitle}</p> : null}

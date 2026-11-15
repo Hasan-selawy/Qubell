@@ -152,3 +152,11 @@ User explicitly requested removal of the admin authenticator-code requirement. T
 ## Queue position and local verification - 2026-11-09
 
 Queue position follows pager.Net rules: count earlier PREPARING orders by sequence, independent of receipt number. READY, COLLECTED and CANCELLED predecessors do not count; zero displays "You're next". Use existing guest GETs and three-second waiting polling rather than exposing branch groups to anonymous guests. Demo remains isolated and sends no push.
+
+## 2026-11-15: Line & Bell is the applied visual system
+
+Apply the Line & Bell handoff across the Next.js UI: landing, guest, cashier, owner, admin, sign-in, and the open demo chrome. Keep behaviour, APIs, demo isolation, and the separate `/demo` route. Landing links to `/demo?start=1` and does not create a session. Teal `#14BBA6` is a fill with navy text. The Ready guest surface is `#04282A` in both themes. Changa and Rubik are self-hosted. No new packages.
+
+## 2026-11-12: Redesign brief preserves behavior and establishes Qubell's own identity
+
+The user requested a complete design-model prompt for landing, guest, and restaurant screens, then clarified that resemblance to Dorak is the reason for redesign. [QUBELL-REDESIGN-PROMPT.md](QUBELL-REDESIGN-PROMPT.md) treats the existing UI as a behavior inventory, allows a new visual identity and page structure, and uses Dorak only as a contrast reference. Restaurant scope includes cashier and owner workspaces; admin is secondary context. This documentation makes no runtime, API, or deployment change.

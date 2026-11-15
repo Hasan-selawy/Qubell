@@ -19,7 +19,7 @@ export function OrderCard({ order, busy, onAction, onCancel, onQr }: Props) {
   const preparing = order.status === "PREPARING";
   return (
     <li
-      className={`grid gap-3 rounded-card bg-surface p-4 ${preparing ? "border border-line" : "border-2 border-brand"}`}
+      className={`lb-card grid gap-3 rounded-card bg-surface p-4 ${preparing ? "border border-line" : "border-2 border-strong"}`}
       data-testid={`order-${order.number}`}
       data-status={order.status}
       aria-label={t("orderLabel", { number: order.number })}

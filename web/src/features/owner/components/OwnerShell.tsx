@@ -27,7 +27,7 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
       <AppHeader title={tenant.name} onSignOut={() => signOut.mutate()} />
       <nav
         aria-label={t("navigation")}
-        className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-surface md:static md:flex md:gap-1 md:border-t-0 md:border-b md:px-4"
+        className="lb-tabs fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-surface md:static md:flex md:gap-1 md:border-t-0 md:px-4"
       >
         {tabs.map(({ href, label, icon: Icon }) => {
           const current = pathname.endsWith(href);
@@ -36,8 +36,8 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
               key={href}
               href={href}
               aria-current={current ? "page" : undefined}
-              className={`flex min-h-tap-lg flex-col items-center justify-center gap-1 px-2 text-sm font-semibold no-underline md:flex-row md:px-4 ${
-                current ? "bg-brand-soft text-brand-text" : "text-strong hover:bg-surface-2"
+              className={`flex min-h-tap-lg flex-col items-center justify-center gap-1 px-2 text-sm font-semibold no-underline md:flex-row md:rounded-t-control md:px-4 ${
+                current ? "" : "text-strong hover:bg-surface-2"
               }`}
             >
               <Icon size={20} aria-hidden="true" />

@@ -2,6 +2,8 @@
 
 Operational notes for local development and deploys. Expand as environments come online (phase 6+).
 
+The applied visual system is Line & Bell (`web/src/styles/line-bell.css`, self-hosted Changa and Rubik). Open the landing at `/` and the live cashier-plus-phone demo at `/demo?start=1`. A running Next dev server picks up the styles on refresh; restart it only if font files were added while the server was already serving `public/fonts`.
+
 ## Local build
 
 ```bash

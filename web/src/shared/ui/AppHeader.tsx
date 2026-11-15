@@ -12,12 +12,15 @@ interface Props {
   subtitle?: string | undefined;
   status?: ReactNode;
   onSignOut: () => void;
+  className?: string;
 }
 
-export function AppHeader({ title, subtitle, status, onSignOut }: Props) {
+export function AppHeader({ title, subtitle, status, onSignOut, className = "" }: Props) {
   const t = useTranslations("common");
   return (
-    <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-surface px-4 py-3">
+    <header
+      className={`lb-header flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-surface px-4 py-3 ${className}`}
+    >
       <div className="grid min-w-0 flex-1">
         <strong className="text-lg leading-snug text-strong [overflow-wrap:anywhere]">{title}</strong>
         <span className="text-sm text-muted">{subtitle ?? t("powered")}</span>

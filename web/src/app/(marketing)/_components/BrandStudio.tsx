@@ -1,20 +1,16 @@
 "use client";
 
-import { BellRing, Check } from "lucide-react";
 import { useState } from "react";
 
 const palettes = [
-  { background: "#14bba6", foreground: "#101b2d", classes: "bg-[#14bba6] text-[#101b2d]" },
-  { background: "#a63d27", foreground: "#ffffff", classes: "bg-[#a63d27] text-[#ffffff]" },
-  { background: "#3053b5", foreground: "#ffffff", classes: "bg-[#3053b5] text-[#ffffff]" },
-  { background: "#17664e", foreground: "#ffffff", classes: "bg-[#17664e] text-[#ffffff]" },
-  { background: "#713c86", foreground: "#ffffff", classes: "bg-[#713c86] text-[#ffffff]" },
+  { background: "#14bba6", foreground: "#0b1220" },
+  { background: "#a63d27", foreground: "#ffffff" },
+  { background: "#3053b5", foreground: "#ffffff" },
+  { background: "#17664e", foreground: "#ffffff" },
+  { background: "#713c86", foreground: "#ffffff" },
 ];
 
 interface Copy {
-  title1: string;
-  title2: string;
-  body: string;
   restaurantName: string;
   fallbackName: string;
   chooseColor: string;
@@ -22,111 +18,86 @@ interface Copy {
   note: string;
   guestsSee: string;
   preview: string;
-  caption: string;
   place: string;
   branch: string;
   ready: string;
   collect: string;
-  enjoy: string;
 }
 
-export function BrandStudio({ copy, locale }: { copy: Copy; locale: string }) {
+export function BrandStudio({ copy }: { copy: Copy }) {
   const [name, setName] = useState(copy.place);
   const [selected, setSelected] = useState(0);
   const palette = palettes[selected]!;
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  const label = name.trim() || copy.fallbackName;
 
   return (
-    <div className="page-width brand-layout section-space">
-      <div className="brand-copy">
-        <h2 className="section-heading">
-          {copy.title1}
-          <br />
-          {copy.title2}
-        </h2>
-        <p className="section-description mt-6">{copy.body}</p>
-        <div className="brand-controls">
-          <label htmlFor="restaurant-name" className="mb-2 block text-sm font-semibold">
-            {copy.restaurantName}
-          </label>
-          <input
-            id="restaurant-name"
-            className="studio-input w-full"
-            value={name}
-            maxLength={32}
-            onChange={(event) => setName(event.target.value)}
-          />
-          <fieldset className="mt-7">
-            <legend className="text-sm font-semibold">{copy.chooseColor}</legend>
-            <div className="brand-swatches">
-              {palettes.map((option, index) => (
-                <label
-                  key={option.background}
-                  className={`brand-swatch ${option.classes}`}
-                  // Label click (not force-clicking the clipped radio) is what guests use; keep React in sync.
-                  onClick={() => setSelected(index)}
-                >
-                  <input
-                    type="radio"
-                    className="sr-only"
-                    name="brand-palette"
-                    aria-label={copy.paletteNames[index]}
-                    checked={selected === index}
-                    onChange={() => setSelected(index)}
-                  />
-                  <span className="swatch-check" aria-hidden="true">
-                    {selected === index ? <Check size={22} /> : null}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <p className="mt-4 flex items-center justify-between text-sm">
-            <span className="font-semibold">{copy.paletteNames[selected]}</span>
-            <span className="text-muted-foreground" data-testid="brand-palette-hex">
-              {palette.background.toUpperCase()}
-            </span>
-          </p>
-        </div>
-        <p className="brand-note">{copy.note}</p>
-      </div>
-      <div className="brand-stage" style={{ "--preview-color": palette.background } as React.CSSProperties}>
-        <div className="brand-stage-label">
-          <span className="status-dot" />
-          {copy.guestsSee}
-        </div>
-        <div className="max-w-full min-w-0 rounded-[40px] bg-ink p-2.5 shadow-phone brand-phone">
-          <div className="h-full overflow-hidden rounded-[32px]">
-            <div
-              dir={dir}
-              lang={locale}
-              className="flex h-full flex-col px-4 pt-6 pb-4"
-              role="img"
-              aria-label={copy.preview}
-              style={{ backgroundColor: palette.background, color: palette.foreground }}
-            >
-              <div className="flex items-center justify-center gap-2">
-                <span className="min-w-0 text-center text-xs font-semibold break-words">
-                  {name.trim() || copy.fallbackName} · {copy.branch}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
-                <div className="relative mb-2 grid h-20 w-20 place-items-center rounded-full bg-ink ring-[12px] ring-primary-deep/25">
-                  <BellRing className="h-9 w-9 animate-ring" style={{ color: palette.background }} aria-hidden="true" />
-                </div>
-                <span className="text-4xl font-extrabold tracking-tight">{copy.ready}</span>
-                <span dir="ltr" className="text-6xl font-extrabold tracking-[-0.04em]">
-                  #142
-                </span>
-                <span className="text-sm font-semibold">{copy.collect}</span>
-              </div>
-              <p className="rounded-xl bg-ink px-2 py-3 text-center text-xs font-semibold text-ink-foreground">
-                {copy.enjoy}
-              </p>
-            </div>
+    <div className="lp-two" id="brand">
+      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <label className="lp-label" htmlFor="restaurant-name">
+          {copy.restaurantName}
+        </label>
+        <input
+          id="restaurant-name"
+          className="lp-field"
+          value={name}
+          maxLength={32}
+          onChange={(event) => setName(event.target.value)}
+        />
+        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend className="lp-label">{copy.chooseColor}</legend>
+          <div className="lp-sw">
+            {palettes.map((option, index) => (
+              <label
+                key={option.background}
+                className="brand-swatch"
+                style={{ background: option.background, color: option.foreground }}
+                onClick={() => setSelected(index)}
+              >
+                <input
+                  type="radio"
+                  name="brand-palette"
+                  aria-label={copy.paletteNames[index]}
+                  checked={selected === index}
+                  onChange={() => setSelected(index)}
+                />
+                {selected === index ? "✓" : null}
+              </label>
+            ))}
           </div>
+        </fieldset>
+        <p style={{ display: "flex", justifyContent: "space-between", gap: 12, margin: 0 }}>
+          <span style={{ fontWeight: 600 }}>{copy.paletteNames[selected]}</span>
+          <span className="lp-muted" data-testid="brand-palette-hex">
+            {palette.background.toUpperCase()}
+          </span>
+        </p>
+        <p className="lp-muted">{copy.note}</p>
+      </div>
+      <div
+        role="img"
+        aria-label={copy.preview}
+        className="lp-mini"
+        style={{ background: palette.background, color: palette.foreground }}
+      >
+        <div className="lp-band" style={{ background: "transparent", color: "inherit" }}>
+          <span className="lp-logo" aria-hidden="true">
+            {Array.from(label).slice(0, 1).join("")}
+          </span>
+          <span>
+            <b>{label}</b>
+            <span style={{ display: "block", fontSize: 14 }}>{copy.branch}</span>
+          </span>
         </div>
-        <p className="brand-stage-caption">{copy.caption}</p>
+        <div style={{ padding: 20, display: "flex", flexDirection: "column", gap: 8 }}>
+          <span className="lp-eye" style={{ color: "inherit" }}>
+            {copy.guestsSee}
+          </span>
+          <span className="qb-n" style={{ fontSize: 72 }}>
+            142
+          </span>
+          <b>{copy.ready}</b>
+          <span>{copy.collect}</span>
+        </div>
       </div>
     </div>
   );
