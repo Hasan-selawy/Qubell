@@ -1,0 +1,25 @@
+{
+	auto_https off
+	admin off
+}
+
+:{$PORT} {
+	encode zstd gzip
+
+	@backend path /api/* /hubs/* /health
+	handle @backend {
+		reverse_proxy 127.0.0.1:8080 {
+			header_up X-Forwarded-Proto https
+			header_up X-Forwarded-Host {host}
+			header_up Host {host}
+		}
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000 {
+			header_up X-Forwarded-Proto https
+			header_up X-Forwarded-Host {host}
+			header_up Host {host}
+		}
+	}
+}

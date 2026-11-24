@@ -25,5 +25,8 @@
 **/AGENTS.md
 **/*.md
 !**/package.json
-**/Dockerfile*
+**/tests
+**/.tmp
+**/.tmp-redesign
+**/agent-transcripts
 **/.dockerignore

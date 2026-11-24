@@ -164,3 +164,16 @@ The user requested a complete design-model prompt for landing, guest, and restau
 ## 2026-11-16: Landing tells the queue by scrolling
 
 User asked for scroll-driven content on the landing. The queue section pins a guest phone while the countdown passes beside it (3 ahead, 2, 1, next, Ready); steps switch on IntersectionObserver crossings, not per scroll frame, and the phone uses the guest `ordersAhead` plural so it reads like the real page. How-it-works draws its line and lights each step; section headings rise from a clip; counter column rules draw. Scroll-linked parts use native CSS scroll timelines behind `@supports (animation-timeline: view())`; all motion sits behind `prefers-reduced-motion: no-preference`, and the default state is the finished page. No inline styles (the page CSP drops them). Also fixes the brand-studio input overflowing phones (`box-sizing`) and makes the phone-width screenshot strip a labelled, focusable region (axe `scrollable-region-focusable`). No new packages.
+
+## 2026-11-24 — Temporary Render cutover for Qubell
+
+**Decision:** Replace the live `qubell.onrender.com` pager.Net service with an all-in-one Qubell container (`docker/render.Dockerfile`) while Oracle/Cloudflare remain Phase 6+.
+
+**Context:** User asked to deploy the redesign to Render. The existing free web service pointed at pager.Net; Qubell still lacked Dockerfiles and a multi-service compose stack.
+
+**Consequence:**
+- pager.Net on that URL is taken down.
+- One container runs migrator (boot), API, Next.js, both workers, and Caddy on `$PORT`.
+- Existing Render Postgres is reused with a schema reset (`RENDER_RESET_SCHEMA=1` on first boot); both connection strings use the single Render DB role (no `qubell_owner`/`qubell_app` split on free Postgres).
+- Tenant subdomains under `*.qubell.onrender.com` are not available; apex + `/demo` work. Custom domain wildcards wait for Oracle/Cloudflare.
+- Individual images in `docker/*.Dockerfile` stay for the planned Oracle compose path.

@@ -131,3 +131,7 @@ Admin login and per-request session validation no longer depend on Identity two-
 ## Queue position and local verification - 2026-11-09
 
 Guest responses now expose nullable ordersAhead, counted by earlier queue sequence among PREPARING orders in the same restaurant and branch. Demo counts use only its isolated session. Waiting clients poll every three seconds because a predecessor can change without changing the guest order revision; existing SignalR continues to update its own status. No schema or package changes.
+
+## Temporary Render hosting
+
+Until Oracle Always Free is wired, production preview can run on Render via `docker/render.Dockerfile`: Caddy terminates the public port and proxies `/api/*`, `/hubs/*`, and `/health` to the API and all other paths to Next.js. `App__RootDomain` / `ROOT_DOMAIN` are `qubell.onrender.com`. This is a stopgap; the target remains Cloudflare + Oracle from `docs/PLAN.md` §13.

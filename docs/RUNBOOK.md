@@ -124,6 +124,17 @@ The matrix is Arabic/English × light/dark, Chromium at 390×844, with axe on th
 
 ## Deploy
 
+### Render (temporary)
+
+All-in-one image: `docker/render.Dockerfile` (API + web + workers + Caddy). Entrypoint: `deploy/render/entrypoint.sh`.
+
+1. Service `qubell` (`srv-dbfnaoqjnfac73d0jcsg`) uses repo `Hasan-selawy/Qubell`, branch `main`, dockerfile `./docker/render.Dockerfile`.
+2. Required env: `ConnectionStrings__Qubell`, `ConnectionStrings__QubellMigrations`, `App__RootDomain=qubell.onrender.com`, `ROOT_DOMAIN=qubell.onrender.com`, `DataProtection__CertificateBase64`, `DataProtection__CertificatePassword`, `WebPush__PublicKey`, `WebPush__PrivateKey`, `WebPush__Subject`. First boot may set `Admin__Email`, `Admin__Password`, and `RENDER_RESET_SCHEMA=1` with `PGHOST` / `PGUSER` / `PGPASSWORD` / `PGDATABASE`.
+3. Deploy: `render deploys create srv-dbfnaoqjnfac73d0jcsg --clear-cache --confirm --wait`.
+4. Health: `GET https://qubell.onrender.com/health`. Landing: `https://qubell.onrender.com/`.
+
+### Oracle (planned)
+
 Staging and production deploy via GitHub Actions (`deploy.yml`) to Oracle Always Free ARM servers behind Cloudflare. Details in `docs/PLAN.md` sections 13–15. Migrator runs once per deploy before API/workers start.
 
 ## Backups and rollback
