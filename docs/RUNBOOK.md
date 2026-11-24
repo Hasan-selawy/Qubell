@@ -124,6 +124,22 @@ The matrix is Arabic/English × light/dark, Chromium at 390×844, with axe on th
 
 ## Deploy
 
+### Render (temporary)
+
+Build `docker/render.Dockerfile` from the private `Hasan-selawy/Qubell` repository. The Render GitHub app must have repository access. Do not use expiring image registries. Service: `qubell` (`srv-dbfnaoqjnfac73d0jcsg`).
+
+- Runtime: Docker; Dockerfile: `./docker/render.Dockerfile`; context: `.`; no start-command override. Health check: `/health`.
+- Required environment: `ConnectionStrings__Qubell`, `ConnectionStrings__QubellMigrations`, `App__RootDomain`, `ROOT_DOMAIN`, `App__PublicHttpsPort=443`, `DataProtection__CertificateBase64`, `DataProtection__CertificatePassword`, and the three `WebPush__` settings. The two domain settings must agree.
+- First-admin bootstrap: `Admin__Email` and `Admin__Password`. Passwords require at least 12 characters, uppercase, lowercase, a digit and a symbol. Remove bootstrap settings after successful creation. Never print credentials in deployment logs.
+- Set `ENABLE_WORKERS=1` (the default) for push delivery and maintenance. The container runs both workers with workstation GC to fit the preview service's memory limit. Free-tier sleeping still pauses background work; continuous restaurant operation requires an always-on instance.
+- Remove `RENDER_RESET_SCHEMA` and obsolete `PG*` reset variables. Startup refuses destructive reset requests. Migrations run against the existing database; deploying/restarting must never drop its schema.
+- Caddy owns Render's `PORT` (default 8080). The API listens on loopback 8081, Next.js on 3000. Do not set the public port to 8081 or 3000. Next standalone uses `HOSTNAME=0.0.0.0`; binding to 127.0.0.1 caused local-origin rewrite loops/TLS errors.
+- No fake startup health response. Caddy starts only after the real API/database and frontend respond. Failure of the API, web, Caddy or an enabled worker stops the container for Render to restart.
+- After deployment run `node deploy/render/smoke.mjs`. It exercises isolated demo data and deletes the demo session. For local container checks set `BASE_URL=http://127.0.0.1:18080` and `PUBLIC_ORIGIN=https://qubell.onrender.com`.
+- `qubell.onrender.com` supports the public landing/demo. Account surfaces use admin and restaurant subdomains and require configured custom DNS/TLS domains; Render does not supply nested `*.qubell.onrender.com` names.
+
+### Oracle (planned)
+
 Staging and production deploy via GitHub Actions (`deploy.yml`) to Oracle Always Free ARM servers behind Cloudflare. Details in `docs/PLAN.md` sections 13–15. Migrator runs once per deploy before API/workers start.
 
 ## Backups and rollback
