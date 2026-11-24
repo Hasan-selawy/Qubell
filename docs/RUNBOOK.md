@@ -126,12 +126,17 @@ The matrix is Arabic/English × light/dark, Chromium at 390×844, with axe on th
 
 ### Render (temporary)
 
-All-in-one image: `docker/render.Dockerfile` (API + web + workers + Caddy). Entrypoint: `deploy/render/entrypoint.sh`.
+Build `docker/render.Dockerfile` from the private `Hasan-selawy/Qubell` repository. The Render GitHub app must have repository access. Do not use expiring image registries. Service: `qubell` (`srv-dbfnaoqjnfac73d0jcsg`).
 
-1. Service `qubell` (`srv-dbfnaoqjnfac73d0jcsg`) uses repo `Hasan-selawy/Qubell`, branch `main`, dockerfile `./docker/render.Dockerfile`.
-2. Required env: `ConnectionStrings__Qubell`, `ConnectionStrings__QubellMigrations`, `App__RootDomain=qubell.onrender.com`, `ROOT_DOMAIN=qubell.onrender.com`, `DataProtection__CertificateBase64`, `DataProtection__CertificatePassword`, `WebPush__PublicKey`, `WebPush__PrivateKey`, `WebPush__Subject`. First boot may set `Admin__Email`, `Admin__Password`, and `RENDER_RESET_SCHEMA=1` with `PGHOST` / `PGUSER` / `PGPASSWORD` / `PGDATABASE`.
-3. Deploy: `render deploys create srv-dbfnaoqjnfac73d0jcsg --clear-cache --confirm --wait`.
-4. Health: `GET https://qubell.onrender.com/health`. Landing: `https://qubell.onrender.com/`.
+- Runtime: Docker; Dockerfile: `./docker/render.Dockerfile`; context: `.`; no start-command override. Health check: `/health`.
+- Required environment: `ConnectionStrings__Qubell`, `ConnectionStrings__QubellMigrations`, `App__RootDomain`, `ROOT_DOMAIN`, `App__PublicHttpsPort=443`, `DataProtection__CertificateBase64`, `DataProtection__CertificatePassword`, and the three `WebPush__` settings. The two domain settings must agree.
+- First-admin bootstrap: `Admin__Email` and `Admin__Password`. Passwords require at least 12 characters, uppercase, lowercase, a digit and a symbol. Remove bootstrap settings after successful creation. Never print credentials in deployment logs.
+- Set `ENABLE_WORKERS=1` (the default) for push delivery and maintenance. The container runs both workers with workstation GC to fit the preview service's memory limit. Free-tier sleeping still pauses background work; continuous restaurant operation requires an always-on instance.
+- Remove `RENDER_RESET_SCHEMA` and obsolete `PG*` reset variables. Startup refuses destructive reset requests. Migrations run against the existing database; deploying/restarting must never drop its schema.
+- Caddy owns Render's `PORT` (default 8080). The API listens on loopback 8081, Next.js on 3000. Do not set the public port to 8081 or 3000. Next standalone uses `HOSTNAME=0.0.0.0`; binding to 127.0.0.1 caused local-origin rewrite loops/TLS errors.
+- No fake startup health response. Caddy starts only after the real API/database and frontend respond. Failure of the API, web, Caddy or an enabled worker stops the container for Render to restart.
+- After deployment run `node deploy/render/smoke.mjs`. It exercises isolated demo data and deletes the demo session. For local container checks set `BASE_URL=http://127.0.0.1:18080` and `PUBLIC_ORIGIN=https://qubell.onrender.com`.
+- `qubell.onrender.com` supports the public landing/demo. Account surfaces use admin and restaurant subdomains and require configured custom DNS/TLS domains; Render does not supply nested `*.qubell.onrender.com` names.
 
 ### Oracle (planned)
 

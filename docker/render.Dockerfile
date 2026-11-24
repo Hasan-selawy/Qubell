@@ -25,13 +25,14 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS final
 ARG TARGETARCH
 USER root
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl postgresql-client \
+ && apt-get install -y --no-install-recommends ca-certificates curl postgresql-client libatomic1 \
  && curl -fsSL "https://github.com/caddyserver/caddy/releases/download/v2.10.2/caddy_2.10.2_linux_${TARGETARCH}.tar.gz" \
       | tar -xz -C /usr/local/bin caddy \
  && chmod +x /usr/local/bin/caddy \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=node:26.13.0-bookworm-slim /usr/local /usr/local
+RUN node --version && caddy version
 WORKDIR /app
 COPY --from=dotnet-build /out/api /app/api
 COPY --from=dotnet-build /out/migrator /app/migrator
@@ -51,7 +52,7 @@ ENV ASPNETCORE_ENVIRONMENT=Production \
     ROOT_DOMAIN=qubell.onrender.com \
     App__RootDomain=qubell.onrender.com \
     App__PublicHttpsPort=443 \
-    API_INTERNAL_URL=http://127.0.0.1:8080
+    API_INTERNAL_URL=http://127.0.0.1:8081
 
 USER app
 EXPOSE 8080

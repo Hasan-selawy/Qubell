@@ -135,3 +135,8 @@ Guest responses now expose nullable ordersAhead, counted by earlier queue sequen
 ## Temporary Render hosting
 
 Until Oracle Always Free is wired, production preview can run on Render via `docker/render.Dockerfile`: Caddy terminates the public port and proxies `/api/*`, `/hubs/*`, and `/health` to the API and all other paths to Next.js. `App__RootDomain` / `ROOT_DOMAIN` are `qubell.onrender.com`. This is a stopgap; the target remains Cloudflare + Oracle from `docs/PLAN.md` §13.
+
+
+## Render startup correction (2026-11-24)
+
+The all-in-one preview container runs migrations, API, Next standalone, both workers and Caddy. Caddy owns the public port; the API uses loopback 8081 and Next uses 3000 with a wildcard bind to preserve Next's internal rewrite routing. Startup checks actual API/database and frontend readiness. Bash supervises every child and stops the entire container on any child exit. There is no schema-reset path and no placeholder HTTP 200 health server. The runtime includes Node's required libatomic library and validates Node during image build.
