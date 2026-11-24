@@ -2,7 +2,7 @@
 
 Qubell is a multi-tenant restaurant order-pager platform: one app and one database; each restaurant is reached by subdomain.
 
-The public UI uses the Line & Bell system in `web/src/styles/line-bell.css`: Changa for display numerals, Rubik for text, a 3px rule, and a queue rail. The open demo stays on `/demo` and is not embedded in the landing page. API contracts, auth, and tenant isolation are unchanged.
+The public UI uses the Line & Bell system in `web/src/styles/line-bell.css`: Changa for display numerals, Rubik for text, a 3px rule, and a queue rail. The open demo stays on `/demo` and is not embedded in the landing page. API contracts, auth, and tenant isolation are unchanged. The landing queue section is a client island (`QueueStory`) that pins a guest phone and advances on IntersectionObserver crossings; other landing motion is CSS scroll timelines, off under reduced motion.
 
 ## Layers
 

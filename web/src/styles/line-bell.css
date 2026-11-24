@@ -176,7 +176,14 @@
 }
 
 /* ---------- landing ---------- */
+html:has([data-landing]),
 body:has([data-landing]) {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+body:has([data-landing]) {
+  min-height: 100%;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -184,7 +191,6 @@ body:has([data-landing]) {
 }
 .lp {
   container: page / inline-size;
-  overflow-x: clip;
   min-height: 100svh;
   background: var(--bg);
   color: var(--ink);
@@ -527,6 +533,11 @@ body:has([data-landing]) {
   gap: 22px;
   align-items: flex-start;
 }
+.lp-shots:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 18px;
+}
 .lp-shot {
   flex: none;
   width: min(280px, 78vw);
@@ -574,24 +585,129 @@ body:has([data-landing]) {
   font: 700 16px/1 var(--fd);
   flex: none;
 }
-.lp-count {
+/* Queue story: the guest phone stays pinned while the countdown passes beside it. */
+.lp-q .lp-lead {
+  color: color-mix(in srgb, var(--bg) 84%, var(--ink));
+}
+.lp-qgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: clamp(28px, 5cqi, 80px);
+}
+.lp-qstick {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: max(24px, calc(50svh - 220px));
+}
+.lp-qsteps {
+  grid-column: 1;
+  grid-row: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 16svh;
+  border-inline-start: var(--rule) solid color-mix(in srgb, var(--bg) 22%, var(--ink));
+}
+.lp-qsteps li {
+  position: relative;
+  min-height: 44svh;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 22px;
-  font: 800 clamp(34px, 6cqi, 84px) / 1 var(--fd);
+  align-items: center;
+  padding-inline-start: clamp(20px, 3cqi, 40px);
+  font: 800 clamp(40px, 7cqi, 96px) / 1.05 var(--fd);
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--bg) 52%, var(--ink));
 }
-.lp[lang="ar"] .lp-count {
-  line-height: 1.3;
+.lp[lang="ar"] .lp-qsteps li {
+  line-height: 1.35;
+  letter-spacing: 0;
 }
-.lp-count > span {
-  opacity: 0.5;
+.lp-qsteps li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--rule) * -1);
+  top: calc(50% - 0.6em);
+  width: var(--rule);
+  height: 1.2em;
+  background: var(--bell);
+  transform: scaleY(0);
 }
-.lp-count b {
+.lp-qsteps li[data-on="1"] {
+  color: var(--bg);
+}
+.lp-qsteps li[data-on="1"]::before {
+  transform: none;
+}
+.lp-qsteps li span {
+  padding: 0.04em 0.22em;
+  margin-inline-start: -0.22em;
+  border-radius: 0.16em;
+}
+.lp-qsteps li[data-on="1"] span[data-ready="1"] {
   background: var(--bell);
   color: var(--on-bell);
-  padding: 0.04em 0.22em;
-  border-radius: 0.16em;
+}
+.lp-qphone {
+  --dir: 1;
+  border-radius: 34px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+.lp[dir="rtl"] .lp-qphone {
+  --dir: -1;
+}
+.lp-qbranch {
+  display: block;
+  font-size: 13px;
+}
+.lp-qbody {
+  padding: 20px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lp-qnum {
+  font-size: clamp(72px, 8cqi, 112px);
+}
+.lp-qstate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 4.4em;
+}
+/* Orders leave toward the bell; "144" moves up one tab for each. The page CSP forbids inline styles. */
+.lp-qrail {
+  --gone: 0;
+}
+.lp-qrail[data-ahead="2"] {
+  --gone: 1;
+}
+.lp-qrail[data-ahead="1"] {
+  --gone: 2;
+}
+.lp-qrail[data-ahead="0"] {
+  --gone: 3;
+}
+.lp-qrail .qb-tab {
+  transform: translateX(calc(var(--gone) * 36px * var(--dir)));
+}
+.lp-qrail .qb-tab[data-gone="1"] {
+  transform: translateX(calc((var(--gone) + 1) * 36px * var(--dir))) translateY(30%) scale(0.4);
+  opacity: 0;
+}
+.lp-qphone[data-ready="1"] {
+  background: #04282a;
+  color: #fff;
+}
+.lp-qphone[data-ready="1"] .qb-rail {
+  border-color: #fff;
+}
+.lp-qphone[data-ready="1"] .qb-tab[data-me="1"] {
+  border-color: #fff;
+  background: #fff;
+  color: #04282a;
 }
 .lp-three {
   display: grid;
@@ -682,6 +798,7 @@ body:has([data-landing]) {
   border-top: var(--rule) solid var(--ink);
 }
 .lp-field {
+  box-sizing: border-box;
   width: 100%;
   min-height: 52px;
   padding: 0 14px;
@@ -777,9 +894,262 @@ body:has([data-landing]) {
   .lp-shot:nth-child(3) {
     margin-top: 0;
   }
+  /* The phone pins under the top edge and the countdown passes beneath it. */
+  .lp-qgrid {
+    display: block;
+  }
+  .lp-qstick {
+    top: 12px;
+    z-index: 1;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+  .lp-qbody {
+    padding: 14px 16px 22px;
+    gap: 10px;
+  }
+  .lp-qnum {
+    font-size: 64px;
+  }
+  .lp-qsteps {
+    margin-top: 8svh;
+  }
+  .lp-qsteps li {
+    min-height: 38svh;
+  }
 }
 @container page (max-width: 520px) {
   .lp-orders {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- landing motion ----------
+   Default state is the finished page. Motion only runs when the visitor allows it, and the
+   scroll-linked parts only where the browser has scroll timelines. */
+@keyframes lp-rise {
+  from {
+    clip-path: inset(-1em -1em 100% -1em);
+    translate: 0 0.6em;
+  }
+  to {
+    clip-path: inset(-1em);
+    translate: 0 0;
+  }
+}
+@keyframes lp-drawx {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes lp-drawy {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes lp-dot {
+  from {
+    background: var(--raised);
+    color: var(--ink);
+  }
+  to {
+    background: var(--bell);
+    color: var(--on-bell);
+  }
+}
+@keyframes lp-stair {
+  from {
+    translate: 0 calc(56px + var(--k, 0) * 40px);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes lp-qin {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 10px;
+  }
+  to {
+    clip-path: inset(0 -1em -1em -1em);
+    translate: 0 0;
+  }
+}
+@keyframes lp-ring {
+  0% {
+    transform: translateY(calc(50% + 1.5px)) scale(1);
+  }
+  28% {
+    transform: translateY(calc(50% + 1.5px)) scale(1.5);
+  }
+  100% {
+    transform: translateY(calc(50% + 1.5px)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Queue story: state changes are discrete, so they run on any browser. */
+  .lp-qsteps li {
+    transition: color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lp-qsteps li::before {
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lp-qsteps li span {
+    transition:
+      background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lp-qphone {
+    transition:
+      background-color 480ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lp-qstate {
+    animation: lp-qin 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .lp-qrail .qb-tab {
+    transition:
+      transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 240ms ease-out;
+  }
+  .lp-qrail .qb-belldot[data-ring="1"] {
+    animation: lp-ring 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Section headings rise out of their own line as they arrive. */
+    .lp-head > *,
+    #next-step .lp-copy > * {
+      animation: lp-rise linear both;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Counter columns: each top rule draws in reading order. */
+    .lp-three > div {
+      position: relative;
+      border-top-color: color-mix(in srgb, currentColor 18%, transparent);
+      view-timeline: --col block;
+    }
+    .lp-three > div::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--rule) * -1);
+      inset-inline: 0;
+      height: var(--rule);
+      background: currentColor;
+      transform-origin: left;
+      animation: lp-drawx linear both;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      animation-timeline: --col;
+      animation-range: entry 0% cover 30%;
+    }
+    .lp-three > div:nth-child(2)::before {
+      animation-range: entry 40% cover 36%;
+    }
+    .lp-three > div:nth-child(3)::before {
+      animation-range: entry 80% cover 42%;
+    }
+    .lp[dir="rtl"] .lp-three > div::before {
+      transform-origin: right;
+    }
+  }
+}
+
+/* How it works: the pass draws from the till to the guest, lighting each step as it reaches it. */
+@container page (min-width: 901px) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lp-seq {
+        view-timeline: --how block;
+      }
+      .lp-m:nth-child(2) > .lp-mg {
+        --i: 1;
+      }
+      .lp-m:nth-child(3) > .lp-mg {
+        --i: 2;
+      }
+      .lp-m:nth-child(4) > .lp-mg {
+        --i: 3;
+      }
+      .lp-mg {
+        border-top-color: var(--line);
+      }
+      .lp-mg::after {
+        content: "";
+        position: absolute;
+        top: calc(var(--rule) * -1);
+        inset-inline: 0;
+        height: var(--rule);
+        background: var(--ink);
+        transform-origin: left;
+        animation: lp-drawx linear both;
+        animation-timeline: --how;
+        animation-range: cover calc(26% + var(--i, 0) * 8%) cover calc(34% + var(--i, 0) * 8%);
+      }
+      .lp[dir="rtl"] .lp-mg::after {
+        transform-origin: right;
+      }
+      .lp-mg::before {
+        z-index: 1;
+        animation: lp-dot linear both;
+        animation-timeline: --how;
+        animation-range: cover calc(26% + var(--i, 0) * 8%) cover calc(27% + var(--i, 0) * 8%);
+      }
+
+      /* Guest screens settle into their staircase: preparing, next, ready. */
+      .lp-shot {
+        animation: lp-stair linear both;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+      .lp-shot:nth-child(2) {
+        --k: 1;
+      }
+      .lp-shot:nth-child(3) {
+        --k: 2;
+      }
+    }
+  }
+}
+@container page (max-width: 900px) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lp-mc,
+      .lp-mg {
+        border-inline-start-color: var(--line);
+        view-timeline: --step block;
+      }
+      .lp-mc::after,
+      .lp-mg::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(var(--rule) * -1);
+        width: var(--rule);
+        background: var(--ink);
+        transform-origin: top;
+        animation: lp-drawy linear both;
+        animation-timeline: --step;
+        animation-range: cover 20% cover 50%;
+      }
+      .lp-mc::before {
+        z-index: 1;
+        animation: lp-dot linear both;
+        animation-timeline: --step;
+        animation-range: cover 30% cover 32%;
+      }
+    }
   }
 }

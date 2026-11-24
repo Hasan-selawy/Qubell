@@ -2,7 +2,7 @@
 
 Operational notes for local development and deploys. Expand as environments come online (phase 6+).
 
-The applied visual system is Line & Bell (`web/src/styles/line-bell.css`, self-hosted Changa and Rubik). Open the landing at `/` and the live cashier-plus-phone demo at `/demo?start=1`. A running Next dev server picks up the styles on refresh; restart it only if font files were added while the server was already serving `public/fonts`.
+The applied visual system is Line & Bell (`web/src/styles/line-bell.css`, self-hosted Changa and Rubik). Open the landing at `/` and the live cashier-plus-phone demo at `/demo?start=1`. A running Next dev server picks up the styles on refresh; restart it only if font files were added while the server was already serving `public/fonts`. Scroll past the hero to the dark queue section: the guest phone stays pinned while 3 ahead, 2, 1, next and Ready pass beside it. With the OS "reduce motion" setting on, the steps still change but nothing animates.
 
 ## Local build
 

@@ -3,6 +3,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { BrandStudio } from "./_components/BrandStudio";
 import { Faq } from "./_components/Faq";
 import { HeroStage } from "./_components/HeroStage";
+import { QueueStory, type QueueStep } from "./_components/QueueStory";
 
 const CONTACT = "mailto:info@qubell.store";
 
@@ -29,6 +30,19 @@ export default async function LandingPage() {
   const shots = t.raw("shots") as { caption: string; status: string; detail: string; ready?: boolean }[];
   const faqs = t.raw("faqs") as { q: string; a: string }[];
   const palettes = t.raw("palettes") as string[];
+  const guest = await getTranslations("guest");
+  const preparing = t("preparing");
+  const queue: QueueStep[] = [
+    ...[3, 2, 1].map((count) => ({
+      token: count === 3 ? t("count3") : String(count),
+      status: preparing,
+      detail: guest("ordersAhead", { count }),
+      ahead: count,
+      ready: false,
+    })),
+    { token: t("guestNext"), status: preparing, detail: t("guestNext"), ahead: 0, ready: false },
+    { token: t("ready"), status: t("ready"), detail: t("collectIt"), ahead: 0, ready: true },
+  ];
 
   return (
     <div className="lp" data-landing lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -124,10 +138,13 @@ export default async function LandingPage() {
         <section className="lp-sec" id="guest" data-k="raised">
           <div className="lp-wrap lp-split">
             <div className="lp-copy">
-              <h2 className="lp-h2">{t("guestTitle")}</h2>
+              <h2 className="lp-h2" id="guest-title">
+                {t("guestTitle")}
+              </h2>
               <p className="lp-lead">{t("guestLead")}</p>
             </div>
-            <div className="lp-shots">
+            {/* Scrolls sideways on phones, so keyboard users must be able to reach it. */}
+            <div className="lp-shots" role="region" aria-labelledby="guest-title" tabIndex={0}>
               {shots.map((shot) => (
                 <figure className="lp-shot" key={shot.caption}>
                   <div className="lp-mini" data-ready={shot.ready ? "1" : "0"}>
@@ -153,23 +170,14 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section className="lp-sec" data-k="ink">
-          <div className="lp-wrap" style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-            <div className="lp-count" aria-hidden="true">
-              <span>{t("count3")}</span>
-              <span>2</span>
-              <span>1</span>
-              <span style={{ opacity: 1 }}>{t("guestNext")}</span>
-              <b>{t("ready")}</b>
-            </div>
-            <div style={{ maxWidth: 720 }}>
-              <h2 className="lp-h2" style={{ fontSize: 28 }}>
-                {t("queueTitle")}
-              </h2>
-              <p style={{ fontSize: 18, opacity: 0.86 }}>{t("queueLead")}</p>
-            </div>
-          </div>
-        </section>
+        <QueueStory
+          title={t("queueTitle")}
+          lead={t("queueLead")}
+          place={t("place")}
+          branch={t("branch")}
+          initials={t("initials")}
+          steps={queue}
+        />
 
         <section className="lp-wrap lp-sec" id="counter">
           <div className="lp-head">
