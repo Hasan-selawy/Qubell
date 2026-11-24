@@ -182,3 +182,8 @@ User asked for scroll-driven content on the landing. The queue section pins a gu
 ## 2026-11-24 - Repair Render deployment without hiding failures
 
 Reproduce the complete production image locally under 512 MB/0.5 CPU before deployment. Keep workers enabled; use workstation GC rather than silently dropping push functionality. Separate public/API ports, use Next standalone's wildcard bind, and terminate on child-process failure. Remove destructive reset-on-start and false health responses. Reject weak bootstrap passwords before updating Render. Use Render's authorized private Git repository instead of a 24-hour image registry. Custom domains remain necessary for tenant/admin subdomains; the onrender URL serves the public demo.
+
+
+## 2026-11-24 - Bind the Render ingress before internal services
+
+A real Render deploy selected Next port 3000 while the entrypoint waited for API readiness before starting Caddy. Bind Caddy first and use an HTTP 503 readiness gate, retaining the full application checks. This satisfies port discovery without pretending startup is healthy. Add an executable startup regression check and test with 512 MB/0.1 CPU limits.
