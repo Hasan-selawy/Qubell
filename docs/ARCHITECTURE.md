@@ -140,3 +140,8 @@ Until Oracle Always Free is wired, production preview can run on Render via `doc
 ## Render startup correction (2026-11-24)
 
 The all-in-one preview container runs migrations, API, Next standalone, both workers and Caddy. Caddy owns the public port; the API uses loopback 8081 and Next uses 3000 with a wildcard bind to preserve Next's internal rewrite routing. Startup checks actual API/database and frontend readiness. Bash supervises every child and stops the entire container on any child exit. There is no schema-reset path and no placeholder HTTP 200 health server. The runtime includes Node's required libatomic library and validates Node during image build.
+
+
+### Render port discovery
+
+Caddy must bind the public PORT before Next starts. Render otherwise detects Next on 3000 and directs public traffic to the wrong process. Caddy returns HTTP 503 until the entrypoint creates /tmp/qubell-ready after API/database and frontend checks pass; subsequent health requests reach the real API. The file is removed on every start and shutdown, including reused-container restarts.

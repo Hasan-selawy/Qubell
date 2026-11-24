@@ -28,6 +28,7 @@ fi
 pids=()
 cleanup() {
   trap - EXIT TERM INT
+  rm -f /tmp/qubell-ready
   if (( ${#pids[@]} )); then
     kill "${pids[@]}" 2>/dev/null || true
     wait "${pids[@]}" 2>/dev/null || true
@@ -37,11 +38,17 @@ trap cleanup EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
 
+# Bind the public port first so Render cannot select Next's internal port.
+rm -f /tmp/qubell-ready
+echo "Starting Caddy on :${PORT} (not ready yet)"
+caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &
+pids+=("$!")
+
 echo "Running migrator"
 dotnet /app/migrator/Qubell.Migrator.dll &
-pids=("$!")
-wait "${pids[0]}"
-pids=()
+pids+=("$!")
+wait "${pids[1]}"
+pids=("${pids[0]}")
 
 echo "Starting API on 127.0.0.1:8081"
 dotnet /app/api/Qubell.API.dll &
@@ -85,9 +92,8 @@ if [[ "$ready" != "1" ]]; then
   exit 1
 fi
 
-echo "Starting Caddy on :${PORT}"
-caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &
-pids+=("$!")
+touch /tmp/qubell-ready
+echo "Qubell is ready on :${PORT}"
 
 # Any child exit must restart the whole service, not leave a half-working site.
 status=0
