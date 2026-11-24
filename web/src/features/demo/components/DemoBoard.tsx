@@ -116,7 +116,7 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
   }
   return (
     <div className="min-h-svh">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface p-4">
+      <header className="lb-header flex flex-wrap items-center justify-between gap-3 border-b bg-surface p-4">
         <Link href="/" className="font-bold text-brand-text">
           {t("back")}
         </Link>
@@ -139,8 +139,12 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
             {busy ? common("working") : t("start")}
           </Button>
         ) : (
-          <div className="grid min-w-0 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-            <section className="grid min-w-0 gap-5" aria-label={t("cashier")} data-testid="demo-cashier">
+          <div className="lb-demo min-w-0 items-start">
+            <section
+              className="lb-demo-cashier grid min-w-0 gap-5"
+              aria-label={t("cashier")}
+              data-testid="demo-cashier"
+            >
               <h2 className="text-2xl font-bold">{t("cashier")}</h2>
               <Button
                 data-testid="new-order"
@@ -152,10 +156,10 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
               >
                 {counter("newOrder")}
               </Button>
-              <div className="grid items-start gap-5 md:grid-cols-2">
+              <div className="lb-cols">
                 {["PREPARING", "READY"].map((status) => (
-                  <section className="grid gap-3" key={status}>
-                    <h3 className="font-bold">{counter(status === "READY" ? "ready" : "preparing")}</h3>
+                  <section className="lb-col grid content-start gap-3 p-4" data-column={status} key={status}>
+                    <h2>{counter(status === "READY" ? "ready" : "preparing")}</h2>
                     <ul className="grid gap-3">
                       {rows
                         .filter((r) => r.order.status === status)
@@ -200,7 +204,10 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
                   ))}
               </ul>
             </section>
-            <aside className="mx-auto grid min-w-0 w-full max-w-[340px] grid-cols-1 gap-3" aria-label={t("phone")}>
+            <aside
+              className="lb-demo-phone mx-auto grid min-w-0 w-full max-w-[390px] grid-cols-1 gap-3"
+              aria-label={t("phone")}
+            >
               <h2 className="text-xl font-bold">{t("phone")}</h2>
               <label className="grid min-w-0 gap-2 text-sm font-semibold">
                 {t("select")}
@@ -219,10 +226,7 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
                   ))}
                 </select>
               </label>
-              <div
-                className="overflow-hidden rounded-[2.5rem] border-[10px] border-strong bg-surface shadow-xl"
-                data-testid="demo-phone"
-              >
+              <div className="lb-phone" data-testid="demo-phone">
                 {current ? (
                   <iframe
                     key={current.order.id}

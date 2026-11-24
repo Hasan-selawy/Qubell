@@ -180,12 +180,17 @@ export function CounterBoard() {
             {error ? <Notice>{error}</Notice> : null}
             {success ? <Notice tone="success">{success}</Notice> : null}
             {active.isError ? <Notice>{errorText(active.error)}</Notice> : null}
-            <div className="grid items-start gap-6 md:grid-cols-2">
+            <div className="lb-cols">
               {columns.map((column) => (
-                <section key={column.status} className="grid min-w-0 gap-3" aria-labelledby={`column-${column.status}`}>
-                  <h2 id={`column-${column.status}`} className="flex items-center gap-2 text-lg font-bold">
+                <section
+                  key={column.status}
+                  className="lb-col grid min-w-0 content-start gap-3 p-4"
+                  data-column={column.status}
+                  aria-labelledby={`column-${column.status}`}
+                >
+                  <h2 id={`column-${column.status}`}>
                     {column.label}
-                    <span className="text-sm font-medium text-muted" data-testid={`count-${column.status}`}>
+                    <span className="lb-count" data-testid={`count-${column.status}`}>
                       {column.items.length}
                     </span>
                   </h2>

@@ -96,12 +96,6 @@ export function GuestOrderPage({
             <ThemeSwitch className="customer-language" />
             <LanguageSwitch className="customer-language" />
           </header>
-          <h1 className="customer-order-number">
-            <span>{t("yourOrder")}</span>
-            <bdi dir="ltr" style={{ "--chars": Math.max(3, `#${order.number}`.length) } as CSSProperties}>
-              #{order.number}
-            </bdi>
-          </h1>
         </div>
       ) : null}
 
@@ -118,6 +112,14 @@ export function GuestOrderPage({
               </div>
             ) : null}
             {order ? (
+              <h1 className="customer-order-number">
+                <span>{t("yourOrder")}</span>
+                <bdi dir="ltr" style={{ "--chars": Math.max(3, `#${order.number}`.length) } as CSSProperties}>
+                  #{order.number}
+                </bdi>
+              </h1>
+            ) : null}
+            {order ? (
               <section className="customer-signal" role="status" aria-live="polite" aria-atomic="true">
                 {ready ? <div className="customer-ready-bell" aria-hidden="true" /> : null}
                 {collected ? <div className="customer-collected-icon" aria-hidden="true" /> : null}
@@ -128,6 +130,20 @@ export function GuestOrderPage({
                   <p className="customer-queue-count" data-testid="orders-ahead">
                     {order.ordersAhead === 0 ? t("next") : t("ordersAhead", { count: order.ordersAhead })}
                   </p>
+                ) : null}
+                {preparing && order.ordersAhead != null ? (
+                  <div className="customer-queue">
+                    <div className="qb-rail" aria-hidden="true">
+                      <span className="qb-tab" data-me="1">
+                        {order.number}
+                      </span>
+                      {Array.from({ length: Math.min(order.ordersAhead, 4) }, (_, index) => (
+                        <span className="qb-tab" key={index} />
+                      ))}
+                      {order.ordersAhead > 4 ? <span className="qb-more">+{order.ordersAhead - 4}</span> : null}
+                      <span className="qb-belldot" />
+                    </div>
+                  </div>
                 ) : null}
                 <p className="customer-state-line">
                   {ready

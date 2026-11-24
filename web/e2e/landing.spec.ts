@@ -7,7 +7,8 @@ test("presents the product and its questions", async ({ page, appLocale }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(t.heroLine1);
   await expect(page.locator("html")).toHaveAttribute("lang", appLocale);
   await expect(page.locator("html")).toHaveAttribute("dir", appLocale === "ar" ? "rtl" : "ltr");
-  await expect(page.locator("#main-content svg.story-qr")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: t.tryNow }).first()).toHaveAttribute("href", "/demo?start=1");
+  await expect(page.locator(".qb-rail").first()).toBeVisible();
   await expectAccessible(page);
 
   const faq = page.getByRole("button", { name: t.faqs[1]!.q });

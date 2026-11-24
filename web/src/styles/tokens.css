@@ -7,17 +7,17 @@
 
   --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
+  --surface-2: #eef2f6;
   --line: #e5e7eb;
   --line-strong: #76859b;
 
   --text-strong: #0b1220;
-  --text: #1f2937;
-  --text-muted: #5a6679;
+  --text: #0b1220;
+  --text-muted: #64748b;
 
-  /* Deep teal + pure white: axe still sees ~4.2 on lighter fills under antialias on Linux. */
-  --brand: #034f46;
-  --on-brand: #ffffff;
+  /* Bell fill with navy text. Teal is a fill only; readable teal text uses --brand-text. */
+  --brand: #14bba6;
+  --on-brand: #0b1220;
   --brand-text: #0f766e;
   --brand-soft: #d7f5f0;
   --focus: #0f766e;
@@ -44,15 +44,15 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #0b1220;
-    --surface: #121b2d;
-    --surface-2: #1a2438;
+    --surface: #141d2f;
+    --surface-2: #070c16;
     --line: #253047;
     --line-strong: #5b6b85;
-    --text-strong: #ffffff;
-    --text: #e2e8f0;
+    --text-strong: #f1f5f9;
+    --text: #f1f5f9;
     --text-muted: #94a3b8;
-    --brand: #034f46;
-    --on-brand: #ffffff;
+    --brand: #14bba6;
+    --on-brand: #0b1220;
     --brand-text: #2dd4bf;
     --brand-soft: #0d3534;
     --focus: #22d3ee;
@@ -74,15 +74,15 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b1220;
-  --surface: #121b2d;
-  --surface-2: #1a2438;
+  --surface: #141d2f;
+  --surface-2: #070c16;
   --line: #253047;
   --line-strong: #5b6b85;
-  --text-strong: #ffffff;
-  --text: #e2e8f0;
+  --text-strong: #f1f5f9;
+  --text: #f1f5f9;
   --text-muted: #94a3b8;
-  --brand: #034f46;
-  --on-brand: #ffffff;
+  --brand: #14bba6;
+  --on-brand: #0b1220;
   --brand-text: #2dd4bf;
   --brand-soft: #0d3534;
   --focus: #22d3ee;
@@ -101,8 +101,18 @@
 }
 
 :root {
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-ar: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar: "Rubik", system-ui, sans-serif;
+  --font-display: "Changa", "Rubik", system-ui, sans-serif;
+  --bell: #14bba6;
+  --on-bell: #0b1220;
+  --ink: var(--text-strong);
+  --ink-2: var(--text-muted);
+  --raised: var(--surface);
+  --sunk: var(--surface-2);
+  --fd: var(--font-display);
+  --ft: var(--font);
+  --rule: 3px;
 
   --fs-hero: 5.5rem;
   --fs-display: 3rem;

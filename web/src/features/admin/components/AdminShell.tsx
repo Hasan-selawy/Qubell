@@ -17,7 +17,7 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
   return (
     <div className="min-h-svh">
       <AppHeader title={t("console")} onSignOut={() => signOut.mutate()} />
-      <nav aria-label={t("navigation")} className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-2">
+      <nav aria-label={t("navigation")} className="lb-tabs flex gap-1 overflow-x-auto bg-surface px-2">
         {tabs.map((tab) => {
           const current = pathname.endsWith(`/${tab}`);
           return (
@@ -25,8 +25,8 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
               key={tab}
               href={`/${tab}`}
               aria-current={current ? "page" : undefined}
-              className={`flex min-h-tap items-center px-4 font-semibold no-underline ${
-                current ? "bg-brand-soft text-brand-text" : "text-strong hover:bg-surface-2"
+              className={`flex min-h-tap items-center rounded-t-control px-4 font-semibold no-underline ${
+                current ? "" : "text-strong hover:bg-surface-2"
               }`}
             >
               {t(`tabs.${tab}`)}

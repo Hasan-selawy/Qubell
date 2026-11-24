@@ -1,8 +1,9 @@
 import "@/styles/fonts.css";
-import "@/styles/landing.css";
+import "@/styles/line-bell.css";
+import "@/styles/tokens.css";
 import type { ReactNode } from "react";
 
-/** The landing page keeps its own compiled stylesheet and light-only look from the supplied design. */
+/** Landing uses the Line & Bell sheet. Session creation stays on /demo?start=1. */
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return children;
 }

@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
 };
 
 export const buttonClass = (variant: Variant = "primary", className = "") =>
-  `inline-flex min-h-tap items-center justify-center gap-2 rounded-control border-2 px-5 py-2 text-center font-semibold no-underline transition active:scale-[0.98] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-surface-2 disabled:text-muted ${variants[variant]} ${className}`;
+  `inline-flex min-h-tap items-center justify-center gap-2 rounded-control border-2 px-5 py-2 text-center font-semibold no-underline transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-surface-2 disabled:text-muted ${variants[variant]} ${className}`;
 
 export function Button({
   variant = "primary",
