@@ -92,7 +92,9 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
   await expect(page.getByTestId("guest-page")).toHaveAttribute("data-status", "READY");
   await expect(page.getByTestId("memory-card")).toHaveCount(0);
   await expect(page).toHaveTitle(`${t.guest.readyTab} #42 | Qubell`);
-  await expect.poll(() => page.evaluate(() => (window as unknown as { __audio: { play: number } }).__audio.play)).toBe(1);
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __audio: { play: number } }).__audio.play))
+    .toBe(1);
   await expectAccessible(page);
 
   await page.getByRole("button", { name: t.guest.onMyWay }).click();
@@ -131,13 +133,19 @@ test("keeps the last status on screen when the connection drops", async ({ page,
   await expect(page.getByText(t.guest.offline)).toHaveCount(0);
 });
 
-test("queue position updates when earlier orders change without revising the guest order", async ({ page, request, appLocale }) => {
+test("queue position updates when earlier orders change without revising the guest order", async ({
+  page,
+  request,
+  appLocale,
+}) => {
   const t = copy(appLocale);
   const slug = await createTenant(request);
   const earlier = await seedOrder(request, slug, 90);
   const target = await seedOrder(request, slug, 2);
   await page.goto(tenantUrl(slug, target.guestPath));
-  await expect(page.getByTestId("orders-ahead")).toContainText(appLocale === "ar" ? "طلب واحد قبلك" : "1 order before you");
+  await expect(page.getByTestId("orders-ahead")).toContainText(
+    appLocale === "ar" ? "قبلك طلب واحد" : "1 order before you",
+  );
   await transition(request, slug, earlier.order.id, "ready");
   await expect(page.getByTestId("orders-ahead")).toHaveText(t.guest.next);
   await transition(request, slug, target.order.id, "ready");

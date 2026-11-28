@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LandingPage() {
   const t = await getTranslations("landing");
   const messages = await getMessages();
-  const landing = messages.landing as { ahead: string; markReady: string };
+  const landing = messages.landing as { markReady: string };
   const locale = (await getLocale()) as "ar" | "en";
   const other = locale === "ar" ? "en" : "ar";
   const facts = t.raw("facts") as string[];
@@ -103,7 +103,7 @@ export default async function LandingPage() {
             onPhone={t("onPhone")}
             preparing={t("preparing")}
             ready={t("ready")}
-            ahead={landing.ahead}
+            aheadLabels={[1, 2, 3].map((count) => guest("ordersAhead", { count }))}
             next={t("guestNext")}
             collect={t("collectIt")}
             markReady={landing.markReady}

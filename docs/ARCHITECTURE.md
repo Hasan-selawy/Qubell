@@ -53,7 +53,7 @@ Server Components render the landing page, the tenant layout's branding, and the
 
 The browser connects to `/hubs/orders`. Counters call `JoinBranch`, guests call `FollowOrder`, and `Changed` refetches the TanStack Query cache. A short poll is the safety net when the socket is down.
 
-`next-intl` keeps the language out of the URL. Arabic is the default; the choice is the `qubell-locale` cookie. `<html lang dir>` follows it, and layout uses logical Tailwind properties. Light and dark follow the `qubell-theme` cookie and `data-theme`.
+`next-intl` keeps the language out of the URL. Arabic is the default; the choice is the `qubell-locale` cookie. `<html lang dir>` follows it, and layout uses logical Tailwind properties. Light and dark follow the `qubell-theme` cookie and `data-theme`; with no cookie the page is light, whatever the OS setting.
 
 `public/sw.js` handles only `push` and `notificationclick`. The payload may include `orderId`, `tag`, `orderNumber`, `locale`, `title`, `body`, `icon`, and `badge`. It never includes the guest URL. Subscribing writes `orderId` → token in IndexedDB (`qubell` / `orders`) so a click can focus or open that guest page.
 
