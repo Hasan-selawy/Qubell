@@ -108,7 +108,7 @@ pnpm dev
 
 `pnpm dev` is the local UI. Production shape is `pnpm build` then the standalone server (`node .next/standalone/server.js`) with `HOSTNAME=0.0.0.0`. Caddy still owns `/api` and `/hubs`.
 
-Language is the `qubell-locale` cookie (`ar` or `en`), not a URL prefix. `/?lang=en` on the marketing host sets the cookie and redirects back to a clean URL. Theme is the `qubell-theme` cookie.
+Language is the `qubell-locale` cookie (`ar` or `en`), not a URL prefix. `/?lang=en` on the marketing host sets the cookie and redirects back to a clean URL. Theme is the `qubell-theme` cookie; without it every page opens light, even on a phone in dark mode.
 
 ### Playwright
 
@@ -129,6 +129,7 @@ The matrix is Arabic/English × light/dark, Chromium at 390×844, with axe on th
 Build `docker/render.Dockerfile` from the private `Hasan-selawy/Qubell` repository. The Render GitHub app must have repository access. Do not use expiring image registries. Service: `qubell` (`srv-dbfnaoqjnfac73d0jcsg`).
 
 - Runtime: Docker; Dockerfile: `./docker/render.Dockerfile`; context: `.`; no start-command override. Health check: `/health`.
+- Database: `qubell-db-2` (`dpg-dc5jia6i0phs73e0a1cg-a`) in Frankfurt, database name `qubell_0txe`. The earlier free database `qubell-db` expired on 2026-11-25 and stays suspended; Render will not resume that free instance. Both connection strings use this database's single role. Free Postgres expires 30 days after creation (this one on 2026-12-28).
 - Required environment: `ConnectionStrings__Qubell`, `ConnectionStrings__QubellMigrations`, `App__RootDomain`, `ROOT_DOMAIN`, `App__PublicHttpsPort=443`, `DataProtection__CertificateBase64`, `DataProtection__CertificatePassword`, and the three `WebPush__` settings. The two domain settings must agree.
 - First-admin bootstrap: `Admin__Email` and `Admin__Password`. Passwords require at least 12 characters, uppercase, lowercase, a digit and a symbol. Remove bootstrap settings after successful creation. Never print credentials in deployment logs.
 - Set `ENABLE_WORKERS=1` (the default) for push delivery and maintenance. The container runs both workers with workstation GC to fit the preview service's memory limit. Free-tier sleeping still pauses background work; continuous restaurant operation requires an always-on instance.

@@ -28,6 +28,13 @@ test("presents the product and its questions", async ({ page, appLocale }) => {
   await expect(page.getByTestId("brand-palette-hex")).toHaveText("#3053B5");
 });
 
+test("starts in light mode even when the device prefers dark", async ({ page, context }) => {
+  await context.clearCookies({ name: "qubell-theme" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
 test("switches language through the URL-free cookie", async ({ page, appLocale }) => {
   const other = appLocale === "ar" ? "en" : "ar";
   await page.goto(`/?lang=${other}`);

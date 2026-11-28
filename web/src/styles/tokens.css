@@ -1,4 +1,4 @@
-/* Qubell design tokens. Theme follows the device unless <html data-theme> forces one. */
+/* Qubell design tokens. <html data-theme> is always set: light by default, dark when the visitor picks it. */
 :root,
 [data-theme="light"] {
   color-scheme: light;

@@ -8,19 +8,11 @@ import { THEME_COOKIE, YEAR_SECONDS, type Theme } from "@/shared/config/preferen
 const subscribe = (notify: () => void) => {
   const observer = new MutationObserver(notify);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  const media = matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", notify);
-  return () => {
-    observer.disconnect();
-    media.removeEventListener("change", notify);
-  };
+  return () => observer.disconnect();
 };
 
-const currentTheme = (): Theme => {
-  const forced = document.documentElement.dataset.theme;
-  if (forced === "light" || forced === "dark") return forced;
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-};
+// Light is the default; dark only when chosen with this switch.
+const currentTheme = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
 export function ThemeSwitch({ className }: { className?: string }) {
   const t = useTranslations("common");

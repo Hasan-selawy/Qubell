@@ -10,7 +10,7 @@ export function HeroStage({
   onPhone,
   preparing,
   ready,
-  ahead,
+  aheadLabels,
   next,
   collect,
   markReady,
@@ -20,7 +20,8 @@ export function HeroStage({
   onPhone: string;
   preparing: string;
   ready: string;
-  ahead: string;
+  /** Plural-correct "N orders ahead" for N = 1, 2, 3. */
+  aheadLabels: string[];
   next: string;
   collect: string;
   markReady: string;
@@ -73,7 +74,7 @@ export function HeroStage({
           <span>
             <span className="lp-word">{guestReady ? ready : preparing}</span>
             <span className="lp-detail">
-              {guestReady ? collect : aheadCount === 0 ? next : ahead.replace("{count}", String(aheadCount))}
+              {guestReady ? collect : aheadCount === 0 ? next : aheadLabels[aheadCount - 1]}
             </span>
           </span>
         </div>

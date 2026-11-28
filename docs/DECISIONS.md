@@ -187,3 +187,7 @@ Reproduce the complete production image locally under 512 MB/0.5 CPU before depl
 ## 2026-11-24 - Bind the Render ingress before internal services
 
 A real Render deploy selected Next port 3000 while the entrypoint waited for API readiness before starting Caddy. Bind Caddy first and use an HTTP 503 readiness gate, retaining the full application checks. This satisfies port discovery without pretending startup is healthy. Add an executable startup regression check and test with 512 MB/0.1 CPU limits.
+
+## 2026-11-28: Jordanian Arabic and light by default
+
+The user said the Arabic read as machine-written, then asked for Jordanian rather than formal MSA, and asked for light mode by default. Visible Arabic strings use Amman colloquial Arabic: "الزبون", "موبايل", "تحت التحضير", "هسّا", short sentences, no Gulf words, and no English rhetoric translated word for word. Short controls stay familiar (احفظ، سكّر، اطبع). The admin owners tab is "المالكين" so it never contains the restaurants tab name. Facts are unchanged. The demo uses "Qubell" and Western digits like the rest of the UI. The landing hero now takes the guest `ordersAhead` ICU plural instead of filling "{count}" into a fixed plural, which had produced "1 طلبات" and "1 orders". About 55 old landing keys that no page renders were left untouched. `<html data-theme>` is now always set: light unless the visitor picked dark with the theme switch; the OS dark setting is no longer followed. No packages, API or schema changes.
