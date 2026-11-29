@@ -751,6 +751,10 @@ namespace Qubell.Infrastructure.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<DateTimeOffset?>("BranchClaimedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("branch_claimed_at");
+
                     b.Property<Guid>("BranchId")
                         .HasColumnType("uuid")
                         .HasColumnName("branch_id");
@@ -844,6 +848,11 @@ namespace Qubell.Infrastructure.Migrations
 
                     b.HasIndex("RestaurantId", "CreatedAt")
                         .HasDatabaseName("ix_orders_restaurant_created_at");
+
+                    b.HasIndex("BranchId", "Run", "CreatedAt")
+                        .IsDescending(false, false, true)
+                        .HasDatabaseName("ix_orders_branch_unclaimed")
+                        .HasFilter("branch_claimed_at is null and status in ('PREPARING', 'READY')");
 
                     b.HasIndex("BranchId", "Run", "Number")
                         .IsUnique()
@@ -1124,6 +1133,13 @@ namespace Qubell.Infrastructure.Migrations
                         .HasDefaultValue("ar")
                         .HasColumnName("default_language");
 
+                    b.Property<string>("KitchenScene")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("GRILL")
+                        .HasColumnName("kitchen_scene");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text")
@@ -1173,6 +1189,8 @@ namespace Qubell.Infrastructure.Migrations
                     b.ToTable("restaurants", null, t =>
                         {
                             t.HasCheckConstraint("ck_restaurants_default_language", "default_language in ('ar', 'en')");
+
+                            t.HasCheckConstraint("ck_restaurants_kitchen_scene", "kitchen_scene in ('GRILL', 'COFFEE', 'BAKERY', 'JUICE')");
 
                             t.HasCheckConstraint("ck_restaurants_name", "char_length(btrim(name)) between 1 and 120");
 

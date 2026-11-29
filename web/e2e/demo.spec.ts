@@ -16,7 +16,7 @@ test("landing opens anonymous cashier and live guest phone", async ({ page, appL
   await expect(phone.getByTestId("guest-page")).toHaveAttribute("data-status", "PREPARING");
   await page.getByTestId("order-142").getByRole("button", { name: t.counter.markReady }).click();
   await expect(phone.getByTestId("guest-page")).toHaveAttribute("data-status", "READY");
-  await expect(phone.getByText("#142", { exact: true })).toBeVisible();
+  await expect(phone.getByRole("heading", { level: 1 })).toContainText("#142");
   await page.getByTestId("order-142").getByRole("button", { name: t.counter.undoReady }).click();
   await page.getByTestId("order-142").getByRole("button", { name: t.counter.showQr }).click();
   await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();

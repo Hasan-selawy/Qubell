@@ -12,6 +12,35 @@ namespace Qubell.IntegrationTests.Api;
 
 public sealed class OrderApiTests(Database.PostgresAssemblyFixture postgres)
 {
+    [Fact]
+    public async Task Set_next_number_updates_active_queue_and_preserves_branch_isolation()
+    {
+        const string path = "/api/v1/counter/runs/next-number";
+        const string activePath = "/api/v1/counter/orders/active";
+        var ct = TestContext.Current.CancellationToken;
+        await using var app = await ApiTestContext.CreateAsync(postgres, ct);
+        using var counter = await app.ClientAsync("Branch", ct: ct);
+        using var wrongHost = await app.ClientAsync("Branch", "bbb", ct);
+        using var replay = await wrongHost.PostAsJsonAsync(path, new { expectedRun = 1, nextNumber = 78 }, ct);
+        replay.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
+        using var invalid = await counter.PostAsJsonAsync(path, new { expectedRun = 1, nextNumber = 1_000_000_000 }, ct);
+        invalid.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        using var response = await counter.PostAsJsonAsync(path, new { expectedRun = 1, nextNumber = 77 }, ct);
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var numbering = (await response.Content.ReadFromJsonAsync<ResponseModel<RunResponse>>(ct))!.Data!;
+        numbering.Run.ShouldBe(1);
+        numbering.LastNumber.ShouldBe(76);
+        numbering.QueueRevision.ShouldBe(1);
+        (await counter.GetFromJsonAsync<ResponseModel<ActiveOrdersResponse>>(activePath, ct))!.Data!.Numbering.ShouldBe(numbering);
+        (await CreatedAsync(counter, Guid.NewGuid(), null, ct)).Order.Number.ShouldBe(77);
+
+        await using var db = PostgresFixture.CreateDbContext(app.ConnectionString);
+        (await db.BranchCounters.SingleAsync(c => c.BranchId == app.OtherBranchId, ct)).LastNumber.ShouldBe(0);
+        var audit = await db.AdminAuditLogs.SingleAsync(l => l.Action == "branch.set_next_number", ct);
+        audit.ActorUserId.ShouldBe(app.BranchUserId);
+        audit.EntityId.ShouldBe(app.BranchId);
+    }
+
     internal static async Task<HttpResponseMessage> CreateAsync(HttpClient client, Guid key, int? number, CancellationToken ct)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/counter/orders") { Content = JsonContent.Create(new CreateOrderRequest(number)) };

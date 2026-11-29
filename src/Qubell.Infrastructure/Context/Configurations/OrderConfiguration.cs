@@ -51,6 +51,10 @@ internal sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.HasIndex(o => new { o.BranchId, o.QueueSequence })
             .HasDatabaseName("ix_orders_active_queue")
             .HasFilter("status in ('PREPARING', 'READY')");
+        builder.HasIndex(o => new { o.BranchId, o.Run, o.CreatedAt })
+            .IsDescending(false, false, true)
+            .HasDatabaseName("ix_orders_branch_unclaimed")
+            .HasFilter("branch_claimed_at is null and status in ('PREPARING', 'READY')");
         builder.HasIndex(o => new { o.BranchId, o.CreatedAt })
             .IsDescending(false, true)
             .HasDatabaseName("ix_orders_history")

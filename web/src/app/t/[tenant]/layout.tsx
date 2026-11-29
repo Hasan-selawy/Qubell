@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { fetchBranding } from "@/shared/api/server";
 import { brandAppearance } from "@/shared/lib/brand";
 import { Providers } from "@/shared/ui/Providers";
+import { toKitchenScene } from "@/shared/lib/kitchen";
 import { TenantProvider } from "@/shared/ui/TenantProvider";
 
 interface Props {
@@ -27,7 +28,14 @@ export default async function TenantLayout({ children, params }: Props) {
         <style id="tenant-brand" nonce={nonce} dangerouslySetInnerHTML={{ __html: appearance.css }} />
       ) : null}
       <TenantProvider
-        value={{ slug: tenant, name: branding.name, branded: appearance.branded, twoTone: appearance.twoTone }}
+        value={{
+          slug: tenant,
+          name: branding.name,
+          branded: appearance.branded,
+          twoTone: appearance.twoTone,
+          logoUrl: branding.logoUrl ?? null,
+          kitchenScene: toKitchenScene(branding.kitchenScene),
+        }}
       >
         <Providers>{children}</Providers>
       </TenantProvider>

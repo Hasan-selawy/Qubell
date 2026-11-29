@@ -27,6 +27,9 @@ internal sealed class RestaurantConfiguration : IEntityTypeConfiguration<Restaur
             t.HasCheckConstraint(
                 "ck_restaurants_order_numbering_mode",
                 "order_numbering_mode in ('AUTO', 'MANUAL')");
+            t.HasCheckConstraint(
+                "ck_restaurants_kitchen_scene",
+                "kitchen_scene in ('GRILL', 'COFFEE', 'BAKERY', 'JUICE')");
         });
         builder.HasKey(r => r.Id);
         builder.Property(r => r.Id).ValueGeneratedNever();
@@ -34,6 +37,7 @@ internal sealed class RestaurantConfiguration : IEntityTypeConfiguration<Restaur
         builder.Property(r => r.TimeZone).IsRequired().HasDefaultValue("UTC");
         builder.Property(r => r.DefaultLanguage).HasDefaultValue(Language.Ar);
         builder.Property(r => r.OrderNumberingMode).HasDefaultValue(OrderNumberingMode.Auto);
+        builder.Property(r => r.KitchenScene).HasDefaultValue(KitchenScene.Grill);
         builder.Property(r => r.CreatedAt).HasDefaultValueSql("now()");
         builder.Property(r => r.UpdatedAt).HasDefaultValueSql("now()");
         builder.HasIndex(r => r.Slug).IsUnique();

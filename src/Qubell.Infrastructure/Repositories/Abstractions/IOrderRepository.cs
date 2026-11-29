@@ -5,6 +5,7 @@ public interface IOrderRepository : IRepository<Order>
 {
     Task<int> CountPreparingBeforeAsync(Guid restaurantId, Guid branchId, long sequence, CancellationToken ct);
     Task<Order?> LookupAsync(Guid restaurantId, Guid branchId, long run, int number, CancellationToken ct);
+    Task<Order?> LatestUnclaimedAsync(Guid restaurantId, Guid branchId, long run, DateTimeOffset cutoff, CancellationToken ct);
     Task<BranchCounter?> CounterAsync(Guid restaurantId, Guid branchId, CancellationToken ct);
     Task<BranchCounter?> LockCounterAsync(Guid restaurantId, Guid branchId, CancellationToken ct);
     Task<Order?> FindAsync(Guid restaurantId, Guid branchId, Guid id, CancellationToken ct);

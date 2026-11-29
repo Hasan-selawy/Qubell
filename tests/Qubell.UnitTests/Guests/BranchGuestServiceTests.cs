@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Time.Testing;
 using NSubstitute;
 using Qubell.Application.ApiModels.GuestDtos;
 using Qubell.Application.Options;
@@ -16,6 +17,51 @@ namespace Qubell.UnitTests.Guests;
 
 public sealed class BranchGuestServiceTests
 {
+    [Fact]
+    public async Task Latest_uses_the_current_run_and_claims_the_result_with_its_guest_link()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var rid = Guid.NewGuid();
+        var bid = Guid.NewGuid();
+        var clock = new FakeTimeProvider();
+        var now = clock.GetUtcNow();
+        var tenant = Substitute.For<ICurrentTenant>();
+        tenant.RestaurantId.Returns(rid);
+        var restaurants = Substitute.For<IRestaurantRepository>();
+        restaurants.FindAsync(rid, false, ct).Returns(new Restaurant { Id = rid, Slug = "aaa" });
+        var orders = Substitute.For<IOrderRepository>();
+        var uow = Substitute.For<IUnitOfWork>();
+        var order = new Order { Id = Guid.NewGuid(), RestaurantId = rid, BranchId = bid, Run = 2 };
+        orders.LockCounterAsync(rid, bid, ct).Returns(new BranchCounter { BranchId = bid, Run = 2 });
+        orders.LatestUnclaimedAsync(rid, bid, 2, now.AddMinutes(-3), ct).Returns(order, (Order?)null);
+        var service = Create(tenant, restaurants: restaurants, uow: uow, orders: orders, clock: clock);
+
+        var result = await service.LatestAsync(bid, ct);
+        result.Data!.GuestUrl.ShouldStartWith("https://aaa.qubell.localhost:3443/o/");
+        order.BranchClaimedAt.ShouldBe(now);
+        orders.Received(1).AddLink(Arg.Is<GuestLink>(link => link.OrderId == order.Id && link.ExpiresAt == now.AddHours(24)));
+        (await service.LatestAsync(bid, ct)).ErrorType.ShouldBe(ErrorType.NotFound);
+        await uow.Received(1).RollbackAsync(ct);
+    }
+
+    [Fact]
+    public async Task Latest_validates_the_branch_and_honors_existing_lookup_throttles()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var tenant = Substitute.For<ICurrentTenant>();
+        tenant.RestaurantId.Returns(Guid.NewGuid());
+        var clock = new FakeTimeProvider();
+        var accounts = Substitute.For<IAccountRepository>();
+        accounts.ThrottleAsync(Arg.Any<string>(), ct).Returns(new LoginThrottle { LockedUntil = clock.GetUtcNow().AddMinutes(1) });
+        var orders = Substitute.For<IOrderRepository>();
+        var uow = Substitute.For<IUnitOfWork>();
+        var service = Create(tenant, accounts: accounts, uow: uow, orders: orders, clock: clock);
+        (await service.LatestAsync(Guid.Empty, ct)).ErrorType.ShouldBe(ErrorType.Validation);
+        await uow.DidNotReceive().BeginAsync(ct);
+        (await service.LatestAsync(Guid.NewGuid(), ct)).ErrorType.ShouldBe(ErrorType.Throttled);
+        await orders.DidNotReceiveWithAnyArgs().LockCounterAsync(default, default, ct);
+    }
+
     [Fact]
     public async Task Lookup_rejects_invalid_input_before_claim_or_throttle()
     {
@@ -63,6 +109,6 @@ public sealed class BranchGuestServiceTests
         current.Kind.Returns("Owner");
         (await service.ListAsync(rid, ct)).ErrorType.ShouldBe(ErrorType.NotFound);
     }
-    private static BranchGuestService Create(ICurrentTenant? tenant = null, IBranchRepository? branches = null, IRestaurantRepository? restaurants = null, IAccountRepository? accounts = null, IUnitOfWork? uow = null, ICurrentUser? current = null) =>
-        new(branches ?? Substitute.For<IBranchRepository>(), restaurants ?? Substitute.For<IRestaurantRepository>(), Substitute.For<IOrderRepository>(), accounts ?? Substitute.For<IAccountRepository>(), uow ?? Substitute.For<IUnitOfWork>(), tenant ?? Substitute.For<ICurrentTenant>(), current ?? Substitute.For<ICurrentUser>(), new BranchLookupRequestValidator(), new BranchAccessRequestValidator(), Options.Create(new AppOptions { RootDomain = "qubell.localhost", PublicHttpsPort = 3443 }), Substitute.For<IQrRenderer>(), TimeProvider.System);
+    private static BranchGuestService Create(ICurrentTenant? tenant = null, IBranchRepository? branches = null, IRestaurantRepository? restaurants = null, IAccountRepository? accounts = null, IUnitOfWork? uow = null, ICurrentUser? current = null, IOrderRepository? orders = null, TimeProvider? clock = null) =>
+        new(branches ?? Substitute.For<IBranchRepository>(), restaurants ?? Substitute.For<IRestaurantRepository>(), orders ?? Substitute.For<IOrderRepository>(), accounts ?? Substitute.For<IAccountRepository>(), uow ?? Substitute.For<IUnitOfWork>(), tenant ?? Substitute.For<ICurrentTenant>(), current ?? Substitute.For<ICurrentUser>(), new BranchLookupRequestValidator(), new BranchAccessRequestValidator(), Options.Create(new AppOptions { RootDomain = "qubell.localhost", PublicHttpsPort = 3443 }), Substitute.For<IQrRenderer>(), clock ?? TimeProvider.System);
 }

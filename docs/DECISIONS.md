@@ -191,3 +191,19 @@ A real Render deploy selected Next port 3000 while the entrypoint waited for API
 ## 2026-11-28: Jordanian Arabic and light by default
 
 The user said the Arabic read as machine-written, then asked for Jordanian rather than formal MSA, and asked for light mode by default. Visible Arabic strings use Amman colloquial Arabic: "الزبون", "موبايل", "تحت التحضير", "هسّا", short sentences, no Gulf words, and no English rhetoric translated word for word. Short controls stay familiar (احفظ، سكّر، اطبع). The admin owners tab is "المالكين" so it never contains the restaurants tab name. Facts are unchanged. The demo uses "Qubell" and Western digits like the rest of the UI. The landing hero now takes the guest `ordersAhead` ICU plural instead of filling "{count}" into a fixed plural, which had produced "1 طلبات" and "1 orders". About 55 old landing keys that no page renders were left untouched. `<html data-theme>` is now always set: light unless the visitor picked dark with the theme switch; the OS dark setting is no longer followed. No packages, API or schema changes.
+
+## 2026-11-29: Match automatic numbering to the till
+
+An authenticated cashier can set the next automatic receipt number to a value from 1 to 999,999,999 for their branch. Saving sets `LastNumber` to the chosen value minus one, advances the queue revision, and records `branch.set_next_number` with the actor and branch. It keeps the existing run and order history. Lower numbers are allowed. The label shows the starting number, so the number assigned can be higher when a number is reserved or another till creates an order first.
+
+The write uses the existing branch lock and a run check. The endpoint refuses manual mode. The host-bound session guard returns 401 for a session replayed on another restaurant's host. The existing counter model holds the change without a schema migration.
+
+## 2026-11-29: A branch QR opens the latest unclaimed order
+
+The branch QR opens the newest available Preparing order created in the past three minutes for that branch and run. The branch lock prevents two scans from claiming the same order. Older orders, Ready orders and already claimed orders go through manual entry. Guests who scan out of purchase order can still see the wrong receipt number. The correction link takes them straight to manual entry without making another automatic claim. Receipt-specific QR links continue to open their own orders directly.
+
+## 2026-11-29: The guest waits at a ticket rail in the restaurant's own kitchen
+
+The user asked for a more creative waiting page with a cooking animation, keeping the orders-ahead count. They chose: the scene follows the real queue, the owner picks the kitchen (grill, coffee, bakery, juice), the waiting games stay as a secondary option, and the "ticket rail" structure. A slow opening in the restaurant colour with its logo plays when a QR is opened.
+
+The scene's activity and the rail move only with `ordersAhead` and the order status. There is still no time estimate or progress percentage. The kitchens are drawn as simple line geometry rather than pictures, because no illustration assets exist and the Line & Bell style is already line-drawn. `restaurants.kitchen_scene` is a text column with a check constraint and default `GRILL` (migration `AddRestaurantKitchenScene`, additive). `BrandingRequest.KitchenScene` is optional; leaving it out keeps the saved scene, so older clients cannot reset it. The splash's entrance and exit use only movement and scale, never opacity, so its text always meets contrast. The demo stays without a splash so the phone simulator switches orders instantly.

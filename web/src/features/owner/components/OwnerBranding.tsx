@@ -13,6 +13,9 @@ import { applyFieldErrors } from "@/shared/lib/forms";
 import { Button } from "@/shared/ui/Button";
 import { Field, inputClass } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
+import { KitchenScene } from "@/features/guest/components/KitchenScene";
+import { KITCHEN_SCENES, toKitchenScene } from "@/shared/lib/kitchen";
+import "@/styles/kitchen.css";
 import { saveBranding, saveLogo } from "../api/ownerApi";
 import { useRestaurant } from "../hooks/useOwner";
 import { brandingSchema, MAX_LOGO_BYTES, type BrandingValues } from "../schemas/owner";
@@ -85,7 +88,7 @@ export function OwnerBranding() {
 
   const form = useForm<BrandingValues>({
     resolver: zodResolver(brandingSchema),
-    defaultValues: { primaryColor: FALLBACK_COLOR, secondaryColor: "", defaultLanguage: "Ar" },
+    defaultValues: { primaryColor: FALLBACK_COLOR, secondaryColor: "", defaultLanguage: "Ar", kitchenScene: "GRILL" },
   });
   const { reset } = form;
   const data = restaurant.data;
@@ -95,6 +98,7 @@ export function OwnerBranding() {
       primaryColor: data.primaryColor ?? FALLBACK_COLOR,
       secondaryColor: data.secondaryColor ?? "",
       defaultLanguage: data.defaultLanguage === "En" ? "En" : "Ar",
+      kitchenScene: toKitchenScene(data.kitchenScene),
     });
   }, [data, reset]);
 
@@ -106,6 +110,7 @@ export function OwnerBranding() {
         primaryColor: values.primaryColor,
         secondaryColor: values.secondaryColor || null,
         defaultLanguage: values.defaultLanguage,
+        kitchenScene: values.kitchenScene,
       });
       applyBrandCss(values.primaryColor, values.secondaryColor || null);
       setSaved(true);
@@ -178,6 +183,23 @@ export function OwnerBranding() {
             <option value="En">English</option>
           </select>
         </div>
+        <fieldset className="grid gap-3">
+          <legend className="font-semibold text-strong">{t("kitchenScene")}</legend>
+          <p className="text-sm text-muted">{t("kitchenHint")}</p>
+          <div className="ks-pick">
+            {KITCHEN_SCENES.map((scene) => (
+              <label key={scene} className="ks-option">
+                <span className="ks-preview">
+                  <KitchenScene scene={scene} heat={3} />
+                </span>
+                <span className="ks-option-name">
+                  <input type="radio" value={scene} data-testid={`scene-${scene}`} {...form.register("kitchenScene")} />
+                  {t(`scenes.${scene}`)}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <Button type="submit" className="justify-self-start" disabled={form.formState.isSubmitting || !data}>
           {common("save")}
         </Button>

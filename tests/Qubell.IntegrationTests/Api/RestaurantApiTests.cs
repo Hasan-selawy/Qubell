@@ -33,6 +33,15 @@ public sealed class RestaurantApiTests(Database.PostgresAssemblyFixture postgres
         (await admin.PostAsJsonAsync($"/api/v1/admin/branches/{app.RestaurantId}/{app.BranchId}/reset-password", new { password = "ThirdPassword123!" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         using var guest = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://aaa.qubell.test") });
         (await guest.GetAsync("/api/v1/public/tenants/aaa/branding", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await owner.PutAsJsonAsync("/api/v1/owner/branding", new { primaryColor = "#123456", defaultLanguage = "Ar", kitchenScene = "SUSHI" }, ct)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await owner.PutAsJsonAsync("/api/v1/owner/branding", new { primaryColor = "#123456", defaultLanguage = "Ar", kitchenScene = "BAKERY" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        var branding = JsonDocument.Parse(await (await guest.GetAsync("/api/v1/public/tenants/aaa/branding", ct)).Content.ReadAsStringAsync(ct)).RootElement.GetProperty("data");
+        branding.GetProperty("kitchenScene").GetString().ShouldBe("BAKERY");
+        branding.GetProperty("logoUrl").ValueKind.ShouldBe(JsonValueKind.Null);
+        // The owner session is bound to its own restaurant's host, so another tenant's branding stays untouched.
+        using var otherHost = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://bbb.qubell.test") });
+        (await otherHost.GetAsync("/api/v1/public/tenants/bbb/branding", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        JsonDocument.Parse(await (await otherHost.GetAsync("/api/v1/public/tenants/bbb/branding", ct)).Content.ReadAsStringAsync(ct)).RootElement.GetProperty("data").GetProperty("kitchenScene").GetString().ShouldBe("GRILL");
         (await guest.GetAsync("/api/v1/public/tenants/bbb/branding", ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
         foreach (var action in new[] { "archive", "restore" }) { (await admin.PostAsync($"/api/v1/admin/restaurants/{app.OtherRestaurantId}/{action}", null, ct)).StatusCode.ShouldBe(HttpStatusCode.OK); }
     }

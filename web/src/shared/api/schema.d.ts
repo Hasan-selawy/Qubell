@@ -1138,6 +1138,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/counter/runs/next-number": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/*+json": components["schemas"]["SetNextNumberRequest"];
+                    "application/json": components["schemas"]["SetNextNumberRequest"];
+                    "text/json": components["schemas"]["SetNextNumberRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResponseModelOfRunResponse"];
+                        "text/json": components["schemas"]["ResponseModelOfRunResponse"];
+                        "text/plain": components["schemas"]["ResponseModelOfRunResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/counter/runs/reset": {
         parameters: {
             query?: never;
@@ -1476,6 +1519,45 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/branches/{id}/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ResponseModelOfBranchLookupResponse"];
+                        "text/json": components["schemas"]["ResponseModelOfBranchLookupResponse"];
+                        "text/plain": components["schemas"]["ResponseModelOfBranchLookupResponse"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -2199,6 +2281,7 @@ export interface components {
         BrandingRequest: {
             /** @default Ar */
             defaultLanguage: string;
+            kitchenScene?: null | string;
             primaryColor: string;
             secondaryColor: null | string;
         };
@@ -2479,6 +2562,8 @@ export interface components {
             defaultLanguage: string;
             /** Format: uuid */
             id: string;
+            kitchenScene: string;
+            logoUrl: null | string;
             name: string;
             orderNumberingMode: string;
             primaryColor: null | string;
@@ -2492,6 +2577,8 @@ export interface components {
         RunResponse: {
             /** Format: int32 */
             lastNumber: number;
+            /** Format: int32 */
+            nextNumber?: null | number;
             /** Format: int64 */
             queueRevision: number;
             /** Format: int64 */
@@ -2503,6 +2590,12 @@ export interface components {
                 [key: string]: string[];
             };
             message: string;
+        };
+        SetNextNumberRequest: {
+            /** Format: int64 */
+            expectedRun: number;
+            /** Format: int32 */
+            nextNumber: number;
         };
         UpdateRestaurantRequest: {
             name: string;

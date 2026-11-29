@@ -19,6 +19,7 @@ public sealed class Order : EntityBase
     public long QueueSequence { get; set; }
 
     public Guid? CreationRequestId { get; set; }
+    public DateTimeOffset? BranchClaimedAt { get; set; }
 
     public DateTimeOffset? ReadyAt { get; set; }
 

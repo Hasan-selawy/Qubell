@@ -4,7 +4,16 @@ import { serverConfig } from "@/shared/config/server";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-export default async function GuestPage({ params }: { params: Promise<{ token: string }> }) {
-  const { token } = await params;
-  return <GuestOrderPage token={token} vapidPublicKey={serverConfig.vapidPublicKey} />;
+const branchIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export default async function GuestPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ from?: string | string[] }>;
+}) {
+  const [{ token }, { from }] = await Promise.all([params, searchParams]);
+  const fromBranchId = typeof from === "string" && branchIdPattern.test(from) ? from : undefined;
+  return <GuestOrderPage token={token} vapidPublicKey={serverConfig.vapidPublicKey} fromBranchId={fromBranchId} />;
 }

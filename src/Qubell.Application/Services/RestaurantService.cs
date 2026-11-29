@@ -67,12 +67,15 @@ public sealed class RestaurantService(IRestaurantRepository restaurants, IAccoun
         if (await ValidateAsync<BrandingRequest, RestaurantResponse>(request, ct) is { } invalid) { return invalid; }
         if (await restaurants.FindAsync(tenant.RestaurantId!.Value, false, ct) is not { } r) { return Missing(); }
         r.PrimaryColor = request.PrimaryColor.ToLowerInvariant(); r.SecondaryColor = request.SecondaryColor?.ToLowerInvariant(); r.DefaultLanguage = Enum.Parse<Language>(request.DefaultLanguage);
+        if (request.KitchenScene is { } scene) { r.KitchenScene = Enum.Parse<KitchenScene>(scene, ignoreCase: true); }
         await uow.CommitAsync(ct); return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r));
     }
     public async Task<ServiceResult<RestaurantResponse>> PublicAsync(string slug, CancellationToken ct)
     {
         if (tenant.RestaurantId is not { } rid || await restaurants.FindAsync(rid, false, ct) is not { ArchivedAt: null } r || r.Slug != slug) { return Missing(); }
-        return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r));
+        // Content-addressed, so a new upload changes the URL and caches never serve a stale logo.
+        var logoUrl = await restaurants.LogoHashAsync(rid, ct) is { Length: > 0 } hash ? $"/api/v1/public/logos/{rid}/{Convert.ToHexStringLower(hash)}" : null;
+        return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r) with { LogoUrl = logoUrl });
     }
     public async Task<ServiceResult<LogoResponse>> SaveLogoAsync(LogoRequest request, CancellationToken ct)
     {

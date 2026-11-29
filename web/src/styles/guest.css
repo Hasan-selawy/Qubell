@@ -568,7 +568,7 @@ html:lang(ar) .customer-order-number > span {
   text-align: center;
 }
 .customer-pager[data-status="READY"] .customer-order-number > span {
-  color: #a9cfcb;
+  color: inherit;
 }
 .customer-pager[data-status="READY"] .customer-ready-bell::before {
   transform-origin: 50% 15%;
@@ -597,16 +597,27 @@ html:lang(ar) .customer-order-number > span {
     opacity: 0;
   }
 }
+/* Ready floods the whole screen with the restaurant colour; the rail's bell rings above. */
+.customer-pager[data-status="READY"] {
+  --bottom-bg: var(--top-bg);
+  --bottom-ink: var(--top-ink);
+  --bottom-muted: var(--top-ink);
+  background: var(--top-bg);
+}
 .customer-pager[data-status="READY"] .customer-bottom {
-  background: #04282a;
-  color: #fff;
+  background: var(--top-bg);
+  color: var(--top-ink);
 }
 .customer-pager[data-status="READY"] .customer-top {
-  border-bottom-color: #fff;
+  border-bottom-color: transparent;
+}
+.customer-pager[data-status="READY"] :is(.customer-alert-toggle, .customer-sound-toggle):not(.is-enabled) {
+  background: var(--top-ink);
+  color: var(--top-bg);
 }
 .customer-pager[data-status="READY"] .customer-state-title {
   background: transparent;
-  color: #fff;
+  color: var(--top-ink);
   padding: 0;
   font-size: clamp(var(--fs-h1), 12vw, var(--fs-display));
   font-weight: 800;
@@ -615,7 +626,7 @@ html:lang(ar) .customer-order-number > span {
 }
 .customer-pager[data-status="READY"] .customer-state-line,
 .customer-pager[data-status="READY"] .customer-order-number {
-  color: #fff;
+  color: var(--top-ink);
 }
 .customer-pager[data-status="READY"] .customer-state-title::before {
   display: none;

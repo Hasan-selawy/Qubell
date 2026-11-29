@@ -251,3 +251,19 @@ Password-only admin verification: 55 unit, 33 integration, 3 architecture and 6 
 Before publication run the complete CI gates locally: dotnet restore; dotnet build --no-restore -warnaserror; dotnet format --verify-no-changes --no-restore; unit, integration and architecture tests; pnpm install --frozen-lockfile, lint, typecheck, build and e2e. CI 42587646850 failed Format (IDemoRepository whitespace, imports and UTF-8 BOMs); the format corrections are included. Stop local API/workers before rebuilding on Windows to avoid locked DLLs, then restart them. Queue smoke: create several orders, open the last guest link, mark predecessors ready or cancelled, and observe the count fall to "You're next" within three seconds. Updated screenshot atlas uses phone-proportioned continuation pages, removes retired authenticator screens, and captures the live HTTPS app in Arabic/English and light/dark.
 
 Local results: 58 unit, 35 integration, 3 architecture and all 76 browser journeys passed. After final copy/layout edits, all 20 guest/demo journeys passed again; the four demo variants also passed viewport overflow checks at 320, 360, 390 and 430 CSS pixels. Restore/frozen install, warning-as-error build, full format verification, lint, typecheck, web production build and 6 Vitest checks passed. The demo selector previously forced a 390px viewport to 465px; constrained grid tracks and select width fix the cause. No push was performed.
+
+## Match the counter to the till
+
+In automatic numbering mode, open **Match your receipt number** under **New order**, enter the next receipt number and save. Verify that setting 77 on a fresh branch creates **#77** and then shows **78**. The counter skips receipt numbers already reserved. If the numbering run changes while the form is open, close and reopen the form before saving. The counter Playwright suite covers this flow in both languages and themes.
+
+## Verify the branch QR claim
+
+Apply `AddOrderBranchClaim` before starting the new API and workers. The migration adds a nullable timestamp and a partial index to existing orders. Previous app builds can read the expanded schema. To roll back the application, keep the additive schema in place.
+
+Create two fresh Preparing orders at one branch. Open its printed QR URL twice and confirm the newer order opens first and the older order opens second. An additional scan shows the receipt form. From an automatically opened order, tap **Not your number?** and confirm receipt entry opens directly. A QR for a specific order still opens that order directly.
+
+## Kitchen scene, logo and opening animation
+
+Apply `AddRestaurantKitchenScene` before starting the new API. It adds `restaurants.kitchen_scene` with default `GRILL` and a check constraint; existing restaurants keep working and older app builds ignore the column. To roll back the application, leave the column in place.
+
+Smoke check: as the owner, open **Branding**, pick **Bakery** and save. Open a guest order on that restaurant in a fresh tab: the opening plays in the restaurant colour with the logo (or initials), then the oven scene shows. Reload: the opening does not replay. Create orders ahead and mark them ready one by one: the guest's ticket slides toward the bell and the scene gets busier. Mark the guest's order ready: the whole screen turns the restaurant colour and the bell rings. With the OS "reduce motion" setting on, nothing animates. The browser suite covers this in `web/e2e/waiting.spec.ts`.

@@ -18,5 +18,7 @@ public sealed class Restaurant : EntityBase
 
     public OrderNumberingMode OrderNumberingMode { get; set; } = OrderNumberingMode.Auto;
 
+    public KitchenScene KitchenScene { get; set; } = KitchenScene.Grill;
+
     public DateTimeOffset? ArchivedAt { get; set; }
 }
