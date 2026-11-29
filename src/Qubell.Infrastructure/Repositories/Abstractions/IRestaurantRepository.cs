@@ -7,6 +7,7 @@ public interface IRestaurantRepository : IRepository<Restaurant>
     void AddOwner(RestaurantOwner owner);
     Task<bool> SlugTakenAsync(string slug, CancellationToken ct);
     Task<RestaurantLogo?> LogoAsync(Guid restaurantId, CancellationToken ct);
+    Task<byte[]?> LogoHashAsync(Guid restaurantId, CancellationToken ct);
     void AddLogo(RestaurantLogo logo);
     Task<Restaurant?> FindAsync(Guid id, bool admin, CancellationToken ct);
     Task<Restaurant?> ResolveAsync(string slug, CancellationToken ct);

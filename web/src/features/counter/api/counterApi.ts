@@ -43,3 +43,6 @@ export const fetchOrderQr = (id: string) =>
 
 export const resetNumbering = (expectedRun: number) =>
   unwrap(api.POST("/api/v1/counter/runs/reset", { body: { expectedRun } }));
+
+export const setNextNumber = (expectedRun: number, nextNumber: number) =>
+  unwrap(api.POST("/api/v1/counter/runs/next-number", { body: { expectedRun, nextNumber } }));

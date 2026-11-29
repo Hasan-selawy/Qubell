@@ -55,6 +55,7 @@ public sealed class QubellDbContext(
         configurationBuilder.Properties<OutboxStatus>().HaveConversion<EnumTextConverter<OutboxStatus>>();
         configurationBuilder.Properties<DeliveryStatus>().HaveConversion<EnumTextConverter<DeliveryStatus>>();
         configurationBuilder.Properties<OrderNumberingMode>().HaveConversion<EnumTextConverter<OrderNumberingMode>>();
+        configurationBuilder.Properties<KitchenScene>().HaveConversion<EnumTextConverter<KitchenScene>>();
         configurationBuilder.Properties<Language>().HaveConversion<LanguageConverter>();
     }
 

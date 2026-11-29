@@ -13,9 +13,10 @@ import { Button } from "@/shared/ui/Button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { Notice } from "@/shared/ui/Notice";
 import { useTenant } from "@/shared/ui/TenantProvider";
-import { createOrder, resetNumbering, type Order, type OrderAction } from "../api/counterApi";
+import { createOrder, resetNumbering, setNextNumber, type Order, type OrderAction } from "../api/counterApi";
 import { ACTIVE_KEY, useActiveOrders, useNumberingMode, useOrderAction } from "../hooks/useCounter";
 import { NewOrderDialog } from "./NewOrderDialog";
+import { NextNumberDialog } from "./NextNumberDialog";
 import { OrderCard } from "./OrderCard";
 import { QrDialog } from "./QrDialog";
 
@@ -37,6 +38,7 @@ export function CounterBoard() {
   const [qrOrder, setQrOrder] = useState<Order | null>(null);
   const [cancelling, setCancelling] = useState<Order | null>(null);
   const [resetting, setResetting] = useState(false);
+  const [numberEdit, setNumberEdit] = useState<{ run: number; nextNumber?: number | null } | null>(null);
   // Kept until the server answers, so retrying a lost response replays instead of duplicating.
   const pendingCreate = useRef<{ key: string; number: number | null } | null>(null);
   const [unconfirmed, setUnconfirmed] = useState(false);
@@ -70,6 +72,16 @@ export function CounterBoard() {
     },
     onError: (failure) => setError(errorText(failure)),
   });
+  const matchNumber = useMutation({
+    mutationFn: ({ run, number }: { run: number; number: number }) => setNextNumber(run, number),
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: ACTIVE_KEY });
+      setNumberEdit(null);
+      setSuccess(t("nextNumberSaved"));
+    },
+    onError: () => client.invalidateQueries({ queryKey: ACTIVE_KEY }),
+  });
+  const numberingBusy = reset.isPending || matchNumber.isPending;
 
   function submit(number: number | null) {
     pendingCreate.current ??= { key: crypto.randomUUID(), number };
@@ -77,6 +89,7 @@ export function CounterBoard() {
   }
 
   function startOrder() {
+    if (!mode.data || create.isPending || numberingBusy) return;
     setError(null);
     setSuccess(null);
     if (automatic) submit(null);
@@ -109,6 +122,7 @@ export function CounterBoard() {
   const preparing = orders.filter((order) => order.status === "PREPARING");
   const ready = orders.filter((order) => order.status === "READY");
   const numbering = active.data?.numbering;
+  const nextNumber = automatic ? numbering?.nextNumber : null;
   const live = hub === "live";
   const columns = [
     { status: "PREPARING", label: t("preparing"), items: preparing },
@@ -136,14 +150,38 @@ export function CounterBoard() {
           <aside className="grid gap-3" aria-label={t("actions")}>
             <Button
               className="w-full min-h-tap-lg rounded-[1.5rem] text-xl font-extrabold lg:min-h-64 lg:flex-col lg:text-3xl"
-              disabled={!mode.data || create.isPending}
+              disabled={!mode.data || create.isPending || numberingBusy}
               onClick={startOrder}
               aria-keyshortcuts="N"
               data-testid="new-order"
             >
               <Plus size={32} aria-hidden="true" />
-              {create.isPending ? common("working") : t("newOrder")}
+              {create.isPending
+                ? common("working")
+                : nextNumber == null
+                  ? t("newOrder")
+                  : t("newOrderNumbered", { number: nextNumber })}
             </Button>
+            {automatic && numbering ? (
+              <div className="flex flex-wrap items-center gap-x-3 text-sm">
+                {nextNumber == null ? null : (
+                  <span className="text-muted">{t("nextNumber", { number: nextNumber })}</span>
+                )}
+                <button
+                  type="button"
+                  className="min-h-tap rounded-control text-start font-semibold text-brand-text underline underline-offset-4 disabled:text-muted"
+                  disabled={numberingBusy || create.isPending || unconfirmed}
+                  onClick={() => {
+                    matchNumber.reset();
+                    setError(null);
+                    setSuccess(null);
+                    setNumberEdit(numbering);
+                  }}
+                >
+                  {t("matchReceipt")}
+                </button>
+              </div>
+            ) : null}
             {unconfirmed ? (
               <Button
                 variant="secondary"
@@ -161,17 +199,14 @@ export function CounterBoard() {
               {t("history")}
             </Link>
             {automatic && numbering ? (
-              <div className="grid gap-2">
-                <p className="text-sm text-muted">{t("run", { run: numbering.run, last: numbering.lastNumber })}</p>
-                <Button
-                  variant="secondary"
-                  disabled={orders.length > 0 || reset.isPending}
-                  onClick={() => setResetting(true)}
-                >
-                  <RotateCcw size={18} aria-hidden="true" />
-                  {t("resetNumbering")}
-                </Button>
-              </div>
+              <Button
+                variant="secondary"
+                disabled={orders.length > 0 || numberingBusy || create.isPending || unconfirmed}
+                onClick={() => setResetting(true)}
+              >
+                <RotateCcw size={18} aria-hidden="true" />
+                {t("resetNumbering")}
+              </Button>
             ) : null}
           </aside>
 
@@ -228,6 +263,15 @@ export function CounterBoard() {
           }}
           onSubmit={submit}
         />
+        {numberEdit ? (
+          <NextNumberDialog
+            nextNumber={numberEdit.nextNumber}
+            pending={matchNumber.isPending}
+            error={matchNumber.isError ? errorText(matchNumber.error) : null}
+            onClose={() => setNumberEdit(null)}
+            onSubmit={(number) => matchNumber.mutate({ run: numberEdit.run, number })}
+          />
+        ) : null}
         <QrDialog order={qrOrder} onClose={() => setQrOrder(null)} />
         <ConfirmDialog
           open={Boolean(cancelling)}

@@ -10,29 +10,27 @@ import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { useTenant } from "@/shared/ui/TenantProvider";
 import { useFollowAlerts } from "../hooks/useFollowAlerts";
 import { useGuestOrder } from "../hooks/useGuestOrder";
+import { BrandSplash, restaurantInitials } from "./BrandSplash";
+import { KitchenScene, kitchenHeat } from "./KitchenScene";
+import { TicketRail } from "./TicketRail";
 import "@/styles/guest.css";
+import "@/styles/kitchen.css";
 
 const WaitingGames = dynamic(() => import("./WaitingGames"), { ssr: false });
-
-const initials = (name: string) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => Array.from(word)[0])
-    .join("")
-    .toUpperCase();
 
 export function GuestOrderPage({
   token,
   vapidPublicKey,
+  fromBranchId,
   demo = false,
 }: {
   token: string;
   vapidPublicKey: string;
+  fromBranchId?: string;
   demo?: boolean;
 }) {
   const t = useTranslations("guest");
+  const branchCopy = useTranslations("branchQr");
   const locale = useLocale();
   const tenant = useTenant();
   const { order, problem, checking, retry } = useGuestOrder(token, demo);
@@ -74,7 +72,20 @@ export function GuestOrderPage({
     order ? "" : "customer-empty-state",
   ].join(" ");
 
+  const heat = kitchenHeat(status, order?.ordersAhead);
+  const railState = ready ? "ready" : collected ? "collected" : cancelled ? "cancelled" : "preparing";
+  // An unknown queue count shows no rail: an empty rail would read as "you're next".
+  const showRail = Boolean(order) && !(preparing && order?.ordersAhead == null);
+
   const followLabel = alerts.armed ? (ready ? t("onMyWay") : t("stopSound")) : t("followOrder");
+  const receiptLink = fromBranchId ? (
+    <a
+      href={`/b/${fromBranchId}?manual=1`}
+      className="inline-flex min-h-tap items-center justify-self-center self-center rounded-control px-3 text-sm font-semibold text-inherit underline underline-offset-4"
+    >
+      {branchCopy("notYourNumber")}
+    </a>
+  ) : null;
 
   return (
     <main
@@ -82,13 +93,20 @@ export function GuestOrderPage({
       data-status={status ?? (problem === "invalid" ? "invalid" : "checking")}
       data-testid="guest-page"
     >
+      {demo ? null : (
+        <BrandSplash done={Boolean(order) || problem !== null} continued={Boolean(fromBranchId)} onceKey={token} />
+      )}
       {order ? (
         <div className="customer-top">
           <header className="customer-brand">
             <div className="customer-restaurant">
-              <span className="customer-logo-fallback" aria-hidden="true">
-                {initials(order.restaurantName)}
-              </span>
+              {tenant.logoUrl ? (
+                <img className="customer-logo" src={tenant.logoUrl} alt="" width={44} height={44} />
+              ) : (
+                <span className="customer-logo-fallback" aria-hidden="true">
+                  {restaurantInitials(order.restaurantName)}
+                </span>
+              )}
               <div className="customer-identity">
                 <p className="customer-restaurant-name">{order.restaurantName}</p>
               </div>
@@ -96,6 +114,17 @@ export function GuestOrderPage({
             <ThemeSwitch className="customer-language" />
             <LanguageSwitch className="customer-language" />
           </header>
+          <div className="customer-pass">
+            <KitchenScene scene={tenant.kitchenScene} heat={heat} />
+            {showRail ? (
+              <TicketRail
+                number={order.number}
+                ordersAhead={order.ordersAhead ?? null}
+                state={railState}
+                stale={connectionProblem}
+              />
+            ) : null}
+          </div>
         </div>
       ) : null}
 
@@ -119,10 +148,9 @@ export function GuestOrderPage({
                 </bdi>
               </h1>
             ) : null}
+            {receiptLink}
             {order ? (
               <section className="customer-signal" role="status" aria-live="polite" aria-atomic="true">
-                {ready ? <div className="customer-ready-bell" aria-hidden="true" /> : null}
-                {collected ? <div className="customer-collected-icon" aria-hidden="true" /> : null}
                 <h2 ref={title} className="customer-state-title" tabIndex={-1}>
                   {ready ? t("ready") : collected ? t("collected") : cancelled ? t("cancelled") : t("preparing")}
                 </h2>
@@ -130,20 +158,6 @@ export function GuestOrderPage({
                   <p className="customer-queue-count" data-testid="orders-ahead">
                     {order.ordersAhead === 0 ? t("next") : t("ordersAhead", { count: order.ordersAhead })}
                   </p>
-                ) : null}
-                {preparing && order.ordersAhead != null ? (
-                  <div className="customer-queue">
-                    <div className="qb-rail" aria-hidden="true">
-                      <span className="qb-tab" data-me="1">
-                        {order.number}
-                      </span>
-                      {Array.from({ length: Math.min(order.ordersAhead, 4) }, (_, index) => (
-                        <span className="qb-tab" key={index} />
-                      ))}
-                      {order.ordersAhead > 4 ? <span className="qb-more">+{order.ordersAhead - 4}</span> : null}
-                      <span className="qb-belldot" />
-                    </div>
-                  </div>
                 ) : null}
                 <p className="customer-state-line">
                   {ready
@@ -222,6 +236,7 @@ export function GuestOrderPage({
           <img className="customer-empty-icon" src="/brand/qubell-icon.svg" alt="" width={64} height={64} />
           <h1>{problem === "invalid" ? t("unavailable") : t("checkingTitle")}</h1>
           <p>{problem === "invalid" ? t("invalid") : t("moment")}</p>
+          {problem === "invalid" ? receiptLink : null}
         </div>
       ) : null}
     </main>

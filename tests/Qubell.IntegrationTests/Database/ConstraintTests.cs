@@ -31,6 +31,26 @@ public sealed class ConstraintTests(PostgresAssemblyFixture fixture) : IAsyncLif
     }
 
     [Fact]
+    public async Task Branch_claim_column_is_nullable_and_has_a_partial_index()
+    {
+        await using var db = PostgresFixture.CreateDbContext(_connectionString);
+        var applied = await db.Database.GetAppliedMigrationsAsync(Ct);
+        applied.ShouldContain(m => m.EndsWith("_AddOrderBranchClaim", StringComparison.Ordinal));
+        var nullable = await db.Database.SqlQuery<string>($"""
+            SELECT is_nullable AS "Value" FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'branch_claimed_at'
+                AND data_type = 'timestamp with time zone'
+            """).SingleAsync(Ct);
+        nullable.ShouldBe("YES");
+        var index = await db.Database.SqlQuery<string>($"""
+            SELECT indexdef AS "Value" FROM pg_indexes
+            WHERE schemaname = 'public' AND tablename = 'orders' AND indexname = 'ix_orders_branch_unclaimed'
+            """).SingleAsync(Ct);
+        index.ShouldContain("(branch_id, run, created_at DESC)");
+        index.ShouldContain("branch_claimed_at IS NULL");
+    }
+
+    [Fact]
     public async Task Restaurant_Slug_Must_Match_Pattern_And_Be_Lowercase()
     {
         await using var db = PostgresFixture.CreateDbContext(_connectionString);

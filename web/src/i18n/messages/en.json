@@ -52,6 +52,8 @@
       "number_required": "Enter the receipt number.",
       "automatic_number": "This restaurant numbers orders automatically.",
       "number_exhausted": "No order numbers are left. Reset numbering.",
+      "stale_run": "Numbering changed. Close this window and open it again.",
+      "manual_numbering": "This counter uses manual receipt numbers.",
       "reset_blocked": "Finish or cancel active orders, and wait for the undo window, before resetting.",
       "idempotency_key": "That request could not be repeated. Try again.",
       "not_found": "That order no longer exists."
@@ -130,7 +132,8 @@
       "unsupported": "Keep this page open. This phone will ring here when your order is ready.",
       "denied": "Notifications are blocked. Keep this page open for the sound alert.",
       "failed": "Phone notifications unavailable. The sound alert still works."
-    }
+    },
+    "splash": "Opening your order"
   },
   "games": {
     "waiting": "While you wait...",
@@ -170,6 +173,7 @@
     "actions": "Counter actions",
     "orders": "Orders",
     "newOrder": "New order",
+    "newOrderNumbered": "New order · {number}",
     "preparing": "Preparing",
     "ready": "Ready",
     "live": "Live",
@@ -197,7 +201,10 @@
     "scanHint": "Scan to follow your order",
     "openGuest": "Open the guest page",
     "print": "Print",
-    "run": "Numbering run {run}, last number {last}",
+    "nextNumber": "Next number {number}",
+    "matchReceipt": "Match your receipt number",
+    "matchReceiptHelp": "Enter the number on your next receipt. Qubell skips numbers already in use.",
+    "nextNumberSaved": "Next number saved.",
     "resetNumbering": "Reset numbering",
     "resetBody": "The next order starts at 1. All order history is kept.",
     "resetDone": "Numbering reset. The next order starts at 1."
@@ -249,7 +256,15 @@
     "reviewSaved": "Review link saved.",
     "branchArchived": "This branch is archived.",
     "noBranches": "No branches yet. The Qubell team adds them for you.",
-    "resetBranchPassword": "Reset password for {name}"
+    "resetBranchPassword": "Reset password for {name}",
+    "kitchenScene": "What guests see while they wait",
+    "kitchenHint": "A kitchen scene that gets busier as the guest’s turn gets closer.",
+    "scenes": {
+      "GRILL": "Grill",
+      "COFFEE": "Coffee bar",
+      "BAKERY": "Bakery",
+      "JUICE": "Juice bar"
+    }
   },
   "admin": {
     "console": "Qubell admin",
@@ -567,6 +582,9 @@
     "faqTitle": "Questions worth asking"
   },
   "branchQr": {
+    "opening": "Opening your order…",
+    "notYourNumber": "Not your number?",
+    "scanFailed": "We couldn’t open your order automatically. Enter your receipt number below.",
     "title": "Branch QR",
     "instructions": "Enter the number on your receipt to follow your order.",
     "number": "Order number",

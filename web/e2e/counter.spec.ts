@@ -118,6 +118,32 @@ test("numbers automatically, cancels, and resets", async ({ page, request, appLo
   await expect(page.getByRole("dialog").getByRole("heading", { name: "#1" })).toBeVisible();
 });
 
+test("matches automatic numbering to the till receipt", async ({ page, request, appLocale, theme }) => {
+  const t = copy(appLocale);
+  const slug = await createTenant(request, { numbering: "AUTO" });
+  await signIn(page, slug, appLocale);
+  await expectDocument(page, appLocale, theme);
+
+  const newOrder = page.getByTestId("new-order");
+  await expect(newOrder).toHaveText(t.counter.newOrderNumbered.replace("{number}", "1"));
+  await page.getByRole("button", { name: t.counter.matchReceipt }).click();
+  const dialog = page.getByRole("dialog");
+  const input = dialog.getByLabel(t.counter.receiptNumber);
+  await expect(input).toHaveValue("1");
+  await expectAccessible(page);
+
+  await input.fill("77");
+  await dialog.getByRole("button", { name: t.common.save }).click();
+  await expect(dialog).toBeHidden();
+  await expect(newOrder).toHaveText(t.counter.newOrderNumbered.replace("{number}", "77"));
+  await newOrder.click();
+  await expect(dialog.getByRole("heading", { name: "#77" })).toBeVisible();
+  await dialog.getByRole("button", { name: t.common.close }).click();
+  await expect(page.getByTestId("order-77")).toBeVisible();
+  await expect(newOrder).toHaveText(t.counter.newOrderNumbered.replace("{number}", "78"));
+  await expectAccessible(page);
+});
+
 test("follows other tills live and handles a stale revision", async ({ page, request, appLocale }) => {
   const t = copy(appLocale);
   const slug = await createTenant(request, { numbering: "MANUAL" });

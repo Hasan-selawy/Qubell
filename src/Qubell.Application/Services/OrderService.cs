@@ -1,3 +1,4 @@
+using System.Text.Json;
 using FluentValidation;
 using Microsoft.Extensions.Options;
 using Qubell.Application.ApiModels.OrderDtos;
@@ -14,8 +15,8 @@ using Qubell.Shared.Events;
 using Qubell.Shared.Utilities;
 namespace Qubell.Application.Services;
 
-public sealed class OrderService(IOrderRepository orders, IRestaurantRepository restaurants, IUnitOfWork uow, ICurrentTenant tenant, ICurrentUser current,
-    IValidator<CreateOrderRequest> createValidator, IValidator<OrderChangeRequest> changeValidator, IValidator<ResetRunRequest> resetValidator,
+public sealed class OrderService(IOrderRepository orders, IRestaurantRepository restaurants, IAccountRepository accounts, IUnitOfWork uow, ICurrentTenant tenant, ICurrentUser current,
+    IValidator<CreateOrderRequest> createValidator, IValidator<OrderChangeRequest> changeValidator, IValidator<ResetRunRequest> resetValidator, IValidator<SetNextNumberRequest> nextNumberValidator,
     IOptions<AppOptions> options, IQrRenderer qr, IOrderSignals signals, TimeProvider clock) : IOrderService
 {
     private bool Branch => current.Kind == "Branch" && current.BranchId.HasValue && tenant.RestaurantId.HasValue;
@@ -93,6 +94,50 @@ public sealed class OrderService(IOrderRepository orders, IRestaurantRepository 
         counter.Run++; counter.LastNumber = 0; counter.QueueRevision++;
         await uow.CommitAsync(ct); return ServiceResult<RunResponse>.Success(new(counter.Run, counter.LastNumber, counter.QueueRevision));
     }
+    public async Task<ServiceResult<RunResponse>> SetNextNumberAsync(SetNextNumberRequest request, CancellationToken ct)
+    {
+        if (!Branch || current.UserId is not { } actorId)
+        {
+            return ServiceResult<RunResponse>.Fail(ErrorType.Forbidden, "auth.forbidden", "Access denied.");
+        }
+        if (await ServiceValidation.CheckAsync<SetNextNumberRequest, RunResponse>(request, nextNumberValidator, ct) is { } invalid) { return invalid; }
+
+        var rid = tenant.RestaurantId!.Value;
+        var bid = current.BranchId!.Value;
+        await uow.BeginAsync(ct);
+        if (await orders.LockCounterAsync(rid, bid, ct) is not { } counter ||
+            await restaurants.FindAsync(rid, false, ct) is not { ArchivedAt: null } restaurant)
+        {
+            await uow.RollbackAsync(ct);
+            return ServiceResult<RunResponse>.Fail(ErrorType.NotFound, "branch.not_found", "Not found.");
+        }
+        if (counter.Run != request.ExpectedRun)
+        {
+            await uow.RollbackAsync(ct);
+            return ServiceResult<RunResponse>.Fail(ErrorType.Conflict, "order.stale_run", "The numbering run changed. Try again.");
+        }
+        if (restaurant.OrderNumberingMode != OrderNumberingMode.Auto)
+        {
+            await uow.RollbackAsync(ct);
+            return ServiceResult<RunResponse>.Fail(ErrorType.Validation, "order.manual_numbering", "This branch uses manual receipt numbers.");
+        }
+
+        var previousLastNumber = counter.LastNumber;
+        counter.LastNumber = request.NextNumber - 1;
+        counter.QueueRevision++;
+        accounts.Audit(new AdminAuditLog
+        {
+            ActorUserId = actorId,
+            Action = "branch.set_next_number",
+            EntityType = "branch",
+            EntityId = bid,
+            Data = JsonSerializer.Serialize(new { counter.Run, PreviousLastNumber = previousLastNumber, request.NextNumber }),
+            CreatedAt = clock.GetUtcNow(),
+        });
+        await uow.CommitAsync(ct);
+        return ServiceResult<RunResponse>.Success(new(counter.Run, counter.LastNumber, counter.QueueRevision));
+    }
+
     public async Task<ServiceResult<QrResponse>> QrAsync(Guid id, CancellationToken ct)
     {
         if (!Branch) { return ServiceResult<QrResponse>.Fail(ErrorType.Forbidden, "auth.forbidden", "Access denied."); }

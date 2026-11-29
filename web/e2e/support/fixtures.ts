@@ -12,10 +12,12 @@ interface TenantSeed {
   primaryColor?: string;
   secondaryColor?: string;
   defaultLanguage?: "Ar" | "En";
+  kitchenScene?: "GRILL" | "COFFEE" | "BAKERY" | "JUICE";
+  logo?: boolean;
 }
 
 export interface SeededOrder {
-  order: { id: string; number: number };
+  order: { id: string; number: number; branchId: string };
   guestPath: string;
 }
 

@@ -145,3 +145,25 @@ The all-in-one preview container runs migrations, API, Next standalone, both wor
 ### Render port discovery
 
 Caddy must bind the public PORT before Next starts. Render otherwise detects Next on 3000 and directs public traffic to the wrong process. Caddy returns HTTP 503 until the entrypoint creates /tmp/qubell-ready after API/database and frontend checks pass; subsequent health requests reach the real API. The file is removed on every start and shutdown, including reused-container restarts.
+
+## Automatic receipt number matching
+
+The cashier board reads `numbering.nextNumber` from the active queue. The value is derived from the branch counter's last number and is null at integer exhaustion. The branch-only `POST /api/v1/counter/runs/next-number` locks the same counter as order creation, checks the current run, and records the change in the existing audit log in the same transaction.
+
+## Branch QR automatic claim
+
+The permanent branch QR opens `/b/{branchId}`. On load the page makes one CSRF-protected `POST /api/v1/guest/branches/{id}/latest`. The API reuses the branch and IP budgets for receipt lookup and locks the scoped branch counter before selecting a candidate. Only an unclaimed Preparing order from the current run and the last three minutes qualifies. Creation time and queue sequence determine which order is newest. The claim timestamp and a fresh 24-hour guest link are saved in one transaction.
+
+Manual branch receipt lookup records the first claim timestamp too. It can still return current-run Preparing or Ready orders that another guest already looked up. The claim marker does not change the order's status or revision. A successful automatic claim adds `from` to the guest page URL so the guest can open `/b/{branchId}?manual=1` and type the receipt number.
+
+## Guest waiting world
+
+Public branding (`GET /api/v1/public/tenants/{slug}/branding`) now carries `kitchenScene` (`GRILL`, `COFFEE`, `BAKERY` or `JUICE`) and `logoUrl`. The logo URL is same-origin and content-addressed (`/api/v1/public/logos/{restaurantId}/{sha256}`), so a new upload changes the URL. `RestaurantService.PublicAsync` reads only the logo hash, never the image bytes. The tenant layout passes both values through `TenantProvider`; `toKitchenScene` in `web/src/shared/lib/kitchen.ts` is plain TypeScript, so the server layout can call it.
+
+The guest page (`GuestOrderPage`) has three pieces in `web/src/features/guest/components/`:
+
+- `KitchenScene` draws the owner's kitchen as line geometry in the restaurant colour. `kitchenHeat(status, ordersAhead)` gives 0 (idle) to 5 (ready), and CSS in `web/src/styles/kitchen.css` reads `data-heat`. No timer drives it.
+- `TicketRail` places the guest's ticket and up to four ahead tickets by slot from the bell (`--slot`). Ahead tickets are keyed by distance from the guest's ticket, so the one nearest the bell leaves and the rest slide. A short-lived ghost lifts off at the bell on each decrease. An unknown count hides the rail.
+- `BrandSplash` covers the first open of each order token in a tab (sessionStorage), and the branch QR claim. It shows for at least 1.4 seconds, leaves when the order loads, and never stays past 3 seconds. The guest page continues the branch page's splash when the URL has `from`. The demo has no splash.
+
+Ready sets the whole guest page to the restaurant colour (`--top-bg` / `--top-ink`). Reduced motion stops every scene, rail and splash animation.

@@ -6,6 +6,7 @@ export const brandingSchema = z.object({
   primaryColor: hexColor,
   secondaryColor: z.union([hexColor, z.literal("")]),
   defaultLanguage: z.enum(["Ar", "En"]),
+  kitchenScene: z.enum(["GRILL", "COFFEE", "BAKERY", "JUICE"]),
 });
 export type BrandingValues = z.infer<typeof brandingSchema>;
 

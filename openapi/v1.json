@@ -1229,6 +1229,54 @@
         }
       }
     },
+    "/api/v{version}/guest/branches/{id}/latest": {
+      "post": {
+        "tags": [
+          "GuestBranches"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchLookupResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchLookupResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfBranchLookupResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v{version}/guest/orders/{token}": {
       "get": {
         "tags": [
@@ -2040,6 +2088,65 @@
             "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ResetRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfRunResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfRunResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseModelOfRunResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/counter/runs/next-number": {
+      "post": {
+        "tags": [
+          "Runs"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetNextNumberRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetNextNumberRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetNextNumberRequest"
               }
             }
           },
@@ -3221,6 +3328,12 @@
           "defaultLanguage": {
             "type": "string",
             "default": "Ar"
+          },
+          "kitchenScene": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -4553,7 +4666,9 @@
           "secondaryColor",
           "defaultLanguage",
           "orderNumberingMode",
-          "archived"
+          "archived",
+          "kitchenScene",
+          "logoUrl"
         ],
         "type": "object",
         "properties": {
@@ -4590,6 +4705,15 @@
           },
           "archived": {
             "type": "boolean"
+          },
+          "kitchenScene": {
+            "type": "string"
+          },
+          "logoUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -4638,6 +4762,15 @@
               "string"
             ],
             "format": "int64"
+          },
+          "nextNumber": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -4665,6 +4798,31 @@
                 "type": "string"
               }
             }
+          }
+        }
+      },
+      "SetNextNumberRequest": {
+        "required": [
+          "expectedRun",
+          "nextNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "expectedRun": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "nextNumber": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },

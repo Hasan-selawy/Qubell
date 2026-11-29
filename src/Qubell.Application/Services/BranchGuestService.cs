@@ -38,17 +38,35 @@ public sealed class BranchGuestService(IBranchRepository branches, IRestaurantRe
     {
         if (await ServiceValidation.CheckAsync<BranchLookupRequest, BranchLookupResponse>(request, lookupValidator, ct) is { } invalid) { return invalid; }
         if (tenant.RestaurantId is not { } rid) { return Missing<BranchLookupResponse>(); }
+        return await ClaimAsync(rid, request.BranchId, BranchLookupRequestValidator.Normalize(request.Number)!.Value, ct);
+    }
+    public async Task<ServiceResult<BranchLookupResponse>> LatestAsync(Guid branchId, CancellationToken ct)
+    {
+        if (tenant.RestaurantId is not { } rid) { return Missing<BranchLookupResponse>(); }
+        var request = new BranchAccessRequest(rid, branchId);
+        if (await ServiceValidation.CheckAsync<BranchAccessRequest, BranchLookupResponse>(request, accessValidator, ct) is { } invalid) { return invalid; }
+        return await ClaimAsync(rid, branchId, null, ct);
+    }
+    private async Task<ServiceResult<BranchLookupResponse>> ClaimAsync(Guid rid, Guid branchId, int? number, CancellationToken ct)
+    {
         // Count every attempt, including successful claims, in durable buckets outside the claim transaction.
-        if (!await AllowLookupAsync(rid, request.BranchId, ct)) { return ServiceResult<BranchLookupResponse>.Fail(ErrorType.Throttled, "lookup.throttled", "Try again in a minute."); }
+        if (!await AllowLookupAsync(rid, branchId, ct)) { return ServiceResult<BranchLookupResponse>.Fail(ErrorType.Throttled, "lookup.throttled", "Try again in a minute."); }
         await uow.BeginAsync(ct);
         try
         {
-            if (await orders.LockCounterAsync(rid, request.BranchId, ct) is not { } counter ||
-                await restaurants.FindAsync(rid, false, ct) is not { ArchivedAt: null } restaurant ||
-                await orders.LookupAsync(rid, request.BranchId, counter.Run, BranchLookupRequestValidator.Normalize(request.Number)!.Value, ct) is not { } order)
+            if (await orders.LockCounterAsync(rid, branchId, ct) is not { } counter ||
+                await restaurants.FindAsync(rid, false, ct) is not { ArchivedAt: null } restaurant)
             { await uow.RollbackAsync(ct); return Missing<BranchLookupResponse>(); }
+
+            var now = clock.GetUtcNow();
+            var order = number is { } receipt
+                ? await orders.LookupAsync(rid, branchId, counter.Run, receipt, ct)
+                : await orders.LatestUnclaimedAsync(rid, branchId, counter.Run, now.AddMinutes(-3), ct);
+            if (order is null) { await uow.RollbackAsync(ct); return Missing<BranchLookupResponse>(); }
+
+            order.BranchClaimedAt ??= now;
             var token = SecureToken.Create();
-            orders.AddLink(new GuestLink { Id = Guid.CreateVersion7(), OrderId = order.Id, TokenHash = Sha256.Hash(token), ExpiresAt = clock.GetUtcNow().AddHours(24) });
+            orders.AddLink(new GuestLink { Id = Guid.CreateVersion7(), OrderId = order.Id, TokenHash = Sha256.Hash(token), ExpiresAt = now.AddHours(24) });
             await uow.CommitAsync(ct);
             return ServiceResult<BranchLookupResponse>.Success(new($"{app.Value.PublicOrigin(restaurant.Slug)}/o/{token}"));
         }

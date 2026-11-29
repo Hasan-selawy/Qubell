@@ -19,7 +19,20 @@ const tenants = new Map();
 const sessions = new Map();
 const hubConnections = new Map();
 
-function provision({ numbering = "MANUAL", primaryColor = null, secondaryColor = null, defaultLanguage = "Ar" } = {}) {
+// A 1x1 PNG stands in for an uploaded logo.
+const LOGO_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+function provision({
+  numbering = "MANUAL",
+  primaryColor = null,
+  secondaryColor = null,
+  defaultLanguage = "Ar",
+  kitchenScene = "GRILL",
+  logo = false,
+} = {}) {
   const slug = `e2e-${randomBytes(4).toString("hex")}`;
   const id = randomUUID();
   const tenant = {
@@ -33,6 +46,8 @@ function provision({ numbering = "MANUAL", primaryColor = null, secondaryColor =
       defaultLanguage,
       orderNumberingMode: numbering,
       archived: false,
+      kitchenScene,
+      logoUrl: logo ? `/api/v1/public/logos/${id}/0a1b2c` : null,
     },
     branches: [
       {
@@ -56,7 +71,17 @@ function provision({ numbering = "MANUAL", primaryColor = null, secondaryColor =
 
 function createOrder(tenant, number) {
   const counters = tenant.numbering;
-  const value = number ?? counters.lastNumber + 1;
+  let value = number ?? counters.lastNumber + 1;
+  while (
+    number == null &&
+    tenant.orders.some(
+      (order) =>
+        order.number === value &&
+        (order.run === counters.run || order.status === "PREPARING" || order.status === "READY"),
+    )
+  ) {
+    value++;
+  }
   counters.lastNumber = Math.max(counters.lastNumber, value);
   counters.queueRevision += 1;
   const order = {
@@ -74,6 +99,10 @@ function createOrder(tenant, number) {
   };
   tenant.orders.push(order);
   return order;
+}
+
+function runResponse(numbering) {
+  return { ...numbering, nextNumber: numbering.lastNumber === 2_147_483_647 ? null : numbering.lastNumber + 1 };
 }
 
 function issueLink(tenant, order) {
@@ -195,8 +224,51 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
   const isOwner = session?.kind === "Owner";
   let match;
 
+  if (method === "GET" && (match = path.match(/^\/public\/logos\/([^/]+)\/([^/]+)$/))) {
+    if (match[1] !== tenant.restaurant.id || !tenant.restaurant.logoUrl) return fail(res, 404, "logo.not_found");
+    res.writeHead(200, { "content-type": "image/png", "cache-control": "public, max-age=31536000, immutable" });
+    return res.end(LOGO_PNG);
+  }
   if (method === "GET" && (match = path.match(/^\/public\/tenants\/([^/]+)\/branding$/))) {
     return match[1] === tenant.restaurant.slug ? ok(res, tenant.restaurant) : fail(res, 404, "restaurant.not_found");
+  }
+  if (method === "GET" && (match = path.match(/^\/guest\/branches\/([^/]+)$/))) {
+    const branch = tenant.branches.find((entry) => entry.id === match[1] && !entry.archived);
+    return branch
+      ? ok(res, { restaurantName: tenant.restaurant.name, branchName: branch.name })
+      : fail(res, 404, "guest.not_found");
+  }
+  if (method === "POST" && (match = path.match(/^\/guest\/branches\/([^/]+)\/latest$/))) {
+    const branch = tenant.branches.find((entry) => entry.id === match[1] && !entry.archived);
+    const cutoff = Date.now() - 180_000;
+    const order =
+      branch &&
+      tenant.orders.findLast(
+        (entry) =>
+          entry.branchId === branch.id &&
+          entry.run === tenant.numbering.run &&
+          entry.status === "PREPARING" &&
+          !entry.branchClaimedAt &&
+          Date.parse(entry.createdAt) >= cutoff,
+      );
+    if (!order) return fail(res, 404, "guest.not_found");
+    order.branchClaimedAt = new Date().toISOString();
+    return ok(res, { guestUrl: issueLink(tenant, order) });
+  }
+  if (method === "POST" && path === "/guest/branches/lookup") {
+    const branch = tenant.branches.find((entry) => entry.id === body.branchId && !entry.archived);
+    const order =
+      branch &&
+      tenant.orders.find(
+        (entry) =>
+          entry.branchId === branch.id &&
+          entry.run === tenant.numbering.run &&
+          entry.number === Number(body.number) &&
+          (entry.status === "PREPARING" || entry.status === "READY"),
+      );
+    if (!order) return fail(res, 404, "guest.not_found");
+    order.branchClaimedAt ??= new Date().toISOString();
+    return ok(res, { guestUrl: issueLink(tenant, order) });
   }
   if ((match = path.match(/^\/guest\/orders\/([0-9a-f]{64})$/)) && method === "GET") {
     const order = tenant.orders.find((entry) => entry.id === tenant.links.get(match[1]));
@@ -207,7 +279,12 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
       status: order.status,
       revision: order.revision,
       restaurantName: tenant.restaurant.name,
-      ordersAhead: order.status === "PREPARING" ? tenant.orders.filter(o => o.branchId === order.branchId && o.status === "PREPARING" && o.queueSequence < order.queueSequence).length : null,
+      ordersAhead:
+        order.status === "PREPARING"
+          ? tenant.orders.filter(
+              (o) => o.branchId === order.branchId && o.status === "PREPARING" && o.queueSequence < order.queueSequence,
+            ).length
+          : null,
       reviewUrl: order.status === "COLLECTED" ? tenant.branches[0].reviewUrl : null,
     });
   }
@@ -229,7 +306,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
     if (!isBranch) return fail(res, 403, "auth.forbidden");
     const active = tenant.orders.filter((o) => o.status === "PREPARING" || o.status === "READY");
     if (method === "GET" && path === "/counter/orders/active") {
-      return ok(res, { orders: page(active, query), numbering: tenant.numbering });
+      return ok(res, { orders: page(active, query), numbering: runResponse(tenant.numbering) });
     }
     if (method === "GET" && path === "/counter/orders/history") {
       const done = tenant.orders.filter((o) => o.status === "COLLECTED" || o.status === "CANCELLED").reverse();
@@ -269,7 +346,17 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
       if (active.length > 0) return fail(res, 409, "order.reset_blocked");
       if (body.expectedRun !== tenant.numbering.run) return fail(res, 409, "data.conflict");
       tenant.numbering = { run: tenant.numbering.run + 1, lastNumber: 0, queueRevision: 0 };
-      return ok(res, tenant.numbering);
+      return ok(res, runResponse(tenant.numbering));
+    }
+    if (method === "POST" && path === "/counter/runs/next-number") {
+      if (body.expectedRun !== tenant.numbering.run) return fail(res, 409, "order.stale_run");
+      if (tenant.restaurant.orderNumberingMode !== "AUTO") return fail(res, 400, "order.manual_numbering");
+      if (!Number.isInteger(body.nextNumber) || body.nextNumber < 1 || body.nextNumber > 999_999_999) {
+        return fail(res, 400, "validation.failed");
+      }
+      tenant.numbering.lastNumber = body.nextNumber - 1;
+      tenant.numbering.queueRevision++;
+      return ok(res, runResponse(tenant.numbering));
     }
   }
 
@@ -365,6 +452,8 @@ function adminApi(req, res, path, session, body) {
       defaultLanguage: "Ar",
       orderNumberingMode: "MANUAL",
       archived: false,
+      kitchenScene: "GRILL",
+      logoUrl: null,
     };
     world.restaurants.push(restaurant);
     return ok(res, restaurant);
@@ -429,7 +518,12 @@ async function handleDemo(req, res, url) {
           status: row.order.status,
           revision: row.order.revision,
           restaurantName: "Layali Caf\u00e9",
-            ordersAhead: row.order.status === "PREPARING" ? demo.orders.filter(o => o.order.status === "PREPARING" && o.order.queueSequence < row.order.queueSequence).length : null,
+          ordersAhead:
+            row.order.status === "PREPARING"
+              ? demo.orders.filter(
+                  (o) => o.order.status === "PREPARING" && o.order.queueSequence < row.order.queueSequence,
+                ).length
+              : null,
           reviewUrl: null,
         });
     }

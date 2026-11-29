@@ -58,8 +58,12 @@ test("watches orders, reports, branding and branches", async ({ page, request, a
   await page.getByRole("button", { name: t.common.save }).click();
   await expect(page.getByText(t.validation.color)).toBeVisible();
   await page.getByLabel(t.owner.primaryColor).nth(1).fill("#3053b5");
+  await expect(page.getByRole("radio", { name: t.owner.scenes.GRILL })).toBeChecked();
+  await page.getByRole("radio", { name: t.owner.scenes.BAKERY }).check();
   await page.getByRole("button", { name: t.common.save }).click();
   await expect(page.getByText(t.owner.brandingSaved)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("radio", { name: t.owner.scenes.BAKERY })).toBeChecked();
   await expect
     .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent")))
     .toBe("#3053b5");
