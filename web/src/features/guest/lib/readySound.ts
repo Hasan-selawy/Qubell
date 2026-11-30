@@ -3,9 +3,10 @@
  * inside the Follow gesture; nothing here ever starts on page load.
  *
  * iPhones only trust a media element that played audibly inside the tap, so the tap plays a short real
- * buzz (which also tells the guest that sound works) instead of a muted unlock. READY then loops that same
- * element, which keeps buzzing even when the page's timers are throttled. HTML audio is the main path
- * because Web Audio is silenced by the iPhone ring/silent switch; the Web Audio buzz is the fallback.
+ * buzz (which also tells the guest that sound works) instead of a muted unlock. The element then keeps
+ * looping muted while the guest follows the order: a playing media element keeps the page alive in the
+ * background, so READY only has to unmute it. HTML audio is the main path because Web Audio is silenced by
+ * the iPhone ring/silent switch; the Web Audio buzz is the fallback.
  */
 const BUZZER_URL = "/sounds/ready-buzzer.wav";
 const CONFIRM_MS = 450;
@@ -16,6 +17,7 @@ let context: AudioContext | undefined;
 let confirmTimer: ReturnType<typeof setTimeout> | undefined;
 let fallbackTimer: ReturnType<typeof setInterval> | undefined;
 let ringing = false;
+let following = false;
 
 interface AudioSessionNavigator {
   audioSession?: { type: string };
@@ -39,17 +41,18 @@ export function unlockSound(): void {
     media.preload = "auto";
   }
   const element = media;
+  following = true;
+  document.addEventListener("visibilitychange", onVisible);
   // A short audible buzz inside the tap: the unlock iPhones accept, and proof to the guest that sound is on.
   clearTimeout(confirmTimer);
-  element.loop = false;
+  element.loop = true;
+  element.muted = false;
   element.currentTime = 0;
   void element
     .play()
     .then(() => {
       confirmTimer = setTimeout(() => {
-        if (ringing) return;
-        element.pause();
-        element.currentTime = 0;
+        if (!ringing) element.muted = true;
       }, CONFIRM_MS);
     })
     .catch(() => undefined);
@@ -121,14 +124,26 @@ function ring(): void {
   }
   clearTimeout(confirmTimer);
   media.loop = true;
-  if (!media.paused) return;
+  if (!media.paused) {
+    if (media.muted) {
+      media.muted = false;
+      media.currentTime = 0;
+    }
+    return;
+  }
+  media.muted = false;
   media.currentTime = 0;
   media.play().catch(startFallback);
 }
 
 /** A phone that slept may have paused the buzzer; pick it back up when the page is seen again. */
 function onVisible(): void {
-  if (ringing && document.visibilityState === "visible") ring();
+  if (document.visibilityState !== "visible") return;
+  if (ringing) ring();
+  else if (following && media?.paused) {
+    media.muted = true;
+    void media.play().catch(() => undefined);
+  }
 }
 
 /** Buzzes now and keeps buzzing until stopSound(). */
@@ -139,15 +154,35 @@ export function startSound(): void {
   ring();
 }
 
-/** Silences the alarm. A no-op while nothing rings, so it never cuts the confirmation buzz short. */
+/**
+ * Silences the alarm; while the guest still follows, the buzzer keeps looping muted.
+ * A no-op while nothing rings, so it never cuts the confirmation buzz short.
+ */
 export function stopSound(): void {
   if (!ringing) return;
   ringing = false;
-  document.removeEventListener("visibilitychange", onVisible);
   clearInterval(fallbackTimer);
   fallbackTimer = undefined;
+  if (following) {
+    if (media) media.muted = true;
+    return;
+  }
+  document.removeEventListener("visibilitychange", onVisible);
   if (media) {
     media.loop = false;
+    media.pause();
+  }
+}
+
+/** Ends following: silences any alarm and stops the muted loop. */
+export function releaseSound(): void {
+  following = false;
+  stopSound();
+  clearTimeout(confirmTimer);
+  document.removeEventListener("visibilitychange", onVisible);
+  if (media) {
+    media.loop = false;
+    media.muted = false;
     media.pause();
   }
 }

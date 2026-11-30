@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { GuestOrder } from "../api/guestApi";
 import { closeOrderNotification, disablePush, enablePush, type PushState } from "../lib/push";
 import { forgetOrderLink, readOrderLink } from "../lib/orderStore";
-import { startSound, stopSound, unlockSound } from "../lib/readySound";
+import { releaseSound, startSound, stopSound, unlockSound } from "../lib/readySound";
 
 interface Options {
   demo?: boolean;
@@ -40,6 +40,7 @@ export function useFollowAlerts({ token, order, locale, vapidPublicKey, demo = f
 
   useEffect(() => {
     if (status === "READY" && armed) startSound();
+    else if (status === "COLLECTED" || status === "CANCELLED") releaseSound();
     else stopSound();
     if (status === "READY" && previousStatus.current === "PREPARING") {
       navigator.vibrate?.(READY_VIBRATION);
@@ -50,7 +51,7 @@ export function useFollowAlerts({ token, order, locale, vapidPublicKey, demo = f
     previousStatus.current = status;
   }, [status, armed, orderId]);
 
-  useEffect(() => stopSound, []);
+  useEffect(() => releaseSound, []);
 
   const follow = useCallback(() => {
     if (!orderId) return;
@@ -65,7 +66,7 @@ export function useFollowAlerts({ token, order, locale, vapidPublicKey, demo = f
 
   const stop = useCallback(() => {
     if (!orderId) return;
-    stopSound();
+    releaseSound();
     setArmed(false);
     setPush("off");
     navigator.vibrate?.(0);

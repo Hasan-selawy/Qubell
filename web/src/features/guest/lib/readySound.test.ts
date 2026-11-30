@@ -31,7 +31,7 @@ beforeEach(() => {
   vi.stubGlobal("AudioContext", undefined);
 });
 
-it("plays an audible buzz inside the Follow tap, never a muted unlock", async () => {
+it("plays an audible buzz inside the Follow tap, then keeps looping muted", async () => {
   const { unlockSound } = await import("./readySound");
   unlockSound();
   const [buzzer] = FakeAudio.made;
@@ -39,7 +39,9 @@ it("plays an audible buzz inside the Follow tap, never a muted unlock", async ()
   expect(buzzer?.play).toHaveBeenCalledTimes(1);
   expect(buzzer?.muted).toBe(false);
   await vi.advanceTimersByTimeAsync(500);
-  expect(buzzer?.paused).toBe(true);
+  expect(buzzer?.paused).toBe(false);
+  expect(buzzer?.loop).toBe(true);
+  expect(buzzer?.muted).toBe(true);
 });
 
 it("does not cut the confirmation short when nothing is ringing", async () => {
@@ -49,18 +51,29 @@ it("does not cut the confirmation short when nothing is ringing", async () => {
   expect(FakeAudio.made[0]?.pause).not.toHaveBeenCalled();
 });
 
-it("loops the buzzer from READY until the guest stops it", async () => {
+it("unmutes the looping buzzer on READY and mutes it again when the alarm stops", async () => {
   const { startSound, stopSound, unlockSound } = await import("./readySound");
   unlockSound();
   await vi.advanceTimersByTimeAsync(500);
   const buzzer = FakeAudio.made[0]!;
   startSound();
   expect(buzzer.loop).toBe(true);
-  expect(buzzer.play).toHaveBeenCalledTimes(2);
-  // The confirmation timer must not silence an alarm that is now ringing.
+  expect(buzzer.muted).toBe(false);
   await vi.advanceTimersByTimeAsync(5000);
   expect(buzzer.paused).toBe(false);
+  expect(buzzer.muted).toBe(false);
   stopSound();
+  expect(buzzer.paused).toBe(false);
+  expect(buzzer.muted).toBe(true);
+});
+
+it("stops the muted loop when the guest stops following", async () => {
+  const { releaseSound, startSound, unlockSound } = await import("./readySound");
+  unlockSound();
+  await vi.advanceTimersByTimeAsync(500);
+  const buzzer = FakeAudio.made[0]!;
+  startSound();
+  releaseSound();
   expect(buzzer.loop).toBe(false);
   expect(buzzer.paused).toBe(true);
 });
