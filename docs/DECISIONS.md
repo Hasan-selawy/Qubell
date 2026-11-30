@@ -223,3 +223,7 @@ Place the animated order numbers above the hero copy so the headline stays reada
 ## 2026-11-30: Keep the guest order details on a neutral surface
 
 Use an approximate 60/30/10 colour balance while the order is preparing. The header and order details sit on white in light mode and on the dark theme surface in dark mode. The primary restaurant colour fills the kitchen panel and follow action. A distinct secondary colour fills the ticket rail panel. On Ready, the kitchen and ticket rail take the full primary colour while the receipt and pickup instructions keep their neutral background.
+
+## 2026-11-30: Route nested restaurant endpoints through Render ingress
+
+Use a regular expression for Caddy's backend path match. A restaurant API or SignalR request contains one slug segment followed by an endpoint path of any depth. The ingress forwards the original path so ASP.NET can resolve the restaurant before applying account and role checks.

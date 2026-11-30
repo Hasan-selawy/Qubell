@@ -35,7 +35,7 @@ async function call(path, body, anonymous = false) {
       response.on("end", () => {
         let json;
         try { json = JSON.parse(raw); } catch { /* HTML and static assets. */ }
-        resolve({ status: response.statusCode, headers: response.headers, raw, data: json?.data });
+        resolve({ status: response.statusCode, headers: response.headers, raw, data: json?.data, error: json?.error });
       });
     });
     request.on("timeout", () => request.destroy(new Error("Request timed out")));
@@ -50,6 +50,12 @@ assert.equal(landing.status, 200, "landing status");
 assert.ok(landing.raw.includes("/_next/"), "new Next.js application, not the old Pager site");
 assert.ok(landing.raw.includes("/demo?start=1"), "landing demo link");
 assert.equal(cookies.has("__Host-qubell-demo"), false, "landing does not create a demo");
+const missingTenant = `render-check-${randomUUID().slice(0, 8)}`;
+for (const path of ["/api/v1/auth/me", "/hubs/orders/negotiate"]) {
+  const scoped = await call(`/r/${missingTenant}${path}`);
+  assert.equal(scoped.status, 404, `missing restaurant ${path}`);
+  assert.equal(scoped.error?.code, "tenant.not_found", `restaurant ${path} reaches the API`);
+}
 assert.equal((await call("/demo?start=1")).status, 200, "demo page");
 await call("/api/v1/auth/me");
 assert.equal((await call("/api/v1/demo/start", {})).status, 200, "anonymous demo start with CSRF");
@@ -77,7 +83,7 @@ try {
   assert.ok(guestPage.headers["content-security-policy"].includes("frame-ancestors 'self'"), "phone iframe policy");
   assert.equal((await call("/api/v1/demo/end", {})).status, 200, "end demo");
   assert.equal((await call(guestPath, undefined, true)).status, 404, "guest revoked");
-  console.log("PASS: Qubell health, landing, demo, queue, lifecycle, CSRF, guest isolation, iframe and revocation.");
+  console.log("PASS: Qubell health, scoped routing, landing, demo, queue, lifecycle, CSRF, guest isolation, iframe and revocation.");
 } finally {
   await call("/api/v1/demo/end", {});
 }

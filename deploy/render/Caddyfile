@@ -16,7 +16,7 @@
 	route {
 		respond @starting "Starting" 503
 
-		@backend path /api/* /hubs/* /health /r/*/api/* /r/*/hubs/* /admin/api/*
+		@backend path_regexp (?i)^/(health$|api/|hubs/|admin/api/|r/[^/]+/(api|hubs)/)
 		handle @backend {
 			reverse_proxy 127.0.0.1:8081 {
 				header_up X-Forwarded-Proto https

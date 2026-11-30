@@ -137,7 +137,7 @@ Build `docker/render.Dockerfile` from the private `Hasan-selawy/Qubell` reposito
 - Caddy owns Render's `PORT` (default 8080). The API listens on loopback 8081, Next.js on 3000. Do not set the public port to 8081 or 3000. Next standalone uses `HOSTNAME=0.0.0.0`; binding to 127.0.0.1 caused local-origin rewrite loops/TLS errors.
 - Caddy binds the public port before migrations or Next.js so Render cannot select port 3000. All requests return 503 until a transient readiness file is created after the real API/database and frontend respond. The file is removed on startup and shutdown. Failure of the API, web, Caddy or an enabled worker stops the container for Render to restart.
 - For a freshly started local container, run `BASE_URL=http://127.0.0.1:<published-port> node deploy/render/check-startup.mjs` to verify 503 during startup and 200 only when ready.
-- After deployment run `node deploy/render/smoke.mjs`. It exercises isolated demo data and deletes the demo session. For local container checks set `BASE_URL=http://127.0.0.1:18080` and `PUBLIC_ORIGIN=https://qubell.onrender.com`.
+- After deployment run `node deploy/render/smoke.mjs`. It checks nested restaurant API and SignalR routing, exercises isolated demo data and deletes the demo session. For local container checks set `BASE_URL=http://127.0.0.1:18080` and `PUBLIC_ORIGIN=https://qubell.onrender.com`.
 - `qubell.onrender.com` can serve the landing, demo, and account workspaces together in single-address mode. Use `/login` for staff and `/admin/login` for platform admin.
 
 ### Oracle (planned)

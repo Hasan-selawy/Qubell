@@ -174,4 +174,6 @@ The waiting page uses an approximately 60/30/10 balance. The theme surface carri
 
 In single-address mode the configured root host serves marketing at `/`, staff sign-in at `/login`, the platform admin at `/admin`, and restaurant pages at `/r/{slug}`. The proxy rewrites restaurant pages to the existing internal routes. API and SignalR requests carry the same workspace prefix. ASP.NET resolves and strips that prefix before routing and still validates restaurant membership and account roles against the session. A cookie presented in the wrong workspace cannot authorize a request and remains usable in its own workspace.
 
+Render's Caddy ingress matches the full restaurant API and SignalR path prefixes, so nested endpoints reach ASP.NET with their original paths. Restaurant UI routes still go through Next.
+
 The public demo stays at `/demo`. Receipt links, printed branch QR links, public logos, report exports, and notification navigation use the restaurant's path on the same host. A guest bearer still belongs to its original restaurant. The legacy host configuration is available for rollback.
