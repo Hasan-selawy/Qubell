@@ -168,7 +168,7 @@ The guest page (`GuestOrderPage`) has three pieces in `web/src/features/guest/co
 - `TicketRail` places the guest's ticket and up to four ahead tickets by slot from the bell (`--slot`). Ahead tickets are keyed by distance from the guest's ticket, so the one nearest the bell leaves and the rest slide. A short-lived ghost lifts off at the bell on each decrease. An unknown count hides the rail.
 - `BrandSplash` covers the first open of each order token in a tab (sessionStorage), and the branch QR claim. It shows for at least 1.4 seconds, leaves when the order loads, and never stays past 3 seconds. The guest page continues the branch page's splash when the URL has `from`. The demo has no splash.
 
-The guest page uses the theme surface for the order number, status and controls. During preparation the kitchen uses a light tint of the restaurant palette. Ready brings the full restaurant colour (`--top-bg` / `--top-ink`) to the kitchen and rail while leaving the order details on the theme surface. Reduced motion stops every scene, rail and splash animation.
+The waiting page uses an approximately 60/30/10 balance. The theme surface carries the header and order details, the primary colour fills the kitchen panel and follow action, and a distinct secondary colour fills the rail panel. The rail uses theme colours when there is no distinct secondary. Its ticket spacing follows the available panel width. Ready fills the kitchen and rail area with the primary colour while leaving the order details on the theme surface. Reduced motion stops every scene, rail and splash animation.
 
 ## Single-address workspaces
 

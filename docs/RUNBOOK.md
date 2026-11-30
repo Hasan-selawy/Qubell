@@ -266,11 +266,13 @@ Create two fresh Preparing orders at one branch. Open its printed QR URL twice a
 
 Apply `AddRestaurantKitchenScene` before starting the new API. It adds `restaurants.kitchen_scene` with default `GRILL` and a check constraint; existing restaurants keep working and older app builds ignore the column. To roll back the application, leave the column in place.
 
-In **Branding**, pick **Bakery** and save. Open a guest order in a fresh tab and check the logo opening, followed by the oven scene. Reload once to confirm the opening only plays the first time. Mark orders ahead Ready and watch the guest's ticket slide toward the bell. Mark the guest's order Ready and check that the kitchen and rail take the restaurant colour, the bell rings, and the order details stay on white in light mode. Repeat with a light and dark brand colour and with reduced motion enabled. The browser suite covers these states in `web/e2e/waiting.spec.ts`.
+In **Branding**, pick **Bakery**, set contrasting primary and secondary colours, and save. Open a guest order in a fresh tab and check the logo opening, followed by the oven scene. In light mode, check the white header and order details, the primary kitchen and follow action, and the secondary ticket rail. Reload once to confirm the opening only plays the first time. Mark orders ahead Ready and watch the guest's ticket slide toward the bell. Mark the guest's order Ready and check that the kitchen and rail take the primary colour, the bell rings, and the order details stay on white. Repeat with a light and dark brand colour and with reduced motion enabled. The browser suite covers these states in `web/e2e/waiting.spec.ts`.
 
-## Refresh the landing footage
+## Check the landing hero
 
 After changing the hero layout, run `pnpm e2e landing.spec.ts` from `web/` after building. The landing tests check number clearance at phone, landscape, and desktop sizes in Arabic and English, plus Ready and reduced motion.
+
+## Refresh the landing footage
 
 The landing clips in `web/public/media/landing/{ar,en}` are filmed from the real app. After a UI change to the counter or guest page, from `web/`: run `pnpm build`, then `pnpm exec playwright test -c scripts/film/playwright.film.config.ts` (about 5 minutes; frames land in the gitignored `web/.film/`), then `node scripts/film/encode.mjs`, which writes each clip as VP9 WebM plus a JPEG poster. Use `node scripts/film/sheet.mjs .film/ar/journey out.png 1 60 120` to look at frames before encoding. Restaurant names and colours in the footage are samples, defined at the top of `footage.spec.ts`; the counter clip shows a real QRCoder QR for https://qubell.store (`scripts/film/sample-qr.png`). Review captures: `node scripts/film/review.mjs <dir>` and `node scripts/film/stations.mjs <dir> <width> <height> <ar|en>` against the local site.
 

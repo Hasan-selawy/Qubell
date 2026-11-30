@@ -13,6 +13,36 @@
   padding: 0 var(--sp-4);
 }
 
+/* The waiting screen keeps its white ground and reserves the brand fills for the kitchen and rail. */
+.customer-pager[data-status="PREPARING"] .customer-pass {
+  --pass-bg: var(--top-bg);
+  --pass-ink: var(--top-ink);
+  --kitchen-tint: var(--top-ink);
+  padding-block: var(--sp-3);
+  background: var(--pass-bg);
+}
+.customer-pager[data-status="PREPARING"] .ks {
+  block-size: clamp(9.5rem, 20svh, 14rem);
+}
+.customer-rail {
+  container-type: inline-size;
+}
+.customer-pager[data-status="PREPARING"] .customer-rail {
+  --pass-ink: var(--text-strong);
+  padding: var(--sp-2) var(--sp-3) 0;
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.customer-pager[data-status="PREPARING"].customer-two-tone .customer-rail {
+  --pass-ink: var(--restaurant-secondary-ink);
+  background: var(--restaurant-secondary);
+}
+@media (min-width: 40rem) {
+  .customer-pager[data-status="PREPARING"] .customer-pass {
+    border-radius: var(--r-lg);
+  }
+}
+
 /* ---------- Kitchen pass window ---------- */
 
 .ks {
@@ -513,8 +543,9 @@
 /* ---------- Ticket rail ---------- */
 
 .tr {
-  --pitch: 2.65rem;
-  --tw: 2.15rem;
+  /* Fit five intervals after reserving room for the guest's ticket and the bell. */
+  --pitch: clamp(1.25rem, calc((100cqi - 7.75rem) / 5), 2.65rem);
+  --tw: min(2.15rem, calc(var(--pitch) - 0.25rem));
   --th: 2.7rem;
   --bell-size: 2.6rem;
   --away: -1;

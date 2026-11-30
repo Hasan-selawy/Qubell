@@ -7,6 +7,7 @@ test("the ticket rail follows the real queue toward the bell", async ({ page, re
   const earlier = [];
   for (const number of [11, 12, 13, 14, 15, 16]) earlier.push(await seedOrder(request, slug, number));
   const target = await seedOrder(request, slug, 98);
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.goto(tenantUrl(slug, target.guestPath));
   await expect(page.getByTestId("brand-splash")).toHaveCount(0);
 
@@ -20,6 +21,9 @@ test("the ticket rail follows the real queue toward the bell", async ({ page, re
   expect(more.x).toBeGreaterThanOrEqual(railBox.x);
   expect(more.x + more.width).toBeLessThanOrEqual(railBox.x + railBox.width);
   await expect(page.getByTestId("ticket-mine")).toContainText("#98");
+  const ticket = (await page.getByTestId("ticket-mine").boundingBox())!;
+  expect(ticket.x).toBeGreaterThanOrEqual(railBox.x - 1);
+  expect(ticket.x + ticket.width).toBeLessThanOrEqual(railBox.x + railBox.width + 1);
   await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-scene", "GRILL");
   await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-heat", "1");
   await expectAccessible(page);
@@ -54,8 +58,8 @@ test("the bell sits at the end of the reading direction", async ({ page, request
 });
 
 for (const palette of [
-  { primary: "#181b34", secondary: "#f8c437", rgb: "rgb(24, 27, 52)" },
-  { primary: "#f5efda", secondary: "#30374b", rgb: "rgb(245, 239, 218)" },
+  { primary: "#b62927", secondary: "#f8c437", primaryRgb: "rgb(182, 41, 39)", secondaryRgb: "rgb(248, 196, 55)" },
+  { primary: "#f5efda", secondary: "#30374b", primaryRgb: "rgb(245, 239, 218)", secondaryRgb: "rgb(48, 55, 75)" },
 ]) {
   test(`guest order details stay on the theme surface with brand ${palette.primary}`, async ({
     page,
@@ -73,17 +77,21 @@ for (const palette of [
     const { order, guestPath } = await seedOrder(request, slug, 31);
     await page.goto(tenantUrl(slug, guestPath));
     const top = page.locator(".customer-top");
+    const pass = page.locator(".customer-pass");
+    const railPanel = page.locator(".customer-rail");
     const bottom = page.locator(".customer-bottom");
     const kitchen = page.getByTestId("kitchen-scene");
     await expect(kitchen).toHaveAttribute("data-scene", "COFFEE");
     await expect(top).toHaveCSS("background-color", surface);
     await expect(bottom).toHaveCSS("background-color", surface);
-    await expect(page.getByTestId("follow-order")).toHaveCSS("background-color", palette.rgb);
+    await expect(pass).toHaveCSS("background-color", palette.primaryRgb);
+    await expect(railPanel).toHaveCSS("background-color", palette.secondaryRgb);
+    await expect(page.getByTestId("follow-order")).toHaveCSS("background-color", palette.primaryRgb);
     await expectAccessible(page);
 
     await transition(request, slug, order.id, "ready");
     await expect(page.getByRole("heading", { level: 2, name: t.guest.ready, exact: true })).toBeVisible();
-    await expect(top).toHaveCSS("background-color", palette.rgb);
+    await expect(top).toHaveCSS("background-color", palette.primaryRgb);
     await expect(bottom).toHaveCSS("background-color", surface);
     await expect(page.getByTestId("ticket-rail")).toHaveAttribute("data-state", "ready");
     await expect(kitchen).toHaveAttribute("data-heat", "5");

@@ -139,7 +139,7 @@
 }
 .customer-restaurant {
   display: flex;
-  flex: 1 1 12rem;
+  flex: 1 1 7.5rem;
   align-items: center;
   gap: var(--sp-3);
   min-inline-size: 0;

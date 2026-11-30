@@ -22,7 +22,7 @@ Mode: Operate. The guest is waiting for one order in a loud venue and must read 
 
 THESIS: The waiting page is the restaurant's own ticket rail. The guest's paper ticket hangs clipped behind the orders ahead and slides toward the bell each time one is done. This refuses the category default of a status card with a spinner and a number.
 
-OWN-WORLD: Line & Bell, carried into steel and paper. A brushed-steel rail line and white paper tickets with a torn top edge and tabular numerals. In light mode, white anchors the order details and waiting screen. The restaurant palette tints the kitchen and fills the follow action. In dark mode, use the dark theme surface for the same areas.
+OWN-WORLD: Line & Bell, carried into steel and paper. Aim for roughly 60% white on the waiting screen, 30% primary restaurant colour on the kitchen and follow action, and 10% secondary colour on the ticket rail panel. Keep the tickets white and use the dark theme surface in place of the white page ground in dark mode.
 
 STORY: The guest sees their ticket, how many are clipped ahead, and the kitchen working on the front one. Every queue change slides the rail by one slot. Ready drops the ticket into the pass, rings the bell and fills the kitchen and rail with the restaurant colour. The receipt and pickup instructions stay on the theme surface. The guest can tap Follow my order to enable alerts.
 

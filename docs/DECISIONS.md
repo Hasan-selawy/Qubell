@@ -222,4 +222,4 @@ Place the animated order numbers above the hero copy so the headline stays reada
 
 ## 2026-11-30: Keep the guest order details on a neutral surface
 
-Use white in light mode and the dark theme surface in dark mode. The restaurant palette colors the kitchen details and alert action. On Ready, the kitchen and ticket rail take the full primary colour while the receipt and pickup instructions keep the same neutral background.
+Use an approximate 60/30/10 colour balance while the order is preparing. The header and order details sit on white in light mode and on the dark theme surface in dark mode. The primary restaurant colour fills the kitchen panel and follow action. A distinct secondary colour fills the ticket rail panel. On Ready, the kitchen and ticket rail take the full primary colour while the receipt and pickup instructions keep their neutral background.
