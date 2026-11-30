@@ -51,8 +51,12 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
   // One gesture: sound, permission, service worker, subscription.
   await page.getByTestId("follow-order").click();
   await expect(page.getByTestId("push-state")).toHaveText(t.guest.push.on);
-  // The tap itself buzzes once, out loud: the unlock phones accept and the guest's proof that sound works.
-  expect(await audioPlays(page)).toEqual([{ src: expect.stringContaining("/sounds/ready-buzzer.wav"), loop: false }]);
+  // The tap starts the audible keep-awake loop, then buzzes once, out loud: the unlock phones accept and the
+  // guest's proof that sound works.
+  expect(await audioPlays(page)).toEqual([
+    { src: expect.stringContaining("/sounds/keep-awake.wav"), loop: true },
+    { src: expect.stringContaining("/sounds/ready-buzzer.wav"), loop: false },
+  ]);
   await expect(page.getByTestId("follow-order")).toHaveText(t.guest.stopSound);
   const subscriptions = (await (await request.get(`${CONTROL}/tenants/${slug}/push`)).json()) as { language: string }[];
   expect(subscriptions).toHaveLength(1);
@@ -103,8 +107,8 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
   await expect(page.getByTestId("memory-card")).toHaveCount(0);
   await expect(page).toHaveTitle(`${t.guest.readyTab} #42 | Qubell`);
   // READY loops the same unlocked buzzer until the guest says they are on their way.
-  await expect.poll(async () => (await audioPlays(page)).length).toBe(2);
-  expect((await audioPlays(page))[1]).toEqual({ src: expect.stringContaining("/sounds/ready-buzzer.wav"), loop: true });
+  await expect.poll(async () => (await audioPlays(page)).length).toBe(3);
+  expect((await audioPlays(page))[2]).toEqual({ src: expect.stringContaining("/sounds/ready-buzzer.wav"), loop: true });
   await expectAccessible(page);
 
   await page.getByRole("button", { name: t.guest.onMyWay }).click();

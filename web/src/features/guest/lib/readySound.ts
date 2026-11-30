@@ -3,16 +3,24 @@
  * inside the Follow gesture; nothing here ever starts on page load.
  *
  * iPhones only trust a media element that played audibly inside the tap, so the tap plays a short real
- * buzz (which also tells the guest that sound works) instead of a muted unlock. The element then keeps
- * looping muted while the guest follows the order: a playing media element keeps the page alive in the
- * background, so READY only has to unmute it. HTML audio is the main path because Web Audio is silenced by
- * the iPhone ring/silent switch; the Web Audio buzz is the fallback.
+ * buzz (which also tells the guest that sound works) instead of a muted unlock. READY then loops that same
+ * element. HTML audio is the main path because Web Audio is silenced by the iPhone ring/silent switch; the
+ * Web Audio buzz is the fallback.
+ *
+ * The same tap starts a second element that loops a keep-awake track until the guest stops following.
+ * Phones suspend a background page once its audio stops, which would hide READY until the guest returns:
+ * Chrome only spares pages it counts as audible (muted or silent audio does not count), and an iPhone
+ * refuses new playback once all of a page's audio has ended. The track is a 30 Hz tone far below what a
+ * phone speaker reproduces, loud enough digitally for Chrome to count it, and longer than five seconds so
+ * Android keeps it as media.
  */
 const BUZZER_URL = "/sounds/ready-buzzer.wav";
+const KEEP_AWAKE_URL = "/sounds/keep-awake.wav";
 const CONFIRM_MS = 450;
 const FALLBACK_REPEAT_MS = 2100;
 
 let media: HTMLAudioElement | undefined;
+let keepAwake: HTMLAudioElement | undefined;
 let context: AudioContext | undefined;
 let confirmTimer: ReturnType<typeof setTimeout> | undefined;
 let fallbackTimer: ReturnType<typeof setInterval> | undefined;
@@ -40,19 +48,27 @@ export function unlockSound(): void {
     media = new Audio(BUZZER_URL);
     media.preload = "auto";
   }
-  const element = media;
+  if (!keepAwake) {
+    keepAwake = new Audio(KEEP_AWAKE_URL);
+    keepAwake.preload = "auto";
+    keepAwake.loop = true;
+  }
   following = true;
   document.addEventListener("visibilitychange", onVisible);
+  void keepAwake.play().catch(() => undefined);
+
+  const element = media;
   // A short audible buzz inside the tap: the unlock iPhones accept, and proof to the guest that sound is on.
   clearTimeout(confirmTimer);
-  element.loop = true;
-  element.muted = false;
+  element.loop = false;
   element.currentTime = 0;
   void element
     .play()
     .then(() => {
       confirmTimer = setTimeout(() => {
-        if (!ringing) element.muted = true;
+        if (ringing) return;
+        element.pause();
+        element.currentTime = 0;
       }, CONFIRM_MS);
     })
     .catch(() => undefined);
@@ -124,26 +140,16 @@ function ring(): void {
   }
   clearTimeout(confirmTimer);
   media.loop = true;
-  if (!media.paused) {
-    if (media.muted) {
-      media.muted = false;
-      media.currentTime = 0;
-    }
-    return;
-  }
-  media.muted = false;
+  if (!media.paused) return;
   media.currentTime = 0;
   media.play().catch(startFallback);
 }
 
-/** A phone that slept may have paused the buzzer; pick it back up when the page is seen again. */
+/** A phone that slept may have paused the audio; pick it back up when the page is seen again. */
 function onVisible(): void {
   if (document.visibilityState !== "visible") return;
+  if (following && keepAwake?.paused) void keepAwake.play().catch(() => undefined);
   if (ringing) ring();
-  else if (following && media?.paused) {
-    media.muted = true;
-    void media.play().catch(() => undefined);
-  }
 }
 
 /** Buzzes now and keeps buzzing until stopSound(). */
@@ -154,35 +160,25 @@ export function startSound(): void {
   ring();
 }
 
-/**
- * Silences the alarm; while the guest still follows, the buzzer keeps looping muted.
- * A no-op while nothing rings, so it never cuts the confirmation buzz short.
- */
+/** Silences the alarm. A no-op while nothing rings, so it never cuts the confirmation buzz short. */
 export function stopSound(): void {
   if (!ringing) return;
   ringing = false;
+  if (!following) document.removeEventListener("visibilitychange", onVisible);
   clearInterval(fallbackTimer);
   fallbackTimer = undefined;
-  if (following) {
-    if (media) media.muted = true;
-    return;
-  }
-  document.removeEventListener("visibilitychange", onVisible);
   if (media) {
     media.loop = false;
     media.pause();
   }
 }
 
-/** Ends following: silences any alarm and stops the muted loop. */
+/** Ends following: silences any alarm and stops the keep-awake track. */
 export function releaseSound(): void {
   following = false;
   stopSound();
   clearTimeout(confirmTimer);
   document.removeEventListener("visibilitychange", onVisible);
-  if (media) {
-    media.loop = false;
-    media.muted = false;
-    media.pause();
-  }
+  media?.pause();
+  keepAwake?.pause();
 }

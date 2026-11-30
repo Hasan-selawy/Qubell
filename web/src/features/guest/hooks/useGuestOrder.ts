@@ -37,6 +37,8 @@ export function useGuestOrder(token: string, demo = false) {
       return previous && next.revision < previous.revision ? previous : next;
     },
     refetchOnWindowFocus: true,
+    // A following guest's page stays awake in the background; READY must still be noticed there.
+    refetchIntervalInBackground: true,
     refetchInterval: (current) => {
       const { data, error } = current.state;
       if (error instanceof ApiError && error.status === 404) return false;

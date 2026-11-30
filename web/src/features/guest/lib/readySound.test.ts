@@ -22,6 +22,9 @@ class FakeAudio {
   }
 }
 
+const buzzer = () => FakeAudio.made.find((audio) => audio.src === "/sounds/ready-buzzer.wav")!;
+const keepAwake = () => FakeAudio.made.find((audio) => audio.src === "/sounds/keep-awake.wav")!;
+
 beforeEach(() => {
   vi.resetModules();
   vi.useFakeTimers();
@@ -31,49 +34,54 @@ beforeEach(() => {
   vi.stubGlobal("AudioContext", undefined);
 });
 
-it("plays an audible buzz inside the Follow tap, then keeps looping muted", async () => {
+it("plays an audible buzz inside the Follow tap, never a muted unlock", async () => {
   const { unlockSound } = await import("./readySound");
   unlockSound();
-  const [buzzer] = FakeAudio.made;
-  expect(buzzer?.src).toBe("/sounds/ready-buzzer.wav");
-  expect(buzzer?.play).toHaveBeenCalledTimes(1);
-  expect(buzzer?.muted).toBe(false);
+  expect(buzzer().play).toHaveBeenCalledTimes(1);
+  expect(buzzer().muted).toBe(false);
   await vi.advanceTimersByTimeAsync(500);
-  expect(buzzer?.paused).toBe(false);
-  expect(buzzer?.loop).toBe(true);
-  expect(buzzer?.muted).toBe(true);
+  expect(buzzer().paused).toBe(true);
+});
+
+it("starts an audible looping keep-awake track in the same tap that outlives the buzz", async () => {
+  const { unlockSound } = await import("./readySound");
+  unlockSound();
+  expect(keepAwake().play).toHaveBeenCalledTimes(1);
+  expect(keepAwake().loop).toBe(true);
+  expect(keepAwake().muted).toBe(false);
+  await vi.advanceTimersByTimeAsync(500);
+  expect(keepAwake().paused).toBe(false);
 });
 
 it("does not cut the confirmation short when nothing is ringing", async () => {
   const { stopSound, unlockSound } = await import("./readySound");
   unlockSound();
   stopSound();
-  expect(FakeAudio.made[0]?.pause).not.toHaveBeenCalled();
+  expect(buzzer().pause).not.toHaveBeenCalled();
 });
 
-it("unmutes the looping buzzer on READY and mutes it again when the alarm stops", async () => {
+it("loops the buzzer from READY until the guest stops it, keeping the page awake throughout", async () => {
   const { startSound, stopSound, unlockSound } = await import("./readySound");
   unlockSound();
   await vi.advanceTimersByTimeAsync(500);
-  const buzzer = FakeAudio.made[0]!;
   startSound();
-  expect(buzzer.loop).toBe(true);
-  expect(buzzer.muted).toBe(false);
+  expect(buzzer().loop).toBe(true);
+  expect(buzzer().play).toHaveBeenCalledTimes(2);
+  // The confirmation timer must not silence an alarm that is now ringing.
   await vi.advanceTimersByTimeAsync(5000);
-  expect(buzzer.paused).toBe(false);
-  expect(buzzer.muted).toBe(false);
+  expect(buzzer().paused).toBe(false);
   stopSound();
-  expect(buzzer.paused).toBe(false);
-  expect(buzzer.muted).toBe(true);
+  expect(buzzer().loop).toBe(false);
+  expect(buzzer().paused).toBe(true);
+  expect(keepAwake().paused).toBe(false);
 });
 
-it("stops the muted loop when the guest stops following", async () => {
+it("stops everything when the guest stops following", async () => {
   const { releaseSound, startSound, unlockSound } = await import("./readySound");
   unlockSound();
   await vi.advanceTimersByTimeAsync(500);
-  const buzzer = FakeAudio.made[0]!;
   startSound();
   releaseSound();
-  expect(buzzer.loop).toBe(false);
-  expect(buzzer.paused).toBe(true);
+  expect(buzzer().paused).toBe(true);
+  expect(keepAwake().paused).toBe(true);
 });
