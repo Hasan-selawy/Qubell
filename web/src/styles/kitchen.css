@@ -561,7 +561,8 @@ html[dir="rtl"] .tr {
 }
 .tr-bar {
   position: absolute;
-  inset-inline: 0;
+  /* The rail ends at the bell's crown, so the bell hangs from it instead of being crossed by it. */
+  inset-inline: 0 calc(var(--bell-size) / 2);
   inset-block-start: 0.55rem;
   block-size: 4px;
   border-radius: 2px;
@@ -570,12 +571,13 @@ html[dir="rtl"] .tr {
 .tr-bell {
   position: absolute;
   inset-inline-end: 0;
-  inset-block-start: 0.15rem;
+  /* Crown (the icon's top edge, 1/24 of its box) touching the underside of the rail. */
+  inset-block-start: calc(0.55rem + 4px - var(--bell-size) / 24);
   inline-size: var(--bell-size);
   block-size: var(--bell-size);
   background: currentColor;
   mask: url("/brand/status-ready.svg") center / contain no-repeat;
-  transform-origin: 50% 15%;
+  transform-origin: 50% 4%;
 }
 .tr-ticket,
 .tr-more {

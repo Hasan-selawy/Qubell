@@ -236,23 +236,32 @@ html:has(.call) {
   color: var(--c-shout-ink);
 }
 
+/* The shouts live in their own band above the headline, beside the phone: they never sit under words. */
 .call-field {
-  grid-area: 1 / 1 / 2 / -1;
-  align-self: stretch;
-  position: relative;
-  margin-inline: calc(-1 * var(--c-gutter));
+  --shout-base: clamp(2.25rem, 4.4vw, 4.75rem);
+  grid-area: 1 / 1 / 2 / 2;
+  /* Exactly one line tall: a voice that does not fit wraps out of sight whole, never cut in half. */
+  align-self: center;
+  block-size: calc(var(--shout-base) * 1.35 * 1.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  justify-content: space-between;
+  gap: clamp(16px, 2.4vw, 40px);
+  min-width: 0;
   overflow: clip;
-  z-index: -1;
   pointer-events: none;
 }
+/* Thin line, always: volume is the ink colour, never the weight. */
 .call-shout {
-  position: absolute;
+  flex: none;
   font-family: var(--c-display);
-  font-weight: 700;
-  line-height: 1;
+  font-weight: 200;
+  font-size: calc(var(--s, 1) * var(--shout-base));
+  line-height: 1.2;
   white-space: nowrap;
   color: var(--c-shout-idle);
-  transform-origin: center;
   animation: call-shout 7.2s linear infinite;
   animation-delay: calc(var(--d) * 0.9s);
   transition: font-weight 900ms var(--c-ease);
@@ -260,28 +269,24 @@ html:has(.call) {
 .call-shout::before {
   content: attr(data-shout);
 }
-/* Where each voice comes from, how loud it is, and when it gets its turn. */
-.call-shout[data-i="0"] { --d: 0; inset-inline-start: -2%; top: -9%; font-size: clamp(5rem, 17vw, 17rem); }
-.call-shout[data-i="1"] { --d: 3; inset-inline-start: 37%; top: 6%; font-size: clamp(2.2rem, 6.5vw, 6.5rem); }
-.call-shout[data-i="2"] { --d: 5; inset-inline-start: 54%; top: 16%; font-size: clamp(4rem, 15vw, 15rem); }
-.call-shout[data-i="3"] { --d: 1; inset-inline-start: 3%; bottom: 6%; font-size: clamp(1.8rem, 5.2vw, 5.4rem); }
-.call-shout[data-i="4"] { --d: 6; inset-inline-start: 89%; top: 48%; font-size: clamp(3rem, 10vw, 10rem); }
-.call-shout[data-i="5"] { --d: 2; inset-inline-start: 42%; top: 43%; font-size: clamp(2rem, 6vw, 6rem); }
-.call-shout[data-i="6"] { --d: 7; inset-inline-start: 66%; bottom: 3%; font-size: clamp(1.8rem, 5vw, 5rem); }
-.call-shout[data-i="7"] { --d: 4; inset-inline-start: 28%; bottom: 14%; font-size: clamp(1.6rem, 4.4vw, 4.4rem); }
+/* Size and turn for each voice; the long spoken ones stay off the row. */
+.call-shout[data-i="0"] { --d: 0; --s: 1.35; }
+.call-shout[data-i="1"] { --d: 3; --s: 0.8; }
+.call-shout[data-i="2"] { --d: 5; --s: 1.15; }
+.call-shout[data-i="3"],
+.call-shout[data-i="6"] { display: none; }
+.call-shout[data-i="4"] { --d: 6; --s: 0.95; }
+.call-shout[data-i="5"] { --d: 2; --s: 1; }
+.call-shout[data-i="7"] { --d: 4; --s: 0.75; }
 
 @keyframes call-shout {
   0%,
   18% {
     color: var(--c-shout-ink);
-    font-weight: 900;
-    transform: scale(1.04);
   }
   19.5%,
   100% {
     color: var(--c-shout-idle);
-    font-weight: 700;
-    transform: none;
   }
 }
 
@@ -780,14 +785,13 @@ html:has(.call) {
     --phone-h: min(66svh, 620px);
     grid-area: 3 / 1;
   }
-  .call-shout[data-i="0"] { inset-inline-start: -6%; top: -15%; font-size: clamp(4rem, min(30vw, 22svh), 9rem); }
-  .call-shout[data-i="1"] { inset-inline-start: 43%; top: 62%; font-size: clamp(1.6rem, 8vw, 3.5rem); }
-  .call-shout[data-i="2"] { inset-inline-start: 62%; top: 4%; font-size: clamp(3rem, min(20vw, 17svh), 7.25rem); }
-  .call-shout[data-i="3"],
+  /* Phones: three voices in the band, the rest stay quiet. */
+  .call-field {
+    --shout-base: clamp(1.75rem, 9vw, 3rem);
+  }
+  .call-shout[data-i="1"],
   .call-shout[data-i="4"],
-  .call-shout[data-i="5"],
-  .call-shout[data-i="6"] { display: none; }
-  .call-shout[data-i="7"] { inset-inline-start: 88%; bottom: 2%; font-size: clamp(1.4rem, 6vw, 3rem); }
+  .call-shout[data-i="7"] { display: none; }
   .call-hero .call-actions .call-btn {
     flex: 1 1 auto;
   }
