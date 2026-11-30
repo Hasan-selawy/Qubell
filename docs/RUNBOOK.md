@@ -281,3 +281,10 @@ The landing clips in `web/public/media/landing/{ar,en}` are filmed from the real
 The Render entrypoint enables `SINGLE_HOST=true` by default and sets `App__SingleHost` to the same value. Set `ROOT_DOMAIN` and `App__RootDomain` to the actual public hostname (for example `qubell.onrender.com`). Proxy `/r/*/api/*`, `/r/*/hubs/*` and `/admin/api/*` to the API without changing their paths. For a local startup set both mode flags to true and route those same prefixes through the HTTPS proxy. Set `SINGLE_HOST=false` to roll back to legacy host routing.
 
 Open `/admin/login` for the existing platform administrator, create an owner, restaurant and branch account, and sign in as owner on `/login` to set colours, logo and kitchen. Use `/login` with the restaurant code and branch credentials at the cashier. Print **Branch QR** from the admin or owner workspace. Create a Preparing demo order immediately before scanning. An automatic scan claims one order for up to the three-minute eligibility window, and Ready should update the guest phone without refresh.
+
+## Ready buzzer and staff branding
+
+Phone check: open a guest order, tap "نبّهني لما يجهز" / Follow my order. The phone must buzz once right away; if it does not, the phone volume is down or the browser blocked sound. Keep the page open, mark the order Ready at the counter: the buzzer repeats every 2 seconds until "On my way". On an iPhone older than iOS 17 the ring/silent switch can still mute it. A locked phone relies on the push notification instead. Regenerate the sound with `node web/scripts/sounds/buzzer.mjs`.
+
+Branding: the owner edits it under Owner → Branding; the admin edits any restaurant from the Restaurants tab with the Branding button on its row. The cashier header shows the logo (or initials) and a colour stripe after the next page load.
+

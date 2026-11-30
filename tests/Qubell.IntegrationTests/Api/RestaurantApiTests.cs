@@ -45,4 +45,39 @@ public sealed class RestaurantApiTests(Database.PostgresAssemblyFixture postgres
         (await guest.GetAsync("/api/v1/public/tenants/bbb/branding", ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
         foreach (var action in new[] { "archive", "restore" }) { (await admin.PostAsync($"/api/v1/admin/restaurants/{app.OtherRestaurantId}/{action}", null, ct)).StatusCode.ShouldBe(HttpStatusCode.OK); }
     }
+
+    // A 1x1 PNG: the smallest image the logo normalizer accepts.
+    private const string Png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+    [Fact]
+    public async Task Admin_brands_any_restaurant_and_staff_cannot()
+    {
+        var ct = TestContext.Current.CancellationToken; await using var app = await ApiTestContext.CreateAsync(postgres, ct);
+        using var admin = await app.ClientAsync("Admin", "admin", ct); using var owner = await app.ClientAsync("Owner", ct: ct);
+        var path = $"/api/v1/admin/restaurants/{app.OtherRestaurantId}";
+        (await admin.PutAsJsonAsync($"{path}/branding", new { primaryColor = "#E3263E", secondaryColor = "#F7E21A", defaultLanguage = "Ar", kitchenScene = "SUSHI" }, ct)).StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        (await admin.PutAsJsonAsync($"{path}/branding", new { primaryColor = "#E3263E", secondaryColor = "#F7E21A", defaultLanguage = "Ar", kitchenScene = "JUICE" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await admin.PutAsJsonAsync($"{path}/logo", new { content = Png }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await admin.PutAsJsonAsync($"/api/v1/admin/restaurants/{Guid.NewGuid()}/branding", new { primaryColor = "#e3263e" }, ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
+
+        // The guest page of that restaurant now wears the admin's choices, logo included.
+        using var guest = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://bbb.qubell.test") });
+        var branding = JsonDocument.Parse(await (await guest.GetAsync("/api/v1/public/tenants/bbb/branding", ct)).Content.ReadAsStringAsync(ct)).RootElement.GetProperty("data");
+        branding.GetProperty("primaryColor").GetString().ShouldBe("#e3263e");
+        branding.GetProperty("secondaryColor").GetString().ShouldBe("#f7e21a");
+        branding.GetProperty("kitchenScene").GetString().ShouldBe("JUICE");
+        var logoUrl = branding.GetProperty("logoUrl").GetString()!;
+        (await guest.GetAsync(logoUrl, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        var list = JsonDocument.Parse(await (await admin.GetAsync("/api/v1/admin/restaurants", ct)).Content.ReadAsStringAsync(ct)).RootElement.GetProperty("data");
+        list.EnumerateArray().Single(r => r.GetProperty("id").GetGuid() == app.OtherRestaurantId).GetProperty("logoUrl").GetString().ShouldBe(logoUrl);
+
+        // Staff sessions never reach the admin paths, for their own restaurant or another.
+        foreach (var id in new[] { app.RestaurantId, app.OtherRestaurantId })
+        {
+            (await owner.PutAsJsonAsync($"/api/v1/admin/restaurants/{id}/branding", new { primaryColor = "#000001" }, ct)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+            (await owner.PutAsJsonAsync($"/api/v1/admin/restaurants/{id}/logo", new { content = Png }, ct)).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+        }
+        using var aaa = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://aaa.qubell.test") });
+        JsonDocument.Parse(await (await aaa.GetAsync("/api/v1/public/tenants/aaa/branding", ct)).Content.ReadAsStringAsync(ct)).RootElement.GetProperty("data").GetProperty("primaryColor").ValueKind.ShouldBe(JsonValueKind.Null);
+    }
 }

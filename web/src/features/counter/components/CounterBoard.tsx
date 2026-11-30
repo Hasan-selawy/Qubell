@@ -135,6 +135,7 @@ export function CounterBoard() {
     <div className="min-h-svh">
       <AppHeader
         title={tenant.name}
+        brand={tenant}
         status={
           <span
             className={`text-sm font-semibold ${live ? "text-brand-text" : "text-danger-text"}`}

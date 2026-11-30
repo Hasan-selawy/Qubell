@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { adminUrl, expect, expectAccessible, expectDocument, PASSWORDS, test } from "./support/fixtures";
 import { copy } from "./support/text";
 
@@ -117,4 +118,47 @@ test("provisions owners, restaurants and branches", async ({ page, appLocale, th
   await page.getByLabel(t.admin.branchId).fill("0195f7a0-1111-7000-8000-000000000001");
   await page.getByRole("button", { name: t.admin.addBranchId }).click();
   await expect(branch).toHaveCount(2);
+});
+
+// A 1x1 PNG stands in for a restaurant's logo file.
+const LOGO = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+async function signInAsAdmin(page: Page, locale: "ar" | "en") {
+  const t = copy(locale);
+  await page.goto(adminUrl("/"));
+  await page.waitForURL("**/login");
+  await page.getByLabel(t.auth.adminLogin).fill("admin@qubell.store");
+  await page.getByLabel(t.auth.password).fill(PASSWORDS.admin);
+  await page.getByRole("button", { name: t.auth.signIn }).click();
+  await expect(page.getByRole("heading", { level: 1, name: t.admin.tabs.restaurants })).toBeVisible();
+}
+
+test("brands any restaurant from the admin dashboard", async ({ page, appLocale }) => {
+  const t = copy(appLocale);
+  await signInAsAdmin(page, appLocale);
+  await expect(page.getByLabel(t.admin.name)).toHaveCount(1);
+  await page.getByLabel(t.admin.name).fill("Crispy Chicken");
+  await page.getByLabel(t.admin.slug).fill("crispy-chicken");
+  await page.getByLabel(t.admin.owner).selectOption({ label: "Rana" });
+  await page.getByRole("button", { name: t.admin.createRestaurant }).click();
+  const restaurant = page.getByTestId("restaurant-crispy-chicken");
+  await expect(restaurant).toBeVisible();
+  await expect(restaurant.getByTestId("restaurant-colors")).toHaveCount(0);
+
+  await restaurant.getByTestId("branding-toggle").click();
+  const editor = restaurant.getByTestId("admin-branding");
+  await editor.getByRole("textbox", { name: t.owner.primaryColor }).last().fill("#E3263E");
+  await editor.getByRole("textbox", { name: t.owner.secondaryColor }).last().fill("#F7E21A");
+  await editor.getByTestId("scene-JUICE").check();
+  await editor.getByRole("button", { name: t.common.save }).click();
+  await expect(editor.getByText(t.owner.brandingSaved)).toBeVisible();
+  await expect(restaurant.getByTestId("restaurant-colors").locator("span")).toHaveCount(2);
+
+  await editor.getByTestId("logo-input").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: LOGO });
+  await expect(editor.getByText(t.owner.logoSaved)).toBeVisible();
+  await expect(restaurant.getByTestId("restaurant-logo")).toBeVisible();
+  await expectAccessible(page);
 });

@@ -1,5 +1,6 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -11,9 +12,13 @@ import { BranchQrButton } from "@/shared/ui/BranchQrButton";
 import { Button } from "@/shared/ui/Button";
 import { Field } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
+import { restaurantInitials } from "@/shared/lib/brand";
+import { BrandingEditor } from "@/features/owner/components/BrandingEditor";
 import {
   archiveRestaurant,
   restoreRestaurant,
+  saveRestaurantBranding,
+  saveRestaurantLogo,
   setNumberingMode,
   updateRestaurant,
   type Restaurant,
@@ -30,6 +35,7 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
   const client = useQueryClient();
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  const [branding, setBranding] = useState(false);
   const branchList = useQuery({
     queryKey: ["admin-restaurant-branches", restaurant.id],
     queryFn: () =>
@@ -72,7 +78,24 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
       className="grid gap-3 rounded-card border border-line bg-surface p-5"
       data-testid={`restaurant-${restaurant.slug}`}
     >
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {restaurant.logoUrl ? (
+          <img
+            src={restaurant.logoUrl}
+            alt=""
+            width={44}
+            height={44}
+            className="size-11 rounded-control border border-line bg-white object-contain p-0.5"
+            data-testid="restaurant-logo"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="grid size-11 place-items-center rounded-control border border-line bg-surface-2 font-bold text-strong"
+          >
+            {restaurantInitials(restaurant.name)}
+          </span>
+        )}
         <h2 className="text-xl font-bold [overflow-wrap:anywhere]">{restaurant.name}</h2>
         <span className="text-sm text-muted" dir="ltr">
           {restaurant.slug}
@@ -80,6 +103,20 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
         <span className="text-sm text-muted" dir="ltr">
           {restaurant.timeZone}
         </span>
+        {restaurant.primaryColor ? (
+          <span className="inline-flex items-center gap-1" data-testid="restaurant-colors">
+            {[restaurant.primaryColor, restaurant.secondaryColor]
+              .filter((color): color is string => Boolean(color))
+              .map((color) => (
+                <span
+                  key={color}
+                  title={color}
+                  className="inline-block size-5 rounded-full border border-line-strong"
+                  style={{ background: color }}
+                />
+              ))}
+          </span>
+        ) : null}
         {restaurant.archived ? (
           <span className="status-badge" data-status="CANCELLED">
             {t("archived")}
@@ -109,6 +146,14 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
         </Button>
         <Button
           variant="secondary"
+          onClick={() => setBranding((open) => !open)}
+          aria-expanded={branding}
+          data-testid="branding-toggle"
+        >
+          {t("branding")}
+        </Button>
+        <Button
+          variant="secondary"
           disabled={archive.isPending}
           onClick={() => {
             setError(null);
@@ -134,6 +179,20 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
               </div>
             ))
         : null}
+      {branding ? (
+        <div className="border-t border-line pt-4" data-testid="admin-branding">
+          <BrandingEditor
+            restaurant={restaurant}
+            save={(body) => saveRestaurantBranding(restaurant.id, body)}
+            saveLogo={async (content) => {
+              const logo = await saveRestaurantLogo(restaurant.id, content);
+              await refresh();
+              return logo;
+            }}
+            onSaved={refresh}
+          />
+        </div>
+      ) : null}
       {editing ? (
         <form className="grid gap-3 md:grid-cols-2" noValidate onSubmit={(event) => void submit(event)}>
           <Field label={t("name")} error={message(form.formState.errors.name?.message)} {...form.register("name")} />

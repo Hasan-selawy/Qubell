@@ -309,7 +309,8 @@
     "knownBranches": "Branches on this device",
     "knownBranchesHint": "The API has no branch list for admins yet. Branches created here are remembered on this device; add any other branch by its id.",
     "branchId": "Branch id",
-    "addBranchId": "Add branch"
+    "addBranchId": "Add branch",
+    "branding": "Branding"
   },
   "finder": {
     "title": "Find your restaurant",

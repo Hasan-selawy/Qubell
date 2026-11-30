@@ -40,10 +40,50 @@ public sealed class RestaurantServiceTests
     {
         var ct = TestContext.Current.CancellationToken; var (service, restaurant, restaurants) = Owner();
         (await service.PublicAsync(restaurant.Slug, ct)).Data!.LogoUrl.ShouldBeNull();
-        restaurants.LogoHashAsync(restaurant.Id, ct).Returns(new byte[] { 0xab, 0x01 });
+        restaurants.LogoHashAsync(restaurant.Id, false, ct).Returns(new byte[] { 0xab, 0x01 });
         var branding = (await service.PublicAsync(restaurant.Slug, ct)).Data!;
         branding.LogoUrl.ShouldBe($"/api/v1/public/logos/{restaurant.Id}/ab01");
         branding.KitchenScene.ShouldBe("GRILL");
+    }
+    [Fact]
+    public async Task Admin_brands_any_restaurant_and_is_audited()
+    {
+        var ct = TestContext.Current.CancellationToken; var (service, restaurant, restaurants, accounts, uow) = Admin(adminHost: true);
+        restaurants.LogoHashAsync(restaurant.Id, true, ct).Returns(new byte[] { 0xcd });
+        var saved = (await service.AdminBrandingAsync(restaurant.Id, new BrandingRequest("#E3263E", "#F7E21A", "Ar", "GRILL"), ct)).Data!;
+        saved.PrimaryColor.ShouldBe("#e3263e"); saved.LogoUrl.ShouldBe($"/api/v1/public/logos/{restaurant.Id}/cd");
+        restaurant.SecondaryColor.ShouldBe("#f7e21a");
+        accounts.Received(1).Audit(Arg.Is<AdminAuditLog>(log => log.Action == "restaurant.branding" && log.EntityId == restaurant.Id));
+        await uow.Received(1).CommitAsync(ct);
+    }
+    [Fact]
+    public async Task Admin_branding_needs_the_admin_scope_and_validates()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var (offScope, restaurant, _, _, uow) = Admin(adminHost: false);
+        (await offScope.AdminBrandingAsync(restaurant.Id, new BrandingRequest("#e3263e", null), ct)).ErrorType.ShouldBe(ErrorType.Forbidden);
+        (await offScope.AdminSaveLogoAsync(restaurant.Id, new LogoRequest([0x89]), ct)).ErrorType.ShouldBe(ErrorType.Forbidden);
+        await uow.DidNotReceive().CommitAsync(ct);
+        var (admin, _, _, _, _) = Admin(adminHost: true);
+        (await admin.AdminBrandingAsync(restaurant.Id, new BrandingRequest("#e3263e", null, "Ar", "SUSHI"), ct)).ErrorType.ShouldBe(ErrorType.Validation);
+        (await admin.AdminBrandingAsync(Guid.NewGuid(), new BrandingRequest("#e3263e", null), ct)).ErrorType.ShouldBe(ErrorType.NotFound);
+    }
+    [Fact]
+    public async Task Owner_cannot_use_the_admin_branding_paths()
+    {
+        var ct = TestContext.Current.CancellationToken; var (service, restaurant, _) = Owner();
+        (await service.AdminBrandingAsync(restaurant.Id, new BrandingRequest("#e3263e", null), ct)).ErrorType.ShouldBe(ErrorType.Forbidden);
+        (await service.AdminSaveLogoAsync(restaurant.Id, new LogoRequest([0x89]), ct)).ErrorType.ShouldBe(ErrorType.Forbidden);
+    }
+    private static (RestaurantService Service, Restaurant Restaurant, IRestaurantRepository Restaurants, IAccountRepository Accounts, IUnitOfWork Uow) Admin(bool adminHost)
+    {
+        var restaurant = new Restaurant { Id = Guid.NewGuid(), Name = "Crispy Chicken", Slug = "crispy-chicken" };
+        var user = Substitute.For<ICurrentUser>(); user.Kind.Returns("Admin"); user.UserId.Returns(Guid.NewGuid());
+        var tenant = Substitute.For<ICurrentTenant>(); tenant.IsAdminHost.Returns(adminHost);
+        var accounts = Substitute.For<IAccountRepository>(); var uow = Substitute.For<IUnitOfWork>();
+        var restaurants = Substitute.For<IRestaurantRepository>(); restaurants.FindAsync(restaurant.Id, true, Arg.Any<CancellationToken>()).Returns(restaurant);
+        var services = new ServiceCollection().AddSingleton<IValidator<BrandingRequest>, BrandingRequestValidator>().BuildServiceProvider();
+        return (new RestaurantService(restaurants, accounts, user, tenant, uow, services, Substitute.For<IImageNormalizer>(), new FakeTimeProvider(), Microsoft.Extensions.Options.Options.Create(new Qubell.Application.Options.AppOptions())), restaurant, restaurants, accounts, uow);
     }
     private static (RestaurantService Service, Restaurant Restaurant, IRestaurantRepository Restaurants) Owner()
     {

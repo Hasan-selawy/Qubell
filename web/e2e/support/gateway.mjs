@@ -459,6 +459,22 @@ function adminApi(req, res, path, session, body) {
     world.restaurants.push(restaurant);
     return ok(res, restaurant);
   }
+  if ((match = path.match(/^\/admin\/restaurants\/([^/]+)\/(branding|logo)$/)) && method === "PUT") {
+    const restaurant = world.restaurants.find((entry) => entry.id === match[1]);
+    if (!restaurant) return fail(res, 404, "restaurant.not_found");
+    if (match[2] === "logo") {
+      restaurant.logoUrl = `data:image/png;base64,${body.content}`;
+      return ok(res, { content: body.content, contentType: "image/png", hash: "admin1" });
+    }
+    if (!/^#[0-9a-f]{6}$/i.test(body.primaryColor ?? "")) return fail(res, 400, "validation.failed");
+    Object.assign(restaurant, {
+      primaryColor: body.primaryColor.toLowerCase(),
+      secondaryColor: body.secondaryColor ? body.secondaryColor.toLowerCase() : null,
+      defaultLanguage: body.defaultLanguage ?? restaurant.defaultLanguage,
+      kitchenScene: body.kitchenScene ?? restaurant.kitchenScene,
+    });
+    return ok(res, restaurant);
+  }
   if ((match = path.match(/^\/admin\/restaurants\/([^/]+)(?:\/(archive|restore|numbering-mode))?$/))) {
     const restaurant = world.restaurants.find((entry) => entry.id === match[1]);
     if (!restaurant) return fail(res, 404, "restaurant.not_found");

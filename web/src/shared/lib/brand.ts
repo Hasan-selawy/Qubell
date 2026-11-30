@@ -18,10 +18,7 @@ export interface BrandAppearance {
   css: string;
 }
 
-export function brandVariables(
-  primary: string,
-  secondary: string | null,
-): Record<string, string> | null {
+export function brandVariables(primary: string, secondary: string | null): Record<string, string> | null {
   if (!isBrandColor(primary)) return null;
   const second = isBrandColor(secondary) ? secondary : primary;
   return {
@@ -45,3 +42,13 @@ export function brandAppearance(primary: string | null, secondary: string | null
   const declarations = Object.entries(vars).map(([name, value]) => `${name}:${value}`);
   return { branded: true, twoTone, css: `:root{${declarations.join(";")}}` };
 }
+
+/** Up to two initials, for a restaurant that has not uploaded a logo. */
+export const restaurantInitials = (name: string) =>
+  name
+    .trim()
+    .split(/s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toUpperCase();

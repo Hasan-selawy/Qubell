@@ -26,7 +26,7 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
   const pathname = usePathname();
   return (
     <div className="min-h-svh pb-20 md:pb-0">
-      <AppHeader title={tenant.name} onSignOut={() => signOut.mutate()} />
+      <AppHeader title={tenant.name} brand={tenant} onSignOut={() => signOut.mutate()} />
       <nav
         aria-label={t("navigation")}
         className="lb-tabs fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-surface md:static md:flex md:gap-1 md:border-t-0 md:px-4"

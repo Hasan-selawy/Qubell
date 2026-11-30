@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import {
   CONTROL,
   createTenant,
@@ -12,11 +13,18 @@ import {
 import { copy } from "./support/text";
 
 /** Stubs what a headless browser can't do, and counts chime playback. Permission and subscribe stay real calls. */
+interface AudioLog {
+  plays: { src: string; loop: boolean }[];
+}
+const audioPlays = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __audio: AudioLog }).__audio.plays.map((play) => ({ ...play })));
+
 const pushAndAudioStubs = () => {
-  const counters = { play: 0 };
-  Object.assign(window, { __audio: counters });
+  // Only audible plays count: a muted "unlock" would not let an iPhone ring later.
+  const log: AudioLog = { plays: [] };
+  Object.assign(window, { __audio: log });
   HTMLMediaElement.prototype.play = function play() {
-    if (!this.muted) counters.play += 1;
+    if (!this.muted) log.plays.push({ src: this.src, loop: this.loop });
     return Promise.resolve();
   };
   Object.defineProperty(Notification, "requestPermission", { value: async () => "granted" });
@@ -43,6 +51,8 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
   // One gesture: sound, permission, service worker, subscription.
   await page.getByTestId("follow-order").click();
   await expect(page.getByTestId("push-state")).toHaveText(t.guest.push.on);
+  // The tap itself buzzes once, out loud: the unlock phones accept and the guest's proof that sound works.
+  expect(await audioPlays(page)).toEqual([{ src: expect.stringContaining("/sounds/ready-buzzer.wav"), loop: false }]);
   await expect(page.getByTestId("follow-order")).toHaveText(t.guest.stopSound);
   const subscriptions = (await (await request.get(`${CONTROL}/tenants/${slug}/push`)).json()) as { language: string }[];
   expect(subscriptions).toHaveLength(1);
@@ -92,9 +102,9 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
   await expect(page.getByTestId("guest-page")).toHaveAttribute("data-status", "READY");
   await expect(page.getByTestId("memory-card")).toHaveCount(0);
   await expect(page).toHaveTitle(`${t.guest.readyTab} #42 | Qubell`);
-  await expect
-    .poll(() => page.evaluate(() => (window as unknown as { __audio: { play: number } }).__audio.play))
-    .toBe(1);
+  // READY loops the same unlocked buzzer until the guest says they are on their way.
+  await expect.poll(async () => (await audioPlays(page)).length).toBe(2);
+  expect((await audioPlays(page))[1]).toEqual({ src: expect.stringContaining("/sounds/ready-buzzer.wav"), loop: true });
   await expectAccessible(page);
 
   await page.getByRole("button", { name: t.guest.onMyWay }).click();
