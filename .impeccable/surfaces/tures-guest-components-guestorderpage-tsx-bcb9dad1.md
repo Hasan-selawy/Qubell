@@ -22,9 +22,9 @@ Mode: Operate. The guest is waiting for one order in a loud venue and must read 
 
 THESIS: The waiting page is the restaurant's own ticket rail. The guest's paper ticket hangs clipped behind the orders ahead and slides toward the bell each time one is done. This refuses the category default of a status card with a spinner and a number.
 
-OWN-WORLD: Line & Bell, carried into steel and paper. A brushed-steel rail line, white paper tickets with a torn top edge and tabular numerals, and the restaurant colour as the field behind the pass window. The bell is the one accent object. One radius scale: tickets have square corners, buttons are pills.
+OWN-WORLD: Line & Bell, carried into steel and paper. A brushed-steel rail line and white paper tickets with a torn top edge and tabular numerals. In light mode, white anchors the order details and waiting screen. The restaurant palette tints the kitchen and fills the follow action. In dark mode, use the dark theme surface for the same areas.
 
-STORY: The guest sees their ticket, how many are clipped ahead, and the kitchen working on the front one. Every queue change slides the rail by one slot. Ready drops the ticket into the pass, rings the bell and turns the screen into the restaurant colour. The guest believes Qubell is watching for them and taps Follow my order.
+STORY: The guest sees their ticket, how many are clipped ahead, and the kitchen working on the front one. Every queue change slides the rail by one slot. Ready drops the ticket into the pass, rings the bell and fills the kitchen and rail with the restaurant colour. The receipt and pickup instructions stay on the theme surface. The guest can tap Follow my order to enable alerts.
 
 FIRST VIEWPORT: Logo strip on top. The kitchen scene behind a pass window takes about 30% of the height. The rail spans the full width below it, with the guest's ticket at 1.4x size showing #number, ahead tickets clipped before it, and the bell at the reading-direction end. The count line follows, then the Follow my order pill.
 

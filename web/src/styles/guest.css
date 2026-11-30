@@ -85,6 +85,7 @@
   font-family: inherit;
   --top-bg: var(--qb-teal);
   --top-ink: var(--qb-navy);
+  --kitchen-tint: var(--top-bg);
   --bottom-bg: var(--surface);
   --bottom-ink: var(--text-strong);
   --bottom-muted: var(--text-muted);
@@ -93,7 +94,7 @@
   flex-direction: column;
   inline-size: 100%;
   min-block-size: 100svh;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text-strong);
   overflow-wrap: anywhere;
 }
@@ -102,36 +103,29 @@
   --top-ink: var(--accent-ink);
 }
 .customer-two-tone {
-  --bottom-bg: var(--restaurant-secondary);
-  --bottom-ink: var(--restaurant-secondary-ink);
-  --bottom-muted: var(--bottom-ink);
-  --preparing-bg: color-mix(in srgb, var(--bottom-ink) 12%, var(--bottom-bg));
-  --preparing-fg: var(--bottom-ink);
-  --collected-fg: var(--bottom-ink);
-  --collected-line: color-mix(in srgb, var(--bottom-ink) 40%, var(--bottom-bg));
-}
-.customer-pager:not(.customer-empty-state, .customer-empty) {
-  background: var(--bg);
+  --kitchen-tint: var(--restaurant-secondary);
 }
 
-/* Top band is the restaurant colour. A 3px rule is the pass; the queue rail stands on it. */
+/* The counter sits on the theme surface until the order is called. */
 .customer-top {
+  --pass-bg: var(--surface);
+  --pass-ink: var(--text-strong);
   position: relative;
   z-index: 1;
-  background: var(--top-bg);
-  color: var(--top-ink);
+  background: var(--pass-bg);
+  color: var(--pass-ink);
   padding-block-end: var(--sp-5);
-  border-bottom: var(--rule, 3px) solid var(--text-strong);
+  border-block-end: 1px solid var(--line);
 }
 .customer-top::after {
   content: none;
 }
 .customer-top ::selection {
-  background: var(--top-ink);
-  color: var(--top-bg);
+  background: var(--pass-ink);
+  color: var(--pass-bg);
 }
 .customer-top :focus-visible {
-  outline-color: var(--top-ink);
+  outline-color: var(--pass-ink);
 }
 .customer-brand {
   display: flex;
@@ -180,8 +174,9 @@
   inline-size: 2.75rem;
   block-size: 2.75rem;
   flex: none;
+  border: 1px solid currentColor;
   border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--top-ink) 14%, var(--top-bg));
+  background: var(--top-bg);
   color: var(--top-ink);
   font-size: var(--fs-body);
   font-weight: 800;
@@ -191,7 +186,7 @@
   min-block-size: var(--tap);
   padding-inline: var(--sp-4);
   flex: none;
-  border: 2px solid color-mix(in srgb, var(--top-ink) 30%, transparent);
+  border: 2px solid color-mix(in srgb, var(--pass-ink) 30%, transparent);
   border-radius: var(--r-pill);
   background: transparent;
   color: inherit;
@@ -203,8 +198,8 @@
     border-color var(--dur-1) var(--ease);
 }
 .customer-language:hover {
-  background: color-mix(in srgb, var(--top-ink) 10%, transparent);
-  border-color: var(--top-ink);
+  background: color-mix(in srgb, var(--pass-ink) 10%, transparent);
+  border-color: var(--pass-ink);
 }
 .customer-order-number {
   display: flex;
@@ -248,7 +243,7 @@ html:lang(ar) .customer-order-number > span {
   color: var(--text-strong);
 }
 
-/* Bottom panel: status, alerts and games on the secondary color, or the theme surface without one. */
+/* Order details, alerts and games share the theme surface in every state. */
 .customer-bottom {
   flex: 1;
   display: flex;
@@ -270,6 +265,9 @@ html:lang(ar) .customer-order-number > span {
   flex-direction: column;
   align-items: stretch;
   gap: var(--sp-4);
+  inline-size: 100%;
+  max-inline-size: 32.5rem;
+  margin-inline: auto;
   padding: 0 var(--sp-5) var(--sp-4);
 }
 .customer-signal {
@@ -365,7 +363,7 @@ html:lang(ar) .customer-order-number > span {
   inline-size: 100%;
   min-block-size: var(--tap-lg);
   padding: var(--sp-3) var(--sp-4);
-  border: 0;
+  border: 2px solid currentColor;
   border-radius: var(--r-lg);
   background: var(--top-bg);
   color: var(--top-ink);
@@ -373,6 +371,7 @@ html:lang(ar) .customer-order-number > span {
   font-weight: 700;
   cursor: pointer;
   transition:
+    border-color var(--dur-1) var(--ease),
     box-shadow var(--dur-1) var(--ease),
     transform var(--dur-1) var(--ease);
 }
@@ -394,7 +393,7 @@ html:lang(ar) .customer-order-number > span {
   mask-image: url("/brand/status-ready.svg");
 }
 :is(.customer-alert-toggle, .customer-sound-toggle):not(:disabled):hover {
-  box-shadow: inset 0 0 0 2px currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 :is(.customer-alert-toggle, .customer-sound-toggle):not(:disabled):active {
   transform: translateY(1px);
@@ -402,10 +401,10 @@ html:lang(ar) .customer-order-number > span {
 :is(.customer-alert-toggle, .customer-sound-toggle).is-enabled {
   background: transparent;
   color: var(--bottom-ink);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bottom-ink) 35%, transparent);
+  border-color: color-mix(in srgb, var(--bottom-ink) 35%, transparent);
 }
 :is(.customer-alert-toggle, .customer-sound-toggle).is-enabled:not(:disabled):hover {
-  box-shadow: inset 0 0 0 2px var(--bottom-ink);
+  border-color: var(--bottom-ink);
 }
 .customer-review {
   align-self: center;
@@ -567,9 +566,6 @@ html:lang(ar) .customer-order-number > span {
   align-items: center;
   text-align: center;
 }
-.customer-pager[data-status="READY"] .customer-order-number > span {
-  color: inherit;
-}
 .customer-pager[data-status="READY"] .customer-ready-bell::before {
   transform-origin: 50% 15%;
   animation: qb-ring 1.2s var(--ease) infinite;
@@ -597,36 +593,19 @@ html:lang(ar) .customer-order-number > span {
     opacity: 0;
   }
 }
-/* Ready floods the whole screen with the restaurant colour; the rail's bell rings above. */
-.customer-pager[data-status="READY"] {
-  --bottom-bg: var(--top-bg);
-  --bottom-ink: var(--top-ink);
-  --bottom-muted: var(--top-ink);
-  background: var(--top-bg);
-}
-.customer-pager[data-status="READY"] .customer-bottom {
-  background: var(--top-bg);
-  color: var(--top-ink);
-}
+/* Ready brings the full brand colour to the kitchen and rail. */
 .customer-pager[data-status="READY"] .customer-top {
-  border-bottom-color: transparent;
-}
-.customer-pager[data-status="READY"] :is(.customer-alert-toggle, .customer-sound-toggle):not(.is-enabled) {
-  background: var(--top-ink);
-  color: var(--top-bg);
+  --pass-bg: var(--top-bg);
+  --pass-ink: var(--top-ink);
+  --kitchen-tint: var(--top-ink);
 }
 .customer-pager[data-status="READY"] .customer-state-title {
   background: transparent;
-  color: var(--top-ink);
   padding: 0;
   font-size: clamp(var(--fs-h1), 12vw, var(--fs-display));
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
-}
-.customer-pager[data-status="READY"] .customer-state-line,
-.customer-pager[data-status="READY"] .customer-order-number {
-  color: var(--top-ink);
 }
 .customer-pager[data-status="READY"] .customer-state-title::before {
   display: none;

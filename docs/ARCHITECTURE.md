@@ -4,6 +4,8 @@ Qubell is a multi-tenant restaurant order-pager platform: one app and one databa
 
 The product UI uses the Line & Bell system in `web/src/styles/line-bell.css`: Changa for display numerals, Rubik for text, a 3px rule, and a queue rail. The landing page owns its own world, "The Call" (`web/src/styles/landing.css`, Alexandria variable weight self-hosted in `landing-fonts.css`): a signal-yellow hero of shouted order numbers that a Ready button silences, then calm sections. Its client islands are `CallHero` (the Ready switch), `Journey` (a sticky stage whose clip changes on IntersectionObserver crossings) and `Footage` (muted inline video, paused under reduced motion, always pausable). The clips in `web/public/media/landing/{ar,en}` are real app footage filmed by `web/scripts/film` against the e2e gateway. The open demo stays on `/demo` and is not embedded in the landing page. API contracts, auth, and tenant isolation are unchanged.
 
+The landing hero places decorative order numbers in a clipped grid row above the copy. The numbers can pulse and recede without crossing the headline, description or actions as either language wraps.
+
 ## Layers
 
 Dependencies run one way: **API → Application → Infrastructure**. Shared is referenced by every backend project.
@@ -166,7 +168,7 @@ The guest page (`GuestOrderPage`) has three pieces in `web/src/features/guest/co
 - `TicketRail` places the guest's ticket and up to four ahead tickets by slot from the bell (`--slot`). Ahead tickets are keyed by distance from the guest's ticket, so the one nearest the bell leaves and the rest slide. A short-lived ghost lifts off at the bell on each decrease. An unknown count hides the rail.
 - `BrandSplash` covers the first open of each order token in a tab (sessionStorage), and the branch QR claim. It shows for at least 1.4 seconds, leaves when the order loads, and never stays past 3 seconds. The guest page continues the branch page's splash when the URL has `from`. The demo has no splash.
 
-Ready sets the whole guest page to the restaurant colour (`--top-bg` / `--top-ink`). Reduced motion stops every scene, rail and splash animation.
+The guest page uses the theme surface for the order number, status and controls. During preparation the kitchen uses a light tint of the restaurant palette. Ready brings the full restaurant colour (`--top-bg` / `--top-ink`) to the kitchen and rail while leaving the order details on the theme surface. Reduced motion stops every scene, rail and splash animation.
 
 ## Single-address workspaces
 

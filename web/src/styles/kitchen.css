@@ -1,6 +1,6 @@
 /*
  * Guest waiting world: the kitchen pass window, the ticket rail and the branded opening.
- * Everything sits on the restaurant colour (--top-bg / --top-ink on the guest page, --accent outside it).
+ * The kitchen and rail follow the pass colours. The opening uses the restaurant's full brand colour.
  * Motion reflects real state only: the queue count sets data-heat and the rail slot, never a timer.
  */
 
@@ -16,9 +16,9 @@
 /* ---------- Kitchen pass window ---------- */
 
 .ks {
-  --ks-ink: var(--top-ink, var(--qb-navy));
-  --ks-bg: var(--top-bg, var(--qb-teal));
-  --ks-room: color-mix(in srgb, var(--ks-ink) 14%, var(--ks-bg));
+  --ks-ink: var(--pass-ink, var(--top-ink, var(--qb-navy)));
+  --ks-bg: var(--pass-bg, var(--top-bg, var(--qb-teal)));
+  --ks-room: color-mix(in srgb, var(--kitchen-tint, var(--ks-ink)) 14%, var(--ks-bg));
   --ks-paper: color-mix(in srgb, #fff 86%, var(--ks-bg));
   --ks-fire: #f6a623;
   --ks-ember: #e8603c;
@@ -520,9 +520,10 @@
   --away: -1;
   --paper: #fbfaf6;
   --paper-ink: #0b1220;
+  --tr-ink: var(--pass-ink, var(--top-ink, var(--qb-navy)));
   position: relative;
   block-size: 5rem;
-  color: var(--top-ink, var(--qb-navy));
+  color: var(--tr-ink);
 }
 html[dir="rtl"] .tr {
   --away: 1;
@@ -579,7 +580,7 @@ html[dir="rtl"] .tr {
   inline-size: 0.85rem;
   block-size: 0.65rem;
   border-radius: 2px;
-  background: var(--top-ink, var(--qb-navy));
+  background: var(--tr-ink);
   translate: -50% 0;
 }
 @starting-style {

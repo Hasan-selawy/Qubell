@@ -53,21 +53,44 @@ test("the bell sits at the end of the reading direction", async ({ page, request
   else expect(bell.x).toBeGreaterThan(mine.x);
 });
 
-test("ready floods the screen with the restaurant colour", async ({ page, request, appLocale }) => {
-  const t = copy(appLocale);
-  const slug = await createTenant(request, { primaryColor: "#a63d27", kitchenScene: "COFFEE" });
-  const { order, guestPath } = await seedOrder(request, slug, 31);
-  await page.goto(tenantUrl(slug, guestPath));
-  await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-scene", "COFFEE");
-  await transition(request, slug, order.id, "ready");
-  await expect(page.getByRole("heading", { level: 2, name: t.guest.ready, exact: true })).toBeVisible();
-  await expect(page.getByTestId("guest-page")).toHaveCSS("background-color", "rgb(166, 61, 39)");
-  await expect(page.locator(".customer-bottom")).toHaveCSS("background-color", "rgb(166, 61, 39)");
-  await expect(page.getByTestId("ticket-rail")).toHaveAttribute("data-state", "ready");
-  await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-heat", "5");
-  await expect(page.getByTestId("brand-splash")).toHaveCount(0);
-  await expectAccessible(page);
-});
+for (const palette of [
+  { primary: "#181b34", secondary: "#f8c437", rgb: "rgb(24, 27, 52)" },
+  { primary: "#f5efda", secondary: "#30374b", rgb: "rgb(245, 239, 218)" },
+]) {
+  test(`guest order details stay on the theme surface with brand ${palette.primary}`, async ({
+    page,
+    request,
+    appLocale,
+    theme,
+  }) => {
+    const t = copy(appLocale);
+    const surface = theme === "light" ? "rgb(255, 255, 255)" : "rgb(20, 29, 47)";
+    const slug = await createTenant(request, {
+      primaryColor: palette.primary,
+      secondaryColor: palette.secondary,
+      kitchenScene: "COFFEE",
+    });
+    const { order, guestPath } = await seedOrder(request, slug, 31);
+    await page.goto(tenantUrl(slug, guestPath));
+    const top = page.locator(".customer-top");
+    const bottom = page.locator(".customer-bottom");
+    const kitchen = page.getByTestId("kitchen-scene");
+    await expect(kitchen).toHaveAttribute("data-scene", "COFFEE");
+    await expect(top).toHaveCSS("background-color", surface);
+    await expect(bottom).toHaveCSS("background-color", surface);
+    await expect(page.getByTestId("follow-order")).toHaveCSS("background-color", palette.rgb);
+    await expectAccessible(page);
+
+    await transition(request, slug, order.id, "ready");
+    await expect(page.getByRole("heading", { level: 2, name: t.guest.ready, exact: true })).toBeVisible();
+    await expect(top).toHaveCSS("background-color", palette.rgb);
+    await expect(bottom).toHaveCSS("background-color", surface);
+    await expect(page.getByTestId("ticket-rail")).toHaveAttribute("data-state", "ready");
+    await expect(kitchen).toHaveAttribute("data-heat", "5");
+    await expect(page.getByTestId("brand-splash")).toHaveCount(0);
+    await expectAccessible(page);
+  });
+}
 
 for (const scene of ["BAKERY", "JUICE"] as const) {
   test(`renders the ${scene.toLowerCase()} kitchen`, async ({ page, request }) => {

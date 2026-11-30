@@ -237,8 +237,11 @@ html:has(.call) {
 }
 
 .call-field {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: stretch;
+  position: relative;
+  margin-inline: calc(-1 * var(--c-gutter));
+  overflow: clip;
   z-index: -1;
   pointer-events: none;
 }
@@ -258,14 +261,14 @@ html:has(.call) {
   content: attr(data-shout);
 }
 /* Where each voice comes from, how loud it is, and when it gets its turn. */
-.call-shout[data-i="0"] { --d: 0; inset-inline-start: 1%; top: 3%; font-size: clamp(5rem, 17vw, 17rem); }
-.call-shout[data-i="1"] { --d: 3; inset-inline-start: 41%; top: 10%; font-size: clamp(2.2rem, 6.5vw, 6.5rem); }
-.call-shout[data-i="2"] { --d: 5; inset-inline-start: 63%; top: 22%; font-size: clamp(4rem, 15vw, 15rem); }
-.call-shout[data-i="3"] { --d: 1; inset-inline-start: -4%; top: 30%; font-size: clamp(1.8rem, 5.2vw, 5.4rem); }
-.call-shout[data-i="4"] { --d: 6; inset-inline-start: 84%; top: 52%; font-size: clamp(3rem, 10vw, 10rem); }
-.call-shout[data-i="5"] { --d: 2; inset-inline-start: 46%; top: 31%; font-size: clamp(2rem, 6vw, 6rem); }
-.call-shout[data-i="6"] { --d: 7; inset-inline-start: 66%; top: 82%; font-size: clamp(1.8rem, 5vw, 5rem); }
-.call-shout[data-i="7"] { --d: 4; inset-inline-start: 36%; top: 25%; font-size: clamp(1.6rem, 4.4vw, 4.4rem); }
+.call-shout[data-i="0"] { --d: 0; inset-inline-start: -2%; top: -9%; font-size: clamp(5rem, 17vw, 17rem); }
+.call-shout[data-i="1"] { --d: 3; inset-inline-start: 37%; top: 6%; font-size: clamp(2.2rem, 6.5vw, 6.5rem); }
+.call-shout[data-i="2"] { --d: 5; inset-inline-start: 54%; top: 16%; font-size: clamp(4rem, 15vw, 15rem); }
+.call-shout[data-i="3"] { --d: 1; inset-inline-start: 3%; bottom: 6%; font-size: clamp(1.8rem, 5.2vw, 5.4rem); }
+.call-shout[data-i="4"] { --d: 6; inset-inline-start: 89%; top: 48%; font-size: clamp(3rem, 10vw, 10rem); }
+.call-shout[data-i="5"] { --d: 2; inset-inline-start: 42%; top: 43%; font-size: clamp(2rem, 6vw, 6rem); }
+.call-shout[data-i="6"] { --d: 7; inset-inline-start: 66%; bottom: 3%; font-size: clamp(1.8rem, 5vw, 5rem); }
+.call-shout[data-i="7"] { --d: 4; inset-inline-start: 28%; bottom: 14%; font-size: clamp(1.6rem, 4.4vw, 4.4rem); }
 
 @keyframes call-shout {
   0%,
@@ -289,10 +292,13 @@ html:has(.call) {
 }
 
 /* Walking away from the counter: the noise recedes as the hero scrolls off. */
-@supports (animation-timeline: view()) {
+@supports (view-timeline-name: --call-hero) {
+  .call-hero {
+    view-timeline-name: --call-hero;
+  }
   .call-field {
     animation: call-recede linear both;
-    animation-timeline: view();
+    animation-timeline: --call-hero;
     animation-range: exit 0% exit 90%;
   }
   @keyframes call-recede {
@@ -307,11 +313,14 @@ html:has(.call) {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(clamp(8rem, 18svh, 12rem), 1fr) auto;
   align-items: end;
-  gap: clamp(24px, 5vw, 80px);
+  column-gap: clamp(24px, 5vw, 80px);
+  row-gap: clamp(16px, 3vw, 32px);
   padding-block: 16px clamp(24px, 5vh, 56px);
 }
 .call-copy {
+  grid-area: 2 / 1;
   display: grid;
   gap: 24px;
   max-width: 52rem;
@@ -362,6 +371,7 @@ html:has(.call) {
 }
 
 .call-phone {
+  grid-area: 1 / 2 / 3 / 3;
   position: relative;
   display: grid;
   justify-items: center;
@@ -760,23 +770,24 @@ html:has(.call) {
   }
   .call-stage {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(5rem, 13svh, 9rem) auto auto;
     padding-block: 24px 40px;
   }
   .call-copy {
-    padding-block: 15svh 0;
+    padding-block-end: 0;
   }
   .call-phone {
     --phone-h: min(66svh, 620px);
+    grid-area: 3 / 1;
   }
-  /* Phones: voices above the headline and beside the footage, never behind the words. */
-  .call-shout[data-i="0"] { inset-inline-start: -10%; top: 7svh; font-size: 36vw; }
-  .call-shout[data-i="1"] { inset-inline-start: 62%; top: 19.5svh; font-size: 9vw; }
-  .call-shout[data-i="2"] { inset-inline-start: 72%; top: 7svh; font-size: 22vw; }
+  .call-shout[data-i="0"] { inset-inline-start: -6%; top: -15%; font-size: clamp(4rem, min(30vw, 22svh), 9rem); }
+  .call-shout[data-i="1"] { inset-inline-start: 43%; top: 62%; font-size: clamp(1.6rem, 8vw, 3.5rem); }
+  .call-shout[data-i="2"] { inset-inline-start: 62%; top: 4%; font-size: clamp(3rem, min(20vw, 17svh), 7.25rem); }
   .call-shout[data-i="3"],
-  .call-shout[data-i="5"] { display: none; }
-  .call-shout[data-i="4"] { inset-inline-start: 80%; top: 104svh; font-size: 26vw; }
-  .call-shout[data-i="6"] { inset-inline-start: -6%; top: 128svh; font-size: 12vw; }
-  .call-shout[data-i="7"] { inset-inline-start: 78%; top: 150svh; font-size: 15vw; }
+  .call-shout[data-i="4"],
+  .call-shout[data-i="5"],
+  .call-shout[data-i="6"] { display: none; }
+  .call-shout[data-i="7"] { inset-inline-start: 88%; bottom: 2%; font-size: clamp(1.4rem, 6vw, 3rem); }
   .call-hero .call-actions .call-btn {
     flex: 1 1 auto;
   }
