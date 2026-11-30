@@ -8,6 +8,7 @@ type CreateOwnerRequest = components["schemas"]["CreateOwnerRequest"];
 type RestaurantRequest = components["schemas"]["RestaurantRequest"];
 type UpdateRestaurantRequest = components["schemas"]["UpdateRestaurantRequest"];
 type BranchRequest = components["schemas"]["BranchRequest"];
+type BrandingRequest = components["schemas"]["BrandingRequest"];
 
 export const fetchOwners = () => unwrap(api.GET("/api/v1/admin/owners"));
 export const createOwner = (body: CreateOwnerRequest) => unwrap(api.POST("/api/v1/admin/owners", { body }));
@@ -26,6 +27,11 @@ export const restoreRestaurant = (id: string) =>
   unwrap(api.POST("/api/v1/admin/restaurants/{id}/restore", { params: { path: { id } } }));
 export const setNumberingMode = (id: string, mode: "AUTO" | "MANUAL") =>
   unwrap(api.PUT("/api/v1/admin/restaurants/{id}/numbering-mode", { params: { path: { id } }, body: { mode } }));
+
+export const saveRestaurantBranding = (id: string, body: BrandingRequest) =>
+  unwrap(api.PUT("/api/v1/admin/restaurants/{id}/branding", { params: { path: { id } }, body }));
+export const saveRestaurantLogo = (id: string, content: string) =>
+  unwrap(api.PUT("/api/v1/admin/restaurants/{id}/logo", { params: { path: { id } }, body: { content } }));
 
 export const createBranch = (body: BranchRequest) => unwrap(api.POST("/api/v1/admin/branches", { body }));
 export const archiveBranch = (restaurantId: string, id: string) =>

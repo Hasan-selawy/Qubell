@@ -23,6 +23,23 @@ async function signIn(page: Page, slug: string, locale: "ar" | "en") {
   await expect(page.getByTestId("live-state")).toHaveAttribute("data-state", "live");
 }
 
+test("wears the restaurant's logo and colours", async ({ page, request, appLocale }) => {
+  const plain = await createTenant(request);
+  await signIn(page, plain, appLocale);
+  const header = page.getByTestId("app-header");
+  await expect(header.getByTestId("header-initials")).toHaveText(/^L/);
+  await expect(header).not.toHaveAttribute("data-branded");
+
+  const branded = await createTenant(request, { primaryColor: "#e3263e", secondaryColor: "#f7e21a", logo: true });
+  await signIn(page, branded, appLocale);
+  await expect(header).toHaveAttribute("data-branded", "two");
+  await expect(header).toHaveCSS("border-top-color", "rgb(227, 38, 62)");
+  await expect
+    .poll(() => header.getByTestId("header-logo").evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await expectAccessible(page);
+});
+
 test("runs a manual receipt from creation to undo", async ({ page, request, appLocale, theme }) => {
   const t = copy(appLocale);
   const slug = await createTenant(request, { numbering: "MANUAL" });

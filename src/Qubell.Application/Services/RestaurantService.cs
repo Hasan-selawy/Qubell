@@ -22,7 +22,9 @@ public sealed class RestaurantService(IRestaurantRepository restaurants, IAccoun
     public async Task<ServiceResult<IReadOnlyList<RestaurantResponse>>> ListAsync(CancellationToken ct)
     {
         if (!Admin) { return ServiceResult<IReadOnlyList<RestaurantResponse>>.Fail(ErrorType.Forbidden, "auth.forbidden", "Access denied."); }
-        return ServiceResult<IReadOnlyList<RestaurantResponse>>.Success((await restaurants.ListAdminAsync(ct)).Select(RestaurantMapper.Map).ToArray());
+        var list = new List<RestaurantResponse>();
+        foreach (var r in await restaurants.ListAdminAsync(ct)) { list.Add(RestaurantMapper.Map(r) with { LogoUrl = await LogoUrlAsync(r, ct) }); }
+        return ServiceResult<IReadOnlyList<RestaurantResponse>>.Success(list);
     }
     public async Task<ServiceResult<RestaurantResponse>> CreateAsync(RestaurantRequest request, CancellationToken ct)
     {
@@ -61,38 +63,62 @@ public sealed class RestaurantService(IRestaurantRepository restaurants, IAccoun
     {
         if (!await OwnerAsync(ct)) { return Denied(); }
         var r = await restaurants.FindAsync(tenant.RestaurantId!.Value, false, ct);
-        return r is null ? Missing() : ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r));
+        return r is null ? Missing() : ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r) with { LogoUrl = await LogoUrlAsync(r, ct) });
     }
     public async Task<ServiceResult<RestaurantResponse>> BrandingAsync(BrandingRequest request, CancellationToken ct)
     {
         if (!await OwnerAsync(ct)) { return Denied(); }
         if (await ValidateAsync<BrandingRequest, RestaurantResponse>(request, ct) is { } invalid) { return invalid; }
         if (await restaurants.FindAsync(tenant.RestaurantId!.Value, false, ct) is not { } r) { return Missing(); }
-        r.PrimaryColor = request.PrimaryColor.ToLowerInvariant(); r.SecondaryColor = request.SecondaryColor?.ToLowerInvariant(); r.DefaultLanguage = Enum.Parse<Language>(request.DefaultLanguage);
-        if (request.KitchenScene is { } scene) { r.KitchenScene = Enum.Parse<KitchenScene>(scene, ignoreCase: true); }
+        ApplyBranding(r, request);
         await uow.CommitAsync(ct); return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r));
     }
+    public async Task<ServiceResult<RestaurantResponse>> AdminBrandingAsync(Guid id, BrandingRequest request, CancellationToken ct)
+    {
+        if (!Admin) { return Denied(); }
+        if (await ValidateAsync<BrandingRequest, RestaurantResponse>(request, ct) is { } invalid) { return invalid; }
+        if (await restaurants.FindAsync(id, true, ct) is not { } r) { return Missing(); }
+        ApplyBranding(r, request); Audit("restaurant.branding", id);
+        await uow.CommitAsync(ct); return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r) with { LogoUrl = await LogoUrlAsync(r, ct) });
+    }
+    private static void ApplyBranding(Restaurant r, BrandingRequest request)
+    {
+        r.PrimaryColor = request.PrimaryColor.ToLowerInvariant(); r.SecondaryColor = request.SecondaryColor?.ToLowerInvariant(); r.DefaultLanguage = Enum.Parse<Language>(request.DefaultLanguage);
+        if (request.KitchenScene is { } scene) { r.KitchenScene = Enum.Parse<KitchenScene>(scene, ignoreCase: true); }
+    }
+    // Content-addressed, so a new upload changes the URL and caches never serve a stale logo.
+    private async Task<string?> LogoUrlAsync(Restaurant r, CancellationToken ct) =>
+        await restaurants.LogoHashAsync(r.Id, Admin, ct) is { Length: > 0 } hash ? $"{app.Value.TenantPrefix(r.Slug)}/api/v1/public/logos/{r.Id}/{Convert.ToHexStringLower(hash)}" : null;
     public async Task<ServiceResult<RestaurantResponse>> PublicAsync(string slug, CancellationToken ct)
     {
         if (tenant.RestaurantId is not { } rid || await restaurants.FindAsync(rid, false, ct) is not { ArchivedAt: null } r || r.Slug != slug) { return Missing(); }
-        // Content-addressed, so a new upload changes the URL and caches never serve a stale logo.
-        var logoUrl = await restaurants.LogoHashAsync(rid, ct) is { Length: > 0 } hash ? $"{app.Value.TenantPrefix(r.Slug)}/api/v1/public/logos/{rid}/{Convert.ToHexStringLower(hash)}" : null;
-        return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r) with { LogoUrl = logoUrl });
+        return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r) with { LogoUrl = await LogoUrlAsync(r, ct) });
     }
     public async Task<ServiceResult<LogoResponse>> SaveLogoAsync(LogoRequest request, CancellationToken ct)
     {
         if (!await OwnerAsync(ct)) { return ServiceResult<LogoResponse>.Fail(ErrorType.Forbidden, "auth.forbidden", "Access denied."); }
+        return await StoreLogoAsync(tenant.RestaurantId!.Value, request, null, ct);
+    }
+    public async Task<ServiceResult<LogoResponse>> AdminSaveLogoAsync(Guid id, LogoRequest request, CancellationToken ct)
+    {
+        if (!Admin) { return ServiceResult<LogoResponse>.Fail(ErrorType.Forbidden, "auth.forbidden", "Access denied."); }
+        if (await restaurants.FindAsync(id, true, ct) is null) { return ServiceResult<LogoResponse>.Fail(ErrorType.NotFound, "restaurant.not_found", "Not found."); }
+        return await StoreLogoAsync(id, request, "restaurant.logo", ct);
+    }
+    private async Task<ServiceResult<LogoResponse>> StoreLogoAsync(Guid restaurantId, LogoRequest request, string? auditAction, CancellationToken ct)
+    {
         if (await ValidateAsync<LogoRequest, LogoResponse>(request, ct) is { } invalid) { return invalid; }
         var content = await images.NormalizeAsync(request.Content, ct);
         if (content is null) { return ServiceResult<LogoResponse>.Fail(ErrorType.Validation, "logo.invalid", "Use a PNG or JPEG image, at most 4096 pixels per side."); }
-        var logo = await restaurants.LogoAsync(tenant.RestaurantId!.Value, ct);
-        if (logo is null) { logo = new RestaurantLogo { RestaurantId = tenant.RestaurantId.Value }; restaurants.AddLogo(logo); }
+        var logo = await restaurants.LogoAsync(restaurantId, Admin, ct);
+        if (logo is null) { logo = new RestaurantLogo { RestaurantId = restaurantId }; restaurants.AddLogo(logo); }
         logo.Content = content; logo.Sha256 = SHA256.HashData(content); logo.ContentType = "image/png"; logo.Width = 512; logo.Height = 512;
+        if (auditAction is not null) { Audit(auditAction, restaurantId); }
         await uow.CommitAsync(ct); return ServiceResult<LogoResponse>.Success(new(content, logo.ContentType, Convert.ToHexStringLower(logo.Sha256)));
     }
     public async Task<ServiceResult<LogoResponse>> LogoAsync(Guid restaurantId, string hash, CancellationToken ct)
     {
-        if (tenant.RestaurantId != restaurantId || await restaurants.LogoAsync(restaurantId, ct) is not { } logo || !string.Equals(Convert.ToHexStringLower(logo.Sha256), hash, StringComparison.Ordinal)) { return ServiceResult<LogoResponse>.Fail(ErrorType.NotFound, "logo.not_found", "Not found."); }
+        if (tenant.RestaurantId != restaurantId || await restaurants.LogoAsync(restaurantId, false, ct) is not { } logo || !string.Equals(Convert.ToHexStringLower(logo.Sha256), hash, StringComparison.Ordinal)) { return ServiceResult<LogoResponse>.Fail(ErrorType.NotFound, "logo.not_found", "Not found."); }
         return ServiceResult<LogoResponse>.Success(new(logo.Content, logo.ContentType, hash));
     }
     private void Audit(string action, Guid id) => accounts.Audit(new AdminAuditLog { ActorUserId = current.UserId!.Value, Action = action, EntityType = "restaurant", EntityId = id, CreatedAt = clock.GetUtcNow() });

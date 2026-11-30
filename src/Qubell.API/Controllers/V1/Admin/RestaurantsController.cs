@@ -24,5 +24,9 @@ public sealed class RestaurantsController(IRestaurantService service) : BaseApiC
     [HttpPost("{id:guid}/restore")] public async Task<IActionResult> Restore(Guid id, CancellationToken ct) => ApiResponse(await service.ArchiveAsync(id, false, ct));
     [ProducesResponseType<ResponseModel<RestaurantResponse>>(StatusCodes.Status200OK)]
     [HttpPut("{id:guid}/numbering-mode")] public async Task<IActionResult> Numbering(Guid id, NumberingModeRequest request, CancellationToken ct) => ApiResponse(await service.NumberingAsync(id, request, ct));
+    [ProducesResponseType<ResponseModel<RestaurantResponse>>(StatusCodes.Status200OK)]
+    [HttpPut("{id:guid}/branding")] public async Task<IActionResult> Branding(Guid id, BrandingRequest request, CancellationToken ct) => ApiResponse(await service.AdminBrandingAsync(id, request, ct));
+    [ProducesResponseType<ResponseModel<LogoResponse>>(StatusCodes.Status200OK)]
+    [HttpPut("{id:guid}/logo")] public async Task<IActionResult> Logo(Guid id, LogoRequest request, CancellationToken ct) => ApiResponse(await service.AdminSaveLogoAsync(id, request, ct));
 
 }

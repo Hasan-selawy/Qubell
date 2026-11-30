@@ -45,7 +45,7 @@ export function CounterHistory() {
 
   return (
     <div className="min-h-svh">
-      <AppHeader title={tenant.name} onSignOut={() => signOut.mutate()} />
+      <AppHeader title={tenant.name} brand={tenant} onSignOut={() => signOut.mutate()} />
       <main className="mx-auto grid max-w-3xl gap-4 p-4">
         <Link href={scope + "/counter"} className="inline-flex min-h-tap items-center gap-2 font-semibold no-underline">
           <ArrowLeft size={18} aria-hidden="true" className="rtl:-scale-x-100" />

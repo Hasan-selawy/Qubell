@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { restaurantInitials } from "@/shared/lib/brand";
 import { useTenant } from "@/shared/ui/TenantProvider";
 
 const MIN_MS = 1400;
@@ -11,14 +12,7 @@ const MIN_REDUCED_MS = 600;
 const MAX_MS = 3000;
 const FADE_MS = 600;
 
-export const restaurantInitials = (name: string) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => Array.from(word)[0])
-    .join("")
-    .toUpperCase();
+export { restaurantInitials };
 
 type Phase = "in" | "out" | "gone";
 
