@@ -68,7 +68,7 @@
       "archive_blocked": "This branch still has active orders."
     },
     "restaurant": {
-      "slug_taken": "That subdomain is already in use.",
+      "slug_taken": "That restaurant code is already in use.",
       "not_found": "That restaurant was not found.",
       "numbering": "Numbering can't change while orders are active."
     },
@@ -287,7 +287,7 @@
     "resetFor": "Reset password for {name}",
     "newRestaurant": "New restaurant",
     "createRestaurant": "Create restaurant",
-    "slug": "Subdomain",
+    "slug": "Restaurant code",
     "slugHint": "Permanent once QR codes are printed.",
     "owner": "Owner",
     "chooseOwner": "Choose an owner",
@@ -314,180 +314,13 @@
   "finder": {
     "title": "Find your restaurant",
     "subtitle": "Each restaurant signs in on its own address.",
-    "slug": "Restaurant address",
+    "slug": "Restaurant code",
     "role": "I am",
     "owner": "The owner",
     "counter": "At the counter",
     "continue": "Continue"
   },
   "landing": {
-    "tryNow": "Try it now",
-    "demoNav": "Demo",
-    "metaTitle": "Qubell: Tap Ready. The right guest looks up.",
-    "metaDescription": "A pickup pager in the guest's browser. Staff mark an order ready, and that guest's phone tells them to collect it. No app and no account.",
-    "place": "Layali Café",
-    "branch": "Abdoun",
-    "cta": "Talk to us",
-    "skip": "Skip to content",
-    "home": "Qubell home",
-    "mainNav": "Main navigation",
-    "howItWorks": "How it works",
-    "advantagesNav": "Advantages",
-    "questions": "Questions",
-    "signIn": "Sign in",
-    "heroLine1": "Tap Ready.",
-    "heroLine2": "The right guest looks up.",
-    "heroBody": "Qubell is a pickup pager that runs in your guests' browsers. Staff mark an order ready at the counter, and that guest's phone tells them to come and collect it. Nothing to install, and nobody shouting numbers across the room.",
-    "heroNote": "English & Arabic · No app needed",
-    "ready": "Ready",
-    "collectIt": "Collect it at the counter",
-    "enjoy": "Enjoy your order",
-    "slipMeta": "Abdoun · Example QR",
-    "receiptNumber": "Receipt number",
-    "scanToFollow": "Scan to follow your order",
-    "highlightsLabel": "Highlights",
-    "pauseHighlights": "Pause the highlights",
-    "highlights": [
-      "Your own receipt numbers",
-      "One scan, no app",
-      "Phone rings when it's ready",
-      "English & العربية",
-      "Your logo and colors",
-      "Every branch in one view",
-      "Works with your POS",
-      "No sign-up for guests"
-    ],
-    "storyTitle1": "Simple at the counter.",
-    "storyTitle2": "Clear for your guests.",
-    "storyBody": "Four steps, from receipt to handoff.",
-    "preparing": "Preparing",
-    "preparingNote": "We'll let you know when it's ready",
-    "collected": "Collected",
-    "steps": [
-      {
-        "counter": "Take the order the way you always do, then add its number: typed from the receipt, or assigned automatically.",
-        "guest": "Leaves the till with a QR code on a slip."
-      },
-      {
-        "counter": "Keep working. The board holds every open order, oldest first.",
-        "guest": "Scans the code and the order page opens in the browser. No name, phone number or account is asked for."
-      },
-      {
-        "counter": "Tap Ready.",
-        "guest": "The page changes at once and says where to collect. If they chose to follow the order, the phone alerts them too, where the browser allows it."
-      },
-      {
-        "counter": "Hand it over and tap Collected. Tapped too early? Undo it within three minutes.",
-        "guest": "Sees the order is complete, plus your review link if you have set one."
-      }
-    ],
-    "advantagesTitle": "Why restaurants pick Qubell.",
-    "advantagesBody": "Clear advantages for the counter and for your guests.",
-    "advantages": [
-      {
-        "title": "The phone does the calling",
-        "copy": "No more shouting names over the counter noise."
-      },
-      {
-        "title": "No app for guests",
-        "copy": "They scan and follow in the browser. That's it."
-      },
-      {
-        "title": "Looks like your place",
-        "copy": "Your name, logo and colors on every guest screen."
-      },
-      {
-        "title": "One view for every branch",
-        "copy": "Owners see orders and prep times across locations."
-      },
-      {
-        "title": "Fits how you already work",
-        "copy": "Keep your receipt numbers. Connect your POS, or use our device."
-      },
-      {
-        "title": "No guest data to collect",
-        "copy": "No names, no phone numbers, no accounts."
-      }
-    ],
-    "venuesTitle": "Made for busy counters.",
-    "venuesBody": "Anywhere guests wait for an order.",
-    "venuesLabel": "Where Qubell fits",
-    "previous": "Previous",
-    "next": "Next",
-    "venues": [
-      {
-        "name": "Cafés",
-        "copy": "No more calling names over the espresso machine."
-      },
-      {
-        "name": "Fast food",
-        "copy": "Clear numbers, even at the lunch rush."
-      },
-      {
-        "name": "Food courts",
-        "copy": "Guests sit anywhere and still know when to come back."
-      },
-      {
-        "name": "Bakeries & desserts",
-        "copy": "Fresh from the oven, picked up on time."
-      },
-      {
-        "name": "Juice bars",
-        "copy": "Every cup ready, every guest in the know."
-      },
-      {
-        "name": "Takeaway",
-        "copy": "Pickup without a crowd at the counter."
-      }
-    ],
-    "brandTitle1": "Your restaurant.",
-    "brandTitle2": "Your signature.",
-    "brandBody": "Your name, logo and colors on every guest screen.",
-    "restaurantName": "Restaurant name",
-    "yourRestaurant": "Your restaurant",
-    "chooseColor": "Choose a color",
-    "palettes": ["Qubell teal", "Terracotta", "Cobalt", "Forest", "Plum"],
-    "brandNote": "Preview only. In the app, your colors style the guest screen.",
-    "guestsSee": "What your guests see",
-    "brandPreview": "Full-screen brand preview",
-    "brandCaption": "Full-screen color preview",
-    "ownersTitle1": "One restaurant.",
-    "ownersTitle2": "Every branch in view.",
-    "ownersBody": "Counters focus on pickup. Owners see orders, prep times and every branch.",
-    "reportTitle": "A clearer picture of your day.",
-    "sampleReport": "Sample report",
-    "orders": "Orders",
-    "prepTime": "Typical prep time",
-    "pickupTime": "Typical pickup time",
-    "min": "min",
-    "branches": ["Abdoun", "Sweifieh", "Jabal Amman"],
-    "sampleNote": "Sample figures. Reports by branch and day, with CSV export.",
-    "separateTitle": "Separate counters. Shared visibility.",
-    "separateBody": "Each branch has its own sign-in. You see them all.",
-    "languagesTitle": "At home in English and Arabic.",
-    "languagesBody": "Counter and guest pages in both languages.",
-    "yourOrder": "Your order",
-    "switchToAr": "Switch preview to Arabic",
-    "switchToEn": "Switch preview to English",
-    "mistakesTitle": "Mistakes are easy to fix.",
-    "mistakesBody": "Undo, cancel, and keep the history.",
-    "setupTitle": "Fits the way your counter works.",
-    "availableToday": "Available today",
-    "receiptLinked": "Receipt-linked pickup",
-    "setupItems": [
-      "Type the receipt number, get a QR.",
-      "Guests follow their order in the browser.",
-      "Their phone rings when it's ready.",
-      "Your branding, branches and reports."
-    ],
-    "integration": "Integration",
-    "worksWithPos": "Works with your POS",
-    "posBody": "We connect to whatever POS you use. Prefer not to? We'll provide an additional device.",
-    "connectPos": "Connect your POS",
-    "useDevice": "Or use our device",
-    "faqTitle1": "A few things you",
-    "faqTitle2": "might be wondering.",
-    "faqBody": "Short answers to common questions.",
     "faqs": [
       {
         "q": "Do guests need an app or an account?",
@@ -522,64 +355,108 @@
         "a": "Yes, fully, from right to left."
       }
     ],
+    "faqTitle": "Questions worth asking",
+    "skip": "Skip to content",
+    "home": "Qubell home",
+    "mainNav": "Main navigation",
+    "tryNow": "Try it now",
+    "cta": "Talk to us",
+    "signIn": "Sign in",
     "closingTitle": "Try the rush yourself.",
     "closingBody": "The demo is the real cashier and a guest phone, with no login. Or write to us and we will set the restaurant up.",
-    "footerTagline": "Pickup that feels clear for guests and calm for the counter.",
-    "product": "Product",
-    "setup": "Setup",
-    "account": "Account",
-    "owner": "Owner",
-    "cashier": "Cashier",
-    "language": "Language",
-    "backToTop": "Back to top",
-    "eyebrow": "Order pickup, called on the guest's own phone",
-    "facts": ["No app", "No guest account", "Arabic and English"],
-    "atCounter": "At the counter",
-    "sampleLabel": "Interactive example · sample orders",
-    "onPhone": "On the guest's phone",
-    "ahead": "{count} orders ahead of yours",
-    "guestNext": "You're next",
-    "markReady": "Mark {number} ready",
-    "navGuest": "Guest",
-    "navCounter": "Counter",
-    "navOwners": "Owners",
-    "howTitle": "One line. Two sides of it.",
-    "howLead": "Everything Qubell does happens along the pass: what your staff tap on one side, and what the guest sees on the other.",
-    "guestTitle": "A page, not an app.",
-    "guestLead": "These are the real guest states. They carry your restaurant's name and colour, show how many orders are still ahead, and turn unmistakable when it is time to collect.",
-    "initials": "LC",
-    "shots": [
+    "metaTitle": "Qubell | Stop shouting order numbers",
+    "metaDescription": "Qubell tells guests on their own phone when their order is ready. Staff tap Ready at the counter and the guest's order page changes at once. No app, no account.",
+    "navHow": "How it works",
+    "navBrand": "Your kitchen",
+    "navQuestions": "Questions",
+    "shouts": ["144!", "Number 98!", "77", "One forty-four!", "61?", "103!", "Who's 52?", "89!"],
+    "heroTitle": "Stop shouting order numbers.",
+    "heroBody": "Tap Ready at the counter and the guest knows on their own phone. No app, no account.",
+    "pressReady": "Tap Ready",
+    "quietLine": "That's it. One tap, a quiet counter, and the guest knows.",
+    "again": "Bring back the rush",
+    "heroVideo": "Order 144 on the guest's phone while the orders ahead of it get ready one by one",
+    "readyVideo": "Order 144 the moment staff tap Ready: the page turns the restaurant's colour",
+    "footageNote": "Real Qubell screens, sample restaurants.",
+    "pause": "Pause video",
+    "play": "Play video",
+    "hushQuiet": "A quiet counter.",
+    "hushLoud": "Guests who just know.",
+    "hushBody": "Qubell is a page that opens from the QR on the receipt. The guest follows the order from their seat while you keep working.",
+    "truths": ["No app", "No name or phone number", "Arabic and English"],
+    "journeyTitle": "One order, from receipt to pickup.",
+    "stations": [
       {
-        "caption": "Preparing, 3 orders ahead",
-        "status": "Preparing",
-        "detail": "3 orders ahead of yours"
+        "clip": "counter",
+        "title": "The next number is already on the button.",
+        "body": "Tap New order and Qubell gives you the next number with a QR. Want your receipt numbers instead? Match the counter to your receipt once.",
+        "video": "The counter screen: a new order numbered 77 with its QR, then Ready on two orders"
       },
       {
-        "caption": "You're next",
-        "status": "Preparing",
-        "detail": "You're next"
+        "clip": "scan",
+        "title": "One scan opens it in your colours.",
+        "body": "The guest scans the QR on the receipt, or the branch's fixed code that opens the latest order. It opens in the browser with your name and colour.",
+        "video": "The order page opening with the restaurant's mark and colour"
       },
       {
-        "caption": "Ready to collect",
-        "status": "Ready",
-        "detail": "Collect it at the counter",
-        "ready": true
+        "clip": "rail",
+        "title": "They watch their turn come closer.",
+        "body": "Each time an earlier order is ready, their ticket moves toward the bell. A real count from your counter, never a made-up wait time.",
+        "video": "The guest's ticket moving toward the bell as earlier orders get ready"
+      },
+      {
+        "clip": "ready",
+        "title": "One tap, and the screen turns your colour.",
+        "body": "Tap Ready and their page floods with your colour at once. If they turned on alerts, the phone rings too, where the browser allows it.",
+        "video": "The order page turning the restaurant's colour and saying Ready"
       }
     ],
-    "count3": "3 ahead",
-    "queueTitle": "Orders ahead, never minutes.",
-    "queueLead": "Qubell counts the orders still being prepared before this one at the same branch. It does not guess a waiting time.",
-    "counterTitle": "Made for the rush.",
-    "counterLead": "One board per branch. Big numbers, one obvious action per order, and nothing that needs a refresh.",
-    "autoTitle": "Automatic numbering",
-    "autoBody": "Tap New order and Qubell assigns the next number, then opens the QR slip.",
-    "manualTitle": "Receipt numbers",
-    "manualBody": "Or type the number already printed on the receipt. That mode is set for the restaurant, not switched at the counter.",
-    "undoTitle": "Undo stays local",
-    "undoBody": "Undo Ready any time it is still ready. Undo Collected only within three minutes. Cancel is confirmed, and it cannot be undone.",
-    "ownersTitle": "Your name on their screen. Every branch on yours.",
-    "ownersLead": "Guests see your colour. You see orders, prep time and pickup time for each branch. Sample colours below are a preview only.",
-    "faqTitle": "Questions worth asking"
+    "brandTitle": "The waiting page gets your kitchen.",
+    "brandBody": "Pick a kitchen scene, add your logo and colour. Guests see your restaurant, and Qubell stays in the background.",
+    "kitchens": [
+      {
+        "scene": "grill",
+        "name": "Grill",
+        "place": "Coal & Salt"
+      },
+      {
+        "scene": "coffee",
+        "name": "Coffee",
+        "place": "Sabah Coffee"
+      },
+      {
+        "scene": "bakery",
+        "name": "Bakery",
+        "place": "Hara Oven"
+      },
+      {
+        "scene": "juice",
+        "name": "Juice",
+        "place": "Wadi Juice"
+      }
+    ],
+    "kitchenVideo": "The {place} waiting page with the {name} scene",
+    "sampleNote": "Sample restaurants, for illustration.",
+    "counterTitle": "Built for busy hands.",
+    "points": [
+      {
+        "title": "The number on the button",
+        "body": "“New order · 77”. You know the number before you tap."
+      },
+      {
+        "title": "Your receipt numbers",
+        "body": "Match the counter to your receipt number, or type the printed number yourself."
+      },
+      {
+        "title": "One fixed code per branch",
+        "body": "Put it on the counter. Whoever scans it opens the latest order."
+      },
+      {
+        "title": "Made a mistake? Undo it",
+        "body": "Send a ready order back to preparing, and undo a pickup within 3 minutes."
+      }
+    ],
+    "copyright": "© 2026 Qubell"
   },
   "branchQr": {
     "opening": "Opening your order…",

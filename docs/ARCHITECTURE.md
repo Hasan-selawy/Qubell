@@ -2,7 +2,7 @@
 
 Qubell is a multi-tenant restaurant order-pager platform: one app and one database; each restaurant is reached by subdomain.
 
-The public UI uses the Line & Bell system in `web/src/styles/line-bell.css`: Changa for display numerals, Rubik for text, a 3px rule, and a queue rail. The open demo stays on `/demo` and is not embedded in the landing page. API contracts, auth, and tenant isolation are unchanged. The landing queue section is a client island (`QueueStory`) that pins a guest phone and advances on IntersectionObserver crossings; other landing motion is CSS scroll timelines, off under reduced motion.
+The product UI uses the Line & Bell system in `web/src/styles/line-bell.css`: Changa for display numerals, Rubik for text, a 3px rule, and a queue rail. The landing page owns its own world, "The Call" (`web/src/styles/landing.css`, Alexandria variable weight self-hosted in `landing-fonts.css`): a signal-yellow hero of shouted order numbers that a Ready button silences, then calm sections. Its client islands are `CallHero` (the Ready switch), `Journey` (a sticky stage whose clip changes on IntersectionObserver crossings) and `Footage` (muted inline video, paused under reduced motion, always pausable). The clips in `web/public/media/landing/{ar,en}` are real app footage filmed by `web/scripts/film` against the e2e gateway. The open demo stays on `/demo` and is not embedded in the landing page. API contracts, auth, and tenant isolation are unchanged.
 
 ## Layers
 
@@ -134,7 +134,7 @@ Guest responses now expose nullable ordersAhead, counted by earlier queue sequen
 
 ## Temporary Render hosting
 
-Until Oracle Always Free is wired, production preview can run on Render via `docker/render.Dockerfile`: Caddy terminates the public port and proxies `/api/*`, `/hubs/*`, and `/health` to the API and all other paths to Next.js. `App__RootDomain` / `ROOT_DOMAIN` are `qubell.onrender.com`. This is a stopgap; the target remains Cloudflare + Oracle from `docs/PLAN.md` §13.
+Until Oracle Always Free is wired, production preview can run on Render via `docker/render.Dockerfile`: Caddy terminates the public port and proxies `/api/*`, `/hubs/*`, and `/health` to the API and all other paths to Next.js. `App__RootDomain` / `ROOT_DOMAIN` are `qubell.onrender.com`. This is a stopgap; the target remains Cloudflare + Oracle from `docs/PLAN.md` ï¿½13.
 
 
 ## Render startup correction (2026-11-24)
@@ -167,3 +167,9 @@ The guest page (`GuestOrderPage`) has three pieces in `web/src/features/guest/co
 - `BrandSplash` covers the first open of each order token in a tab (sessionStorage), and the branch QR claim. It shows for at least 1.4 seconds, leaves when the order loads, and never stays past 3 seconds. The guest page continues the branch page's splash when the URL has `from`. The demo has no splash.
 
 Ready sets the whole guest page to the restaurant colour (`--top-bg` / `--top-ink`). Reduced motion stops every scene, rail and splash animation.
+
+## Single-address workspaces
+
+In single-address mode the configured root host serves marketing at `/`, staff sign-in at `/login`, the platform admin at `/admin`, and restaurant pages at `/r/{slug}`. The proxy rewrites restaurant pages to the existing internal routes. API and SignalR requests carry the same workspace prefix. ASP.NET resolves and strips that prefix before routing and still validates restaurant membership and account roles against the session. A cookie presented in the wrong workspace cannot authorize a request and remains usable in its own workspace.
+
+The public demo stays at `/demo`. Receipt links, printed branch QR links, public logos, report exports, and notification navigation use the restaurant's path on the same host. A guest bearer still belongs to its original restaurant. The legacy host configuration is available for rollback.

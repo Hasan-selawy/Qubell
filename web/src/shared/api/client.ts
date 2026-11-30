@@ -1,4 +1,5 @@
 import createClient, { type Middleware } from "openapi-fetch";
+import { workspacePrefix } from "@/shared/lib/hosts";
 import { ApiError, toApiError } from "./errors";
 import type { paths } from "./schema";
 
@@ -13,23 +14,46 @@ function readXsrfCookie(): string | null {
  * Any GET under /api issues a token bound to the current identity. Antiforgery tokens change
  * with the identity, so refresh after sign-in and sign-out. A 401 here still sets the cookie.
  */
-export async function refreshXsrf(): Promise<void> {
-  await fetch("/api/v1/auth/me", { credentials: "same-origin" });
+export const currentWorkspacePrefix = () =>
+  typeof window === "undefined" ? "" : workspacePrefix(window.location.pathname);
+
+export async function refreshXsrf(scope = currentWorkspacePrefix()): Promise<string | null> {
+  const response = await fetch(`${scope}/api/v1/auth/me`, { credentials: "same-origin" });
+  return response.headers.get("X-XSRF-TOKEN") ?? readXsrfCookie();
 }
 
 /** Browsers add Origin themselves to same-origin writes; only the antiforgery header is ours to set. */
-const antiforgery: Middleware = {
-  async onRequest({ request }) {
-    if (!WRITE_METHODS.has(request.method)) return request;
-    if (!readXsrfCookie()) await refreshXsrf();
-    const token = readXsrfCookie();
-    if (token) request.headers.set("X-XSRF-TOKEN", token);
-    return request;
-  },
-};
+export function workspaceApi(scopeOverride?: string) {
+  const context: Middleware = {
+    async onRequest({ request }) {
+      const scope = scopeOverride ?? currentWorkspacePrefix();
+      if (scope) {
+        const url = new URL(request.url);
+        url.pathname = scope + url.pathname;
+        const body = request.body ? await request.arrayBuffer() : undefined;
+        // Passing a Request as init forwards a streaming body, which Chromium requires HTTP/2 to send.
+        request = new Request(url, {
+          method: request.method,
+          headers: request.headers,
+          credentials: request.credentials,
+          signal: request.signal,
+          body,
+        });
+      }
+      if (WRITE_METHODS.has(request.method)) {
+        // Shared-origin workspaces can have different principals for the same session cookie.
+        const token = scope ? await refreshXsrf(scope) : (readXsrfCookie() ?? (await refreshXsrf(scope)));
+        if (token) request.headers.set("X-XSRF-TOKEN", token);
+      }
+      return request;
+    },
+  };
+  const client = createClient<paths>({ credentials: "same-origin" });
+  client.use(context);
+  return client;
+}
 
-export const api = createClient<paths>({ credentials: "same-origin" });
-api.use(antiforgery);
+export const api = workspaceApi();
 
 type Enveloped<T> = { data?: { data: T | null } | undefined; error?: unknown; response: Response };
 

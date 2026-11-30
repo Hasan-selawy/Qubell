@@ -1,10 +1,17 @@
 "use client";
 
 import { QueryClientProvider } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { createContext, use, useState, type ReactNode } from "react";
 import { createQueryClient } from "@/shared/api/queryClient";
 
-export function Providers({ children }: { children: ReactNode }) {
+const Scope = createContext("");
+export const useWorkspacePrefix = () => use(Scope);
+
+export function Providers({ children, scope = "" }: { children: ReactNode; scope?: string }) {
   const [client] = useState(createQueryClient);
-  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  return (
+    <Scope value={scope}>
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    </Scope>
+  );
 }

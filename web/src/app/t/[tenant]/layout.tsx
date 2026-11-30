@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
 import { fetchBranding } from "@/shared/api/server";
+import { serverConfig } from "@/shared/config/server";
 import { brandAppearance } from "@/shared/lib/brand";
 import { Providers } from "@/shared/ui/Providers";
 import { toKitchenScene } from "@/shared/lib/kitchen";
@@ -37,7 +38,7 @@ export default async function TenantLayout({ children, params }: Props) {
           kitchenScene: toKitchenScene(branding.kitchenScene),
         }}
       >
-        <Providers>{children}</Providers>
+        <Providers scope={serverConfig.singleHost ? `/r/${tenant}` : ""}>{children}</Providers>
       </TenantProvider>
     </NextIntlClientProvider>
   );

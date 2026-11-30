@@ -30,8 +30,12 @@ function getJson(url: string, host: string): Promise<{ status: number; body: str
  */
 export const fetchBranding = cache(async (slug: string): Promise<Branding | null> => {
   try {
-    const url = `${serverConfig.apiUrl}/api/v1/public/tenants/${encodeURIComponent(slug)}/branding`;
-    const { status, body } = await getJson(url, `${slug}.${serverConfig.rootDomain}`);
+    const prefix = serverConfig.singleHost ? `/r/${slug}` : "";
+    const url = `${serverConfig.apiUrl}${prefix}/api/v1/public/tenants/${encodeURIComponent(slug)}/branding`;
+    const { status, body } = await getJson(
+      url,
+      serverConfig.singleHost ? serverConfig.rootDomain : `${slug}.${serverConfig.rootDomain}`,
+    );
     if (status !== 200) return null;
     return (JSON.parse(body) as { data: Branding | null }).data;
   } catch {

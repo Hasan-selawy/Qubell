@@ -4,3 +4,6 @@
 /test-results/
 /.playwright/
 next-env.d.ts
+
+# Landing footage frames (scripts/film)
+.film/

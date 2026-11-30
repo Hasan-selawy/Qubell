@@ -12,6 +12,7 @@ import { undoSecondsLeft } from "@/shared/lib/orders";
 import { AppHeader } from "@/shared/ui/AppHeader";
 import { Button } from "@/shared/ui/Button";
 import { Notice } from "@/shared/ui/Notice";
+import { useWorkspacePrefix } from "@/shared/ui/Providers";
 import { StatusBadge } from "@/shared/ui/StatusBadge";
 import { useTenant } from "@/shared/ui/TenantProvider";
 import { fetchOrderHistory } from "../api/counterApi";
@@ -25,6 +26,7 @@ export function CounterHistory() {
   const format = useFormatter();
   const errorText = useApiErrorText();
   const tenant = useTenant();
+  const scope = useWorkspacePrefix();
   const signOut = useSignOut("/counter/login");
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +47,7 @@ export function CounterHistory() {
     <div className="min-h-svh">
       <AppHeader title={tenant.name} onSignOut={() => signOut.mutate()} />
       <main className="mx-auto grid max-w-3xl gap-4 p-4">
-        <Link href="/counter" className="inline-flex min-h-tap items-center gap-2 font-semibold no-underline">
+        <Link href={scope + "/counter"} className="inline-flex min-h-tap items-center gap-2 font-semibold no-underline">
           <ArrowLeft size={18} aria-hidden="true" className="rtl:-scale-x-100" />
           {t("backToBoard")}
         </Link>

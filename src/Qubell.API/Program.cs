@@ -55,6 +55,7 @@ app.UseMiddleware<Qubell.API.Middleware.ExceptionHandler>();
 app.UseStatusCodePages(async context => await context.HttpContext.Response.WriteAsJsonAsync(new ResponseModel<object>(false, null, new("http.error", "Request could not be completed."), context.HttpContext.TraceIdentifier), context.HttpContext.RequestAborted));
 app.UseHsts();
 app.UseMiddleware<Qubell.API.Middleware.TenantResolutionMiddleware>();
+app.UseRouting();
 app.UseAuthentication();
 app.UseMiddleware<Qubell.API.Middleware.SecurityHeadersMiddleware>();
 app.UseAuthorization();

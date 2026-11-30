@@ -8,6 +8,7 @@ import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
 import { buttonClass } from "@/shared/ui/Button";
 import { inputClass } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
+import { useWorkspacePrefix } from "@/shared/ui/Providers";
 import { fetchReport, reportCsvUrl, type BranchReport, type ReportPeriod } from "../api/ownerApi";
 import { BranchSelect } from "./BranchSelect";
 
@@ -54,6 +55,7 @@ function BranchCard({ row }: { row: BranchReport }) {
 }
 
 export function OwnerReports() {
+  const scope = useWorkspacePrefix();
   const t = useTranslations("owner");
   const common = useTranslations("common");
   const errorText = useApiErrorText();
@@ -85,7 +87,12 @@ export function OwnerReports() {
           </select>
         </div>
         <BranchSelect value={branchId} onChange={setBranchId} />
-        <a className={buttonClass("secondary")} href={reportCsvUrl(period, branchId)} download data-testid="report-csv">
+        <a
+          className={buttonClass("secondary")}
+          href={scope + reportCsvUrl(period, branchId)}
+          download
+          data-testid="report-csv"
+        >
           <Download size={18} aria-hidden="true" />
           {t("exportCsv")}
         </a>

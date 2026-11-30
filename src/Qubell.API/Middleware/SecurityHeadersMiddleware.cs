@@ -15,6 +15,7 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next)
         if (HttpMethods.IsGet(context.Request.Method) && context.Request.Path.StartsWithSegments("/api") && context.Request.IsHttps)
         {
             var tokens = antiforgery.GetAndStoreTokens(context);
+            context.Response.Headers["X-XSRF-TOKEN"] = tokens.RequestToken;
             context.Response.Cookies.Append("XSRF-TOKEN", tokens.RequestToken!, new CookieOptions { Secure = true, HttpOnly = false, SameSite = SameSiteMode.Strict, Path = "/" });
         }
         await next(context);

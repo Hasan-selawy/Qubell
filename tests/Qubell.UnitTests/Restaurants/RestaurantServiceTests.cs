@@ -23,7 +23,7 @@ public sealed class RestaurantServiceTests
     {
         var ct = TestContext.Current.CancellationToken; var user = Substitute.For<ICurrentUser>(); user.Kind.Returns("Owner"); user.UserId.Returns(Guid.NewGuid());
         var tenant = Substitute.For<ICurrentTenant>(); tenant.RestaurantId.Returns(Guid.NewGuid()); var uow = Substitute.For<IUnitOfWork>();
-        var service = new RestaurantService(Substitute.For<IRestaurantRepository>(), Substitute.For<IAccountRepository>(), user, tenant, uow, Substitute.For<IServiceProvider>(), Substitute.For<IImageNormalizer>(), new FakeTimeProvider());
+        var service = new RestaurantService(Substitute.For<IRestaurantRepository>(), Substitute.For<IAccountRepository>(), user, tenant, uow, Substitute.For<IServiceProvider>(), Substitute.For<IImageNormalizer>(), new FakeTimeProvider(), Microsoft.Extensions.Options.Options.Create(new Qubell.Application.Options.AppOptions()));
         (await service.GetAsync(ct)).ErrorType.ShouldBe(ErrorType.Forbidden); await uow.DidNotReceive().CommitAsync(ct);
     }
 
@@ -53,6 +53,6 @@ public sealed class RestaurantServiceTests
         var accounts = Substitute.For<IAccountRepository>(); accounts.BelongsAsync(Arg.Any<Guid>(), restaurant.Id, Arg.Any<CancellationToken>()).Returns(true);
         var restaurants = Substitute.For<IRestaurantRepository>(); restaurants.FindAsync(restaurant.Id, false, Arg.Any<CancellationToken>()).Returns(restaurant);
         var services = new ServiceCollection().AddSingleton<IValidator<BrandingRequest>, BrandingRequestValidator>().BuildServiceProvider();
-        return (new RestaurantService(restaurants, accounts, user, tenant, Substitute.For<IUnitOfWork>(), services, Substitute.For<IImageNormalizer>(), new FakeTimeProvider()), restaurant, restaurants);
+        return (new RestaurantService(restaurants, accounts, user, tenant, Substitute.For<IUnitOfWork>(), services, Substitute.For<IImageNormalizer>(), new FakeTimeProvider(), Microsoft.Extensions.Options.Options.Create(new Qubell.Application.Options.AppOptions())), restaurant, restaurants);
     }
 }

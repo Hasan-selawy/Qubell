@@ -2,7 +2,7 @@
 
 Operational notes for local development and deploys. Expand as environments come online (phase 6+).
 
-The applied visual system is Line & Bell (`web/src/styles/line-bell.css`, self-hosted Changa and Rubik). Open the landing at `/` and the live cashier-plus-phone demo at `/demo?start=1`. A running Next dev server picks up the styles on refresh; restart it only if font files were added while the server was already serving `public/fonts`. Scroll past the hero to the dark queue section: the guest phone stays pinned while 3 ahead, 2, 1, next and Ready pass beside it. With the OS "reduce motion" setting on, the steps still change but nothing animates.
+The product UI uses Line & Bell (`web/src/styles/line-bell.css`, self-hosted Changa and Rubik); the landing page uses "The Call" (`web/src/styles/landing.css`, self-hosted Alexandria). Open the landing at `/` and the live cashier-plus-phone demo at `/demo?start=1`. A running Next dev server picks up the styles on refresh; restart it only if font files were added while the server was already serving `public/fonts`. On the landing, press the Ready button in the yellow hero: the shouted numbers drop to a whisper and the phone plays the Ready flood; "Bring back the rush" resets it. Scroll through "One order, from receipt to pickup": the sticky clip changes at each of the four stations. With the OS "reduce motion" setting on, nothing animates and clips wait for their play button.
 
 ## Local build
 
@@ -138,7 +138,7 @@ Build `docker/render.Dockerfile` from the private `Hasan-selawy/Qubell` reposito
 - Caddy binds the public port before migrations or Next.js so Render cannot select port 3000. All requests return 503 until a transient readiness file is created after the real API/database and frontend respond. The file is removed on startup and shutdown. Failure of the API, web, Caddy or an enabled worker stops the container for Render to restart.
 - For a freshly started local container, run `BASE_URL=http://127.0.0.1:<published-port> node deploy/render/check-startup.mjs` to verify 503 during startup and 200 only when ready.
 - After deployment run `node deploy/render/smoke.mjs`. It exercises isolated demo data and deletes the demo session. For local container checks set `BASE_URL=http://127.0.0.1:18080` and `PUBLIC_ORIGIN=https://qubell.onrender.com`.
-- `qubell.onrender.com` supports the public landing/demo. Account surfaces use admin and restaurant subdomains and require configured custom DNS/TLS domains; Render does not supply nested `*.qubell.onrender.com` names.
+- `qubell.onrender.com` can serve the landing, demo, and account workspaces together in single-address mode. Use `/login` for staff and `/admin/login` for platform admin.
 
 ### Oracle (planned)
 
@@ -267,3 +267,13 @@ Create two fresh Preparing orders at one branch. Open its printed QR URL twice a
 Apply `AddRestaurantKitchenScene` before starting the new API. It adds `restaurants.kitchen_scene` with default `GRILL` and a check constraint; existing restaurants keep working and older app builds ignore the column. To roll back the application, leave the column in place.
 
 Smoke check: as the owner, open **Branding**, pick **Bakery** and save. Open a guest order on that restaurant in a fresh tab: the opening plays in the restaurant colour with the logo (or initials), then the oven scene shows. Reload: the opening does not replay. Create orders ahead and mark them ready one by one: the guest's ticket slides toward the bell and the scene gets busier. Mark the guest's order ready: the whole screen turns the restaurant colour and the bell rings. With the OS "reduce motion" setting on, nothing animates. The browser suite covers this in `web/e2e/waiting.spec.ts`.
+
+## Refresh the landing footage
+
+The landing clips in `web/public/media/landing/{ar,en}` are filmed from the real app. After a UI change to the counter or guest page, from `web/`: run `pnpm build`, then `pnpm exec playwright test -c scripts/film/playwright.film.config.ts` (about 5 minutes; frames land in the gitignored `web/.film/`), then `node scripts/film/encode.mjs`, which writes each clip as VP9 WebM plus a JPEG poster. Use `node scripts/film/sheet.mjs .film/ar/journey out.png 1 60 120` to look at frames before encoding. Restaurant names and colours in the footage are samples, defined at the top of `footage.spec.ts`; the counter clip shows a real QRCoder QR for https://qubell.store (`scripts/film/sample-qr.png`). Review captures: `node scripts/film/review.mjs <dir>` and `node scripts/film/stations.mjs <dir> <width> <height> <ar|en>` against the local site.
+
+## Single-address deployment and restaurant demo
+
+The Render entrypoint enables `SINGLE_HOST=true` by default and sets `App__SingleHost` to the same value. Set `ROOT_DOMAIN` and `App__RootDomain` to the actual public hostname (for example `qubell.onrender.com`). Proxy `/r/*/api/*`, `/r/*/hubs/*` and `/admin/api/*` to the API without changing their paths. For a local startup set both mode flags to true and route those same prefixes through the HTTPS proxy. Set `SINGLE_HOST=false` to roll back to legacy host routing.
+
+Open `/admin/login` for the existing platform administrator, create an owner, restaurant and branch account, and sign in as owner on `/login` to set colours, logo and kitchen. Use `/login` with the restaurant code and branch credentials at the cashier. Print **Branch QR** from the admin or owner workspace. Create a Preparing demo order immediately before scanning. An automatic scan claims one order for up to the three-minute eligibility window, and Ready should update the guest phone without refresh.

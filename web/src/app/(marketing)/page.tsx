@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { BrandStudio } from "./_components/BrandStudio";
+import { getLocale, getTranslations } from "next-intl/server";
+import { CallHero } from "./_components/CallHero";
 import { Faq } from "./_components/Faq";
-import { HeroStage } from "./_components/HeroStage";
-import { QueueStory, type QueueStep } from "./_components/QueueStory";
+import { Footage } from "./_components/Footage";
+import { Journey, type Station } from "./_components/Journey";
 
 const CONTACT = "mailto:info@qubell.store";
 
@@ -19,251 +19,174 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+interface Kitchen {
+  scene: string;
+  name: string;
+  place: string;
+}
+
 export default async function LandingPage() {
   const t = await getTranslations("landing");
-  const messages = await getMessages();
-  const landing = messages.landing as { markReady: string };
   const locale = (await getLocale()) as "ar" | "en";
   const other = locale === "ar" ? "en" : "ar";
-  const facts = t.raw("facts") as string[];
-  const steps = t.raw("steps") as { counter: string; guest: string }[];
-  const shots = t.raw("shots") as { caption: string; status: string; detail: string; ready?: boolean }[];
+  const otherName = locale === "ar" ? "English" : "العربية";
+  // Footage is filmed from the real app in each language (scripts/film).
+  const media = `/media/landing/${locale}`;
+  const stations = t.raw("stations") as Station[];
+  const kitchens = t.raw("kitchens") as Kitchen[];
+  const points = t.raw("points") as { title: string; body: string }[];
+  const truths = t.raw("truths") as string[];
   const faqs = t.raw("faqs") as { q: string; a: string }[];
-  const palettes = t.raw("palettes") as string[];
-  const guest = await getTranslations("guest");
-  const preparing = t("preparing");
-  const queue: QueueStep[] = [
-    ...[3, 2, 1].map((count) => ({
-      token: count === 3 ? t("count3") : String(count),
-      status: preparing,
-      detail: guest("ordersAhead", { count }),
-      ahead: count,
-      ready: false,
-    })),
-    { token: t("guestNext"), status: preparing, detail: t("guestNext"), ahead: 0, ready: false },
-    { token: t("ready"), status: t("ready"), detail: t("collectIt"), ahead: 0, ready: true },
-  ];
+
+  const nav = (
+    <header className="call-wrap call-nav">
+      <a className="call-logo" href="#top" aria-label={t("home")}>
+        <span aria-hidden="true" />
+      </a>
+      <nav className="call-links" aria-label={t("mainNav")}>
+        <a href="#how">{t("navHow")}</a>
+        <a href="#brand">{t("navBrand")}</a>
+        <a href="#faq">{t("navQuestions")}</a>
+      </nav>
+      <div className="call-navend">
+        <a className="call-navlink" href={`/?lang=${other}`} lang={other}>
+          {otherName}
+        </a>
+        <a className="call-navlink call-hide-s" href="/login">
+          {t("signIn")}
+        </a>
+        <a className="call-btn" data-v="ink" data-z="sm" href="/demo?start=1">
+          {t("tryNow")}
+        </a>
+      </div>
+    </header>
+  );
 
   return (
-    <div className="lp" data-landing lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
-      <a href="#main-content" className="lp-skip">
+    <div className="call">
+      <a href="#main-content" className="call-skip">
         {t("skip")}
       </a>
-      <header className="lp-wrap lp-nav">
-        <a className="qb-mark" data-z="lg" href="#top" aria-label={t("home")}>
-          Qubell
-        </a>
-        <nav className="lp-links" aria-label={t("mainNav")}>
-          <a href="#how">{t("howItWorks")}</a>
-          <a href="#guest">{t("navGuest")}</a>
-          <a href="#counter">{t("navCounter")}</a>
-          <a href="#owners">{t("navOwners")}</a>
-          <a href="/demo?start=1">{t("demoNav")}</a>
-          <a href="#faq">{t("questions")}</a>
-        </nav>
-        <div className="lp-navend">
-          <a className="lp-btn" data-v="quiet" data-z="sm" href={`/?lang=${other}`} lang={other}>
-            {locale === "ar" ? "English" : "العربية"}
-          </a>
-          <a className="lp-btn lp-hide-s" data-v="quiet" data-z="sm" href="/login">
-            {t("signIn")}
-          </a>
-          <a className="lp-btn" data-v="ink" data-z="sm" href="/demo?start=1">
-            {t("tryNow")}
-          </a>
-        </div>
-      </header>
-      <hr className="qb-rule" />
+      <CallHero
+        nav={nav}
+        media={media}
+        copy={{
+          shouts: t.raw("shouts") as string[],
+          title: t("heroTitle"),
+          body: t("heroBody"),
+          tryNow: t("tryNow"),
+          pressReady: t("pressReady"),
+          quietLine: t("quietLine"),
+          again: t("again"),
+          heroVideo: t("heroVideo"),
+          readyVideo: t("readyVideo"),
+          footageNote: t("footageNote"),
+          pause: t("pause"),
+          play: t("play"),
+        }}
+      />
+
       <main id="main-content">
-        <section className="lp-wrap lp-hero" id="top">
-          <div className="lp-copy">
-            <span className="lp-eye">{t("eyebrow")}</span>
-            <h1 className="lp-h1">
-              {t("heroLine1")}
-              <em>{t("heroLine2")}</em>
-            </h1>
-            <p className="lp-lead">{t("heroBody")}</p>
-            <div className="lp-cta">
-              <a className="lp-btn" data-v="bell" data-z="xl" href="/demo?start=1">
-                {t("tryNow")}
-              </a>
-              <a className="lp-btn" data-v="quiet" data-z="lg" href={CONTACT}>
-                {t("cta")}
-              </a>
-            </div>
-            <ul className="lp-facts">
-              {facts.map((fact) => (
-                <li key={fact}>{fact}</li>
-              ))}
-            </ul>
-          </div>
-          <HeroStage
-            atCounter={t("atCounter")}
-            sample={t("sampleLabel")}
-            onPhone={t("onPhone")}
-            preparing={t("preparing")}
-            ready={t("ready")}
-            aheadLabels={[1, 2, 3].map((count) => guest("ordersAhead", { count }))}
-            next={t("guestNext")}
-            collect={t("collectIt")}
-            markReady={landing.markReady}
-          />
+        <section className="call-wrap call-hush" aria-labelledby="hush-title">
+          <h2 className="call-hush-title" id="hush-title">
+            <span>{t("hushQuiet")}</span> <strong>{t("hushLoud")}</strong>
+          </h2>
+          <p className="call-lead">{t("hushBody")}</p>
+          <ul className="call-truths">
+            {truths.map((truth) => (
+              <li key={truth}>{truth}</li>
+            ))}
+          </ul>
         </section>
 
-        <hr className="qb-rule" />
+        <section className="call-wrap call-sec" id="how" aria-labelledby="how-title">
+          <h2 className="call-h2" id="how-title">
+            {t("journeyTitle")}
+          </h2>
+          <Journey stations={stations} media={media} pause={t("pause")} play={t("play")} />
+        </section>
 
-        <section className="lp-wrap lp-sec" id="how">
-          <div className="lp-head">
-            <h2 className="lp-h2">{t("howTitle")}</h2>
-            <p className="lp-lead">{t("howLead")}</p>
+        <section className="call-sec call-brand" id="brand">
+          <div className="call-wrap">
+            <h2 className="call-h2" id="brand-title">
+              {t("brandTitle")}
+            </h2>
+            <p className="call-lead">{t("brandBody")}</p>
           </div>
-          <div className="lp-seq">
-            {steps.map((step, index) => (
-              <div className="lp-m" key={step.counter}>
-                <div className="lp-mc" data-n={index + 1}>
-                  <span className="lp-eye">{t("navCounter")}</span>
-                  <p style={{ fontWeight: 500, fontSize: 17, margin: 0 }}>{step.counter}</p>
-                </div>
-                <div className="lp-mg" data-n={index + 1}>
-                  <span className="lp-eye">{t("navGuest")}</span>
-                  <p className="lp-muted" style={{ margin: 0 }}>
-                    {step.guest}
-                  </p>
-                </div>
-              </div>
+          {/* Scrolls sideways on phones, so keyboard users must be able to reach it. */}
+          <div className="call-kitchens" role="region" aria-labelledby="brand-title" tabIndex={0}>
+            {kitchens.map((kitchen) => (
+              <Footage
+                key={kitchen.scene}
+                className="call-kitchen"
+                src={`${media}/kitchen-${kitchen.scene}`}
+                label={t("kitchenVideo", { place: kitchen.place, name: kitchen.name })}
+                pauseLabel={t("pause")}
+                playLabel={t("play")}
+                playing="view"
+                caption={
+                  <>
+                    <b>{kitchen.name}</b>
+                    <span>{kitchen.place}</span>
+                  </>
+                }
+              />
             ))}
           </div>
+          <p className="call-wrap call-note">{t("sampleNote")}</p>
         </section>
 
-        <section className="lp-sec" id="guest" data-k="raised">
-          <div className="lp-wrap lp-split">
-            <div className="lp-copy">
-              <h2 className="lp-h2" id="guest-title">
-                {t("guestTitle")}
-              </h2>
-              <p className="lp-lead">{t("guestLead")}</p>
-            </div>
-            {/* Scrolls sideways on phones, so keyboard users must be able to reach it. */}
-            <div className="lp-shots" role="region" aria-labelledby="guest-title" tabIndex={0}>
-              {shots.map((shot) => (
-                <figure className="lp-shot" key={shot.caption}>
-                  <div className="lp-mini" data-ready={shot.ready ? "1" : "0"}>
-                    <div className="lp-band">
-                      <span className="lp-logo">{t("initials")}</span>
-                      <span>
-                        <b>{t("place")}</b>
-                        <span style={{ display: "block", fontSize: 13 }}>{t("branch")}</span>
-                      </span>
-                    </div>
-                    <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 8 }}>
-                      <span className="qb-n" style={{ fontSize: 64 }}>
-                        144
-                      </span>
-                      <b>{shot.status}</b>
-                      <span>{shot.detail}</span>
-                    </div>
-                  </div>
-                  <figcaption>{shot.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
+        <section className="call-wrap call-sec" id="counter" aria-labelledby="counter-title">
+          <h2 className="call-h2" id="counter-title">
+            {t("counterTitle")}
+          </h2>
+          <dl className="call-points">
+            {points.map((point) => (
+              <div key={point.title}>
+                <dt>{point.title}</dt>
+                <dd>{point.body}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <QueueStory
-          title={t("queueTitle")}
-          lead={t("queueLead")}
-          place={t("place")}
-          branch={t("branch")}
-          initials={t("initials")}
-          steps={queue}
-        />
-
-        <section className="lp-wrap lp-sec" id="counter">
-          <div className="lp-head">
-            <h2 className="lp-h2">{t("counterTitle")}</h2>
-            <p className="lp-lead">{t("counterLead")}</p>
-          </div>
-          <div className="lp-three">
-            <div>
-              <h3 className="lp-h2" style={{ fontSize: 22 }}>
-                {t("autoTitle")}
-              </h3>
-              <p className="lp-muted">{t("autoBody")}</p>
-            </div>
-            <div>
-              <h3 className="lp-h2" style={{ fontSize: 22 }}>
-                {t("manualTitle")}
-              </h3>
-              <p className="lp-muted">{t("manualBody")}</p>
-            </div>
-            <div>
-              <h3 className="lp-h2" style={{ fontSize: 22 }}>
-                {t("undoTitle")}
-              </h3>
-              <p className="lp-muted">{t("undoBody")}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-wrap lp-sec" id="owners">
-          <div className="lp-head">
-            <h2 className="lp-h2">{t("ownersTitle")}</h2>
-            <p className="lp-lead">{t("ownersLead")}</p>
-          </div>
-          <BrandStudio
-            copy={{
-              restaurantName: t("restaurantName"),
-              fallbackName: t("yourRestaurant"),
-              chooseColor: t("chooseColor"),
-              paletteNames: palettes,
-              note: t("brandNote"),
-              guestsSee: t("guestsSee"),
-              preview: t("brandPreview"),
-              place: t("place"),
-              branch: t("branch"),
-              ready: t("ready"),
-              collect: t("collectIt"),
-            }}
-          />
-        </section>
-
-        <section className="lp-wrap lp-sec" id="faq">
-          <div className="lp-head">
-            <h2 className="lp-h2">{t("faqTitle")}</h2>
-            <p className="lp-lead">{t("faqBody")}</p>
-          </div>
+        <section className="call-wrap call-sec" id="faq" aria-labelledby="faq-title">
+          <h2 className="call-h2" id="faq-title">
+            {t("faqTitle")}
+          </h2>
           <Faq items={faqs} />
         </section>
 
-        <section className="lp-wrap lp-sec" id="next-step">
-          <div className="lp-copy">
-            <h2 className="lp-h1">{t("closingTitle")}</h2>
-            <p className="lp-lead">{t("closingBody")}</p>
-            <div className="lp-cta">
-              <a className="lp-btn" data-v="bell" data-z="xl" href="/demo?start=1">
+        <section className="call-close" id="next-step" aria-labelledby="close-title">
+          <div className="call-wrap call-close-inner">
+            <h2 className="call-close-title" id="close-title">
+              {t("closingTitle")}
+            </h2>
+            <p className="call-lead">{t("closingBody")}</p>
+            <div className="call-actions">
+              <a className="call-btn" data-v="ink" href="/demo?start=1">
                 {t("tryNow")}
               </a>
-              <a className="lp-btn" data-v="ink" data-z="lg" href={CONTACT}>
+              <a className="call-btn" data-v="line" href={CONTACT}>
                 {t("cta")}
               </a>
             </div>
           </div>
         </section>
-
-        <footer className="lp-wrap lp-foot">
-          <a className="qb-mark" href="#top" aria-label={t("home")}>
-            Qubell
-          </a>
-          <a href="/demo?start=1">{t("demoNav")}</a>
-          <a href="/login">{t("signIn")}</a>
-          <a href={CONTACT}>{t("cta")}</a>
-          <a href={`/?lang=${other}`} lang={other}>
-            {locale === "ar" ? "English" : "العربية"}
-          </a>
-          <span className="lp-muted">© 2026 Qubell</span>
-        </footer>
       </main>
+
+      <footer className="call-wrap call-foot">
+        <a className="call-logo" href="#top" aria-label={t("home")}>
+          <span aria-hidden="true" />
+        </a>
+        <a href="/demo?start=1">{t("tryNow")}</a>
+        <a href="/login">{t("signIn")}</a>
+        <a href={CONTACT}>{t("cta")}</a>
+        <a href={`/?lang=${other}`} lang={other}>
+          {otherName}
+        </a>
+        <span>{t("copyright")}</span>
+      </footer>
     </div>
   );
 }

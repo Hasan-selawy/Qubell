@@ -21,11 +21,16 @@ const reserved = new Set([
   "test",
 ]);
 
+export const isRestaurantSlug = (slug: string) => slugPattern.test(slug) && !reserved.has(slug);
+
+export function workspacePrefix(pathname: string): string {
+  const [, kind, slug] = pathname.split("/");
+  if (kind === "admin") return "/admin";
+  return kind === "r" && slug && isRestaurantSlug(slug) ? `/r/${slug}` : "";
+}
+
 export type HostTarget =
-  | { kind: "marketing" }
-  | { kind: "admin" }
-  | { kind: "tenant"; slug: string }
-  | { kind: "unknown" };
+  { kind: "marketing" } | { kind: "admin" } | { kind: "tenant"; slug: string } | { kind: "unknown" };
 
 export function classifyHost(host: string | null, rootDomain: string): HostTarget {
   const name = host?.split(":")[0]?.toLowerCase();
@@ -35,7 +40,7 @@ export function classifyHost(host: string | null, rootDomain: string): HostTarge
   if (name === `admin.${root}`) return { kind: "admin" };
   if (!name.endsWith(`.${root}`)) return { kind: "unknown" };
   const slug = name.slice(0, -(root.length + 1));
-  return slugPattern.test(slug) && !reserved.has(slug) ? { kind: "tenant", slug } : { kind: "unknown" };
+  return isRestaurantSlug(slug) ? { kind: "tenant", slug } : { kind: "unknown" };
 }
 
 /** The internal route for a public path, or null when the host owns no such surface. */

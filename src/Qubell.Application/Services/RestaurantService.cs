@@ -1,7 +1,9 @@
 using System.Security.Cryptography;
 using FluentValidation;
+using Microsoft.Extensions.Options;
 using Qubell.Application.ApiModels.RestaurantDtos;
 using Qubell.Application.Mappers;
+using Qubell.Application.Options;
 using Qubell.Application.Services.Abstractions;
 using Qubell.Infrastructure.Integrations.Images.Abstractions;
 using Qubell.Infrastructure.Models;
@@ -12,7 +14,7 @@ using Qubell.Shared.Common;
 namespace Qubell.Application.Services;
 
 public sealed class RestaurantService(IRestaurantRepository restaurants, IAccountRepository accounts, ICurrentUser current,
-    ICurrentTenant tenant, IUnitOfWork uow, IServiceProvider services, IImageNormalizer images, TimeProvider clock) : IRestaurantService
+    ICurrentTenant tenant, IUnitOfWork uow, IServiceProvider services, IImageNormalizer images, TimeProvider clock, IOptions<AppOptions> app) : IRestaurantService
 {
     private bool Admin => tenant.IsAdminHost && current.Kind == "Admin";
     private async Task<bool> OwnerAsync(CancellationToken ct) => current.Kind == "Owner" && current.UserId is { } userId && tenant.RestaurantId is { } rid && await accounts.BelongsAsync(userId, rid, ct);
@@ -74,7 +76,7 @@ public sealed class RestaurantService(IRestaurantRepository restaurants, IAccoun
     {
         if (tenant.RestaurantId is not { } rid || await restaurants.FindAsync(rid, false, ct) is not { ArchivedAt: null } r || r.Slug != slug) { return Missing(); }
         // Content-addressed, so a new upload changes the URL and caches never serve a stale logo.
-        var logoUrl = await restaurants.LogoHashAsync(rid, ct) is { Length: > 0 } hash ? $"/api/v1/public/logos/{rid}/{Convert.ToHexStringLower(hash)}" : null;
+        var logoUrl = await restaurants.LogoHashAsync(rid, ct) is { Length: > 0 } hash ? $"{app.Value.TenantPrefix(r.Slug)}/api/v1/public/logos/{rid}/{Convert.ToHexStringLower(hash)}" : null;
         return ServiceResult<RestaurantResponse>.Success(RestaurantMapper.Map(r) with { LogoUrl = logoUrl });
     }
     public async Task<ServiceResult<LogoResponse>> SaveLogoAsync(LogoRequest request, CancellationToken ct)

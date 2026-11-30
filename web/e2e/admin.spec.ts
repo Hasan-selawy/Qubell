@@ -88,7 +88,9 @@ test("provisions owners, restaurants and branches", async ({ page, appLocale, th
 
   // Branches.
   await nav.getByRole("link", { name: t.admin.tabs.branches }).click();
-  await page.getByLabel(t.admin.restaurant).selectOption({ label: "Layali Roastery" });
+  await page
+    .getByRole("combobox", { name: t.admin.restaurant, exact: true })
+    .selectOption({ label: "Layali Roastery" });
   // The branch form appears once a restaurant is chosen; the restaurant form's Name field must be gone first.
   await expect(page.getByRole("heading", { level: 2, name: t.admin.newBranch })).toBeVisible();
   await expect(page.getByLabel(t.admin.name)).toHaveCount(1);

@@ -3,14 +3,17 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
 import { Button } from "@/shared/ui/Button";
+import { isRestaurantSlug } from "@/shared/lib/hosts";
 import { Field } from "@/shared/ui/Field";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
 import { Notice } from "@/shared/ui/Notice";
+import { useWorkspacePrefix } from "@/shared/ui/Providers";
 import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { login, type Account } from "../api/authApi";
 import { ACCOUNT_KEY } from "../hooks/useAccount";
@@ -23,31 +26,42 @@ interface Props {
   subtitle?: string | undefined;
   redirectTo: string;
   identifierLabel: string;
+  staff?: boolean;
 }
 
-export function LoginForm({ title, subtitle, redirectTo, identifierLabel }: Props) {
+export function LoginForm({ title, subtitle, redirectTo, identifierLabel, staff = false }: Props) {
   const t = useTranslations("auth");
   const tv = useTranslations("validation");
+  const finder = useTranslations("finder");
   const errorText = useApiErrorText();
   const client = useQueryClient();
   const router = useRouter();
+  const workspace = useWorkspacePrefix();
   const [error, setError] = useState<string | null>(null);
+  const [slug, setSlug] = useState("");
+  const [invalidSlug, setInvalidSlug] = useState(false);
 
   const credentials = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { identifier: "", password: "" },
   });
 
-  function finish(account: Account | null) {
+  function finish(account: Account | null, scope: string) {
     client.setQueryData(ACCOUNT_KEY, account);
-    router.replace(redirectTo);
+    router.replace(scope + (staff ? (account?.kind === "Owner" ? "/owner" : "/counter") : redirectTo));
   }
 
   const submitCredentials = credentials.handleSubmit(async (values) => {
     setError(null);
+    const code = slug.trim().toLowerCase();
+    if (staff && !isRestaurantSlug(code)) {
+      setInvalidSlug(true);
+      return;
+    }
+    const scope = staff ? `/r/${code}` : workspace;
     try {
-      const result = await login(values);
-      finish(result.account);
+      const result = await login(values, scope);
+      finish(result.account, scope);
     } catch (failure) {
       setError(errorText(failure));
     }
@@ -71,6 +85,19 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel }: Prop
         </div>
         {error ? <Notice>{error}</Notice> : null}
         <form className="grid gap-4" onSubmit={(event) => void submitCredentials(event)} noValidate>
+          {staff ? (
+            <Field
+              label={finder("slug")}
+              dir="ltr"
+              autoComplete="off"
+              value={slug}
+              error={invalidSlug ? tv("slug") : undefined}
+              onChange={(event) => {
+                setSlug(event.target.value);
+                setInvalidSlug(false);
+              }}
+            />
+          ) : null}
           <Field
             label={identifierLabel}
             autoComplete="username"
@@ -88,6 +115,11 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel }: Prop
             {t("signIn")}
           </Button>
         </form>
+        {staff ? (
+          <Link href="/admin/login" className="font-semibold text-brand-text">
+            {t("adminTitle")}
+          </Link>
+        ) : null}
       </section>
     </main>
   );

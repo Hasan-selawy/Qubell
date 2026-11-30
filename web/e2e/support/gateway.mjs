@@ -32,13 +32,14 @@ function provision({
   defaultLanguage = "Ar",
   kitchenScene = "GRILL",
   logo = false,
+  name = "Layali Cafe",
 } = {}) {
   const slug = `e2e-${randomBytes(4).toString("hex")}`;
   const id = randomUUID();
   const tenant = {
     restaurant: {
       id,
-      name: "Layali Cafe",
+      name,
       slug,
       timeZone: "Asia/Amman",
       primaryColor,

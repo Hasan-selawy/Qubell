@@ -67,7 +67,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
-function tokenFor(orderId) {
+function pathFor(orderId) {
   return new Promise((resolve) => {
     const request = indexedDB.open(DB, 1);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "orderId" });
@@ -77,8 +77,9 @@ function tokenFor(orderId) {
       const read = db.transaction(STORE, "readonly").objectStore(STORE).get(orderId);
       read.onsuccess = () => {
         db.close();
-        const token = read.result?.token;
-        resolve(typeof token === "string" && TOKEN.test(token) ? token : null);
+        const { token, scope } = read.result ?? {};
+        const prefix = typeof scope === "string" && /^\/r\/[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(scope) ? scope : "";
+        resolve(typeof token === "string" && TOKEN.test(token) ? `${prefix}/o/${token}` : null);
       };
       read.onerror = () => {
         db.close();
@@ -89,8 +90,8 @@ function tokenFor(orderId) {
 }
 
 async function openOrder(orderId) {
-  const token = typeof orderId === "string" && ORDER_ID.test(orderId) ? await tokenFor(orderId) : null;
-  const url = new URL(token ? `/o/${token}` : "/", self.location.origin).href;
+  const path = typeof orderId === "string" && ORDER_ID.test(orderId) ? await pathFor(orderId) : null;
+  const url = new URL(path ?? "/", self.location.origin).href;
   const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
   const open = windows.find((client) => client.url === url);
   if (open) return open.focus();
