@@ -14,6 +14,7 @@ interface TenantSeed {
   defaultLanguage?: "Ar" | "En";
   kitchenScene?: "GRILL" | "COFFEE" | "BAKERY" | "JUICE";
   logo?: boolean;
+  name?: string;
 }
 
 export interface SeededOrder {

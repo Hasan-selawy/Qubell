@@ -2,7 +2,7 @@
 
 Qubell is a multi-tenant restaurant order-pager platform: one app and one database; each restaurant is reached by subdomain.
 
-The public UI uses the Line & Bell system in `web/src/styles/line-bell.css`: Changa for display numerals, Rubik for text, a 3px rule, and a queue rail. The open demo stays on `/demo` and is not embedded in the landing page. API contracts, auth, and tenant isolation are unchanged. The landing queue section is a client island (`QueueStory`) that pins a guest phone and advances on IntersectionObserver crossings; other landing motion is CSS scroll timelines, off under reduced motion.
+The product UI uses the Line & Bell system in `web/src/styles/line-bell.css`: Changa for display numerals, Rubik for text, a 3px rule, and a queue rail. The landing page owns its own world, "The Call" (`web/src/styles/landing.css`, Alexandria variable weight self-hosted in `landing-fonts.css`): a signal-yellow hero of shouted order numbers that a Ready button silences, then calm sections. Its client islands are `CallHero` (the Ready switch), `Journey` (a sticky stage whose clip changes on IntersectionObserver crossings) and `Footage` (muted inline video, paused under reduced motion, always pausable). The clips in `web/public/media/landing/{ar,en}` are real app footage filmed by `web/scripts/film` against the e2e gateway. The open demo stays on `/demo` and is not embedded in the landing page. API contracts, auth, and tenant isolation are unchanged.
 
 ## Layers
 
@@ -134,7 +134,7 @@ Guest responses now expose nullable ordersAhead, counted by earlier queue sequen
 
 ## Temporary Render hosting
 
-Until Oracle Always Free is wired, production preview can run on Render via `docker/render.Dockerfile`: Caddy terminates the public port and proxies `/api/*`, `/hubs/*`, and `/health` to the API and all other paths to Next.js. `App__RootDomain` / `ROOT_DOMAIN` are `qubell.onrender.com`. This is a stopgap; the target remains Cloudflare + Oracle from `docs/PLAN.md` §13.
+Until Oracle Always Free is wired, production preview can run on Render via `docker/render.Dockerfile`: Caddy terminates the public port and proxies `/api/*`, `/hubs/*`, and `/health` to the API and all other paths to Next.js. `App__RootDomain` / `ROOT_DOMAIN` are `qubell.onrender.com`. This is a stopgap; the target remains Cloudflare + Oracle from `docs/PLAN.md` ï¿½13.
 
 
 ## Render startup correction (2026-11-24)

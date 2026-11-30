@@ -1,0 +1,836 @@
+/*
+ * Landing page: "The Call". The page opens at full volume, order numbers shouted across a rush-hour
+ * counter on signal yellow; one Ready tap drops every voice to a whisper. Weight is volume: 900 shouts,
+ * 100 whispers. Footage frames are 20px; every control is a pill. State swaps are instant, never faded.
+ */
+.call {
+  --c-shout: #ffd84a;
+  --c-shout-idle: #e6b512;
+  --c-shout-ink: #111418;
+  --c-shout-muted: #4a3f12;
+  --c-bell: #14bba6;
+  --c-bell-ink: #111418;
+  --c-bg: #f3f5f4;
+  --c-bg-2: #e6ebe9;
+  --c-fg: #111418;
+  --c-muted: #4a5451;
+  --c-line: #c3cbc8;
+  --c-whisper: #cfd6d3;
+  --c-focus: #111418;
+  --c-shadow: 0 24px 60px -24px rgb(17 20 24 / 0.45), 0 4px 14px -6px rgb(17 20 24 / 0.25);
+  --c-r: 20px;
+  --c-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --c-display: "Alexandria", "Rubik", system-ui, sans-serif;
+  --c-text: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --c-gutter: clamp(16px, 4vw, 48px);
+
+  min-height: 100svh;
+  background: var(--c-bg);
+  color: var(--c-fg);
+  font-family: var(--c-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+[data-theme="dark"] .call {
+  --c-bg: #111418;
+  --c-bg-2: #1a1f24;
+  --c-fg: #eef1f0;
+  --c-muted: #a7b1ad;
+  --c-line: #39424a;
+  --c-whisper: #262d33;
+  --c-focus: #ffd84a;
+  --c-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7), 0 4px 14px -6px rgb(0 0 0 / 0.5);
+}
+
+html:has(.call),
+body:has(.call) {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+body:has(.call) {
+  margin: 0;
+  background: var(--c-bg);
+}
+html:has(.call) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.call) {
+    scroll-behavior: auto;
+  }
+}
+
+.call *,
+.call *::before,
+.call *::after {
+  box-sizing: border-box;
+}
+.call ::selection {
+  background: var(--c-shout);
+  color: var(--c-shout-ink);
+}
+.call a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+}
+.call :focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* Zero-specificity reset, so a component's own margins always win. */
+:where(.call) :where(h1, h2, h3, p, figure, ul, ol, dl, dd) {
+  margin: 0;
+}
+.call h1,
+.call h2,
+.call h3 {
+  font-family: var(--c-display);
+  text-wrap: balance;
+}
+.call p {
+  text-wrap: pretty;
+}
+
+.call-wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--c-gutter);
+}
+
+.call-skip {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: -80px;
+  z-index: 10;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--c-shout-ink);
+  color: var(--c-shout) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.call-skip:focus {
+  top: 16px;
+}
+
+/* ---------- controls ---------- */
+.call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding-inline: 28px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: 700 1.0625rem/1 var(--c-display);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--c-ease);
+}
+.call-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.call-btn[data-z="sm"] {
+  min-height: 44px;
+  padding-inline: 20px;
+  font-size: 0.9375rem;
+}
+.call-btn[data-v="ink"] {
+  background: var(--c-shout-ink);
+  color: var(--c-shout);
+}
+.call-btn[data-v="bell"] {
+  background: var(--c-bell);
+  color: var(--c-bell-ink);
+}
+.call-btn[data-v="line"] {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+@media (hover: hover) {
+  .call-btn[data-v="ink"]:hover {
+    background: #2a3038;
+  }
+  .call-btn[data-v="bell"]:hover {
+    background: #2fd0bb;
+  }
+  .call-btn[data-v="line"]:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+/* ---------- nav ---------- */
+.call-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 76px;
+}
+.call-logo {
+  display: inline-flex;
+  flex: none;
+  padding: 6px 0;
+}
+.call-logo span {
+  display: block;
+  width: 116px;
+  height: 34px;
+  background: currentColor;
+  mask: url("/brand/qubell-logo.svg") left center / contain no-repeat;
+}
+.call-links {
+  display: flex;
+  gap: 28px;
+  font-weight: 500;
+}
+.call-links a,
+.call-navlink {
+  text-decoration: none;
+  padding-block: 8px;
+}
+.call-links a:hover,
+.call-navlink:hover {
+  text-decoration: underline;
+}
+.call-navend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-inline-start: auto;
+  font-weight: 500;
+}
+
+/* ---------- hero: the rush ---------- */
+.call-hero {
+  --hero-bg: var(--c-shout);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--hero-bg);
+  color: var(--c-shout-ink);
+}
+.call-hero[data-volume="loud"] {
+  --c-focus: var(--c-shout-ink);
+}
+.call-hero[data-volume="quiet"] {
+  --hero-bg: var(--c-bg);
+  color: var(--c-fg);
+}
+[data-theme="dark"] .call-hero[data-volume="quiet"] .call-btn[data-v="ink"] {
+  background: var(--c-shout);
+  color: var(--c-shout-ink);
+}
+
+.call-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.call-shout {
+  position: absolute;
+  font-family: var(--c-display);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c-shout-idle);
+  transform-origin: center;
+  animation: call-shout 7.2s linear infinite;
+  animation-delay: calc(var(--d) * 0.9s);
+  transition: font-weight 900ms var(--c-ease);
+}
+.call-shout::before {
+  content: attr(data-shout);
+}
+/* Where each voice comes from, how loud it is, and when it gets its turn. */
+.call-shout[data-i="0"] { --d: 0; inset-inline-start: 1%; top: 3%; font-size: clamp(5rem, 17vw, 17rem); }
+.call-shout[data-i="1"] { --d: 3; inset-inline-start: 41%; top: 10%; font-size: clamp(2.2rem, 6.5vw, 6.5rem); }
+.call-shout[data-i="2"] { --d: 5; inset-inline-start: 63%; top: 22%; font-size: clamp(4rem, 15vw, 15rem); }
+.call-shout[data-i="3"] { --d: 1; inset-inline-start: -4%; top: 30%; font-size: clamp(1.8rem, 5.2vw, 5.4rem); }
+.call-shout[data-i="4"] { --d: 6; inset-inline-start: 84%; top: 52%; font-size: clamp(3rem, 10vw, 10rem); }
+.call-shout[data-i="5"] { --d: 2; inset-inline-start: 46%; top: 31%; font-size: clamp(2rem, 6vw, 6rem); }
+.call-shout[data-i="6"] { --d: 7; inset-inline-start: 66%; top: 82%; font-size: clamp(1.8rem, 5vw, 5rem); }
+.call-shout[data-i="7"] { --d: 4; inset-inline-start: 36%; top: 25%; font-size: clamp(1.6rem, 4.4vw, 4.4rem); }
+
+@keyframes call-shout {
+  0%,
+  18% {
+    color: var(--c-shout-ink);
+    font-weight: 900;
+    transform: scale(1.04);
+  }
+  19.5%,
+  100% {
+    color: var(--c-shout-idle);
+    font-weight: 700;
+    transform: none;
+  }
+}
+
+.call-hero[data-volume="quiet"] .call-shout {
+  animation: none;
+  font-weight: 100;
+  color: var(--c-whisper);
+}
+
+/* Walking away from the counter: the noise recedes as the hero scrolls off. */
+@supports (animation-timeline: view()) {
+  .call-field {
+    animation: call-recede linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 90%;
+  }
+  @keyframes call-recede {
+    to {
+      opacity: 0.2;
+      transform: translateY(-6%);
+    }
+  }
+}
+
+.call-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: 16px clamp(24px, 5vh, 56px);
+}
+.call-copy {
+  display: grid;
+  gap: 24px;
+  max-width: 52rem;
+  padding-block-end: 8px;
+}
+.call-h1 {
+  font-size: clamp(2.75rem, 6.2vw, 5.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+}
+.call-h1:lang(ar) {
+  line-height: 1.25;
+}
+.call-h1:lang(en),
+.call-h2:lang(en),
+.call-close-title:lang(en),
+.call-hush-title:lang(en) {
+  letter-spacing: -0.03em;
+}
+.call-lead {
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+}
+.call-hero .call-lead {
+  color: var(--c-shout-muted);
+  font-weight: 500;
+}
+.call-hero[data-volume="quiet"] .call-lead {
+  color: var(--c-muted);
+}
+.call-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.call-ready {
+  min-height: 64px;
+  padding-inline: 32px;
+  font-size: 1.1875rem;
+  box-shadow: 0 10px 24px -10px rgb(17 20 24 / 0.55);
+}
+.call-quiet {
+  min-height: 1.6em;
+  font-family: var(--c-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.call-phone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  align-self: stretch;
+  align-content: end;
+}
+.call-phone {
+  --phone-h: min(68svh, 700px);
+}
+.call-phone .call-footage {
+  width: calc(var(--phone-h) * 540 / 1168);
+}
+.call-phone .call-footage-frame {
+  height: var(--phone-h);
+  aspect-ratio: 540 / 1168;
+}
+.call-hero .call-footage-bar {
+  color: var(--c-shout-muted);
+}
+.call-hero[data-volume="quiet"] .call-footage-bar {
+  color: var(--c-muted);
+}
+
+/* ---------- footage: a plain frame, its caption and control on the line below ---------- */
+.call-footage {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.call-footage[hidden] {
+  display: none;
+}
+.call-footage-frame {
+  overflow: hidden;
+  border-radius: var(--c-r);
+  background: var(--c-bg-2);
+  box-shadow: var(--c-shadow);
+}
+.call-footage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.call-footage-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--c-muted);
+}
+.call-footage-bar figcaption {
+  flex: 1;
+}
+.call-footage-toggle {
+  flex: none;
+  margin-inline-start: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+  cursor: pointer;
+}
+.call-footage-toggle:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* ---------- the hush ---------- */
+.call-hush {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  padding-block: clamp(96px, 16vh, 176px) clamp(64px, 10vh, 112px);
+  text-align: center;
+}
+.call-hush-title {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  line-height: 1.12;
+}
+.call-hush-title span {
+  display: block;
+  font-weight: 200;
+  color: var(--c-muted);
+}
+.call-hush-title strong {
+  display: block;
+  font-weight: 800;
+}
+.call-hush .call-lead {
+  color: var(--c-muted);
+}
+.call-truths {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.call-truths li {
+  padding: 10px 20px;
+  border: 2px solid var(--c-fg);
+  border-radius: 999px;
+  font-family: var(--c-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+/* ---------- sections ---------- */
+.call-sec {
+  padding-block: clamp(72px, 12vh, 140px);
+}
+.call-h2 {
+  max-width: 20ch;
+  font-size: clamp(2.125rem, 4.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.call-h2:lang(ar) {
+  line-height: 1.3;
+}
+
+/* ---------- journey: one axis, four stations ---------- */
+.call-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "stations stage";
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(32px, 6vh, 64px);
+}
+.call-stations {
+  grid-area: stations;
+  padding: 0;
+  list-style: none;
+  border-inline-start: 3px solid var(--c-line);
+}
+.call-station {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  min-height: 78svh;
+  padding-inline-start: clamp(20px, 3vw, 40px);
+}
+.call-station::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -3px;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  background: var(--c-fg);
+  transform: scaleY(0);
+}
+.call-station[data-active]::before {
+  transform: none;
+}
+.call-station-title {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 250;
+  line-height: 1.2;
+  color: var(--c-muted);
+  transition: font-weight 600ms var(--c-ease);
+}
+.call-station[data-active] .call-station-title {
+  font-weight: 800;
+  color: var(--c-fg);
+}
+.call-station p {
+  max-width: 32rem;
+  color: var(--c-muted);
+}
+.call-journey-stage {
+  /* Room left for a clip once the stage padding and its control bar are taken. */
+  --stage-h: calc(100svh - 80px - 54px);
+  grid-area: stage;
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  padding-block: 40px;
+}
+.call-stage-clip {
+  grid-area: 1 / 1;
+  width: 100%;
+  justify-items: center;
+}
+.call-stage-clip .call-footage-bar {
+  justify-self: stretch;
+}
+.call-journey-stage[data-clip="counter"] .call-footage-frame {
+  width: min(100%, calc(var(--stage-h) * 1280 / 890));
+  aspect-ratio: 1280 / 890;
+}
+.call-journey-stage:not([data-clip="counter"]) .call-footage-frame {
+  height: min(var(--stage-h), 720px);
+  aspect-ratio: 540 / 1168;
+}
+
+/* ---------- your kitchen ---------- */
+.call-brand {
+  display: grid;
+  gap: 24px;
+  background: var(--c-bg-2);
+}
+.call-brand .call-lead {
+  margin-top: 20px;
+  color: var(--c-muted);
+}
+.call-kitchens {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: 32px var(--c-gutter) 8px;
+}
+.call-kitchen {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.call-kitchen:nth-child(even) {
+  margin-top: clamp(24px, 6vw, 88px);
+}
+/* Crop to the header, the kitchen and the ticket rail: the part that changes with the scene. */
+.call-kitchen .call-footage-frame {
+  aspect-ratio: 32 / 27;
+}
+/* The Arabic guest header stacks its language switch on a second row, so the rail sits lower. */
+.call-kitchen:lang(ar) .call-footage-frame {
+  aspect-ratio: 15 / 14;
+}
+.call-kitchen video {
+  object-position: top;
+}
+.call-kitchen figcaption {
+  display: grid;
+  gap: 2px;
+  color: var(--c-fg);
+}
+.call-kitchen figcaption b {
+  font-family: var(--c-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.call-kitchen figcaption span {
+  color: var(--c-muted);
+}
+.call-note {
+  font-size: 0.875rem;
+  color: var(--c-muted);
+}
+
+/* ---------- counter points ---------- */
+.call-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 6vh, 64px) clamp(32px, 5vw, 80px);
+  margin-top: clamp(48px, 8vh, 80px);
+}
+.call-points > div {
+  display: grid;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 3px solid var(--c-fg);
+}
+.call-points dt {
+  font-family: var(--c-display);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.call-points dd {
+  max-width: 34rem;
+  color: var(--c-muted);
+}
+
+/* ---------- questions ---------- */
+.call-faq {
+  max-width: 56rem;
+  margin-top: clamp(32px, 5vh, 56px);
+}
+.call-faq-item {
+  border-bottom: 1px solid var(--c-line);
+}
+.call-faq h3 {
+  font: inherit;
+}
+.call-faq button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 72px;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 clamp(1.0625rem, 1.6vw, 1.25rem) / 1.4 var(--c-display);
+  text-align: start;
+  cursor: pointer;
+}
+.call-faq button[aria-expanded="true"] {
+  font-weight: 800;
+}
+.call-faq button svg {
+  flex: none;
+}
+.call-faq p {
+  max-width: 44rem;
+  padding-bottom: 24px;
+  color: var(--c-muted);
+}
+
+/* ---------- close ---------- */
+/* The rush, once more: the demo is where the visitor runs a counter themselves. */
+.call-close {
+  --c-focus: var(--c-shout-ink);
+  background: var(--c-shout);
+  color: var(--c-shout-ink);
+}
+.call-close-inner {
+  display: grid;
+  gap: 24px;
+  padding-block: clamp(80px, 14vh, 160px);
+}
+.call-close-title {
+  max-width: 16ch;
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 1.04;
+}
+.call-close-title:lang(ar) {
+  line-height: 1.25;
+}
+.call-close .call-lead {
+  color: var(--c-shout-muted);
+  font-weight: 500;
+}
+
+.call-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding-block: 32px 48px;
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+}
+.call-foot .call-logo {
+  color: var(--c-fg);
+  margin-inline-end: auto;
+}
+.call-foot a {
+  text-decoration: none;
+}
+.call-foot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- tablet and phone ---------- */
+@media (max-width: 1080px) {
+  .call-links {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .call-hide-s {
+    display: none;
+  }
+  .call-nav {
+    min-height: 64px;
+    gap: 16px;
+  }
+  .call-logo span {
+    width: 96px;
+    height: 28px;
+  }
+  .call-navend {
+    gap: 14px;
+  }
+  .call-hero {
+    min-height: auto;
+  }
+  .call-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 24px 40px;
+  }
+  .call-copy {
+    padding-block: 15svh 0;
+  }
+  .call-phone {
+    --phone-h: min(66svh, 620px);
+  }
+  /* Phones: voices above the headline and beside the footage, never behind the words. */
+  .call-shout[data-i="0"] { inset-inline-start: -10%; top: 7svh; font-size: 36vw; }
+  .call-shout[data-i="1"] { inset-inline-start: 62%; top: 19.5svh; font-size: 9vw; }
+  .call-shout[data-i="2"] { inset-inline-start: 72%; top: 7svh; font-size: 22vw; }
+  .call-shout[data-i="3"],
+  .call-shout[data-i="5"] { display: none; }
+  .call-shout[data-i="4"] { inset-inline-start: 80%; top: 104svh; font-size: 26vw; }
+  .call-shout[data-i="6"] { inset-inline-start: -6%; top: 128svh; font-size: 12vw; }
+  .call-shout[data-i="7"] { inset-inline-start: 78%; top: 150svh; font-size: 15vw; }
+  .call-hero .call-actions .call-btn {
+    flex: 1 1 auto;
+  }
+
+  .call-journey {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "stations";
+    gap: 0;
+  }
+  .call-journey-stage {
+    --stage-h: calc(52svh - 16px - 54px);
+    z-index: 1;
+    height: 52svh;
+    padding-block: 12px 4px;
+    background: var(--c-bg);
+  }
+  /* A station fills exactly the window left under the sticky clip, so its words sit centred there. */
+  .call-station {
+    min-height: 48svh;
+  }
+  .call-stations {
+    padding-bottom: 8svh;
+  }
+  .call-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .call-kitchens {
+    grid-template-columns: repeat(4, 68vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--c-gutter);
+    padding-bottom: 16px;
+  }
+  .call-kitchen {
+    scroll-snap-align: start;
+  }
+  .call-kitchen:nth-child(even) {
+    margin-top: 0;
+  }
+}
+@media (max-width: 420px) {
+  .call-navend .call-btn {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-shout,
+  .call-field {
+    animation: none !important;
+  }
+  .call-shout,
+  .call-station-title,
+  .call-btn {
+    transition: none;
+  }
+}

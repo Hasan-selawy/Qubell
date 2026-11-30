@@ -1,14 +1,54 @@
 import { createTenant, expect, expectAccessible, PORT, ROOT, tenantUrl, test } from "./support/fixtures";
 import { copy } from "./support/text";
 
-test("presents the product and its questions", async ({ page, appLocale }) => {
+test("the rush goes quiet with one Ready tap", async ({ page, appLocale }) => {
   const t = copy(appLocale).landing;
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(t.heroLine1);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(t.heroTitle);
   await expect(page.locator("html")).toHaveAttribute("lang", appLocale);
   await expect(page.locator("html")).toHaveAttribute("dir", appLocale === "ar" ? "rtl" : "ltr");
   await expect(page.getByRole("link", { name: t.tryNow }).first()).toHaveAttribute("href", "/demo?start=1");
-  await expect(page.locator(".qb-rail").first()).toBeVisible();
+
+  const hero = page.locator(".call-hero");
+  await expect(hero).toHaveAttribute("data-volume", "loud");
+  await expect(page.getByLabel(t.heroVideo)).toBeVisible();
+  await expectAccessible(page);
+
+  await page.getByRole("button", { name: t.pressReady }).click();
+  await expect(hero).toHaveAttribute("data-volume", "quiet");
+  await expect(page.getByRole("status")).toHaveText(t.quietLine);
+  await expect(page.getByLabel(t.readyVideo)).toBeVisible();
+  await expect(page.getByLabel(t.heroVideo)).toBeHidden();
+  await expectAccessible(page);
+
+  await page.getByRole("button", { name: t.again }).click();
+  await expect(hero).toHaveAttribute("data-volume", "loud");
+  await expect(page.getByRole("button", { name: t.pressReady })).toBeVisible();
+
+  // Every clip and still the page asks for is real footage that ships with the app.
+  const media = await page
+    .locator("video source, video[poster]")
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src") ?? node.getAttribute("poster")!));
+  expect(media.length).toBeGreaterThan(10);
+  const statuses = await page.evaluate(
+    (paths) => Promise.all(paths.map(async (path) => [path, (await fetch(path, { method: "HEAD" })).status])),
+    [...new Set(media)],
+  );
+  for (const [path, status] of statuses) expect(status, String(path)).toBe(200);
+});
+
+test("the journey swaps its footage as the reader reaches each station", async ({ page, appLocale }) => {
+  const t = copy(appLocale).landing;
+  await page.goto("/");
+  for (const station of t.stations) {
+    // Bring the station to the reading line, a little below the middle of the screen.
+    await page
+      .getByRole("heading", { name: station.title })
+      .evaluate((heading) =>
+        window.scrollBy(0, heading.closest("li")!.getBoundingClientRect().top - innerHeight * 0.6),
+      );
+    await expect(page.getByLabel(station.video)).toBeVisible();
+  }
   await expectAccessible(page);
 
   const faq = page.getByRole("button", { name: t.faqs[1]!.q });
@@ -17,15 +57,20 @@ test("presents the product and its questions", async ({ page, appLocale }) => {
   await expect(faq).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText(t.faqs[1]!.a)).toBeVisible();
   await expect(page.getByText(t.faqs[0]!.a)).toBeHidden();
+});
 
-  const studio = page.getByLabel(t.restaurantName);
-  await studio.fill("Beit Salma");
-  await expect(page.getByRole("img", { name: t.brandPreview })).toContainText("Beit Salma");
-
-  // Click the visible swatch label; force-clicking the clipped radio is flaky on Linux Chromium.
-  await page.locator("#brand .brand-swatch").nth(2).click();
-  await expect(page.getByRole("radio", { name: t.palettes[2]! })).toBeChecked();
-  await expect(page.getByTestId("brand-palette-hex")).toHaveText("#3053B5");
+test("reduced motion keeps the counter quiet and the footage still", async ({ page, appLocale }) => {
+  const t = copy(appLocale).landing;
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByLabel(t.heroVideo)).toBeVisible();
+  const state = await page.evaluate(() => ({
+    running: document.getAnimations().filter((animation) => animation.playState === "running").length,
+    playing: Array.from(document.querySelectorAll("video")).filter((video) => !video.paused).length,
+  }));
+  expect(state).toEqual({ running: 0, playing: 0 });
+  await page.getByRole("button", { name: t.play }).first().click();
+  await expect(page.getByRole("button", { name: t.pause }).first()).toBeVisible();
 });
 
 test("starts in light mode even when the device prefers dark", async ({ page, context }) => {

@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T09:36:08.954Z",
+  "title": "Design System: Qubell",
+  "extensions": {
+    "scope": "Landing page only (web/src/app/(marketing)). Tokens live on the .call root, dark values under [data-theme=\"dark\"] .call. Product surfaces use the separate Line & Bell system in web/src/styles/tokens.css, line-bell.css, guest.css and kitchen.css.",
+    "colorMeta": {
+      "shout": {
+        "role": "primary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffd84a",
+        "oklch": "oklch(89.1% 0.159 93.2)",
+        "tonalRamp": [
+          "oklch(15% 0.074 93.2)",
+          "oklch(25% 0.094 93.2)",
+          "oklch(35% 0.114 93.2)",
+          "oklch(45% 0.134 93.2)",
+          "oklch(58% 0.159 93.2)",
+          "oklch(70% 0.144 93.2)",
+          "oklch(82% 0.120 93.2)",
+          "oklch(95% 0.094 93.2)"
+        ]
+      },
+      "shout-idle": {
+        "role": "primary",
+        "displayName": "Idle Yellow",
+        "canonical": "#e6b512",
+        "oklch": "oklch(79.5% 0.160 88.5)",
+        "tonalRamp": [
+          "oklch(15% 0.075 88.5)",
+          "oklch(25% 0.095 88.5)",
+          "oklch(35% 0.115 88.5)",
+          "oklch(45% 0.135 88.5)",
+          "oklch(58% 0.160 88.5)",
+          "oklch(70% 0.145 88.5)",
+          "oklch(82% 0.121 88.5)",
+          "oklch(95% 0.095 88.5)"
+        ]
+      },
+      "shout-ink": {
+        "role": "primary",
+        "displayName": "Counter Ink",
+        "canonical": "#111418",
+        "oklch": "oklch(19.0% 0.009 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 255.6)",
+          "oklch(25% 0.009 255.6)",
+          "oklch(35% 0.009 255.6)",
+          "oklch(45% 0.009 255.6)",
+          "oklch(58% 0.009 255.6)",
+          "oklch(70% 0.009 255.6)",
+          "oklch(82% 0.009 255.6)",
+          "oklch(95% 0.009 255.6)"
+        ]
+      },
+      "shout-muted": {
+        "role": "primary",
+        "displayName": "Mustard Shade",
+        "canonical": "#4a3f12",
+        "oklch": "oklch(36.9% 0.064 95.2)",
+        "tonalRamp": [
+          "oklch(15% 0.033 95.2)",
+          "oklch(25% 0.041 95.2)",
+          "oklch(35% 0.049 95.2)",
+          "oklch(45% 0.057 95.2)",
+          "oklch(58% 0.064 95.2)",
+          "oklch(70% 0.061 95.2)",
+          "oklch(82% 0.051 95.2)",
+          "oklch(95% 0.041 95.2)"
+        ]
+      },
+      "ink-hover": {
+        "role": "primary",
+        "displayName": "Ink Lift",
+        "canonical": "#2a3038",
+        "oklch": "oklch(30.7% 0.017 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.012 255.6)",
+          "oklch(25% 0.014 255.6)",
+          "oklch(35% 0.016 255.6)",
+          "oklch(45% 0.017 255.6)",
+          "oklch(58% 0.017 255.6)",
+          "oklch(70% 0.017 255.6)",
+          "oklch(82% 0.017 255.6)",
+          "oklch(95% 0.014 255.6)"
+        ]
+      },
+      "bell": {
+        "role": "secondary",
+        "displayName": "The Bell",
+        "canonical": "#14bba6",
+        "oklch": "oklch(71.1% 0.126 180.8)",
+        "tonalRamp": [
+          "oklch(15% 0.060 180.8)",
+          "oklch(25% 0.076 180.8)",
+          "oklch(35% 0.091 180.8)",
+          "oklch(45% 0.107 180.8)",
+          "oklch(58% 0.126 180.8)",
+          "oklch(70% 0.115 180.8)",
+          "oklch(82% 0.096 180.8)",
+          "oklch(95% 0.076 180.8)"
+        ]
+      },
+      "bell-hover": {
+        "role": "secondary",
+        "displayName": "Bright Bell",
+        "canonical": "#2fd0bb",
+        "oklch": "oklch(77.4% 0.130 181.6)",
+        "tonalRamp": [
+          "oklch(15% 0.062 181.6)",
+          "oklch(25% 0.078 181.6)",
+          "oklch(35% 0.094 181.6)",
+          "oklch(45% 0.111 181.6)",
+          "oklch(58% 0.130 181.6)",
+          "oklch(70% 0.119 181.6)",
+          "oklch(82% 0.099 181.6)",
+          "oklch(95% 0.078 181.6)"
+        ]
+      },
+      "bell-ink": {
+        "role": "secondary",
+        "displayName": "Bell Ink",
+        "canonical": "#111418",
+        "oklch": "oklch(19.0% 0.009 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 255.6)",
+          "oklch(25% 0.009 255.6)",
+          "oklch(35% 0.009 255.6)",
+          "oklch(45% 0.009 255.6)",
+          "oklch(58% 0.009 255.6)",
+          "oklch(70% 0.009 255.6)",
+          "oklch(82% 0.009 255.6)",
+          "oklch(95% 0.009 255.6)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Counter Paper",
+        "canonical": "#f3f5f4",
+        "oklch": "oklch(96.8% 0.002 165.1)",
+        "tonalRamp": [
+          "oklch(15% 0.002 165.1)",
+          "oklch(25% 0.002 165.1)",
+          "oklch(35% 0.002 165.1)",
+          "oklch(45% 0.002 165.1)",
+          "oklch(58% 0.002 165.1)",
+          "oklch(70% 0.002 165.1)",
+          "oklch(82% 0.002 165.1)",
+          "oklch(95% 0.002 165.1)"
+        ]
+      },
+      "bg-2": {
+        "role": "neutral",
+        "displayName": "Shelf Grey",
+        "canonical": "#e6ebe9",
+        "oklch": "oklch(93.6% 0.006 170.4)",
+        "tonalRamp": [
+          "oklch(15% 0.006 170.4)",
+          "oklch(25% 0.006 170.4)",
+          "oklch(35% 0.006 170.4)",
+          "oklch(45% 0.006 170.4)",
+          "oklch(58% 0.006 170.4)",
+          "oklch(70% 0.006 170.4)",
+          "oklch(82% 0.006 170.4)",
+          "oklch(95% 0.006 170.4)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Quiet Ink",
+        "canonical": "#111418",
+        "oklch": "oklch(19.0% 0.009 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 255.6)",
+          "oklch(25% 0.009 255.6)",
+          "oklch(35% 0.009 255.6)",
+          "oklch(45% 0.009 255.6)",
+          "oklch(58% 0.009 255.6)",
+          "oklch(70% 0.009 255.6)",
+          "oklch(82% 0.009 255.6)",
+          "oklch(95% 0.009 255.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Low Voice",
+        "canonical": "#4a5451",
+        "oklch": "oklch(43.6% 0.014 175.7)",
+        "tonalRamp": [
+          "oklch(15% 0.011 175.7)",
+          "oklch(25% 0.013 175.7)",
+          "oklch(35% 0.014 175.7)",
+          "oklch(45% 0.014 175.7)",
+          "oklch(58% 0.014 175.7)",
+          "oklch(70% 0.014 175.7)",
+          "oklch(82% 0.014 175.7)",
+          "oklch(95% 0.013 175.7)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#c3cbc8",
+        "oklch": "oklch(83.5% 0.010 171.7)",
+        "tonalRamp": [
+          "oklch(15% 0.009 171.7)",
+          "oklch(25% 0.010 171.7)",
+          "oklch(35% 0.010 171.7)",
+          "oklch(45% 0.010 171.7)",
+          "oklch(58% 0.010 171.7)",
+          "oklch(70% 0.010 171.7)",
+          "oklch(82% 0.010 171.7)",
+          "oklch(95% 0.010 171.7)"
+        ]
+      },
+      "whisper": {
+        "role": "neutral",
+        "displayName": "Whisper",
+        "canonical": "#cfd6d3",
+        "oklch": "oklch(87.0% 0.009 168.7)",
+        "tonalRamp": [
+          "oklch(15% 0.009 168.7)",
+          "oklch(25% 0.009 168.7)",
+          "oklch(35% 0.009 168.7)",
+          "oklch(45% 0.009 168.7)",
+          "oklch(58% 0.009 168.7)",
+          "oklch(70% 0.009 168.7)",
+          "oklch(82% 0.009 168.7)",
+          "oklch(95% 0.009 168.7)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus Ink",
+        "canonical": "#111418",
+        "oklch": "oklch(19.0% 0.009 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 255.6)",
+          "oklch(25% 0.009 255.6)",
+          "oklch(35% 0.009 255.6)",
+          "oklch(45% 0.009 255.6)",
+          "oklch(58% 0.009 255.6)",
+          "oklch(70% 0.009 255.6)",
+          "oklch(82% 0.009 255.6)",
+          "oklch(95% 0.009 255.6)"
+        ]
+      },
+      "bg-dark": {
+        "role": "neutral",
+        "displayName": "Counter Paper (dark)",
+        "canonical": "#111418",
+        "oklch": "oklch(19.0% 0.009 255.6)",
+        "tonalRamp": [
+          "oklch(15% 0.009 255.6)",
+          "oklch(25% 0.009 255.6)",
+          "oklch(35% 0.009 255.6)",
+          "oklch(45% 0.009 255.6)",
+          "oklch(58% 0.009 255.6)",
+          "oklch(70% 0.009 255.6)",
+          "oklch(82% 0.009 255.6)",
+          "oklch(95% 0.009 255.6)"
+        ]
+      },
+      "bg-2-dark": {
+        "role": "neutral",
+        "displayName": "Shelf Grey (dark)",
+        "canonical": "#1a1f24",
+        "oklch": "oklch(23.6% 0.012 248.3)",
+        "tonalRamp": [
+          "oklch(15% 0.010 248.3)",
+          "oklch(25% 0.012 248.3)",
+          "oklch(35% 0.012 248.3)",
+          "oklch(45% 0.012 248.3)",
+          "oklch(58% 0.012 248.3)",
+          "oklch(70% 0.012 248.3)",
+          "oklch(82% 0.012 248.3)",
+          "oklch(95% 0.012 248.3)"
+        ]
+      },
+      "fg-dark": {
+        "role": "neutral",
+        "displayName": "Quiet Ink (dark)",
+        "canonical": "#eef1f0",
+        "oklch": "oklch(95.6% 0.003 174.5)",
+        "tonalRamp": [
+          "oklch(15% 0.003 174.5)",
+          "oklch(25% 0.003 174.5)",
+          "oklch(35% 0.003 174.5)",
+          "oklch(45% 0.003 174.5)",
+          "oklch(58% 0.003 174.5)",
+          "oklch(70% 0.003 174.5)",
+          "oklch(82% 0.003 174.5)",
+          "oklch(95% 0.003 174.5)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Low Voice (dark)",
+        "canonical": "#a7b1ad",
+        "oklch": "oklch(75.1% 0.013 170.1)",
+        "tonalRamp": [
+          "oklch(15% 0.010 170.1)",
+          "oklch(25% 0.012 170.1)",
+          "oklch(35% 0.013 170.1)",
+          "oklch(45% 0.013 170.1)",
+          "oklch(58% 0.013 170.1)",
+          "oklch(70% 0.013 170.1)",
+          "oklch(82% 0.013 170.1)",
+          "oklch(95% 0.012 170.1)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#39424a",
+        "oklch": "oklch(37.4% 0.018 245.1)",
+        "tonalRamp": [
+          "oklch(15% 0.013 245.1)",
+          "oklch(25% 0.015 245.1)",
+          "oklch(35% 0.017 245.1)",
+          "oklch(45% 0.018 245.1)",
+          "oklch(58% 0.018 245.1)",
+          "oklch(70% 0.018 245.1)",
+          "oklch(82% 0.018 245.1)",
+          "oklch(95% 0.015 245.1)"
+        ]
+      },
+      "whisper-dark": {
+        "role": "neutral",
+        "displayName": "Whisper (dark)",
+        "canonical": "#262d33",
+        "oklch": "oklch(29.3% 0.015 244.2)",
+        "tonalRamp": [
+          "oklch(15% 0.011 244.2)",
+          "oklch(25% 0.013 244.2)",
+          "oklch(35% 0.015 244.2)",
+          "oklch(45% 0.015 244.2)",
+          "oklch(58% 0.015 244.2)",
+          "oklch(70% 0.015 244.2)",
+          "oklch(82% 0.015 244.2)",
+          "oklch(95% 0.013 244.2)"
+        ]
+      },
+      "focus-dark": {
+        "role": "neutral",
+        "displayName": "Focus Yellow (dark)",
+        "canonical": "#ffd84a",
+        "oklch": "oklch(89.1% 0.159 93.2)",
+        "tonalRamp": [
+          "oklch(15% 0.074 93.2)",
+          "oklch(25% 0.094 93.2)",
+          "oklch(35% 0.114 93.2)",
+          "oklch(45% 0.134 93.2)",
+          "oklch(58% 0.159 93.2)",
+          "oklch(70% 0.144 93.2)",
+          "oklch(82% 0.120 93.2)",
+          "oklch(95% 0.094 93.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "shout": {
+        "displayName": "Shout",
+        "purpose": "Decorative order-number field in the hero; 900 when calling, 700 idle, 100 after Ready. aria-hidden."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Closing headline only; the loudest set text."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Hero h1."
+      },
+      "headline-hush": {
+        "displayName": "Hush Headline",
+        "purpose": "Two stacked lines after the hero: a 200 whisper line in Low Voice over an 800 line."
+      },
+      "headline-section": {
+        "displayName": "Section Headline",
+        "purpose": "Every h2, max 20ch."
+      },
+      "title-station": {
+        "displayName": "Station Title",
+        "purpose": "Journey stations: 250 inactive, 800 active."
+      },
+      "title-point": {
+        "displayName": "Point Title",
+        "purpose": "Counter points list."
+      },
+      "title-question": {
+        "displayName": "Question",
+        "purpose": "FAQ triggers: 600 closed, 800 open."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs in Rubik, max 34rem; 500 on yellow planes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running prose in Rubik."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button text in Alexandria 700."
+      },
+      "label-small": {
+        "displayName": "Small Label",
+        "purpose": "Small buttons and truth chips."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Footage captions and the sample-restaurant note."
+      }
+    },
+    "shadows": [
+      {
+        "name": "footage-lift",
+        "value": "0 24px 60px -24px rgb(17 20 24 / 0.45), 0 4px 14px -6px rgb(17 20 24 / 0.25)",
+        "purpose": "Every footage frame, light theme."
+      },
+      {
+        "name": "footage-lift-dark",
+        "value": "0 24px 60px -24px rgb(0 0 0 / 0.7), 0 4px 14px -6px rgb(0 0 0 / 0.5)",
+        "purpose": "Every footage frame, dark theme."
+      },
+      {
+        "name": "ready-press",
+        "value": "0 10px 24px -10px rgb(17 20 24 / 0.55)",
+        "purpose": "The Ready button only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-call",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single easing for every transition on the page."
+      },
+      {
+        "name": "press",
+        "value": "transform 160ms ease-call to translateY(1px) scale(0.98)",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "shout-cycle",
+        "value": "7.2s linear infinite, staggered 0.9s per voice; flare 0 to 18% at weight 900 and scale 1.04",
+        "purpose": "Order numbers taking turns to shout."
+      },
+      {
+        "name": "shout-weight",
+        "value": "font-weight 900ms ease-call",
+        "purpose": "Voices dropping to a whisper after Ready."
+      },
+      {
+        "name": "station-weight",
+        "value": "font-weight 600ms ease-call",
+        "purpose": "Active journey station title."
+      },
+      {
+        "name": "recede",
+        "value": "scroll-driven view() timeline, exit 0% to 90%, to opacity 0.2 and translateY(-6%)",
+        "purpose": "Shout field receding as the hero scrolls away. The only opacity change on the page."
+      },
+      {
+        "name": "state-swap",
+        "value": "instant",
+        "purpose": "Colour, background and clip swaps never transition."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Stops the shout cycle and recession, removes weight and press transitions, turns smooth scroll off; footage never autoplays."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "links",
+        "value": "1080px",
+        "purpose": "Nav links hide at and below."
+      },
+      {
+        "name": "phone",
+        "value": "860px",
+        "purpose": "Single-column hero and journey, repositioned shouts, kitchen strip scrolls sideways."
+      },
+      {
+        "name": "narrow",
+        "value": "420px",
+        "purpose": "Nav button padding narrows."
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Alexandria",
+        "weights": "100 900 (variable)",
+        "source": "self-hosted /fonts/alx-ar.woff2, alx-la.woff2, alx-lx.woff2 via web/src/styles/landing-fonts.css"
+      },
+      {
+        "family": "Rubik",
+        "weights": "400, 500, 600, 700",
+        "source": "self-hosted via web/src/styles/fonts.css (shared with the product)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action (the demo link) on every plane: Counter Ink pill with Signal Yellow text.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Try it now</a>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding-inline:28px;border-radius:999px;border:2px solid transparent;font:700 1.0625rem/1 \"Alexandria\", \"Rubik\", system-ui, sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform 160ms cubic-bezier(0.16, 1, 0.3, 1);background:var(--c-shout-ink,#111418);color:var(--c-shout,#ffd84a);}.ds-btn-ink:hover{background:#2a3038;}.ds-btn-ink:active{transform:translateY(1px) scale(0.98);}.ds-btn-ink:focus-visible{outline:3px solid var(--c-focus,#111418);outline-offset:3px;}"
+    },
+    {
+      "name": "Ready Button",
+      "kind": "button",
+      "refersTo": "button-ready",
+      "description": "The single teal key that quiets the hero. One per page.",
+      "html": "<button type=\"button\" class=\"ds-btn-ready\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/></svg>Tap Ready</button>",
+      "css": ".ds-btn-ready{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding-inline:28px;border-radius:999px;border:2px solid transparent;font:700 1.0625rem/1 \"Alexandria\", \"Rubik\", system-ui, sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform 160ms cubic-bezier(0.16, 1, 0.3, 1);min-height:64px;padding-inline:32px;font-size:1.1875rem;background:var(--c-bell,#14bba6);color:var(--c-bell-ink,#111418);box-shadow:0 10px 24px -10px rgb(17 20 24 / 0.55);}.ds-btn-ready:hover{background:#2fd0bb;}.ds-btn-ready:active{transform:translateY(1px) scale(0.98);}.ds-btn-ready:focus-visible{outline:3px solid #111418;outline-offset:3px;}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action: transparent pill with a currentColor 2px border, inheriting the plane's ink.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Talk to us</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding-inline:28px;border-radius:999px;border:2px solid transparent;font:700 1.0625rem/1 \"Alexandria\", \"Rubik\", system-ui, sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform 160ms cubic-bezier(0.16, 1, 0.3, 1);background:transparent;border-color:currentColor;color:var(--c-fg,#111418);}.ds-btn-line:hover{background:color-mix(in srgb, currentColor 10%, transparent);}.ds-btn-line:active{transform:translateY(1px) scale(0.98);}.ds-btn-line:focus-visible{outline:3px solid var(--c-focus,#111418);outline-offset:3px;}"
+    },
+    {
+      "name": "Truth Chip",
+      "kind": "chip",
+      "refersTo": "chip-truth",
+      "description": "Static statement pills in the hush section; outlined, never filled, no selected state.",
+      "html": "<ul class=\"ds-truths\"><li>No app</li><li>No account</li><li>Your colours</li></ul>",
+      "css": ".ds-truths{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0;margin:0;list-style:none;}.ds-truths li{padding:10px 20px;border:2px solid var(--c-fg,#111418);border-radius:999px;font-family:\"Alexandria\", \"Rubik\", system-ui, sans-serif;font-weight:600;font-size:0.9375rem;color:var(--c-fg,#111418);}"
+    },
+    {
+      "name": "Footage Frame",
+      "kind": "card",
+      "refersTo": "footage-frame",
+      "description": "Real app footage in a 20px frame with the caption and a round play/pause toggle on the line beneath. No bezel.",
+      "html": "<figure class=\"ds-footage\"><div class=\"ds-footage-frame\"></div><div class=\"ds-footage-bar\"><figcaption>Real Qubell screens, sample restaurants.</figcaption><button type=\"button\" class=\"ds-footage-toggle\" aria-label=\"Play\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg></button></div></figure>",
+      "css": ".ds-footage{display:grid;gap:10px;margin:0;width:220px;}.ds-footage-frame{aspect-ratio:540/1168;border-radius:20px;overflow:hidden;background:var(--c-bg-2,#e6ebe9);box-shadow:0 24px 60px -24px rgb(17 20 24 / 0.45),0 4px 14px -6px rgb(17 20 24 / 0.25);}.ds-footage-bar{display:flex;align-items:center;gap:12px;min-height:44px;font:400 0.875rem/1.6 \"Rubik\", system-ui, sans-serif;color:var(--c-muted,#4a5451);}.ds-footage-bar figcaption{flex:1;}.ds-footage-toggle{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;cursor:pointer;}.ds-footage-toggle:hover{background:color-mix(in srgb, currentColor 12%, transparent);}.ds-footage-toggle:focus-visible{outline:3px solid var(--c-focus,#111418);outline-offset:3px;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "76px bar on the loud hero: logo, Rubik 500 links, language switch and a small Ink button at the inline end.",
+      "html": "<header class=\"ds-nav\"><strong class=\"ds-nav-logo\">Qubell</strong><nav class=\"ds-nav-links\"><a href=\"#\">How it works</a><a href=\"#\">Your kitchen</a><a href=\"#\">Questions</a></nav><div class=\"ds-nav-end\"><a href=\"#\" lang=\"ar\">العربية</a><a class=\"ds-nav-cta\" href=\"#\">Try it now</a></div></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;min-height:76px;padding-inline:24px;background:var(--c-shout,#ffd84a);color:var(--c-shout-ink,#111418);font:500 1.0625rem/1.6 \"Rubik\", system-ui, sans-serif;}.ds-nav-logo{font:800 1.5rem/1 \"Alexandria\", \"Rubik\", system-ui, sans-serif;}.ds-nav-links{display:flex;gap:28px;}.ds-nav a{color:inherit;text-decoration:none;padding-block:8px;}.ds-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.22em;}.ds-nav-end{display:flex;align-items:center;gap:20px;margin-inline-start:auto;}.ds-nav .ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#111418;color:#ffd84a;font:700 0.9375rem/1 \"Alexandria\", \"Rubik\", system-ui, sans-serif;}.ds-nav .ds-nav-cta:hover{background:#2a3038;text-decoration:none;}.ds-nav a:focus-visible{outline:3px solid #111418;outline-offset:3px;border-radius:6px;}"
+    },
+    {
+      "name": "Journey Station",
+      "kind": "custom",
+      "refersTo": "title-station",
+      "description": "One order down one axis: stations on a 3px hairline; the active one gets an ink segment and moves from weight 250 to 800.",
+      "html": "<ol class=\"ds-stations\"><li class=\"ds-station\"><h3>Type the receipt number</h3><p>The cashier enters the number already on the receipt.</p></li><li class=\"ds-station\" data-active><h3>Scan, and it opens in your colours</h3><p>The guest scans the QR on the receipt or the branch code.</p></li></ol>",
+      "css": ".ds-stations{margin:0;padding:0;list-style:none;border-inline-start:3px solid var(--c-line,#c3cbc8);}.ds-station{position:relative;display:grid;gap:16px;padding-block:32px;padding-inline-start:32px;}.ds-station::before{content:\"\";position:absolute;inset-inline-start:-3px;top:20%;bottom:20%;width:3px;background:var(--c-fg,#111418);transform:scaleY(0);}.ds-station[data-active]::before{transform:none;}.ds-station h3{margin:0;font:250 clamp(1.75rem,3vw,2.75rem)/1.2 \"Alexandria\", \"Rubik\", system-ui, sans-serif;color:var(--c-muted,#4a5451);transition:font-weight 600ms cubic-bezier(0.16, 1, 0.3, 1);}.ds-station[data-active] h3{font-weight:800;color:var(--c-fg,#111418);}.ds-station p{margin:0;max-width:32rem;font:400 1.0625rem/1.6 \"Rubik\", system-ui, sans-serif;color:var(--c-muted,#4a5451);}@media (prefers-reduced-motion: reduce){.ds-station h3{transition:none;}}"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq-row",
+      "description": "Full-width disclosure with a plus/minus icon and 1px hairline; opening raises the question to weight 800.",
+      "html": "<div class=\"ds-faq\"><h3><button type=\"button\" aria-expanded=\"false\"><span>Do guests need an app?</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button></h3></div>",
+      "css": ".ds-faq{border-bottom:1px solid var(--c-line,#c3cbc8);max-width:56rem;}.ds-faq h3{margin:0;font:inherit;}.ds-faq button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:72px;padding:16px 0;border:0;background:none;color:var(--c-fg,#111418);font:600 clamp(1.0625rem,1.6vw,1.25rem)/1.4 \"Alexandria\", \"Rubik\", system-ui, sans-serif;text-align:start;cursor:pointer;}.ds-faq button[aria-expanded=\"true\"]{font-weight:800;}.ds-faq button svg{flex:none;}.ds-faq button:focus-visible{outline:3px solid var(--c-focus,#111418);outline-offset:3px;border-radius:6px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Call",
+    "overview": "The page is a cashier calling order numbers across a rush-hour counter. It opens at full volume: a full-bleed signal-yellow field with order numbers in Arabic and English shouted across it at weight 900, each one taking its turn to flare dark and then fall back. One tap on the teal Ready button drops every voice to a hairline whisper and drains the yellow to off-white in a single frame. The rest of the page lives in that quiet, and the close returns to yellow for one last loud moment around the demo button.\n\nVolume is carried by type weight, not by colour or size alone. Alexandria is a single variable face from 100 to 900, and the system uses its whole range as a volume dial: 900 for shouting, 800 for statements, 700 for labels, 100 to 250 for whispers and inactive states. Proof is real Qubell footage filmed from the running app, shown in plain rounded frames with no device bezels and with its caption and play control on the line beneath. Density is low and theatrical: very large type, generous section padding, one idea per viewport.\n\nThe world rejects the category default of a headline beside a phone mockup, logo strips, and feature cards. There are no cards anywhere on the page; grouping is done with ink rules and pills.",
+    "keyCharacteristics": [
+      "Two volumes: loud planes in signal yellow, quiet planes in cool off-white.",
+      "Weight is volume: Alexandria variable from 100 to 900, with weight changes as the main state signal.",
+      "Teal appears only on the Ready action.",
+      "Real app footage in 20px frames; every control and chip is a full pill.",
+      "State swaps are instant colour changes; only weight is allowed to glide.",
+      "Arabic-first, RTL-native, logical properties throughout."
+    ],
+    "rules": [
+      {
+        "name": "The Two Volumes Rule",
+        "body": "Signal Yellow belongs only to loud planes: the hero at rest and the close. Everything between them is quiet ground. Never tint a quiet section yellow or use yellow as an accent inside one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bell Is Earned Rule",
+        "body": "Teal (#14bba6) marks the single action that makes the room quiet. It is never decoration, never text colour, never a border, and never a second button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hard Swap Rule",
+        "body": "Colour and background changes between states are instant: no colour transitions and no opacity cross-fades when a state flips. The only opacity change on the page is the scroll-linked recession of the shout field as the hero leaves the viewport.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Is Volume Rule",
+        "body": "State and emphasis are expressed by moving along the weight axis: shout 900, statement 800, label 700, question 600, whisper 100 to 250. An active or open item gets heavier; an inactive one gets lighter and muted. Do not signal state with a new colour where a weight change will do.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Alexandria speaks, Rubik reads. Never set running prose in Alexandria, and never set a heading, button or chip in Rubik.",
+        "section": "typography"
+      },
+      {
+        "name": "The Script-Aware Leading Rule",
+        "body": "English headings tighten to -0.03em tracking; Arabic headings get no tracking and open their leading (1.25 for the hero and close, 1.3 for section headings) so stacked marks never collide.",
+        "section": "typography"
+      },
+      {
+        "name": "The Footage Floats Rule",
+        "body": "Only real footage and the Ready key cast a shadow. Text blocks, chips, rules and sections sit flat on their plane.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Corners Rule",
+        "body": "20px for footage, pill for anything you can press or read as a tag. Nothing else on the page is rounded.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep Signal Yellow (#ffd84a) to the loud planes, the hero at rest and the close, with Counter Ink (#111418) text on it.",
+      "Do use the Ready button's teal (#14bba6) for the single action that makes the room quiet, and nowhere else.",
+      "Do express state and emphasis by weight on Alexandria's axis: 900 shout, 800 statement, 100 to 250 whisper.",
+      "Do swap colours and clips instantly on state change; let only font weight glide (900ms on the shout field, 600ms on station titles).",
+      "Do show real Qubell footage in 20px frames with the caption and a pausable control beneath, and label sample restaurants as samples.",
+      "Do make every control and chip a full pill, at least 44px tall.",
+      "Do open Arabic heading leading to 1.25 to 1.3 and keep English headings at -0.03em tracking.",
+      "Do honour prefers-reduced-motion: stop the shout cycle and the recession, drop weight transitions, and never autoplay footage."
+    ],
+    "donts": [
+      "Don't put footage inside a device bezel or phone mockup, and don't build the hero as a headline beside a mockup.",
+      "Don't introduce cards, logo strips or feature-card grids; group with 3px ink rules and pills instead.",
+      "Don't cross-fade or transition colour between states; the only opacity change is the scroll-linked recession of the shout field.",
+      "Don't use teal as text, borders, decoration or a second button.",
+      "Don't set prose in Alexandria or headings and buttons in Rubik.",
+      "Don't add shadows to anything other than footage frames and the Ready key.",
+      "Don't bring Line & Bell tokens (Changa, navy #0b1220, its surface greys) onto the landing page, or carry The Call's yellow and Alexandria into the product surfaces without a deliberate system change."
+    ]
+  }
+}
