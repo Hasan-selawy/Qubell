@@ -1,6 +1,31 @@
 import { createTenant, expect, expectAccessible, PORT, ROOT, tenantUrl, test } from "./support/fixtures";
 import { copy } from "./support/text";
 
+test("animated order numbers stay clear of the hero copy", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+
+  const field = page.locator(".call-field");
+  const heroCopy = page.locator(".call-copy");
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+    { width: 861, height: 700 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const numbers = (await field.boundingBox())!;
+    const content = (await heroCopy.boundingBox())!;
+    expect(numbers.y + numbers.height, `at ${viewport.width}×${viewport.height}`).toBeLessThanOrEqual(content.y);
+  }
+
+  await expect(field).toHaveCSS("overflow", "clip");
+  await expect(field.locator(".call-shout").first()).toHaveCSS("animation-name", "call-shout");
+});
+
 test("the rush goes quiet with one Ready tap", async ({ page, appLocale }) => {
   const t = copy(appLocale).landing;
   await page.goto("/");

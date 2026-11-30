@@ -28,14 +28,14 @@ export function CallHero({ copy, media, nav }: { copy: CallHeroCopy; media: stri
 
   return (
     <section className="call-hero" data-volume={quiet ? "quiet" : "loud"} id="top" aria-labelledby="hero-title">
-      <div className="call-field" aria-hidden="true">
-        {copy.shouts.map((shout, index) => (
-          // Drawn from the attribute: pure decoration, kept out of the text and accessibility tree.
-          <span className="call-shout" data-i={index} data-shout={shout} key={shout} />
-        ))}
-      </div>
       {nav}
       <div className="call-wrap call-stage">
+        <div className="call-field" aria-hidden="true">
+          {copy.shouts.map((shout, index) => (
+            // Drawn from the attribute: pure decoration, kept out of the text and accessibility tree.
+            <span className="call-shout" data-i={index} data-shout={shout} key={shout} />
+          ))}
+        </div>
         <div className="call-copy">
           <h1 className="call-h1" id="hero-title">
             {copy.title}

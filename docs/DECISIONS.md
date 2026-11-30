@@ -215,3 +215,11 @@ The user asked for a landing page redesign that matches the new guest experience
 ## 2026-11-30: Admin and restaurant workspaces share one address
 
 Staff use a restaurant code, username and password on `/login`. The account role selects the owner or cashier workspace. Platform admins use `/admin/login` on the same address. Existing tenant membership checks, host-only cookies, CSRF and role policies apply. The path selects the workspace. It grants no permission. Existing printed links from a legacy subdomain deployment should be regenerated for the single-address deployment.
+
+## 2026-11-30: Give the landing hero numbers their own space
+
+Place the animated order numbers above the hero copy so the headline stays readable on short screens and in both languages. Preserve the Ready interaction and the quieter numbers it reveals.
+
+## 2026-11-30: Keep the guest order details on a neutral surface
+
+Use an approximate 60/30/10 colour balance while the order is preparing. The header and order details sit on white in light mode and on the dark theme surface in dark mode. The primary restaurant colour fills the kitchen panel and follow action. A distinct secondary colour fills the ticket rail panel. On Ready, the kitchen and ticket rail take the full primary colour while the receipt and pickup instructions keep their neutral background.

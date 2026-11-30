@@ -119,12 +119,14 @@ export function GuestOrderPage({
           <div className="customer-pass">
             <KitchenScene scene={tenant.kitchenScene} heat={heat} />
             {showRail ? (
-              <TicketRail
-                number={order.number}
-                ordersAhead={order.ordersAhead ?? null}
-                state={railState}
-                stale={connectionProblem}
-              />
+              <div className="customer-rail">
+                <TicketRail
+                  number={order.number}
+                  ordersAhead={order.ordersAhead ?? null}
+                  state={railState}
+                  stale={connectionProblem}
+                />
+              </div>
             ) : null}
           </div>
         </div>

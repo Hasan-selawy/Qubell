@@ -266,7 +266,11 @@ Create two fresh Preparing orders at one branch. Open its printed QR URL twice a
 
 Apply `AddRestaurantKitchenScene` before starting the new API. It adds `restaurants.kitchen_scene` with default `GRILL` and a check constraint; existing restaurants keep working and older app builds ignore the column. To roll back the application, leave the column in place.
 
-Smoke check: as the owner, open **Branding**, pick **Bakery** and save. Open a guest order on that restaurant in a fresh tab: the opening plays in the restaurant colour with the logo (or initials), then the oven scene shows. Reload: the opening does not replay. Create orders ahead and mark them ready one by one: the guest's ticket slides toward the bell and the scene gets busier. Mark the guest's order ready: the whole screen turns the restaurant colour and the bell rings. With the OS "reduce motion" setting on, nothing animates. The browser suite covers this in `web/e2e/waiting.spec.ts`.
+In **Branding**, pick **Bakery**, set contrasting primary and secondary colours, and save. Open a guest order in a fresh tab and check the logo opening, followed by the oven scene. In light mode, check the white header and order details, the primary kitchen and follow action, and the secondary ticket rail. Reload once to confirm the opening only plays the first time. Mark orders ahead Ready and watch the guest's ticket slide toward the bell. Mark the guest's order Ready and check that the kitchen and rail take the primary colour, the bell rings, and the order details stay on white. Repeat with a light and dark brand colour and with reduced motion enabled. The browser suite covers these states in `web/e2e/waiting.spec.ts`.
+
+## Check the landing hero
+
+After changing the hero layout, run `pnpm e2e landing.spec.ts` from `web/` after building. The landing tests check number clearance at phone, landscape, and desktop sizes in Arabic and English, plus Ready and reduced motion.
 
 ## Refresh the landing footage
 
