@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { RequireAccount } from "@/features/auth/components/RequireAccount";
 import { useSignOut } from "@/features/auth/hooks/useAccount";
 import { AppHeader } from "@/shared/ui/AppHeader";
+import { useWorkspacePrefix } from "@/shared/ui/Providers";
 import { useTenant } from "@/shared/ui/TenantProvider";
 
 const tabs = [
@@ -21,6 +22,7 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
   const t = useTranslations("owner");
   const tenant = useTenant();
   const signOut = useSignOut("/owner/login");
+  const scope = useWorkspacePrefix();
   const pathname = usePathname();
   return (
     <div className="min-h-svh pb-20 md:pb-0">
@@ -34,7 +36,7 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
           return (
             <Link
               key={href}
-              href={href}
+              href={scope + href}
               aria-current={current ? "page" : undefined}
               className={`flex min-h-tap-lg flex-col items-center justify-center gap-1 px-2 text-sm font-semibold no-underline md:flex-row md:rounded-t-control md:px-4 ${
                 current ? "" : "text-strong hover:bg-surface-2"

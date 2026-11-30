@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { reviewDestination } from "@/shared/lib/orders";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
+import { useWorkspacePrefix } from "@/shared/ui/Providers";
 import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { useTenant } from "@/shared/ui/TenantProvider";
 import { useFollowAlerts } from "../hooks/useFollowAlerts";
@@ -33,6 +34,7 @@ export function GuestOrderPage({
   const branchCopy = useTranslations("branchQr");
   const locale = useLocale();
   const tenant = useTenant();
+  const scope = useWorkspacePrefix();
   const { order, problem, checking, retry } = useGuestOrder(token, demo);
   const alerts = useFollowAlerts({
     token,
@@ -80,7 +82,7 @@ export function GuestOrderPage({
   const followLabel = alerts.armed ? (ready ? t("onMyWay") : t("stopSound")) : t("followOrder");
   const receiptLink = fromBranchId ? (
     <a
-      href={`/b/${fromBranchId}?manual=1`}
+      href={`${scope}/b/${fromBranchId}?manual=1`}
       className="inline-flex min-h-tap items-center justify-self-center self-center rounded-control px-3 text-sm font-semibold text-inherit underline underline-offset-4"
     >
       {branchCopy("notYourNumber")}

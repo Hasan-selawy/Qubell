@@ -5,6 +5,8 @@ export PORT="${PORT:-8080}"
 export ASPNETCORE_URLS="http://127.0.0.1:8081"
 export ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
 export API_INTERNAL_URL="http://127.0.0.1:8081"
+export SINGLE_HOST="${SINGLE_HOST:-true}"
+export App__SingleHost="$SINGLE_HOST"
 export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=192}"
 export DOTNET_gcServer=0
 

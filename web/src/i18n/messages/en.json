@@ -68,7 +68,7 @@
       "archive_blocked": "This branch still has active orders."
     },
     "restaurant": {
-      "slug_taken": "That subdomain is already in use.",
+      "slug_taken": "That restaurant code is already in use.",
       "not_found": "That restaurant was not found.",
       "numbering": "Numbering can't change while orders are active."
     },
@@ -287,7 +287,7 @@
     "resetFor": "Reset password for {name}",
     "newRestaurant": "New restaurant",
     "createRestaurant": "Create restaurant",
-    "slug": "Subdomain",
+    "slug": "Restaurant code",
     "slugHint": "Permanent once QR codes are printed.",
     "owner": "Owner",
     "chooseOwner": "Choose an owner",
@@ -314,7 +314,7 @@
   "finder": {
     "title": "Find your restaurant",
     "subtitle": "Each restaurant signs in on its own address.",
-    "slug": "Restaurant address",
+    "slug": "Restaurant code",
     "role": "I am",
     "owner": "The owner",
     "counter": "At the counter",

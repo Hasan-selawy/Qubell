@@ -1,3 +1,4 @@
+import { workspacePrefix } from "../../../shared/lib/hosts";
 import { forgetOrderLink, readOrderLink, saveOrderLink } from "./orderStore";
 import { deletePushSubscription, savePushSubscription } from "../api/guestApi";
 
@@ -42,7 +43,8 @@ export async function enablePush({ token, orderId, language, vapidPublicKey }: T
   }
   subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
   // Saved first: a READY right after subscribing must already find its way back to this order.
-  await saveOrderLink({ orderId, token, savedAt: Date.now() });
+  const scope = workspacePrefix(window.location.pathname);
+  await saveOrderLink({ orderId, token, scope, savedAt: Date.now() });
   const keys = subscription.toJSON().keys ?? {};
   const subscriptionId = await savePushSubscription(token, {
     endpoint: subscription.endpoint,
@@ -50,7 +52,7 @@ export async function enablePush({ token, orderId, language, vapidPublicKey }: T
     auth: keys.auth ?? "",
     language,
   });
-  await saveOrderLink({ orderId, token, subscriptionId, savedAt: Date.now() });
+  await saveOrderLink({ orderId, token, scope, subscriptionId, savedAt: Date.now() });
   return "on";
 }
 

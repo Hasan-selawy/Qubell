@@ -68,7 +68,7 @@ public sealed class BranchGuestService(IBranchRepository branches, IRestaurantRe
             var token = SecureToken.Create();
             orders.AddLink(new GuestLink { Id = Guid.CreateVersion7(), OrderId = order.Id, TokenHash = Sha256.Hash(token), ExpiresAt = now.AddHours(24) });
             await uow.CommitAsync(ct);
-            return ServiceResult<BranchLookupResponse>.Success(new($"{app.Value.PublicOrigin(restaurant.Slug)}/o/{token}"));
+            return ServiceResult<BranchLookupResponse>.Success(new(app.Value.TenantUrl(restaurant.Slug, $"/o/{token}")));
         }
         catch { await uow.RollbackAsync(ct); throw; }
     }
@@ -101,7 +101,7 @@ public sealed class BranchGuestService(IBranchRepository branches, IRestaurantRe
             (current.Kind == "Owner" && current.UserId is { } uid && await accounts.BelongsAsync(uid, request.RestaurantId, ct) || current.Kind == "Branch" && current.BranchId == request.BranchId);
         if (!allowed || await branches.FindAsync(request.RestaurantId, request.BranchId, tenant.IsAdminHost, ct) is not { ArchivedAt: null } ||
             await restaurants.FindAsync(request.RestaurantId, tenant.IsAdminHost, ct) is not { ArchivedAt: null } restaurant) { return Missing<QrResponse>(); }
-        var url = $"{app.Value.PublicOrigin(restaurant.Slug)}/b/{request.BranchId}";
+        var url = app.Value.TenantUrl(restaurant.Slug, $"/b/{request.BranchId}");
         return ServiceResult<QrResponse>.Success(new(url, await qr.RenderAsync(url, ct)));
     }
     private static ServiceResult<T> Missing<T>() => ServiceResult<T>.Fail(ErrorType.NotFound, "guest.not_found", "Not found. Ask the counter for help.");

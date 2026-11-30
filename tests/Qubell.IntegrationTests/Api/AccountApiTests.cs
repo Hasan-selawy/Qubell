@@ -38,9 +38,10 @@ public sealed class AccountApiTests(Database.PostgresAssemblyFixture postgres)
         (await client.PostAsync("/api/v1/auth/logout", null, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await client.GetAsync("/api/v1/auth/me", ct)).StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
-    internal static async Task PrepareAsync(HttpClient client, CancellationToken ct)
+    internal static async Task PrepareAsync(HttpClient client, CancellationToken ct, string scope = "")
     {
-        var response = await client.GetAsync("/api/v1/auth/me", ct);
+        using var response = await client.GetAsync(scope + "/api/v1/auth/me", ct);
+        response.Headers.Contains("Set-Cookie").ShouldBeTrue("the selected scope must issue a CSRF token");
         var value = response.Headers.GetValues("Set-Cookie").First(c => c.StartsWith("XSRF-TOKEN=", StringComparison.Ordinal)).Split(';')[0]["XSRF-TOKEN=".Length..];
         client.DefaultRequestHeaders.Remove("X-XSRF-TOKEN"); client.DefaultRequestHeaders.Add("X-XSRF-TOKEN", Uri.UnescapeDataString(value));
         client.DefaultRequestHeaders.Remove("Origin"); client.DefaultRequestHeaders.Add("Origin", client.BaseAddress!.GetLeftPart(UriPartial.Authority));

@@ -9,6 +9,7 @@ const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 export interface OrderLink {
   orderId: string;
   token: string;
+  scope?: string;
   subscriptionId?: string;
   savedAt: number;
 }
@@ -35,8 +36,7 @@ async function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) =>
   }
 }
 
-export const readOrderLink = (orderId: string) =>
-  run<OrderLink | undefined>("readonly", (store) => store.get(orderId));
+export const readOrderLink = (orderId: string) => run<OrderLink | undefined>("readonly", (store) => store.get(orderId));
 
 export const forgetOrderLink = (orderId: string) => run("readwrite", (store) => store.delete(orderId));
 

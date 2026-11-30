@@ -1,17 +1,20 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.Extensions.Options;
+using Qubell.Application.Options;
 using Qubell.Application.Services.Abstractions;
 namespace Qubell.API.Authentication;
 
-public sealed class SessionValidator(IAuthService auth) : CookieAuthenticationEvents
+public sealed class SessionValidator(IAuthService auth, IOptions<AppOptions> options) : CookieAuthenticationEvents
 {
     public override async Task ValidatePrincipal(CookieValidatePrincipalContext context)
     {
         if (!Guid.TryParse(context.Principal?.FindFirstValue("session_id"), out var id) || await auth.ValidateSessionAsync(id, context.HttpContext.RequestAborted) is not { } session)
         {
             context.RejectPrincipal();
-            await context.HttpContext.SignOutAsync();
+            // A session for another workspace on the same host is still valid there.
+            if (!options.Value.SingleHost) { await context.HttpContext.SignOutAsync(); }
             return;
         }
         var claims = new List<Claim> { new("session_id", id.ToString()), new(ClaimTypes.NameIdentifier, session.UserId.ToString()), new(ClaimTypes.Role, session.Kind) };

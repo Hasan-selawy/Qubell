@@ -22,15 +22,14 @@ let getSubscription: ReturnType<typeof vi.fn>;
 let register: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   vi.clearAllMocks();
+  window.history.replaceState(null, "", "/");
   requestPermission = vi.fn().mockResolvedValue("granted");
   Object.defineProperty(window, "Notification", { configurable: true, value: { requestPermission } });
   Object.defineProperty(window, "PushManager", { configurable: true, value: class {} });
-  subscribe = vi
-    .fn()
-    .mockResolvedValue({
-      endpoint: "https://push.example/device",
-      toJSON: () => ({ keys: { p256dh: "key", auth: "auth" } }),
-    });
+  subscribe = vi.fn().mockResolvedValue({
+    endpoint: "https://push.example/device",
+    toJSON: () => ({ keys: { p256dh: "key", auth: "auth" } }),
+  });
   getSubscription = vi.fn().mockResolvedValue(null);
   const registration = { pushManager: { subscribe, getSubscription } };
   register = vi.fn().mockResolvedValue(registration);
@@ -40,6 +39,7 @@ beforeEach(() => {
   });
 });
 it("asks synchronously from Follow and persists before reporting on", async () => {
+  window.history.replaceState(null, "", "/r/crispy-chicken/o/example");
   const result = enablePush(target);
   expect(requestPermission).toHaveBeenCalledOnce();
   expect(register).not.toHaveBeenCalled();
@@ -52,7 +52,9 @@ it("asks synchronously from Follow and persists before reporting on", async () =
     auth: "auth",
     language: "En",
   });
-  expect(saveOrderLink).toHaveBeenLastCalledWith(expect.objectContaining({ subscriptionId: "subscription-id" }));
+  expect(saveOrderLink).toHaveBeenLastCalledWith(
+    expect.objectContaining({ scope: "/r/crispy-chicken", subscriptionId: "subscription-id" }),
+  );
 });
 it("replaces a subscription made with a different VAPID key", async () => {
   const unsubscribe = vi.fn().mockResolvedValue(true);

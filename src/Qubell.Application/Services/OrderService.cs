@@ -148,7 +148,7 @@ public sealed class OrderService(IOrderRepository orders, IRestaurantRepository 
     private string Issue(Order order, Restaurant restaurant)
     {
         var token = SecureToken.Create(); orders.AddLink(new GuestLink { Id = Guid.CreateVersion7(), OrderId = order.Id, TokenHash = Sha256.Hash(token), ExpiresAt = clock.GetUtcNow().AddHours(24) });
-        return $"{options.Value.PublicOrigin(restaurant.Slug)}/o/{token}";
+        return options.Value.TenantUrl(restaurant.Slug, $"/o/{token}");
     }
     private void Event(Order order, OrderStatus? from, OrderEventType type) => orders.AddEvent(new OrderEvent { OrderId = order.Id, RestaurantId = order.RestaurantId, BranchId = order.BranchId, Type = type, FromStatus = from, ToStatus = order.Status, OrderRevision = order.Revision, Actor = EventActor.BranchAccount, CreatedAt = clock.GetUtcNow() });
 }

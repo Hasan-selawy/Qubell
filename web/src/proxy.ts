@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale, LOCALE_COOKIE, YEAR_SECONDS } from "@/shared/config/preferences";
-import { classifyHost, internalPath, isInternalPath } from "@/shared/lib/hosts";
+import { classifyHost, internalPath, isInternalPath, workspacePrefix } from "@/shared/lib/hosts";
 
 const development = process.env.NODE_ENV === "development";
 
@@ -27,7 +27,17 @@ export function proxy(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
   const policy = contentSecurityPolicy(nonce, /^\/demo\/o\/[a-f0-9]{64}$/.test(request.nextUrl.pathname));
   const { pathname } = request.nextUrl;
-  const target = classifyHost(request.headers.get("host"), process.env.ROOT_DOMAIN ?? "qubell.store");
+  const host = request.headers.get("host");
+  const root = process.env.ROOT_DOMAIN ?? "qubell.store";
+  const singleHost = process.env.SINGLE_HOST === "true";
+  const onRoot = host?.split(":")[0]?.toLowerCase() === root.toLowerCase();
+  const scope = singleHost && onRoot ? workspacePrefix(pathname) : "";
+  const scopedSlug = scope.startsWith("/r/") ? scope.slice(3) : null;
+  const target = scopedSlug
+    ? { kind: "tenant" as const, slug: scopedSlug }
+    : singleHost && !onRoot
+      ? { kind: "unknown" as const }
+      : classifyHost(host, root);
 
   // Plain language links on the landing page work without JavaScript and leave the URL clean.
   const language = request.nextUrl.searchParams.get("lang");
@@ -45,7 +55,9 @@ export function proxy(request: NextRequest) {
   headers.set("content-security-policy", policy);
   if (target.kind === "tenant") headers.set("x-qubell-tenant", target.slug);
 
-  const destination = isInternalPath(pathname) ? null : internalPath(target, pathname);
+  const publicPath = scopedSlug ? pathname.slice(scope.length) || "/" : pathname;
+  const destination =
+    scope === "/admin" ? pathname : isInternalPath(publicPath) ? null : internalPath(target, publicPath);
   const url = new URL(`${destination ?? "/not-found"}${request.nextUrl.search}`, request.url);
 
   const response = NextResponse.rewrite(url, { request: { headers } });

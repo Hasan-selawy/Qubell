@@ -12,6 +12,7 @@ import { AppHeader } from "@/shared/ui/AppHeader";
 import { Button } from "@/shared/ui/Button";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { Notice } from "@/shared/ui/Notice";
+import { useWorkspacePrefix } from "@/shared/ui/Providers";
 import { useTenant } from "@/shared/ui/TenantProvider";
 import { createOrder, resetNumbering, setNextNumber, type Order, type OrderAction } from "../api/counterApi";
 import { ACTIVE_KEY, useActiveOrders, useNumberingMode, useOrderAction } from "../hooks/useCounter";
@@ -26,6 +27,7 @@ export function CounterBoard() {
   const errorText = useApiErrorText();
   const client = useQueryClient();
   const tenant = useTenant();
+  const scope = useWorkspacePrefix();
   const signOut = useSignOut("/counter/login");
   const { query: active, hub } = useActiveOrders();
   const mode = useNumberingMode();
@@ -192,7 +194,7 @@ export function CounterBoard() {
               </Button>
             ) : null}
             <Link
-              href="/counter/history"
+              href={scope + "/counter/history"}
               className="flex min-h-tap-lg items-center gap-3 rounded-control border border-line bg-surface p-4 font-semibold text-strong no-underline hover:bg-surface-2"
             >
               <History size={22} aria-hidden="true" />

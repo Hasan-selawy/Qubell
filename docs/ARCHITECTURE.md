@@ -167,3 +167,9 @@ The guest page (`GuestOrderPage`) has three pieces in `web/src/features/guest/co
 - `BrandSplash` covers the first open of each order token in a tab (sessionStorage), and the branch QR claim. It shows for at least 1.4 seconds, leaves when the order loads, and never stays past 3 seconds. The guest page continues the branch page's splash when the URL has `from`. The demo has no splash.
 
 Ready sets the whole guest page to the restaurant colour (`--top-bg` / `--top-ink`). Reduced motion stops every scene, rail and splash animation.
+
+## Single-address workspaces
+
+In single-address mode the configured root host serves marketing at `/`, staff sign-in at `/login`, the platform admin at `/admin`, and restaurant pages at `/r/{slug}`. The proxy rewrites restaurant pages to the existing internal routes. API and SignalR requests carry the same workspace prefix. ASP.NET resolves and strips that prefix before routing and still validates restaurant membership and account roles against the session. A cookie presented in the wrong workspace cannot authorize a request and remains usable in its own workspace.
+
+The public demo stays at `/demo`. Receipt links, printed branch QR links, public logos, report exports, and notification navigation use the restaurant's path on the same host. A guest bearer still belongs to its original restaurant. The legacy host configuration is available for rollback.
