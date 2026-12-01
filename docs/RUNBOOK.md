@@ -284,6 +284,8 @@ Open `/admin/login` for the existing platform administrator, create an owner, re
 
 ## Ready buzzer and staff branding
 
+Visit a guest order in Arabic and English at phone width. Check that the neutral receipt stays dominant, the printer and Follow button use the restaurant's primary colour, and the slot lip, ticket clip, games button and review link use its secondary colour. Follow the order to see the enabled-alert stamp, then mark it Ready and Collected at the cashier to check the receipt stamps and the optional review link. Repeat in dark mode and in the demo phone preview.
+
 For changes to guest audio, Follow, or order polling, run the audio unit tests in `web/src/features/guest/lib/readySound.test.ts` and the guest journey in `web/e2e/guest.spec.ts`. Also verify on a real Android phone with Chrome and an iPhone with Safari using trusted HTTPS.
 
 1. Open a Preparing guest order with notifications disabled for the site so you can identify in-page audio. Tap **Follow my order** and confirm one short buzz.

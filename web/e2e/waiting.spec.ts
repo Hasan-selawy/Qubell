@@ -77,22 +77,25 @@ for (const palette of [
     const { order, guestPath } = await seedOrder(request, slug, 31);
     await page.goto(tenantUrl(slug, guestPath));
     const top = page.locator(".customer-top");
-    const pass = page.locator(".customer-pass");
-    const railPanel = page.locator(".customer-rail");
-    const bottom = page.locator(".customer-bottom");
+    const slot = page.locator(".customer-slot");
+    const paper = page.locator(".customer-receipt");
     const kitchen = page.getByTestId("kitchen-scene");
     await expect(kitchen).toHaveAttribute("data-scene", "COFFEE");
-    await expect(top).toHaveCSS("background-color", surface);
-    await expect(bottom).toHaveCSS("background-color", surface);
-    await expect(pass).toHaveCSS("background-color", palette.primaryRgb);
-    await expect(railPanel).toHaveCSS("background-color", palette.secondaryRgb);
+    await expect(top).toHaveCSS("background-color", palette.primaryRgb);
+    await expect(paper).toHaveCSS("background-color", surface);
+    await expect(slot).toHaveCSS("background-color", palette.secondaryRgb);
+    await expect(page.getByRole("button", { name: t.guest.gamesLabel })).toHaveCSS(
+      "background-color",
+      palette.secondaryRgb,
+    );
     await expect(page.getByTestId("follow-order")).toHaveCSS("background-color", palette.primaryRgb);
     await expectAccessible(page);
 
     await transition(request, slug, order.id, "ready");
     await expect(page.getByRole("heading", { level: 2, name: t.guest.ready, exact: true })).toBeVisible();
     await expect(top).toHaveCSS("background-color", palette.primaryRgb);
-    await expect(bottom).toHaveCSS("background-color", surface);
+    await expect(paper).toHaveCSS("background-color", surface);
+    await expect(slot).toHaveCSS("background-color", palette.secondaryRgb);
     await expect(page.getByTestId("ticket-rail")).toHaveAttribute("data-state", "ready");
     await expect(kitchen).toHaveAttribute("data-heat", "5");
     await expect(page.getByTestId("brand-splash")).toHaveCount(0);

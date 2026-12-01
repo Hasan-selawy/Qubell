@@ -236,3 +236,7 @@ Preserve the background audio method introduced in `7b24c4b`. The Follow gesture
 
 The user asked for customization on the cashier and admin dashboards as well. Staff headers (cashier, history, owner) now show the restaurant's logo, or its initials, with a stripe in its colours, read from `--accent` because the dark theme's `--brand` outranks the tenant style. Admins can set any restaurant's colours, language, kitchen scene and logo with `PUT /api/v1/admin/restaurants/{id}/branding` and `/logo` (admin scope only, audited as `restaurant.branding` and `restaurant.logo`), through the same editor the owner uses; the admin list shows each restaurant's logo and colours. Admin reads of logos bypass the tenant query filter explicitly. No new packages and no schema change.
 
+## 2026-12-01 — Use the receipt-printer design for the guest order page
+
+Keep the broad neutral receipt and surrounding surface across Preparing, Ready and Collected. Map the red areas in the reference to the restaurant's primary colour and the yellow areas to its secondary colour. The live tickets hang above the slot. The perforated stub carries the Follow and game controls, an enabled-alert stamp, or the Ready stamp. Collection adds a detached stamp and shows the existing review link where configured. The guest and demo share this layout and the existing Follow and polling hooks.
+
