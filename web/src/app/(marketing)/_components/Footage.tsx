@@ -9,8 +9,7 @@ interface FootageProps {
   label: string;
   pauseLabel: string;
   playLabel: string;
-  /** "view" plays while on screen; a boolean plays while true. */
-  playing: "view" | boolean;
+  playing: boolean;
   loop?: boolean;
   priority?: boolean;
   className?: string;
@@ -38,24 +37,12 @@ export function Footage({
   hidden = false,
   caption,
 }: FootageProps) {
-  const frame = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [inView, setInView] = useState(false);
   // A visitor's own pause or play, remembered only while the clip is still asked for the same way.
   const [held, setHeld] = useState<{ wanted: boolean; run: boolean } | null>(null);
   const [running, setRunning] = useState(false);
 
-  useEffect(() => {
-    if (playing !== "view" || !frame.current) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)), {
-      threshold: 0.35,
-    });
-    observer.observe(frame.current);
-    return () => observer.disconnect();
-  }, [playing]);
-
-  const wanted = playing === "view" ? inView : playing;
-  const shouldRun = held && held.wanted === wanted ? held.run : wanted && !reducedMotion();
+  const shouldRun = held && held.wanted === playing ? held.run : playing && !reducedMotion();
 
   useEffect(() => {
     const element = video.current;
@@ -67,7 +54,7 @@ export function Footage({
   }, [shouldRun, restart]);
 
   return (
-    <figure ref={frame} className={className ? `call-footage ${className}` : "call-footage"} hidden={hidden}>
+    <figure className={className ? `call-footage ${className}` : "call-footage"} hidden={hidden}>
       <div className="call-footage-frame">
         <video
           ref={video}
@@ -98,7 +85,7 @@ export function Footage({
               if (element.ended) element.currentTime = 0;
               void element.play().catch(() => setRunning(false));
             }
-            setHeld({ wanted, run: !running });
+            setHeld({ wanted: playing, run: !running });
           }}
         >
           {running ? (

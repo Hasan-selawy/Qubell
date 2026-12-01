@@ -585,60 +585,33 @@ html:has(.call) {
   aspect-ratio: 540 / 1168;
 }
 
-/* ---------- your kitchen ---------- */
-.call-brand {
-  display: grid;
-  gap: 24px;
-  background: var(--c-bg-2);
-}
-.call-brand .call-lead {
-  margin-top: 20px;
+/* Static crops keep the two brand palettes visible in a small space. */
+.call-brand-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  max-inline-size: 54rem;
+  margin-block-start: 24px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--c-line);
   color: var(--c-muted);
 }
-.call-kitchens {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
-  width: 100%;
-  max-width: 1360px;
-  margin-inline: auto;
-  padding: 32px var(--c-gutter) 8px;
+.call-brand-preview figcaption {
+  flex: 1 1 20rem;
+  text-wrap: pretty;
 }
-.call-kitchen {
-  display: grid;
-  gap: 14px;
-  align-content: start;
+.call-brand-stills {
+  display: flex;
+  gap: 8px;
 }
-.call-kitchen:nth-child(even) {
-  margin-top: clamp(24px, 6vw, 88px);
-}
-/* Crop to the header, the kitchen and the ticket rail: the part that changes with the scene. */
-.call-kitchen .call-footage-frame {
-  aspect-ratio: 32 / 27;
-}
-/* The Arabic guest header stacks its language switch on a second row, so the rail sits lower. */
-.call-kitchen:lang(ar) .call-footage-frame {
-  aspect-ratio: 15 / 14;
-}
-.call-kitchen video {
+.call-brand-stills img {
+  inline-size: clamp(92px, 14vw, 136px);
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   object-position: top;
-}
-.call-kitchen figcaption {
-  display: grid;
-  gap: 2px;
-  color: var(--c-fg);
-}
-.call-kitchen figcaption b {
-  font-family: var(--c-display);
-  font-size: 1.375rem;
-  font-weight: 700;
-}
-.call-kitchen figcaption span {
-  color: var(--c-muted);
-}
-.call-note {
-  font-size: 0.875rem;
-  color: var(--c-muted);
+  border-radius: 12px;
 }
 
 /* ---------- counter points ---------- */
@@ -817,19 +790,6 @@ html:has(.call) {
   }
   .call-points {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .call-kitchens {
-    grid-template-columns: repeat(4, 68vw);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--c-gutter);
-    padding-bottom: 16px;
-  }
-  .call-kitchen {
-    scroll-snap-align: start;
-  }
-  .call-kitchen:nth-child(even) {
-    margin-top: 0;
   }
 }
 @media (max-width: 420px) {

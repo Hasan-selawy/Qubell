@@ -204,7 +204,7 @@ A two-volume palette: one hot signal yellow for the loud planes, a cool grey-gre
 
 ### Neutral
 - **Counter Paper** (bg): the quiet page ground, and the hero ground after Ready.
-- **Shelf Grey** (bg-2): the "your kitchen" band and the empty footage frame behind a loading video.
+- **Shelf Grey** (bg-2): the empty footage frame behind a loading video.
 - **Quiet Ink** (fg): body text, headings, chip borders and the 3px rules on the quiet planes.
 - **Low Voice** (muted): secondary prose, inactive station titles, FAQ answers, footage captions.
 - **Hairline** (line): the 3px journey axis and 1px FAQ dividers.
@@ -252,9 +252,9 @@ One centred container (1360px max) with a fluid gutter (clamp(16px, 4vw, 48px)).
 
 The hero is a full-viewport (100svh) grid: nav on top, then copy anchored bottom-start beside a tall footage column (min(68svh, 700px) high, at the phone clip's 540:1168 ratio). The shout field is absolutely positioned behind both and clipped by the hero.
 
-"How it works" is one axis: a list of stations along a 3px ruled line at the inline start, each 78svh tall, beside a sticky full-height stage that swaps to the active station's clip. "Your kitchen" is a four-column staggered row (even items drop by clamp(24px, 6vw, 88px)). Counter points sit in two columns, each under a 3px ink rule.
+"How it works" is one axis: a list of stations along a 3px ruled line at the inline start, each 78svh tall, beside a sticky full-height stage that swaps to the active station's clip. Two small stills and a caption at the end show restaurant branding. Counter points sit in two columns, each under a 3px ink rule.
 
-Breakpoints: at 1080px the nav links hide. At 860px everything goes single column: the hero drops its min-height and stacks footage under copy, shout voices are repositioned above the headline and beside the footage (two are hidden), hero buttons stretch full width, the journey stage sticks to the top at 52svh with stations at 48svh beneath it, and the kitchen row becomes a horizontal scroll-snap strip of 68vw items. At 420px the nav button narrows its padding.
+The nav links hide at 1080px. At 860px the hero stacks footage under its copy, the shout voices sit above the headline and beside the footage, and the hero buttons stretch full width. The journey stage sticks to the top at 52svh with 48svh stations beneath it. The branding caption can wrap above the stills. The nav button narrows its padding at 420px.
 
 All placement uses logical properties (inline-start, padding-inline, margin-block), so Arabic RTL mirrors without overrides.
 
@@ -294,7 +294,7 @@ Heavy, pressable pills set in the voice face.
 
 ### Footage
 Real app screen recordings, muted, inline and looping, never autoplaying under reduced motion.
-- **Frame:** 20px radius, Shelf Grey behind the poster, Footage lift shadow, video covering the frame. Aspect ratio follows the clip (540:1168 phone, 1280:890 counter, 32:27 cropped kitchen; 15:14 for Arabic kitchens).
+- **Frame** uses a 20px radius, Shelf Grey behind the poster, the footage lift shadow, and video covering the clip's aspect ratio (540:1168 phone, 1280:890 counter). The branding stills use a 4:3 crop with 12px corners.
 - **Bar:** caption and a 44px round play/pause toggle on one line under the frame. The toggle is a currentColor 2px inset ring that fills with a 12% wash on hover.
 
 ### Navigation

@@ -242,3 +242,5 @@ Keep the broad neutral receipt and surrounding surface across Preparing, Ready a
 
 Record the landing page's guest footage from the receipt layout with sample restaurants and both brand colours. Use the full queue as the waiting poster so visitors with reduced motion see the current design.
 
+Show custom branding with two static receipt examples and a sentence at the end of the landing page's guest journey. This keeps the examples close to the order flow and saves visitors four additional video loads.
+

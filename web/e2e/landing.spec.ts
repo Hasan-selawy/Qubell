@@ -50,9 +50,14 @@ test("the rush goes quiet with one Ready tap", async ({ page, appLocale }) => {
   await expect(hero).toHaveAttribute("data-volume", "loud");
   await expect(page.getByRole("button", { name: t.pressReady })).toBeVisible();
 
-  // Every clip and still the page asks for is real footage that ships with the app.
+  const branding = page.locator("#how #brand");
+  await expect(branding).toHaveText(t.brandPreview);
+  await expect(branding.locator("img")).toHaveCount(2);
+  await expect(page.locator('video source[src*="/kitchen-"]')).toHaveCount(0);
+
+  // The recordings and branding stills ship with the app.
   const media = await page
-    .locator("video source, video[poster]")
+    .locator("video source, video[poster], #brand img")
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("src") ?? node.getAttribute("poster")!));
   expect(media.length).toBeGreaterThan(10);
   const statuses = await page.evaluate(

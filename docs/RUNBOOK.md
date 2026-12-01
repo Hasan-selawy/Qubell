@@ -286,7 +286,7 @@ Open `/admin/login` for the existing platform administrator, create an owner, re
 
 Visit a guest order in Arabic and English at phone width. Check that the neutral receipt stays dominant, the printer and Follow button use the restaurant's primary colour, and the slot lip, ticket clip, games button and review link use its secondary colour. Follow the order to see the enabled-alert stamp, then mark it Ready and Collected at the cashier to check the receipt stamps and the optional review link. Repeat in dark mode and in the demo phone preview.
 
-For a guest-only design change, film the landing clips from `web/` with `pnpm exec playwright test -c scripts/film/playwright.film.config.ts --grep 'guest journey|kitchen'`, then run `node scripts/film/encode.mjs --guest`. Check the waiting and Ready posters, the guest journey and all four restaurant samples in Arabic and English.
+For a guest-only design change, film the landing clips and the two branding stills from `web/` with `pnpm exec playwright test -c scripts/film/playwright.film.config.ts --grep 'guest journey|kitchen (GRILL|COFFEE)'`, then run `node scripts/film/encode.mjs --guest`. Check the waiting and Ready posters, the guest journey, and the Grill and Coffee stills in Arabic and English.
 
 For changes to guest audio, Follow, or order polling, run the audio unit tests in `web/src/features/guest/lib/readySound.test.ts` and the guest journey in `web/e2e/guest.spec.ts`. Also verify on a real Android phone with Chrome and an iPhone with Safari using trusted HTTPS.
 
