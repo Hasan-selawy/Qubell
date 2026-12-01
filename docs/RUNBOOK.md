@@ -288,6 +288,8 @@ Visit a guest order in Arabic and English at phone width. Check that the neutral
 
 For a guest-only design change, film the landing clips and the two branding stills from `web/` with `pnpm exec playwright test -c scripts/film/playwright.film.config.ts --grep 'guest journey|kitchen (GRILL|COFFEE)'`, then run `node scripts/film/encode.mjs --guest`. Check the waiting and Ready posters, the guest journey, and the Grill and Coffee stills in Arabic and English.
 
+For a landing palette change, run `pnpm exec playwright test e2e/landing.spec.ts` after `pnpm build`. Check the teal hero and close, the mint Ready button, and the quiet hero in light and dark mode.
+
 For changes to guest audio, Follow, or order polling, run the audio unit tests in `web/src/features/guest/lib/readySound.test.ts` and the guest journey in `web/e2e/guest.spec.ts`. Also verify on a real Android phone with Chrome and an iPhone with Safari using trusted HTTPS.
 
 1. Open a Preparing guest order with notifications disabled for the site so you can identify in-page audio. Tap **Follow my order** and confirm one short buzz.

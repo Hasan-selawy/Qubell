@@ -244,3 +244,7 @@ Record the landing page's guest footage from the receipt layout with sample rest
 
 Show custom branding with two static receipt examples and a sentence at the end of the landing page's guest journey. This keeps the examples close to the order flow and saves visitors four additional video loads.
 
+## 2026-12-01 — Use the shared Qubell palette on the landing page
+
+Use Qubell teal and navy for the initial hero, closing section and marketing controls. The Ready button uses pale mint and a navy outline on the teal hero. Pressing Ready exposes the quiet theme surface. Sample receipt footage demonstrates restaurant branding.
+

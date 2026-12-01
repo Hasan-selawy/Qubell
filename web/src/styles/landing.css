@@ -1,23 +1,21 @@
 /*
  * Landing page: "The Call". The page opens at full volume, order numbers shouted across a rush-hour
- * counter on signal yellow; one Ready tap drops every voice to a whisper. Weight is volume: 900 shouts,
- * 100 whispers. Footage frames are 20px; every control is a pill. State swaps are instant, never faded.
+ * counter in Qubell teal. One Ready tap drops every voice to a whisper on a neutral surface.
  */
 .call {
-  --c-shout: #ffd84a;
-  --c-shout-idle: #e6b512;
-  --c-shout-ink: #111418;
-  --c-shout-muted: #4a3f12;
-  --c-bell: #14bba6;
-  --c-bell-ink: #111418;
+  --c-shout: var(--qb-teal);
+  --c-shout-idle: color-mix(in srgb, var(--qb-teal) 82%, var(--qb-navy));
+  --c-shout-ink: var(--qb-navy);
+  --c-shout-muted: color-mix(in srgb, var(--qb-navy) 82%, var(--qb-teal));
+  --c-bell: #d7f5f0;
   --c-bg: #f3f5f4;
   --c-bg-2: #e6ebe9;
-  --c-fg: #111418;
+  --c-fg: var(--qb-navy);
   --c-muted: #4a5451;
   --c-line: #c3cbc8;
   --c-whisper: #cfd6d3;
-  --c-focus: #111418;
-  --c-shadow: 0 24px 60px -24px rgb(17 20 24 / 0.45), 0 4px 14px -6px rgb(17 20 24 / 0.25);
+  --c-focus: var(--qb-navy);
+  --c-shadow: 0 24px 60px -24px rgb(11 18 32 / 0.45), 0 4px 14px -6px rgb(11 18 32 / 0.25);
   --c-r: 20px;
   --c-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --c-display: "Alexandria", "Rubik", system-ui, sans-serif;
@@ -34,13 +32,13 @@
   text-rendering: optimizeLegibility;
 }
 [data-theme="dark"] .call {
-  --c-bg: #111418;
-  --c-bg-2: #1a1f24;
+  --c-bg: var(--qb-navy);
+  --c-bg-2: #141d2f;
   --c-fg: #eef1f0;
   --c-muted: #a7b1ad;
   --c-line: #39424a;
   --c-whisper: #262d33;
-  --c-focus: #ffd84a;
+  --c-focus: var(--qb-teal);
   --c-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7), 0 4px 14px -6px rgb(0 0 0 / 0.5);
 }
 
@@ -72,6 +70,11 @@ html:has(.call) {
 .call ::selection {
   background: var(--c-shout);
   color: var(--c-shout-ink);
+}
+.call-hero[data-volume="loud"] ::selection,
+.call-close ::selection {
+  background: var(--c-shout-ink);
+  color: #fff;
 }
 .call a {
   color: inherit;
@@ -150,7 +153,8 @@ html:has(.call) {
 }
 .call-btn[data-v="bell"] {
   background: var(--c-bell);
-  color: var(--c-bell-ink);
+  color: var(--c-shout-ink);
+  border-color: var(--c-shout-ink);
 }
 .call-btn[data-v="line"] {
   background: transparent;
@@ -162,7 +166,7 @@ html:has(.call) {
     background: #2a3038;
   }
   .call-btn[data-v="bell"]:hover {
-    background: #2fd0bb;
+    background: #fff;
   }
   .call-btn[data-v="line"]:hover {
     background: color-mix(in srgb, currentColor 10%, transparent);
@@ -332,6 +336,7 @@ html:has(.call) {
   padding-block-end: 8px;
 }
 .call-h1 {
+  color: inherit;
   font-size: clamp(2.75rem, 6.2vw, 5.75rem);
   font-weight: 800;
   line-height: 1.04;
@@ -366,7 +371,7 @@ html:has(.call) {
   min-height: 64px;
   padding-inline: 32px;
   font-size: 1.1875rem;
-  box-shadow: 0 10px 24px -10px rgb(17 20 24 / 0.55);
+  box-shadow: 0 10px 24px -10px rgb(11 18 32 / 0.55);
 }
 .call-quiet {
   min-height: 1.6em;
@@ -689,6 +694,7 @@ html:has(.call) {
   padding-block: clamp(80px, 14vh, 160px);
 }
 .call-close-title {
+  color: inherit;
   max-width: 16ch;
   font-size: clamp(2.75rem, 7vw, 6rem);
   font-weight: 900;

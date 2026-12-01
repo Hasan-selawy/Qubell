@@ -2,35 +2,35 @@
 name: Qubell
 description: The Call, the visual world of Qubell's public landing page. Scoped to the marketing surface only.
 colors:
-  shout: "#ffd84a"
-  shout-idle: "#e6b512"
-  shout-ink: "#111418"
-  shout-muted: "#4a3f12"
-  bell: "#14bba6"
-  bell-hover: "#2fd0bb"
-  bell-ink: "#111418"
+  shout: "#14bba6"
+  shout-idle: "#129d8e"
+  shout-ink: "#0b1220"
+  shout-muted: "#0d3038"
+  bell: "#d7f5f0"
+  bell-hover: "#ffffff"
+  bell-ink: "#0b1220"
   ink-hover: "#2a3038"
   bg: "#f3f5f4"
   bg-2: "#e6ebe9"
-  fg: "#111418"
+  fg: "#0b1220"
   muted: "#4a5451"
   line: "#c3cbc8"
   whisper: "#cfd6d3"
-  focus: "#111418"
-  bg-dark: "#111418"
-  bg-2-dark: "#1a1f24"
+  focus: "#0b1220"
+  bg-dark: "#0b1220"
+  bg-2-dark: "#141d2f"
   fg-dark: "#eef1f0"
   muted-dark: "#a7b1ad"
   line-dark: "#39424a"
   whisper-dark: "#262d33"
-  focus-dark: "#ffd84a"
+  focus-dark: "#14bba6"
 typography:
   shout:
     fontFamily: "Alexandria, Rubik, system-ui, sans-serif"
     fontSize: "clamp(1.6rem, 4.4vw, 4.4rem) to clamp(5rem, 17vw, 17rem)"
-    fontWeight: 900
+    fontWeight: 200
     lineHeight: 1
-    fontVariation: "wght 900 calling, 700 idle, 100 quiet"
+    fontVariation: "wght 200 calling and idle, 100 quiet"
   display:
     fontFamily: "Alexandria, Rubik, system-ui, sans-serif"
     fontSize: "clamp(2.75rem, 7vw, 6rem)"
@@ -167,40 +167,40 @@ components:
 
 > **Scope.** This file records "The Call", the visual world of the public landing page only (`web/src/app/(marketing)/`, styled by `web/src/styles/landing.css` and `landing-fonts.css`). Every token lives on the `.call` root and is redefined under `[data-theme="dark"] .call`; nothing here leaks into the rest of the app.
 >
-> The product surfaces (guest, counter, owner, admin) run on a separate, older system called "Line & Bell": `web/src/styles/tokens.css`, `line-bell.css`, `guest.css`, `kitchen.css`, set in Changa and Rubik with the Qubell teal (#14bba6) as a fill under navy text (#0b1220). It is not documented here. The two systems share exactly two things: the teal bell colour and Rubik as the reading face.
+> The landing page shares Qubell teal (#14bba6), navy (#0b1220) and the Rubik reading face with the guest, counter, owner and admin surfaces. The shared brand colours come from `web/src/styles/tokens.css`. The landing page uses Alexandria for display type.
 
 ## Overview
 
 **Creative North Star: "The Call"**
 
-The page is a cashier calling order numbers across a rush-hour counter. It opens at full volume: a full-bleed signal-yellow field with order numbers in Arabic and English shouted across it at weight 900, each one taking its turn to flare dark and then fall back. One tap on the teal Ready button drops every voice to a hairline whisper and drains the yellow to off-white in a single frame. The rest of the page lives in that quiet, and the close returns to yellow for one last loud moment around the demo button.
+The page is a cashier calling order numbers across a rush-hour counter. It opens with a full-bleed Qubell teal field and a band of thin Arabic and English order numbers. Each takes a turn in navy, then falls back. Ready changes the hero to the quiet theme surface in one frame. The closing demo section returns to Qubell teal.
 
-Volume is carried by type weight, not by colour or size alone. Alexandria is a single variable face from 100 to 900, and the system uses its whole range as a volume dial: 900 for shouting, 800 for statements, 700 for labels, 100 to 250 for whispers and inactive states. Proof is real Qubell footage filmed from the running app, shown in plain rounded frames with no device bezels and with its caption and play control on the line beneath. Density is low and theatrical: very large type, generous section padding, one idea per viewport.
+Alexandria sets the weight hierarchy for headlines, labels and station titles. Decorative order numbers stay thin and change colour as each one is called. Real app footage sits in rounded frames with captions and playback controls underneath. Generous section padding gives each section room.
 
 The world rejects the category default of a headline beside a phone mockup, logo strips, and feature cards. There are no cards anywhere on the page; grouping is done with ink rules and pills.
 
 **Key Characteristics:**
-- Two volumes: loud planes in signal yellow, quiet planes in cool off-white.
+- The hero and close use Qubell teal. Quiet sections use cool off-white in light mode and navy in dark mode.
 - Weight is volume: Alexandria variable from 100 to 900, with weight changes as the main state signal.
-- Teal appears only on the Ready action.
+- Pale mint and a navy outline distinguish the Ready action on teal.
 - Real app footage in 20px frames; every control and chip is a full pill.
 - State swaps are instant colour changes; only weight is allowed to glide.
 - Arabic-first, RTL-native, logical properties throughout.
 
 ## Colors
 
-A two-volume palette: one hot signal yellow for the loud planes, a cool grey-green neutral family for the quiet ones, and a single teal kept for the bell.
+Qubell teal and navy anchor the page. Cool neutrals carry the quieter sections.
 
 ### Primary
-- **Signal Yellow** (shout): the loud plane. Fills the hero at rest and the closing section, and is the text colour on every ink button, so the call to action always carries the shout with it. Also the `::selection` fill and the dark-theme focus ring.
-- **Idle Yellow** (shout-idle): the shouted numbers between their turns. A darker step of the same yellow, deliberately low-contrast against Signal Yellow because the field is decoration and is hidden from assistive tech.
-- **Counter Ink** (shout-ink): the cool near-black that reads on yellow. Hero and close text, the flaring shout, ink button fill, and the focus ring inside loud planes.
-- **Mustard Shade** (shout-muted): secondary text on yellow (hero lead, footage captions in the loud hero, close lead). Never used on the quiet planes.
+- **Qubell Teal** (`shout`) fills the initial hero and closing section. It also supplies the ink buttons' text and the dark theme's quiet focus ring.
+- **Idle Teal** (`shout-idle`) mixes teal with navy for the decorative order numbers between their turns.
+- **Qubell Navy** (`shout-ink`) supplies headings, ink button fills and focus outlines on teal.
+- **Deep Teal** (`shout-muted`) supplies supporting text on teal.
 - **Ink Lift** (ink-hover): the ink button's hover fill.
 
 ### Secondary
-- **The Bell** (bell): Qubell teal. Fills the Ready button and nothing else on the page. Text on it is Counter Ink (bell-ink).
-- **Bright Bell** (bell-hover): Ready button hover fill.
+- **Pale Mint** (`bell`) fills the Ready button. Navy supplies its label and outline.
+- **White** (`bell-hover`) is the Ready button's hover fill.
 
 ### Neutral
 - **Counter Paper** (bg): the quiet page ground, and the hero ground after Ready.
@@ -209,12 +209,10 @@ A two-volume palette: one hot signal yellow for the loud planes, a cool grey-gre
 - **Low Voice** (muted): secondary prose, inactive station titles, FAQ answers, footage captions.
 - **Hairline** (line): the 3px journey axis and 1px FAQ dividers.
 - **Whisper** (whisper): the shouted numbers after Ready, at weight 100.
-- **Dark theme** (bg-dark, bg-2-dark, fg-dark, muted-dark, line-dark, whisper-dark): the same roles on a near-black ground. The focus ring turns Signal Yellow (focus-dark). The loud planes do not change in dark theme: yellow stays yellow and Counter Ink stays its text.
+- **Dark theme** uses navy and light text on quiet sections, with a teal focus ring. The teal hero and close use navy text in both themes.
 
 ### Named Rules
-**The Two Volumes Rule.** Signal Yellow belongs only to loud planes: the hero at rest and the close. Everything between them is quiet ground. Never tint a quiet section yellow or use yellow as an accent inside one.
-
-**The Bell Is Earned Rule.** Teal (#14bba6) marks the single action that makes the room quiet. It is never decoration, never text colour, never a border, and never a second button.
+**The Two Volumes Rule.** The initial hero and closing section use Qubell teal. Quiet sections use the theme surface. Pale mint identifies the Ready interaction within the hero.
 
 **The Hard Swap Rule.** Colour and background changes between states are instant: no colour transitions and no opacity cross-fades when a state flips. The only opacity change on the page is the scroll-linked recession of the shout field as the hero leaves the viewport.
 
@@ -226,7 +224,7 @@ A two-volume palette: one hot signal yellow for the loud planes, a cool grey-gre
 **Character:** Alexandria is the voice: everything that speaks (headings, buttons, chips, questions, station titles, kitchen names) is set in it, and its weight axis is the volume knob. Rubik is the reading face for prose, kept steady so the voice can move.
 
 ### Hierarchy
-- **Shout** (900 calling, 700 idle, 100 quiet; clamp(1.6rem, 4.4vw, 4.4rem) up to clamp(5rem, 17vw, 17rem); line-height 1): the decorative order-number field in the hero. Eight voices at fixed positions, each with its own size and turn in a 7.2s cycle.
+- **Shout** uses weight 200 for calling and idle, then weight 100 in the quiet hero. The decorative number row changes colour over a 7.2s cycle.
 - **Display** (900, clamp(2.75rem, 7vw, 6rem), 1.04): the closing headline only. The loudest set text on the page, max 16ch.
 - **Headline** (800, clamp(2.75rem, 6.2vw, 5.75rem), 1.04): the hero h1.
 - **Hush headline** (200 then 800, clamp(2.5rem, 5.6vw, 5.25rem), 1.12): two stacked lines after the hero, a muted whisper line over a full-weight line. Max 18ch, centred.
@@ -234,13 +232,13 @@ A two-volume palette: one hot signal yellow for the loud planes, a cool grey-gre
 - **Station title** (250 inactive in Low Voice, 800 active in Quiet Ink; clamp(1.75rem, 3vw, 2.75rem); 1.2): journey stations. Weight is the active marker.
 - **Point title** (700, clamp(1.375rem, 2.2vw, 1.875rem), 1.25): the counter points list.
 - **Question** (600 closed, 800 open; clamp(1.0625rem, 1.6vw, 1.25rem); 1.4): FAQ triggers.
-- **Lead** (Rubik 400, or 500 on yellow; clamp(1.0625rem, 1.4vw, 1.25rem); 1.6): intro paragraphs, max 34rem.
+- **Lead** (Rubik 400, or 500 on teal; clamp(1.0625rem, 1.4vw, 1.25rem); 1.6): intro paragraphs, max 34rem.
 - **Body** (Rubik 400, 1.0625rem, 1.6): all other prose, 32 to 44rem measures.
 - **Label** (Alexandria 700, 1.0625rem, line-height 1; small 0.9375rem): buttons; chips use 600 at 0.9375rem.
 - **Caption** (Rubik 400, 0.875rem): footage captions and the sample-restaurant note.
 
 ### Named Rules
-**The Weight Is Volume Rule.** State and emphasis are expressed by moving along the weight axis: shout 900, statement 800, label 700, question 600, whisper 100 to 250. An active or open item gets heavier; an inactive one gets lighter and muted. Do not signal state with a new colour where a weight change will do.
+**The Weight Is Volume Rule.** Statements use weight 800, labels use 700, and questions use 600. An active station gets heavier. The decorative numbers remain thin during the call and drop to weight 100 when the hero quiets.
 
 **The Two Voices Rule.** Alexandria speaks, Rubik reads. Never set running prose in Alexandria, and never set a heading, button or chip in Rubik.
 
@@ -260,7 +258,7 @@ All placement uses logical properties (inline-start, padding-inline, margin-bloc
 
 ## Elevation & Depth
 
-Flat by default. Depth comes from plane colour (yellow loud planes, Counter Paper quiet, Shelf Grey band) and from 3px ink rules, not from layered surfaces. Shadows are reserved for objects that stand in front of the page: the footage frames and the Ready button.
+The teal and neutral surfaces give the page depth. Three-pixel rules guide the eye, and the footage frames and Ready button cast shadows.
 
 ### Shadow Vocabulary
 - **Footage lift** (`box-shadow: 0 24px 60px -24px rgb(17 20 24 / 0.45), 0 4px 14px -6px rgb(17 20 24 / 0.25)`; dark: `0 24px 60px -24px rgb(0 0 0 / 0.7), 0 4px 14px -6px rgb(0 0 0 / 0.5)`): every footage frame.
@@ -281,12 +279,12 @@ Two corners and a rule. Footage frames round to 20px and clip their video. Every
 ### Buttons
 Heavy, pressable pills set in the voice face.
 - **Shape:** full pill (999px), 2px transparent border so outline variants keep the same box.
-- **Ink (primary):** Counter Ink fill with Signal Yellow text, 56px tall, 28px inline padding. Carries the demo link everywhere. Small size (44px, 20px padding) in the nav. On the quiet hero in dark theme it inverts to yellow fill with ink text.
+- **Ink (primary)** uses navy with teal text, 56px tall with 28px inline padding. It carries the demo link, including the smaller nav version. The quiet dark hero uses teal with navy text.
 - **Ready (signature):** Bell fill with Counter Ink text, 64px tall, 32px padding, 1.1875rem, a bell-ring icon, and the Ready press shadow. Exactly one per page, in the hero.
 - **Line (secondary):** transparent with a currentColor 2px border; inherits the plane's ink. Used for "bring back the rush" and the contact action.
 - **Hover:** fill steps (Ink Lift, Bright Bell) or a 10% currentColor wash for Line. Hover rules apply only on hover-capable devices.
 - **Active:** translateY(1px) scale(0.98) over 160ms on cubic-bezier(0.16, 1, 0.3, 1).
-- **Focus:** 3px outline in the plane's focus colour (Counter Ink on loud planes and light quiet planes, Signal Yellow in dark theme).
+- **Focus** uses a 3px navy outline on teal and light surfaces and a teal outline on quiet navy surfaces.
 
 ### Chips
 - **Style:** the hush "truths": transparent pills with a 2px Quiet Ink border, Alexandria 600 at 0.9375rem, 10px by 20px padding, wrapped and centred with 10px gaps.
@@ -313,9 +311,9 @@ A full-width disclosure button (min 72px) in Alexandria 600 with a plus or minus
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Signal Yellow (#ffd84a) to the loud planes, the hero at rest and the close, with Counter Ink (#111418) text on it.
-- **Do** use the Ready button's teal (#14bba6) for the single action that makes the room quiet, and nowhere else.
-- **Do** express state and emphasis by weight on Alexandria's axis: 900 shout, 800 statement, 100 to 250 whisper.
+- **Do** use Qubell teal (#14bba6) and navy (#0b1220) for the hero, close and primary controls.
+- **Do** use pale mint and navy for the Ready button.
+- **Do** keep order numbers thin. Use Alexandria's weight axis for headings, labels and station emphasis.
 - **Do** swap colours and clips instantly on state change; let only font weight glide (900ms on the shout field, 600ms on station titles).
 - **Do** show real Qubell footage in 20px frames with the caption and a pausable control beneath, and label sample restaurants as samples.
 - **Do** make every control and chip a full pill, at least 44px tall.
@@ -326,7 +324,6 @@ A full-width disclosure button (min 72px) in Alexandria 600 with a plus or minus
 - **Don't** put footage inside a device bezel or phone mockup, and don't build the hero as a headline beside a mockup.
 - **Don't** introduce cards, logo strips or feature-card grids; group with 3px ink rules and pills instead.
 - **Don't** cross-fade or transition colour between states; the only opacity change is the scroll-linked recession of the shout field.
-- **Don't** use teal as text, borders, decoration or a second button.
 - **Don't** set prose in Alexandria or headings and buttons in Rubik.
 - **Don't** add shadows to anything other than footage frames and the Ready key.
-- **Don't** bring Line & Bell tokens (Changa, navy #0b1220, its surface greys) onto the landing page, or carry The Call's yellow and Alexandria into the product surfaces without a deliberate system change.
+- **Do** use the shared brand colour tokens and keep marketing typography scoped to the landing page.
