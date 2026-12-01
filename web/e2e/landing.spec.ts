@@ -26,7 +26,7 @@ test("animated order numbers stay clear of the hero copy", async ({ page }) => {
   await expect(field.locator(".call-shout").first()).toHaveCSS("animation-name", "call-shout");
 });
 
-test("the rush goes quiet with one Ready tap", async ({ page, appLocale }) => {
+test("the rush goes quiet with one Ready tap", async ({ page, appLocale, theme }) => {
   const t = copy(appLocale).landing;
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(t.heroTitle);
@@ -35,12 +35,18 @@ test("the rush goes quiet with one Ready tap", async ({ page, appLocale }) => {
   await expect(page.getByRole("link", { name: t.tryNow }).first()).toHaveAttribute("href", "/demo?start=1");
 
   const hero = page.locator(".call-hero");
+  const ready = page.getByRole("button", { name: t.pressReady });
   await expect(hero).toHaveAttribute("data-volume", "loud");
+  await expect(hero).toHaveCSS("background-color", "rgb(20, 187, 166)");
+  await expect(hero.locator("h1")).toHaveCSS("color", "rgb(11, 18, 32)");
+  await expect(ready).toHaveCSS("background-color", "rgb(215, 245, 240)");
+  await expect(page.locator(".call-close")).toHaveCSS("background-color", "rgb(20, 187, 166)");
   await expect(page.getByLabel(t.heroVideo)).toBeVisible();
   await expectAccessible(page);
 
-  await page.getByRole("button", { name: t.pressReady }).click();
+  await ready.click();
   await expect(hero).toHaveAttribute("data-volume", "quiet");
+  await expect(hero).toHaveCSS("background-color", theme === "dark" ? "rgb(11, 18, 32)" : "rgb(243, 245, 244)");
   await expect(page.getByRole("status")).toHaveText(t.quietLine);
   await expect(page.getByLabel(t.readyVideo)).toBeVisible();
   await expect(page.getByLabel(t.heroVideo)).toBeHidden();
@@ -48,7 +54,7 @@ test("the rush goes quiet with one Ready tap", async ({ page, appLocale }) => {
 
   await page.getByRole("button", { name: t.again }).click();
   await expect(hero).toHaveAttribute("data-volume", "loud");
-  await expect(page.getByRole("button", { name: t.pressReady })).toBeVisible();
+  await expect(ready).toBeVisible();
 
   const branding = page.locator("#how #brand");
   await expect(branding).toHaveText(t.brandPreview);
