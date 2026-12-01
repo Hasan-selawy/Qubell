@@ -284,7 +284,13 @@ Open `/admin/login` for the existing platform administrator, create an owner, re
 
 ## Ready buzzer and staff branding
 
-Phone check: open a guest order, tap "نبّهني لما يجهز" / Follow my order. The phone must buzz once right away; if it does not, the phone volume is down or the browser blocked sound. Keep the page open, mark the order Ready at the counter: the buzzer repeats every 2 seconds until "On my way". On an iPhone older than iOS 17 the ring/silent switch can still mute it. A locked phone relies on the push notification instead. Regenerate the sound with `node web/scripts/sounds/buzzer.mjs`.
+For changes to guest audio, Follow, or order polling, run the audio unit tests in `web/src/features/guest/lib/readySound.test.ts` and the guest journey in `web/e2e/guest.spec.ts`. Also verify on a real Android phone with Chrome and an iPhone with Safari using trusted HTTPS.
+
+1. Open a Preparing guest order with notifications disabled for the site so you can identify in-page audio. Tap **Follow my order** and confirm one short buzz.
+2. Switch to another browser tab. Once the confirmation buzz ends, mark the order **Ready** at the cashier. Confirm the Ready buzzer repeats while the guest tab is still in the background.
+3. Return to the guest tab and tap **On my way**. Confirm the buzzer stops. With a fresh order, repeat using **Stop alerts** before Ready and confirm the page stays quiet. Record the browser and OS versions. Check screen lock separately because the OS can suspend page audio.
+
+Regenerate the Ready buzzer with `node web/scripts/sounds/buzzer.mjs` and the keep-awake track with `node web/scripts/sounds/keep-awake.mjs` from the repository root.
 
 Branding: the owner edits it under Owner → Branding; the admin edits any restaurant from the Restaurants tab with the Branding button on its row. The cashier header shows the logo (or initials) and a colour stripe after the next page load.
 
