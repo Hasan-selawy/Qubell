@@ -5,42 +5,95 @@
  */
 
 .customer-pass {
-  display: grid;
-  gap: var(--sp-3);
-  inline-size: 100%;
-  max-inline-size: 40rem;
-  margin-inline: auto;
-  padding: 0 var(--sp-4);
+  position: relative;
+  min-block-size: 6.2rem;
+  padding: 0.55rem var(--receipt-inset) 0.2rem;
 }
-
-/* The waiting screen keeps its white ground and reserves the brand fills for the kitchen and rail. */
-.customer-pager[data-status="PREPARING"] .customer-pass {
-  --pass-bg: var(--top-bg);
-  --pass-ink: var(--top-ink);
-  --kitchen-tint: var(--top-ink);
-  padding-block: var(--sp-3);
-  background: var(--pass-bg);
+.customer-pass > .ks {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  block-size: 100%;
+  border: 0;
+  border-radius: 0;
+  opacity: 0.06;
 }
-.customer-pager[data-status="PREPARING"] .ks {
-  block-size: clamp(9.5rem, 20svh, 14rem);
+.customer-pass-status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0 auto 0.28rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--top-bg);
+  font-weight: 650;
+  font-size: var(--fs-small);
+  text-align: center;
+}
+.customer-pass-status::before {
+  content: "";
+  flex: none;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  border-radius: 50%;
+  background: #31dc91;
+  box-shadow: 0 0 0.5rem #31dc91;
+}
+.customer-pager:is([data-status="COLLECTED"], [data-status="CANCELLED"]) .customer-pass-status::before {
+  background: currentColor;
+  box-shadow: none;
+}
+.customer-pager[data-status="COLLECTED"] .customer-pass-status::before {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 0;
+  background: #bde9ae;
+  mask: url("/brand/status-collected.svg") center / contain no-repeat;
 }
 .customer-rail {
+  position: relative;
+  z-index: 2;
   container-type: inline-size;
 }
-.customer-pager[data-status="PREPARING"] .customer-rail {
-  --pass-ink: var(--text-strong);
-  padding: var(--sp-2) var(--sp-3) 0;
-  border-radius: var(--r-md);
-  background: var(--surface);
+.customer-idle-rail {
+  position: relative;
+  block-size: 4.35rem;
+  border-block-start: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  margin-block-start: 0.55rem;
 }
-.customer-pager[data-status="PREPARING"].customer-two-tone .customer-rail {
-  --pass-ink: var(--restaurant-secondary-ink);
-  background: var(--restaurant-secondary);
+.customer-idle-rail::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.35rem;
+  inset-inline: 0.4rem 3.35rem;
+  block-size: 0.2rem;
+  border-radius: 1rem;
+  background: currentColor;
+  opacity: 0.24;
 }
-@media (min-width: 40rem) {
-  .customer-pager[data-status="PREPARING"] .customer-pass {
-    border-radius: var(--r-lg);
-  }
+.customer-idle-rail > span {
+  position: absolute;
+  inset-block-start: 0.43rem;
+  inset-inline-end: 0.2rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.customer-idle-rail > span::before {
+  content: "";
+  inline-size: 60%;
+  block-size: 60%;
+  background: currentColor;
+  mask: url("/brand/status-ready.svg") center / contain no-repeat;
 }
 
 /* ---------- Kitchen pass window ---------- */
@@ -544,16 +597,16 @@
 
 .tr {
   /* Fit five intervals after reserving room for the guest's ticket and the bell. */
-  --pitch: clamp(1.25rem, calc((100cqi - 7.75rem) / 5), 2.65rem);
+  --pitch: clamp(1rem, calc((100cqi - 8rem) / 5), 2.65rem);
   --tw: min(2.15rem, calc(var(--pitch) - 0.25rem));
-  --th: 2.7rem;
-  --bell-size: 2.6rem;
+  --th: 2.85rem;
+  --bell-size: 2.2rem;
   --away: -1;
-  --paper: #fbfaf6;
+  --paper: #fffcf4;
   --paper-ink: #0b1220;
   --tr-ink: var(--pass-ink, var(--top-ink, var(--qb-navy)));
   position: relative;
-  block-size: 5rem;
+  block-size: 4.35rem;
   color: var(--tr-ink);
 }
 html[dir="rtl"] .tr {
@@ -564,25 +617,35 @@ html[dir="rtl"] .tr {
   /* The rail ends at the bell's crown, so the bell hangs from it instead of being crossed by it. */
   inset-inline: 0 calc(var(--bell-size) / 2);
   inset-block-start: 0.55rem;
-  block-size: 4px;
+  block-size: 2px;
   border-radius: 2px;
-  background: currentColor;
+  background: color-mix(in srgb, currentColor 58%, transparent);
+  box-shadow: 0 1.45rem 0 1px color-mix(in srgb, currentColor 25%, transparent);
 }
 .tr-bell {
   position: absolute;
   inset-inline-end: 0;
-  /* Crown (the icon's top edge, 1/24 of its box) touching the underside of the rail. */
-  inset-block-start: calc(0.55rem + 4px - var(--bell-size) / 24);
+  inset-block-start: 1rem;
+  display: grid;
+  place-items: center;
   inline-size: var(--bell-size);
   block-size: var(--bell-size);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 0 0.3rem 0.55rem rgb(0 0 0 / 24%);
+}
+.tr-bell::before {
+  content: "";
+  inline-size: 62%;
+  block-size: 62%;
   background: currentColor;
   mask: url("/brand/status-ready.svg") center / contain no-repeat;
-  transform-origin: 50% 4%;
 }
 .tr-ticket,
 .tr-more {
   position: absolute;
-  inset-block-start: 0.55rem;
+  inset-block-start: 0.95rem;
   inset-inline-end: calc(var(--bell-size) + 0.5rem);
   transform: translateX(calc(var(--away) * (var(--slot, 1) - 1) * var(--pitch)));
   transition:
@@ -592,15 +655,13 @@ html[dir="rtl"] .tr {
 .tr-ticket {
   inline-size: var(--tw);
   block-size: var(--th);
-  border: 2px solid var(--paper-ink);
-  border-block-start: 0;
-  border-radius: 0 0 4px 4px;
+  border-radius: 0.26rem 0.26rem 0.08rem 0.08rem;
   /* Printed order lines on the slip. */
   background:
-    linear-gradient(var(--paper-ink), var(--paper-ink)) 50% 0.8rem / 60% 2px no-repeat,
-    linear-gradient(var(--paper-ink), var(--paper-ink)) 50% 1.25rem / 40% 2px no-repeat,
-    linear-gradient(var(--paper-ink), var(--paper-ink)) 50% 1.7rem / 52% 2px no-repeat,
-    var(--paper);
+    linear-gradient(#0b122030, #0b122030) 50% 0.8rem / 60% 2px no-repeat,
+    linear-gradient(#0b122030, #0b122030) 50% 1.25rem / 40% 2px no-repeat,
+    linear-gradient(#0b122030, #0b122030) 50% 1.7rem / 52% 2px no-repeat,
+    rgb(255 252 244 / 50%);
   color: var(--paper-ink);
   box-shadow: 0 8px 12px -8px color-mix(in srgb, var(--paper-ink) 55%, transparent);
 }
@@ -610,10 +671,10 @@ html[dir="rtl"] .tr {
   position: absolute;
   left: 50%;
   inset-block-start: -0.3rem;
-  inline-size: 0.85rem;
-  block-size: 0.65rem;
+  inline-size: 0.55rem;
+  block-size: 0.77rem;
   border-radius: 2px;
-  background: var(--tr-ink);
+  background: rgb(255 252 244 / 55%);
   translate: -50% 0;
 }
 @starting-style {
@@ -624,14 +685,29 @@ html[dir="rtl"] .tr {
 .tr-mine {
   display: grid;
   place-items: center;
-  inline-size: 4.6rem;
-  block-size: 3.5rem;
-  padding-block-start: 0.35rem;
-  border-width: 2.5px;
-  background: var(--paper);
-  font: 800 1.2rem/1 var(--font-display);
+  z-index: 2;
+  inset-block-start: 0.8rem;
+  inline-size: 4.5rem;
+  block-size: 4rem;
+  padding: 0.95rem 0.2rem 0.15rem;
+  background: linear-gradient(var(--printer-accent) 0.85rem, var(--paper) 0.85rem);
+  font: 800 min(1.2rem, calc(4.1rem / (var(--chars, 3) * 0.62)))/1 var(--font-display);
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: -0.01em;
+}
+.tr-mine::before {
+  inline-size: 0.73rem;
+  background: var(--printer-accent);
+  box-shadow: 0 0.31rem 0 -0.17rem rgb(0 0 0 / 35%);
+}
+.tr-mine::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% - 0.5px);
+  block-size: 0.2rem;
+  background: var(--paper);
+  mask: conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) 0 0 / 0.4rem 100% repeat-x;
 }
 .tr-more {
   inset-block-start: 1.3rem;
@@ -649,40 +725,17 @@ html[dir="rtl"] .tr {
     opacity: 0;
   }
 }
-.tr[data-state="ready"] .tr-bell {
+.tr[data-state="ready"] .tr-bell::before {
   animation: qb-ring 1.2s var(--ease) infinite;
 }
-.tr[data-state="ready"] .tr-mine {
+.tr[data-state="ready"] .tr-bell {
   box-shadow:
-    0 0 0 4px var(--top-bg, var(--qb-teal)),
-    0 0 0 7px currentColor;
+    0 0 0 0.22rem color-mix(in srgb, var(--paper) 22%, transparent),
+    0 0 0.65rem var(--paper);
 }
-.tr-stamp {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.tr[data-state="collected"] .tr-stamp::after {
-  content: "";
-  position: absolute;
-  inset-inline-end: 0.2rem;
-  inset-block-end: 0.2rem;
-  inline-size: 1.1rem;
-  block-size: 1.1rem;
-  background: var(--paper-ink);
-  mask: url("/brand/status-collected.svg") center / contain no-repeat;
-}
-.tr[data-state="cancelled"] .tr-mine {
-  opacity: 0.7;
-}
-.tr[data-state="cancelled"] .tr-stamp::after {
-  content: "";
-  position: absolute;
-  inset-inline: -0.25rem;
-  inset-block-start: 50%;
-  block-size: 3px;
-  background: var(--paper-ink);
-  rotate: -14deg;
+.tr[data-state="ready"] .tr-mine {
+  --bell-offset: calc((100cqi - 4.5rem) / 2);
+  transform: translateX(calc(var(--away) * (var(--bell-offset) - var(--bell-size) - 0.5rem)));
 }
 .tr[data-stale="1"] {
   filter: grayscale(1);

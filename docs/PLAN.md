@@ -397,7 +397,7 @@ Staging is identical on `qubell-stg.com`; the only config difference is `App__Ro
 **Guest alert**
 - **The "Follow my order" tap** does three things: unlocks sound, asks for notification permission, and subscribes to push. None of this ever starts on page load.
 - **On READY:**
-  - An open page plays the chime.
+  - A guest page with Follow enabled loops the Ready buzzer, including while the tab is in the background and the browser allows it to run.
   - The worker sends a Web Push:
     - title: the restaurant name;
     - body: "Order #42 is ready", in the guest's language;
@@ -405,6 +405,7 @@ Staging is identical on `qubell-stg.com`; the only config difference is `App__Ro
     - badge: the Qubell one-color badge;
     - tag: the order id, so retries don't duplicate;
     - clicking it opens `/o/{token}`.
+- **Background audio is required.** The Follow tap plays a short confirmation buzz and starts the separate, unmuted 30 Hz `keep-awake.wav` loop. Keep the loop and background order polling active while the guest follows the order. Release audio when the guest stops following, the order is collected or cancelled, or the page unmounts. Verify changes to guest audio, Follow, or polling with the [phone regression check](RUNBOOK.md#ready-buzzer-and-staff-branding).
 - **When the order is collected or cancelled,** its push subscriptions are deleted.
 - **VAPID keys** are generated once per environment and kept. Changing them breaks every existing subscription.
 
@@ -488,7 +489,7 @@ web/
   - Light and dark themes.
   - shadcn/ui components (accessible, built on Radix) and lucide-react icons.
 - **Guest page:** small and fast on cheap phones; everything else is lazy-loaded.
-- **Audio:** one module owns the `HTMLAudioElement`, with a Web Audio fallback, and starts only on a tap.
+- **Audio:** one module owns separate HTML audio elements for the Ready buzzer and the keep-awake loop. The Follow tap starts both, and Web Audio provides a fallback for the buzzer.
 - **Service worker:** `public/sw.js`, written by hand, handles only `push` and `notificationclick`, and shows only validated fields.
 - **Security:** no secrets in `NEXT_PUBLIC_*` variables, and a CSP nonce set in `proxy.ts`.
 - **Accessibility:** semantic HTML, keyboard support, visible focus, and good contrast in both themes.

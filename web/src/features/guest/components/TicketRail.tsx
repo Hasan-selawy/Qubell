@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 const VISIBLE = 4;
 const LEAVE_MS = 900;
 
-type RailState = "preparing" | "ready" | "collected" | "cancelled";
+type RailState = "preparing" | "ready";
 
 /**
  * The kitchen ticket rail: the guest's ticket hangs behind the orders ahead and slides one slot
@@ -76,9 +76,12 @@ export function TicketRail({
           <bdi dir="ltr">+{more}</bdi>
         </span>
       ) : null}
-      <span className="tr-ticket tr-mine" data-testid="ticket-mine" style={slot(mine)}>
+      <span
+        className="tr-ticket tr-mine"
+        data-testid="ticket-mine"
+        style={{ "--slot": mine, "--chars": `#${number}`.length } as CSSProperties}
+      >
         <bdi dir="ltr">#{number}</bdi>
-        <span className="tr-stamp" />
       </span>
       <span className="tr-bell" />
     </div>

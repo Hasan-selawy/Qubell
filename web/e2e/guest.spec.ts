@@ -57,7 +57,8 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
     { src: expect.stringContaining("/sounds/keep-awake.wav"), loop: true },
     { src: expect.stringContaining("/sounds/ready-buzzer.wav"), loop: false },
   ]);
-  await expect(page.getByTestId("follow-order")).toHaveText(t.guest.stopSound);
+  await expect(page.getByTestId("follow-order")).toHaveText(t.guest.alertsArmed);
+  await expect(page.getByTestId("follow-order")).toHaveAccessibleName(new RegExp(t.guest.stopSound));
   const subscriptions = (await (await request.get(`${CONTROL}/tenants/${slug}/push`)).json()) as { language: string }[];
   expect(subscriptions).toHaveLength(1);
   expect(subscriptions[0]?.language).toBe(appLocale === "ar" ? "Ar" : "En");

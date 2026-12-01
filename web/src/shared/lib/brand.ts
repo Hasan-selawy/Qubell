@@ -47,7 +47,7 @@ export function brandAppearance(primary: string | null, secondary: string | null
 export const restaurantInitials = (name: string) =>
   name
     .trim()
-    .split(/s+/)
+    .split(/\s+/)
     .slice(0, 2)
     .map((word) => Array.from(word)[0])
     .join("")

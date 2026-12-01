@@ -21,7 +21,7 @@ export interface CallHeroCopy {
 
 /**
  * The rush: order numbers shouted across the counter. Tapping Ready drops every voice to a whisper at once
- * and the guest's phone (real footage) turns the restaurant's colour.
+ * and the guest's phone shows the receipt's Ready for pickup stamp in the recorded footage.
  */
 export function CallHero({ copy, media, nav }: { copy: CallHeroCopy; media: string; nav: ReactNode }) {
   const [quiet, setQuiet] = useState(false);

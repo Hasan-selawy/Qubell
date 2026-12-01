@@ -45,6 +45,13 @@ const COLOURS = {
   BAKERY: "#a8485f",
   JUICE: "#c2571a",
 } as const;
+const SECONDARY_COLOURS = {
+  journey: "#efb808",
+  GRILL: "#f6bb57",
+  COFFEE: "#e7bd85",
+  BAKERY: "#f2c360",
+  JUICE: "#b4d374",
+} as const;
 
 class Reel {
   private frame = 0;
@@ -153,6 +160,7 @@ test("guest journey", async ({ page, request, appLocale }) => {
   const slug = await createTenant(request, {
     name: SAMPLES[appLocale].journey,
     primaryColor: COLOURS.journey,
+    secondaryColor: SECONDARY_COLOURS.journey,
     kitchenScene: "GRILL",
     defaultLanguage: appLocale === "ar" ? "Ar" : "En",
   });
@@ -185,6 +193,7 @@ for (const scene of ["GRILL", "COFFEE", "BAKERY", "JUICE"] as const) {
     const slug = await createTenant(request, {
       name: SAMPLES[appLocale][scene],
       primaryColor: COLOURS[scene],
+      secondaryColor: SECONDARY_COLOURS[scene],
       kitchenScene: scene,
       defaultLanguage: appLocale === "ar" ? "Ar" : "En",
     });

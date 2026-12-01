@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { ArrowRight, Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -70,16 +71,21 @@ export function GuestOrderPage({
   const pagerClass = [
     "customer-pager",
     tenant.branded ? "customer-branded" : "",
-    tenant.twoTone ? "customer-two-tone" : "",
     order ? "" : "customer-empty-state",
   ].join(" ");
 
   const heat = kitchenHeat(status, order?.ordersAhead);
-  const railState = ready ? "ready" : collected ? "collected" : cancelled ? "cancelled" : "preparing";
   // An unknown queue count shows no rail: an empty rail would read as "you're next".
-  const showRail = Boolean(order) && !(preparing && order?.ordersAhead == null);
+  const showRail = ready || (preparing && order?.ordersAhead != null);
 
   const followLabel = alerts.armed ? (ready ? t("onMyWay") : t("stopSound")) : t("followOrder");
+  const showArmedStamp = preparing && alerts.armed;
+  const stateHeading = (
+    <h2 ref={title} className={ready || collected ? "customer-stamp" : "customer-state-title"} tabIndex={-1}>
+      {ready || collected ? <Check aria-hidden="true" /> : null}
+      {ready ? t("ready") : collected ? t("collected") : cancelled ? t("cancelled") : t("preparing")}
+    </h2>
+  );
   const receiptLink = fromBranchId ? (
     <a
       href={`${scope}/b/${fromBranchId}?manual=1`}
@@ -114,116 +120,145 @@ export function GuestOrderPage({
               </div>
             </div>
             <ThemeSwitch className="customer-language" />
-            <LanguageSwitch className="customer-language" />
+            <LanguageSwitch className="customer-language" iconOnly />
           </header>
           <div className="customer-pass">
-            <KitchenScene scene={tenant.kitchenScene} heat={heat} />
+            {preparing || ready ? <KitchenScene scene={tenant.kitchenScene} heat={heat} /> : null}
+            <p className="customer-pass-status" aria-hidden="true">
+              {preparing
+                ? t(showRail ? "liveQueue" : "preparing")
+                : ready
+                  ? t("readyNow")
+                  : t(collected ? "collectedStatus" : "cancelled")}
+            </p>
             {showRail ? (
               <div className="customer-rail">
                 <TicketRail
                   number={order.number}
                   ordersAhead={order.ordersAhead ?? null}
-                  state={railState}
+                  state={ready ? "ready" : "preparing"}
                   stale={connectionProblem}
                 />
               </div>
+            ) : collected || cancelled ? (
+              <div className="customer-idle-rail" aria-hidden="true">
+                <span />
+              </div>
             ) : null}
           </div>
+          <div className="customer-slot" aria-hidden="true" />
         </div>
       ) : null}
 
       {order || connectionProblem ? (
         <div className="customer-bottom">
-          <div className="customer-overview">
-            {connectionProblem ? (
-              <div className="customer-connection" role="alert">
-                <p className="customer-connection-heading">{t(problem === "offline" ? "offline" : "temporary")}</p>
-                {order ? <p className="customer-stale">{t("stale")}</p> : null}
-                <button type="button" className="guest-button customer-retry" disabled={checking} onClick={retry}>
-                  {checking ? t("checking") : t("retry")}
-                </button>
-              </div>
-            ) : null}
-            {order ? (
-              <h1 className="customer-order-number">
-                <span>{t("yourOrder")}</span>
-                <bdi dir="ltr" style={{ "--chars": Math.max(3, `#${order.number}`.length) } as CSSProperties}>
-                  #{order.number}
-                </bdi>
-              </h1>
-            ) : null}
-            {receiptLink}
-            {order ? (
-              <section className="customer-signal" role="status" aria-live="polite" aria-atomic="true">
-                <h2 ref={title} className="customer-state-title" tabIndex={-1}>
-                  {ready ? t("ready") : collected ? t("collected") : cancelled ? t("cancelled") : t("preparing")}
-                </h2>
-                {preparing && order.ordersAhead != null ? (
-                  <p className="customer-queue-count" data-testid="orders-ahead">
-                    {order.ordersAhead === 0 ? t("next") : t("ordersAhead", { count: order.ordersAhead })}
+          <div className="customer-receipt">
+            <div className="customer-overview">
+              {connectionProblem ? (
+                <div className="customer-connection" role="alert">
+                  <p className="customer-connection-heading">{t(problem === "offline" ? "offline" : "temporary")}</p>
+                  {order ? <p className="customer-stale">{t("stale")}</p> : null}
+                  <button type="button" className="guest-button customer-retry" disabled={checking} onClick={retry}>
+                    {checking ? t("checking") : t("retry")}
+                  </button>
+                </div>
+              ) : null}
+              {order ? (
+                <h1 className="customer-order-number">
+                  {collected ? <span className="sr-only">{t("yourOrder")}</span> : <span>{t("yourOrder")}</span>}
+                  <bdi dir="ltr" style={{ "--chars": Math.max(3, `#${order.number}`.length) } as CSSProperties}>
+                    #{order.number}
+                  </bdi>
+                </h1>
+              ) : null}
+              {receiptLink}
+              {order ? (
+                <section className="customer-signal" role="status" aria-live="polite" aria-atomic="true">
+                  {ready || collected ? null : stateHeading}
+                  {preparing && order.ordersAhead != null ? (
+                    <p className="customer-queue-count" data-testid="orders-ahead">
+                      {order.ordersAhead === 0 ? t("next") : t("ordersAhead", { count: order.ordersAhead })}
+                    </p>
+                  ) : null}
+                  <p className="customer-state-line">
+                    {ready
+                      ? t("collectAtCounter")
+                      : collected
+                        ? t("enjoy")
+                        : cancelled
+                          ? t("cancelledMessage")
+                          : t("preparingLine")}
+                  </p>
+                </section>
+              ) : null}
+            </div>
+
+            {preparing || ready ? (
+              <div className="customer-stub">
+                {ready ? (
+                  <div className="customer-stamp-row" role="status">
+                    {stateHeading}
+                  </div>
+                ) : null}
+                <div className="customer-alert-controls">
+                  <button
+                    type="button"
+                    className={showArmedStamp ? "customer-stamp customer-armed" : "customer-sound-toggle"}
+                    aria-label={showArmedStamp ? `${t("alertsArmed")}. ${followLabel}` : undefined}
+                    onClick={alerts.armed ? alerts.stop : alerts.follow}
+                    data-testid="follow-order"
+                  >
+                    {showArmedStamp ? <Check aria-hidden="true" /> : null}
+                    {showArmedStamp ? t("alertsArmed") : followLabel}
+                  </button>
+                  {preparing ? (
+                    <button
+                      type="button"
+                      className="customer-games-toggle"
+                      aria-label={t("gamesLabel")}
+                      aria-expanded={gamesOpen}
+                      aria-controls="waiting-games"
+                      onClick={() => setGamesOpen((open) => !open)}
+                    >
+                      <span className="customer-games-icon" aria-hidden="true" />
+                    </button>
+                  ) : null}
+                </div>
+                {alerts.push !== "off" ? (
+                  <p
+                    className={alerts.push === "on" ? "sr-only" : "customer-push-state"}
+                    role="status"
+                    data-testid="push-state"
+                  >
+                    {t(`push.${alerts.push}`)}
                   </p>
                 ) : null}
-                <p className="customer-state-line">
-                  {ready
-                    ? t("collectAtCounter")
-                    : collected
-                      ? t("enjoy")
-                      : cancelled
-                        ? t("cancelledMessage")
-                        : t("preparingLine")}
-                </p>
-              </section>
+              </div>
             ) : null}
           </div>
 
-          {reviewUrl ? (
-            <a className="guest-button customer-review" href={reviewUrl} target="_blank" rel="noopener noreferrer">
-              {t("review")}
-            </a>
-          ) : null}
-
-          {preparing || ready ? (
-            <div className="customer-alert-controls">
-              <div data-sound="">
-                <button
-                  type="button"
-                  className={`customer-sound-toggle ${alerts.armed ? "is-enabled" : ""}`}
-                  onClick={alerts.armed ? alerts.stop : alerts.follow}
-                  data-testid="follow-order"
-                >
-                  {followLabel}
-                </button>
-              </div>
-              {alerts.push !== "off" ? (
-                <p className="w-full text-center text-sm" role="status" data-testid="push-state">
-                  {t(`push.${alerts.push}`)}
-                </p>
-              ) : null}
+          {collected ? (
+            <div className="customer-collected-slip" role="status">
+              {stateHeading}
             </div>
           ) : null}
 
+          {reviewUrl ? (
+            <a className="customer-review" href={reviewUrl} target="_blank" rel="noopener noreferrer">
+              <span className="customer-review-copy">
+                <span>{t("reviewPrompt")}</span>
+                {t("review")}
+              </span>
+              <span className="customer-review-arrow" aria-hidden="true">
+                <ArrowRight size={20} />
+              </span>
+            </a>
+          ) : null}
+
           {preparing ? (
-            <>
-              <button
-                type="button"
-                className="customer-games-toggle"
-                aria-expanded={gamesOpen}
-                aria-controls="waiting-games"
-                onClick={() => setGamesOpen((open) => !open)}
-              >
-                <span className="customer-games-icon" aria-hidden="true" />
-                <span className="customer-games-text">
-                  <span className="customer-games-label">{t("gamesLabel")}</span>
-                  <span className="customer-games-note" aria-hidden="true">
-                    {t("gamesNote")}
-                  </span>
-                </span>
-                <span className="customer-games-chevron" aria-hidden="true" />
-              </button>
-              <section className="customer-games" id="waiting-games" hidden={!gamesOpen}>
-                {gamesOpen ? <WaitingGames /> : null}
-              </section>
-            </>
+            <section className="customer-games" id="waiting-games" hidden={!gamesOpen}>
+              {gamesOpen ? <WaitingGames /> : null}
+            </section>
           ) : null}
 
           {ready ? null : (
