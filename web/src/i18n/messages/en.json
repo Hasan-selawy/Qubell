@@ -382,7 +382,7 @@
     "quietLine": "That's it. One tap, a quiet counter, and the guest knows.",
     "again": "Bring back the rush",
     "heroVideo": "Order 144 on the guest's phone while the orders ahead of it get ready one by one",
-    "readyVideo": "Order 144 the moment staff tap Ready: the page turns the restaurant's colour",
+    "readyVideo": "Order 144 gets a Ready for pickup stamp when staff tap Ready",
     "footageNote": "Real Qubell screens, sample restaurants.",
     "pause": "Pause video",
     "play": "Play video",
@@ -412,13 +412,13 @@
       },
       {
         "clip": "ready",
-        "title": "One tap, and the screen turns your colour.",
-        "body": "Tap Ready and their page floods with your colour at once. If they turned on alerts, the phone rings too, where the browser allows it.",
-        "video": "The order page turning the restaurant's colour and saying Ready"
+        "title": "One tap stamps the receipt Ready.",
+        "body": "Tap Ready and their receipt shows that the order is ready for pickup. If they turned on alerts, the phone rings too, where the browser allows it.",
+        "video": "The guest receipt gets a Ready for pickup stamp"
       }
     ],
     "brandTitle": "The waiting page gets your kitchen.",
-    "brandBody": "Pick a kitchen scene, add your logo and colour. Guests see your restaurant, and Qubell stays in the background.",
+    "brandBody": "Pick a kitchen scene and add your logo and colours. Guests see your restaurant's branding on their digital receipt.",
     "kitchens": [
       {
         "scene": "grill",

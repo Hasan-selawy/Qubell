@@ -240,3 +240,5 @@ The user asked for customization on the cashier and admin dashboards as well. St
 
 Keep the broad neutral receipt and surrounding surface across Preparing, Ready and Collected. Map the red areas in the reference to the restaurant's primary colour and the yellow areas to its secondary colour. The live tickets hang above the slot. The perforated stub carries the Follow and game controls, an enabled-alert stamp, or the Ready stamp. Collection adds a detached stamp and shows the existing review link where configured. The guest and demo share this layout and the existing Follow and polling hooks.
 
+Record the landing page's guest footage from the receipt layout with sample restaurants and both brand colours. Use the full queue as the waiting poster so visitors with reduced motion see the current design.
+
