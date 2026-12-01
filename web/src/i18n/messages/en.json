@@ -373,7 +373,6 @@
     "metaTitle": "Qubell | Stop shouting order numbers",
     "metaDescription": "Qubell tells guests on their own phone when their order is ready. Staff tap Ready at the counter and the guest's order page changes at once. No app, no account.",
     "navHow": "How it works",
-    "navBrand": "Your kitchen",
     "navQuestions": "Questions",
     "shouts": ["144!", "Number 98!", "77", "One forty-four!", "61?", "103!", "Who's 52?", "89!"],
     "heroTitle": "Stop shouting order numbers.",
@@ -417,32 +416,7 @@
         "video": "The guest receipt gets a Ready for pickup stamp"
       }
     ],
-    "brandTitle": "The waiting page gets your kitchen.",
-    "brandBody": "Pick a kitchen scene and add your logo and colours. Guests see your restaurant's branding on their digital receipt.",
-    "kitchens": [
-      {
-        "scene": "grill",
-        "name": "Grill",
-        "place": "Coal & Salt"
-      },
-      {
-        "scene": "coffee",
-        "name": "Coffee",
-        "place": "Sabah Coffee"
-      },
-      {
-        "scene": "bakery",
-        "name": "Bakery",
-        "place": "Hara Oven"
-      },
-      {
-        "scene": "juice",
-        "name": "Juice",
-        "place": "Wadi Juice"
-      }
-    ],
-    "kitchenVideo": "The {place} waiting page with the {name} scene",
-    "sampleNote": "Sample restaurants, for illustration.",
+    "brandPreview": "Your waiting page uses your restaurant’s logo and colours. Here are two sample themes.",
     "counterTitle": "Built for busy hands.",
     "points": [
       {

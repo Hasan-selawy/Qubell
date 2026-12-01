@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CallHero } from "./_components/CallHero";
 import { Faq } from "./_components/Faq";
-import { Footage } from "./_components/Footage";
 import { Journey, type Station } from "./_components/Journey";
 
 const CONTACT = "mailto:info@qubell.store";
@@ -19,12 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-interface Kitchen {
-  scene: string;
-  name: string;
-  place: string;
-}
-
 export default async function LandingPage() {
   const t = await getTranslations("landing");
   const locale = (await getLocale()) as "ar" | "en";
@@ -33,7 +27,6 @@ export default async function LandingPage() {
   // Footage is filmed from the real app in each language (scripts/film).
   const media = `/media/landing/${locale}`;
   const stations = t.raw("stations") as Station[];
-  const kitchens = t.raw("kitchens") as Kitchen[];
   const points = t.raw("points") as { title: string; body: string }[];
   const truths = t.raw("truths") as string[];
   const faqs = t.raw("faqs") as { q: string; a: string }[];
@@ -45,7 +38,6 @@ export default async function LandingPage() {
       </a>
       <nav className="call-links" aria-label={t("mainNav")}>
         <a href="#how">{t("navHow")}</a>
-        <a href="#brand">{t("navBrand")}</a>
         <a href="#faq">{t("navQuestions")}</a>
       </nav>
       <div className="call-navend">
@@ -104,36 +96,13 @@ export default async function LandingPage() {
             {t("journeyTitle")}
           </h2>
           <Journey stations={stations} media={media} pause={t("pause")} play={t("play")} />
-        </section>
-
-        <section className="call-sec call-brand" id="brand">
-          <div className="call-wrap">
-            <h2 className="call-h2" id="brand-title">
-              {t("brandTitle")}
-            </h2>
-            <p className="call-lead">{t("brandBody")}</p>
-          </div>
-          {/* Scrolls sideways on phones, so keyboard users must be able to reach it. */}
-          <div className="call-kitchens" role="region" aria-labelledby="brand-title" tabIndex={0}>
-            {kitchens.map((kitchen) => (
-              <Footage
-                key={kitchen.scene}
-                className="call-kitchen"
-                src={`${media}/kitchen-${kitchen.scene}`}
-                label={t("kitchenVideo", { place: kitchen.place, name: kitchen.name })}
-                pauseLabel={t("pause")}
-                playLabel={t("play")}
-                playing="view"
-                caption={
-                  <>
-                    <b>{kitchen.name}</b>
-                    <span>{kitchen.place}</span>
-                  </>
-                }
-              />
-            ))}
-          </div>
-          <p className="call-wrap call-note">{t("sampleNote")}</p>
+          <figure className="call-brand-preview" id="brand">
+            <figcaption>{t("brandPreview")}</figcaption>
+            <div className="call-brand-stills">
+              <Image src={`${media}/kitchen-grill.jpg`} alt="" width={420} height={909} />
+              <Image src={`${media}/kitchen-coffee.jpg`} alt="" width={420} height={909} />
+            </div>
+          </figure>
         </section>
 
         <section className="call-wrap call-sec" id="counter" aria-labelledby="counter-title">
