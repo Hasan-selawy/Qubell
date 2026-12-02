@@ -290,6 +290,8 @@ For a guest-only design change, film the landing clips and the two branding stil
 
 For a landing palette change, run `pnpm exec playwright test e2e/landing.spec.ts` after `pnpm build`. Check the teal hero and close, the mint Ready button, and the quiet hero in light and dark mode.
 
+For FAQ copy changes, update `landing.faqs` in both message files and keep their order aligned. Open the final question in Arabic and English and confirm its answer appears and closes the previous answer.
+
 For changes to guest audio, Follow, or order polling, run the audio unit tests in `web/src/features/guest/lib/readySound.test.ts` and the guest journey in `web/e2e/guest.spec.ts`. Also verify on a real Android phone with Chrome and an iPhone with Safari using trusted HTTPS.
 
 1. Open a Preparing guest order with notifications disabled for the site so you can identify in-page audio. Tap **Follow my order** and confirm one short buzz.

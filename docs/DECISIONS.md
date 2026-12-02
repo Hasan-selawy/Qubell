@@ -248,3 +248,7 @@ Show custom branding with two static receipt examples and a sentence at the end 
 
 Use Qubell teal and navy for the initial hero, closing section and marketing controls. The Ready button uses pale mint and a navy outline on the teal hero. Pressing Ready exposes the quiet theme surface. Sample receipt footage demonstrates restaurant branding.
 
+## 2026-12-02 — Refresh the landing FAQ
+
+Use the supplied Arabic wording and align the English FAQ with it. The POS answer describes coordination with the restaurant's provider and the two receipt numbering options. The new final answer invites visitors to request a demo with their logo and colours.
+
