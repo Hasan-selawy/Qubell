@@ -93,6 +93,12 @@ test("the journey swaps its footage as the reader reaches each station", async (
   await expect(faq).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText(t.faqs[1]!.a)).toBeVisible();
   await expect(page.getByText(t.faqs[0]!.a)).toBeHidden();
+
+  await expect(page.locator("#faq button")).toHaveCount(9);
+  const moreFeatures = t.faqs[8]!;
+  await page.getByRole("button", { name: moreFeatures.q }).click();
+  await expect(page.getByText(moreFeatures.a)).toBeVisible();
+  await expect(page.getByText(t.faqs[1]!.a)).toBeHidden();
 });
 
 test("reduced motion keeps the counter quiet and the footage still", async ({ page, appLocale }) => {

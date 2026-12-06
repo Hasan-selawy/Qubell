@@ -172,6 +172,8 @@ The guest page (`GuestOrderPage`) has three pieces in `web/src/features/guest/co
 
 The guest page follows the receipt-printer design. The neutral theme surface dominates the receipt and page. The restaurant's primary colour fills the printer body and Follow button. Its secondary colour fills the printer lip, active ticket clip, games button and optional review link. The live rail overlays a low-contrast rendering of the restaurant's kitchen scene and fits the available width. Ready centres the guest's rail ticket and stamps the receipt stub. Collected shows a separate stamped slip and the optional review ticket. Reduced motion stops scene, rail and splash animations. The landing hero and guest journey use Arabic and English recordings of the same page. Two stills at the end of the journey show sample restaurant branding.
 
+The public FAQ renders `landing.faqs` from the active locale. The Arabic and English lists contain nine question-and-answer pairs in the same order and use a shared accordion.
+
 ## Single-address workspaces
 
 In single-address mode the configured root host serves marketing at `/`, staff sign-in at `/login`, the platform admin at `/admin`, and restaurant pages at `/r/{slug}`. The proxy rewrites restaurant pages to the existing internal routes. API and SignalR requests carry the same workspace prefix. ASP.NET resolves and strips that prefix before routing and still validates restaurant membership and account roles against the session. A cookie presented in the wrong workspace cannot authorize a request and remains usable in its own workspace.

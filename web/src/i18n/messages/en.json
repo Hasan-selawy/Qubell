@@ -330,35 +330,39 @@
     "faqs": [
       {
         "q": "Do guests need an app or an account?",
-        "a": "No. They scan the QR and their order opens in the browser."
+        "a": "No. Guests scan the QR code and their order page opens in the browser. They don’t need to download an app or create an account."
       },
       {
         "q": "How do guests know their order is ready?",
-        "a": "When your staff tap Ready, the page changes at once. If the guest chose to follow the order, their phone alerts them where the browser allows it."
+        "a": "When a staff member taps Ready, the guest’s phone plays a clear alert sound and the order page changes to tell them to collect their order at the counter."
       },
       {
         "q": "Can Qubell connect to our POS?",
-        "a": "Numbering is manual or automatic inside Qubell today. If you want a POS connection, write to us and we will talk it through. There is no ready-made integration to switch on."
+        "a": "Yes. We can arrange an integration with your POS provider. Manual and automatic receipt numbering are also available."
       },
       {
         "q": "Who confirms that an order was collected?",
-        "a": "Your counter staff, once they hand it over. Guests cannot change the status."
+        "a": "Only staff can confirm that an order was collected."
       },
       {
         "q": "Does it show a pickup time?",
-        "a": "No. It shows how many orders are still ahead, then Ready when staff say so. Ready means ready."
+        "a": "No. Guests see how many orders are ahead of them, without a made-up or approximate pickup time."
       },
       {
         "q": "What do guests have to share?",
-        "a": "Nothing. No name, no phone number, no sign-up."
+        "a": "Nothing. Guests just scan the code. There’s no name, phone number or sign-up required."
       },
       {
         "q": "Can I use my branding and multiple branches?",
-        "a": "Yes. Add your logo and colours. Each branch gets its own sign-in, and you see them together."
+        "a": "Yes. Add your logo and colours. Each branch gets its own sign-in, and the manager can see all branches from their account."
       },
       {
         "q": "Does Qubell support Arabic?",
         "a": "Yes, fully, from right to left."
+      },
+      {
+        "q": "Are there more features?",
+        "a": "Yes, plenty. Get in touch and we’ll set up a demo with your restaurant’s logo and colours."
       }
     ],
     "faqTitle": "Questions worth asking",
