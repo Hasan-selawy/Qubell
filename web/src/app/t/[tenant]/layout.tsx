@@ -9,7 +9,6 @@ import { serverConfig } from "@/shared/config/server";
 import { brandAppearance } from "@/shared/lib/brand";
 import { BrandStyle } from "@/shared/ui/BrandStyle";
 import { Providers } from "@/shared/ui/Providers";
-import { toKitchenScene } from "@/shared/lib/kitchen";
 import { TenantProvider } from "@/shared/ui/TenantProvider";
 
 interface Props {
@@ -40,10 +39,13 @@ export default async function TenantLayout({ children, params }: Props) {
           branded: appearance.branded,
           twoTone: appearance.twoTone,
           logoUrl: branding.logoUrl ?? null,
-          kitchenScene: toKitchenScene(branding.kitchenScene),
         }}
       >
-        <Providers key={tenant} scope={serverConfig.singleHost ? `/r/${tenant}` : ""}>
+        <Providers
+          key={tenant}
+          homeDomain={serverConfig.rootDomain}
+          scope={serverConfig.singleHost ? `/r/${tenant}` : ""}
+        >
           {children}
         </Providers>
       </TenantProvider>

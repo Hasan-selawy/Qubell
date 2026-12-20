@@ -44,6 +44,7 @@ export function useOrdersHub({ enabled, join, onChanged, onQueueChanged, onSync 
       live = accepted;
       setState(accepted ? "live" : "offline");
       if (accepted) syncRef.current?.();
+      else await connection.stop();
     }
 
     function scheduleRetry() {
@@ -53,8 +54,10 @@ export function useOrdersHub({ enabled, join, onChanged, onQueueChanged, onSync 
 
     async function open() {
       clearTimeout(retry);
+      retry = undefined;
       try {
         const connection = await createOrdersConnection();
+        if (stopped) return;
         current = connection;
         connection.on("Changed", (orderId: string, revision: number) => changedRef.current(orderId, revision));
         connection.on("QueueChanged", () => queueChangedRef.current?.());
@@ -62,7 +65,7 @@ export function useOrdersHub({ enabled, join, onChanged, onQueueChanged, onSync 
           live = false;
           setState("connecting");
         });
-        connection.onreconnected(() => void enter(connection).catch(() => setState("offline")));
+        connection.onreconnected(() => void enter(connection).catch(() => connection.stop()));
         connection.onclose(() => {
           if (stopped) return;
           live = false;
@@ -79,7 +82,8 @@ export function useOrdersHub({ enabled, join, onChanged, onQueueChanged, onSync 
         if (stopped) return;
         live = false;
         setState("offline");
-        scheduleRetry();
+        await current?.stop().catch(() => undefined);
+        if (!stopped) scheduleRetry();
       }
     }
 

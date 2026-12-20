@@ -4,13 +4,11 @@ import type { Options } from "./e2e/support/fixtures";
 
 const ROOT_DOMAIN = "qubell.localhost";
 const GATEWAY_PORT = 4300;
-const WEB_PORT = 3100;
+const WEB_PORT = Number(process.env.QUBELL_E2E_WEB_PORT ?? 3100);
 
 const matrix = [
-  { name: "ar-light", locale: "ar", theme: "light" },
-  { name: "ar-dark", locale: "ar", theme: "dark" },
-  { name: "en-light", locale: "en", theme: "light" },
-  { name: "en-dark", locale: "en", theme: "dark" },
+  { name: "ar-light", locale: "ar" },
+  { name: "en-light", locale: "en" },
 ] as const;
 
 export default defineConfig<Options>({
@@ -36,9 +34,9 @@ export default defineConfig<Options>({
       args: [`--host-resolver-rules=MAP *.${ROOT_DOMAIN} 127.0.0.1, MAP ${ROOT_DOMAIN} 127.0.0.1`],
     },
   },
-  projects: matrix.map(({ name, locale, theme }) => ({
+  projects: matrix.map(({ name, locale }) => ({
     name,
-    use: { locale: locale === "ar" ? "ar-JO" : "en-US", appLocale: locale, theme, colorScheme: theme },
+    use: { locale: locale === "ar" ? "ar-JO" : "en-US", appLocale: locale, colorScheme: "light" },
   })),
   webServer: [
     {

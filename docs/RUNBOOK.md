@@ -10,7 +10,7 @@ The product UI uses Line & Bell (`web/src/styles/line-bell.css`, self-hosted Cha
 dotnet build Qubell.slnx
 ```
 
-Requires the SDK version in `global.json` (`10.0.402`, `rollForward: latestPatch`).
+Requires the SDK version in `global.json` (`10.0.402`, `rollForward: latestPatch`). Microsoft.AspNetCore and EF Core packages are pinned at 10.0.16 in `Directory.Packages.props`. If `dotnet restore Qubell.slnx` fails with NU1902 or NU1903, bump those pins to the patched 10.0.x release rather than disabling audit.
 
 ## Secrets and environment
 
@@ -108,7 +108,7 @@ pnpm dev
 
 `pnpm dev` is the local UI. Production shape is `pnpm build` then the standalone server (`node .next/standalone/server.js`) with `HOSTNAME=0.0.0.0`. Caddy still owns `/api` and `/hubs`.
 
-Language is the `qubell-locale` cookie (`ar` or `en`), not a URL prefix. `/?lang=en` on the marketing host sets the cookie and redirects back to a clean URL. Theme is the `qubell-theme` cookie; without it every page opens light, even on a phone in dark mode.
+Language is the `qubell-locale` cookie (`ar` or `en`), not a URL prefix. `/?lang=en` on the marketing host sets the cookie and redirects back to a clean URL. All pages use the light palette. Old theme cookies are ignored.
 
 ### Playwright
 
@@ -120,7 +120,7 @@ pnpm build
 pnpm e2e
 ```
 
-The matrix is Arabic/English × light/dark, Chromium at 390×844, with axe on the pages the journeys stop on. Each test creates a tenant through `POST /__test/tenants` on the gateway (that path is not part of the product API). Node on Windows does not resolve `*.qubell.localhost`, so anything the test process fetches itself uses `127.0.0.1`. The browser does resolve those names, which is what the product's host routing needs. The gateway's control routes are how a test marks an order ready, bumps a revision, or reads stored push subscriptions without a guest URL in the payload.
+The matrix is Arabic/English on the light palette, Chromium at 390×844, with axe on the pages the journeys stop on. Each test creates a tenant through `POST /__test/tenants` on the gateway (that path is not part of the product API). Node on Windows does not resolve `*.qubell.localhost`, so anything the test process fetches itself uses `127.0.0.1`. The browser does resolve those names, which is what the product's host routing needs. The gateway's control routes are how a test marks an order ready, bumps a revision, or reads stored push subscriptions without a guest URL in the payload.
 
 ## Deploy
 
@@ -158,7 +158,7 @@ Cookie contains only a session id; each request revalidates account and tenant m
 
 ## Phase 3 restaurants and branches
 
-Admin provisions tenants and branch accounts, archives/restores, and changes numbering mode in one PUT /admin/restaurants/{id}/numbering-mode. Owners manage branding, normalized PNG logos, review URLs and branch passwords. Logos are accepted as JSON base64 (2 MiB max), decoded only as PNG/JPEG, stripped of metadata, and fitted to 512x512. Public logos return image bytes. Slugs remain permanent. Branch archival locks the branch, checks active/undoable orders, and revokes sessions; restore never restores old sessions.
+Admin provisions tenants and branch accounts, archives/restores, and changes numbering mode in one PUT /admin/restaurants/{id}/numbering-mode. Owners manage branding, normalized PNG logos, review and social URLs and branch passwords. Owner and branch passwords need at least 8 characters with the four character classes; generated passwords stay 12 characters. Identity still requires 12 characters for the platform administrator bootstrap. Logos are accepted as JSON base64 (2 MiB max), decoded only as PNG/JPEG, stripped of metadata, and fitted to 512x512. Public logos return image bytes. Slugs remain permanent. Branch archival locks the branch, checks active/undoable orders, and revokes sessions; restore never restores old sessions.
 
 ## Phase 3 orders
 
@@ -166,11 +166,11 @@ Order writes lock branch then branch_counters until commit. AUTO skips reserved 
 
 ## Phase 3 guests and push subscriptions
 
-Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery remains Phase 4.
+Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review and social URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery remains Phase 4.
 
 ## Phase 3 reports
 
-Owner reports use Today, Last7Days or Last30Days in the restaurant IANA time zone. Calendar boundaries handle daylight-saving gaps/overlaps. One parameterized PostgreSQL aggregate computes per-branch counts, preparation median/average, and pickup wait median/average. Report cohorts use order creation time, with duration samples limited to the selected window as in pager.Net. CSV quotes fields, uses invariant numbers, and prefixes formula-leading cells. Optional branchId is checked against the current tenant. Reports and CSV share the same service authorization and validation.
+Reports support Today, Last7Days, Last30Days, and Custom. Custom accepts inclusive FromDate and ToDate up to 90 calendar days. The CSV uses the same period and branch filters as the dashboard. Its Breakdown column identifies branch, total, day, and hour records. Total and branch rows include both periods. Rates are exported as percentages, timings as seconds, and hours in the restaurant’s time zone. Cells are quoted and formula-leading text is escaped.
 
 ## Phase 3 contract and authentication hardening
 
@@ -235,9 +235,9 @@ Click `https://qubell.localhost:3443/demo?start=1` (or Try it now on the landing
 
 Apply the additive `AddIsolatedPublicDemo` EF migration with the local migrator/owner connection, then restart the API. Existing `pnpm dev --port 3001` reloads frontend edits; standalone web needs a rebuild/restart. Preserve App:PublicHttpsPort=3443 and App:RootDomain=qubell.localhost. No worker changes are needed. Contract changes: POST `/api/v1/demo/start`, `/end`, `/orders`; GET `/orders`; POST `/orders/{id}/{action}`; GET `/guest/orders/{token}` and `/orders/{id}/qr`. Writes require Origin and X-XSRF-TOKEN, including anonymous starts.
 
-Regression checks: DemoServiceTests, DemoApiTests (real PostgreSQL 18 migration, isolation, lifecycle, expiry, cap, budgets, CSRF, guest mutation denial); Playwright `demo.spec.ts` in Arabic/English and light/dark at phone width with accessibility checks. Journey gateway fixtures test frontend behavior; real API behavior is covered separately by integration tests.
+Regression checks: DemoServiceTests, DemoApiTests (real PostgreSQL 18 migration, isolation, lifecycle, expiry, cap, budgets, CSRF, guest mutation denial); Playwright `demo.spec.ts` in Arabic/English at phone width with accessibility checks. Journey gateway fixtures test frontend behavior; real API behavior is covered separately by integration tests.
 
-Verification: solution build with warnings as errors; 52 unit, 32 integration and 3 architecture tests; 6 scoped Vitest tests; 52 unique demo/counter/guest/landing Playwright journeys across Arabic/English and light/dark; web build, lint and typecheck; live local HTTPS lifecycle smoke. Changed C# files pass formatting. Repository-wide formatting still reports existing line-ending/encoding violations in untouched files. The default Vitest command also discovers Playwright specs; use `pnpm exec vitest run src` for unit tests and `pnpm e2e` for journeys. Local migration applied and API/workers restarted.
+Verification: solution build with warnings as errors; 52 unit, 32 integration and 3 architecture tests; 6 scoped Vitest tests; 52 unique demo/counter/guest/landing Playwright journeys across Arabic/English and light/dark; web build, lint and typecheck; live local HTTPS lifecycle smoke. Changed C# files pass formatting. Repository-wide formatting still reports existing line-ending/encoding violations in untouched files. Use `pnpm test` for unit tests and `pnpm e2e` for journeys. Local migration applied and API/workers restarted.
 
 ## Admin sign-in without an authenticator (2026-11-09)
 
@@ -262,11 +262,19 @@ Apply `AddOrderBranchClaim` before starting the new API and workers. The migrati
 
 Create two fresh Preparing orders at one branch. Open its printed QR URL twice and confirm the newer order opens first and the older order opens second. An additional scan shows the receipt form. From an automatically opened order, tap **Not your number?** and confirm receipt entry opens directly. A QR for a specific order still opens that order directly.
 
-## Kitchen scene, logo and opening animation
+## Restaurant account and pickup checks
+
+Run the reviewed AddBranchSocialUrl migration before starting this API. It adds one nullable column on branches, with no backfill. Older API versions can run with this column present. Keep it when rolling back the app to preserve saved links.
+
+Test owner and cashier password creation and reset with eight characters including upper and lower case, a digit and a symbol. Generated passwords are 12 characters. The platform administrator bootstrap remains at 12 minimum. Confirm active sessions skip the login form, and successful logout reaches the public homepage.
+
+In the owner branch settings, save a social link with no review link. Collect an order and check the social link on the guest receipt. Undo within 30 seconds and check that both links disappear. Confirm that clearing the field hides the link on later receipts. The QR claim window remains three minutes.
+
+## Branding, logo and opening animation
 
 Apply `AddRestaurantKitchenScene` before starting the new API. It adds `restaurants.kitchen_scene` with default `GRILL` and a check constraint; existing restaurants keep working and older app builds ignore the column. To roll back the application, leave the column in place.
 
-In **Branding**, pick **Bakery**, set contrasting primary and secondary colours, and save. Open a guest order in a fresh tab and check the logo opening, followed by the oven scene. In light mode, check the white header and order details, the primary kitchen and follow action, and the secondary ticket rail. Reload once to confirm the opening only plays the first time. Mark orders ahead Ready and watch the guest's ticket slide toward the bell. Mark the guest's order Ready and check that the kitchen and rail take the primary colour, the bell rings, and the order details stay on white. Repeat with a light and dark brand colour and with reduced motion enabled. The browser suite covers these states in `web/e2e/waiting.spec.ts`.
+In **Branding**, set both colours, save and verify the header immediately. Check first navigation, switching restaurants, and the guest receipt with light and deep palettes. The receipt stays white and the animated queue uses the same tickets for every restaurant.
 
 ## Check the landing hero
 
@@ -280,15 +288,15 @@ The landing clips in `web/public/media/landing/{ar,en}` are filmed from the real
 
 The Render entrypoint enables `SINGLE_HOST=true` by default and sets `App__SingleHost` to the same value. Set `ROOT_DOMAIN` and `App__RootDomain` to the actual public hostname (for example `qubell.onrender.com`). Proxy `/r/*/api/*`, `/r/*/hubs/*` and `/admin/api/*` to the API without changing their paths. For a local startup set both mode flags to true and route those same prefixes through the HTTPS proxy. Set `SINGLE_HOST=false` to roll back to legacy host routing.
 
-Open `/admin/login` for the existing platform administrator, create an owner, restaurant and branch account, and sign in as owner on `/login` to set colours, logo and kitchen. Use `/login` with the restaurant code and branch credentials at the cashier. Print **Branch QR** from the admin or owner workspace. Create a Preparing demo order immediately before scanning. An automatic scan claims one order for up to the three-minute eligibility window, and Ready should update the guest phone without refresh.
+Open `/admin/login` for the existing platform administrator, create an owner, restaurant and branch account, and sign in as owner on `/login` to set colours and logo. Use `/login` with the restaurant code and branch credentials at the cashier. Print **Branch QR** from the admin or owner workspace. Create a Preparing demo order immediately before scanning. An automatic scan claims one order for up to the three-minute eligibility window, and Ready should update the guest phone without refresh.
 
 ## Ready buzzer and staff branding
 
-Visit a guest order in Arabic and English at phone width. Check that the neutral receipt stays dominant, the printer and Follow button use the restaurant's primary colour, and the slot lip, ticket clip, games button and review link use its secondary colour. Follow the order to see the enabled-alert stamp, then mark it Ready and Collected at the cashier to check the receipt stamps and the optional review link. Repeat in dark mode and in the demo phone preview.
+Visit a guest order in Arabic and English at phone width. Check that the neutral receipt stays dominant, the printer and Follow button use the restaurant's primary colour, and the slot lip, ticket clip, games button and review link use its secondary colour. Follow the order to see the enabled-alert stamp, then mark it Ready and Collected at the cashier to check the receipt stamps and the optional review link. Repeat in the demo phone preview.
 
-For a guest-only design change, film the landing clips and the two branding stills from `web/` with `pnpm exec playwright test -c scripts/film/playwright.film.config.ts --grep 'guest journey|kitchen (GRILL|COFFEE)'`, then run `node scripts/film/encode.mjs --guest`. Check the waiting and Ready posters, the guest journey, and the Grill and Coffee stills in Arabic and English.
+For a guest-only design change, film the landing clips and the two branding stills from `web/` with `pnpm exec playwright test -c scripts/film/playwright.film.config.ts --grep 'guest journey|branding (GRILL|COFFEE)'`, then run `node scripts/film/encode.mjs --guest`. Check the waiting and Ready posters, the guest journey, and the Grill and Coffee stills in Arabic and English.
 
-For a landing palette change, run `pnpm exec playwright test e2e/landing.spec.ts` after `pnpm build`. Check the teal hero and close, the mint Ready button, and the quiet hero in light and dark mode.
+For a landing palette change, run `pnpm exec playwright test e2e/landing.spec.ts` after `pnpm build`. Check the teal hero and close, the mint Ready button, and the quiet hero on the light palette.
 
 For FAQ copy changes, update `landing.faqs` in both message files and keep their order aligned. Open the final question in Arabic and English and confirm its answer appears and closes the previous answer.
 

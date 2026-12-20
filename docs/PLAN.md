@@ -32,24 +32,25 @@ Prepared Oct 30, 2026. Every version number in this plan was checked against the
   - Branch: one shared counter login per branch.
   - Guest: no account; uses the QR link.
 - **Admin** creates owners, restaurants (each with a subdomain and time zone), and branches. The admin also resets passwords and archives or restores branches. Owners can't sign themselves up.
-- **Owner** watches orders and reports, edits branding (colors and logo) and each branch's review link, and resets branch passwords.
+- **Owner** watches orders and reports, edits branding (colors and logo) and each branch's review and social links, and resets branch passwords.
 - **Counter (branch login):**
   - Enter a receipt number to create an order and print its QR slip.
   - Mark an order READY, or undo READY.
-  - Mark it COLLECTED, and undo collection within 3 minutes.
+  - Mark it COLLECTED, and undo collection within 30 seconds.
   - Cancel an order that is PREPARING or READY.
   - See the history page of collected and cancelled orders.
   - Reset numbering to 1, only when no active or undoable orders remain.
 - **Guest:**
   - Scans the QR and sees the order status live.
   - Taps "Follow my order" once to get a sound when it's READY, plus Web Push on Android and computers.
-  - Sees the branch's review link after collection.
+  - Sees the branch's optional review and social links after collection.
   - Can't mark the order collected.
 - **Reports:**
-  - Per branch: order counts, preparation time (median and average), and pickup wait shown separately.
-  - Periods: today, 7 days, and 30 days, using the restaurant's local calendar.
-  - CSV export.
-- **Languages and look:** Arabic (default) and English, light and dark themes, restaurant branding on counter and guest pages.
+  - Overall and per branch: order counts, completion and cancellation rates, preparation time, and pickup wait.
+  - Periods: today, 7 days, 30 days, or up to 90 custom days, using the restaurant's local calendar.
+  - Daily trends, order volume by local hour, and changes from the preceding period of equal length.
+  - CSV export for the active report filters.
+- **Languages and look:** Arabic (default) and English, a light interface, restaurant branding on counter and guest pages.
 - **Privacy:** no customer personal data and no per-staff metrics.
 
 **Drop**
@@ -255,7 +256,7 @@ tests/
 | `restaurants` | Tenants | id, name, slug (unique), primary_color, secondary_color, time_zone, default_language, archived_at |
 | `restaurant_owners` | Owner ↔ restaurant | restaurant_id + user_id (primary key) |
 | `restaurant_logos` | Processed logo | restaurant_id (primary key), content (bytea), content_type, width, height, sha256 |
-| `branches` | Branches | id, restaurant_id, name, review_url, archived_at |
+| `branches` | Branches | id, restaurant_id, name, review_url, social_url, archived_at |
 | `branch_accounts` | A branch's shared login | branch_id (primary key), user_id (unique), login_name, password_rotated_at |
 | `branch_counters` | Numbering per branch | branch_id (primary key), run, last_number, queue_revision |
 | `orders` | Orders | id, restaurant_id, branch_id, run, number, status, revision, queue_sequence, creation_request_id, created_at, ready_at, collected_at, cancelled_at |
@@ -377,6 +378,7 @@ Staging is identical on `qubell-stg.com`; the only config difference is `App__Ro
 - **Login protection:**
   - Failed logins always show the same "Invalid login" message.
   - Identity lockout, plus `login_throttles` per login name, plus a per-IP rate limit.
+- **Staff passwords** for owners and branch accounts need at least 8 characters with upper case, lower case, a digit and a symbol. Generated passwords stay 12 characters. The platform administrator bootstrap stays at 12 characters.
 - **Generated passwords** are shown once and never logged.
 - **Policies:** `Admin`, `Owner`, `Branch`. Services also check ownership (the owner owns this restaurant; the branch belongs to it).
 - **Antiforgery:** the API sets an `XSRF-TOKEN` cookie, and the frontend sends `X-XSRF-TOKEN` on every write, together with the same-origin check.
@@ -486,13 +488,13 @@ web/
 - **Styling:**
   - Tailwind CSS 4 with CSS-variable design tokens.
   - Restaurant colors are set as variables in the tenant layout.
-  - Light and dark themes.
+  - Light interface with readable restaurant colours.
   - shadcn/ui components (accessible, built on Radix) and lucide-react icons.
 - **Guest page:** small and fast on cheap phones; everything else is lazy-loaded.
 - **Audio:** one module owns separate HTML audio elements for the Ready buzzer and the keep-awake loop. The Follow tap starts both, and Web Audio provides a fallback for the buzzer.
 - **Service worker:** `public/sw.js`, written by hand, handles only `push` and `notificationclick`, and shows only validated fields.
 - **Security:** no secrets in `NEXT_PUBLIC_*` variables, and a CSP nonce set in `proxy.ts`.
-- **Accessibility:** semantic HTML, keyboard support, visible focus, and good contrast in both themes.
+- **Accessibility:** semantic HTML, keyboard support, visible focus, and good contrast across restaurant palettes.
 
 ## 10. Testing and quality
 
@@ -509,7 +511,7 @@ web/
   - Infrastructure doesn't reference Application.
 - **Frontend tests:**
   - Vitest, Testing Library, and MSW for components and hooks.
-  - Playwright with axe for the full journeys (guest, counter, owner, admin), in Arabic and English, light and dark, at phone width.
+  - Playwright with axe for the full journeys (guest, counter, owner, admin), in Arabic and English at phone width.
 - **Every bug fix adds a regression test.**
 - **Quality gates:** `dotnet build -warnaserror`, `dotnet format --verify-no-changes`, `pnpm lint`, `pnpm typecheck`, and all tests green.
 
@@ -520,14 +522,14 @@ web/
 | Item | Version |
 |---|---|
 | .NET SDK (`global.json`, `rollForward: latestPatch`) | 10.0.403 |
-| .NET / ASP.NET Core runtime (LTS until Nov 2028) | 10.0.14 |
-| Microsoft.EntityFrameworkCore, .Design | 10.0.14 |
+| .NET / ASP.NET Core runtime (LTS until Nov 2028) | 10.0.16 |
+| Microsoft.EntityFrameworkCore, .Design | 10.0.16 |
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.3 |
 | EFCore.NamingConventions | 10.0.1 |
-| Microsoft.AspNetCore.Identity.EntityFrameworkCore | 10.0.14 |
-| Microsoft.AspNetCore.DataProtection.EntityFrameworkCore | 10.0.14 |
-| Microsoft.AspNetCore.OpenApi, Microsoft.Extensions.ApiDescription.Server | 10.0.14 |
-| Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore | 10.0.14 |
+| Microsoft.AspNetCore.Identity.EntityFrameworkCore | 10.0.16 |
+| Microsoft.AspNetCore.DataProtection.EntityFrameworkCore | 10.0.16 |
+| Microsoft.AspNetCore.OpenApi, Microsoft.Extensions.ApiDescription.Server | 10.0.16 |
+| Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore | 10.0.16 |
 | Scalar.AspNetCore | 2.18.6 |
 | Asp.Versioning.Mvc | 10.2.1 |
 | FluentValidation, .DependencyInjectionExtensions | 12.2.0 |
@@ -541,7 +543,7 @@ web/
 | NSubstitute | 6.2.0 |
 | Testcontainers.PostgreSql | 4.16.0 |
 | Respawn | 7.0.0 |
-| Microsoft.AspNetCore.Mvc.Testing, Microsoft.AspNetCore.SignalR.Client | 10.0.14 |
+| Microsoft.AspNetCore.Mvc.Testing, Microsoft.AspNetCore.SignalR.Client | 10.0.16 |
 | Microsoft.Extensions.TimeProvider.Testing | 10.11.0 |
 
 **Frontend.** Pin exact versions in `package.json` (no `^`), and add `"packageManager": "pnpm@12.16.1"` and `"engines": { "node": "26.x" }`.
@@ -797,7 +799,7 @@ Admin__Password=
 | 2. Database | Models, configurations, initial migration, Migrator, `init.sql` roles | The migration applies to Postgres 18 and constraint tests pass |
 | 3. Application + API | Port business rules from pager.Net feature by feature: accounts → restaurants and branches → orders → guest → reports. Each feature gets DTOs, validators, service, repository, controller, and tests | All endpoint tests pass, including cross-tenant tests |
 | 4. Real-time + workers | Hub, signals, outbox, NotificationWorker, MaintenanceWorker | READY → push works end to end in tests |
-| 5. Frontend | Next.js setup, API client, i18n, theme; then pages in order: guest → counter → owner → admin → landing | Playwright journeys pass in Arabic and English, light and dark, at phone width |
+| 5. Frontend | Next.js setup, API client, i18n, theme; then pages in order: guest → counter → owner → admin → landing | Playwright journeys pass in Arabic and English at phone width |
 | 6. Setup | Domains, Cloudflare, Oracle servers, compose, `deploy.yml`; deploy staging | Staging works on a real Android phone (push) and a real iPhone (sound) |
 | 7. Go live | Production deploy, first admin, restaurants, backups checked, UptimeRobot on, remove the `Admin__` secrets, turn off the old Render service | Restaurants are live |
 

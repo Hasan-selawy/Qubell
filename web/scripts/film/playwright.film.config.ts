@@ -22,7 +22,7 @@ export default defineConfig<Options>({
   workers: 1,
   timeout: 15 * 60_000,
   projects: [
-    { name: "ar", use: { ...base.use, locale: "ar-JO", appLocale: "ar", theme: "light", colorScheme: "light" } },
-    { name: "en", use: { ...base.use, locale: "en-US", appLocale: "en", theme: "light", colorScheme: "light" } },
+    { name: "ar", use: { ...base.use, locale: "ar-JO", appLocale: "ar", colorScheme: "light" } },
+    { name: "en", use: { ...base.use, locale: "en-US", appLocale: "en", colorScheme: "light" } },
   ],
 });

@@ -2126,7 +2126,9 @@ export interface paths {
             parameters: {
                 query?: {
                     BranchId?: string;
+                    FromDate?: string;
                     Period?: string;
+                    ToDate?: string;
                 };
                 header?: never;
                 path?: never;
@@ -2166,7 +2168,9 @@ export interface paths {
             parameters: {
                 query?: {
                     BranchId?: string;
+                    FromDate?: string;
                     Period?: string;
+                    ToDate?: string;
                 };
                 header?: never;
                 path?: never;
@@ -2337,10 +2341,14 @@ export interface components {
             /** Format: uuid */
             branchId: string;
             branchName: string;
+            /** Format: double */
+            cancellationRate?: null | number;
             /** Format: int64 */
             cancelled: number;
             /** Format: int64 */
             collected: number;
+            /** Format: double */
+            completionRate?: null | number;
             /** Format: int64 */
             created: number;
             /** Format: double */
@@ -2351,6 +2359,7 @@ export interface components {
             prepareAverageSeconds: null | number;
             /** Format: double */
             prepareMedianSeconds: null | number;
+            previous: components["schemas"]["ReportMetrics"];
         };
         BranchRequest: {
             login: string;
@@ -2367,6 +2376,7 @@ export interface components {
             /** Format: uuid */
             restaurantId: string;
             reviewUrl: null | string;
+            socialUrl: null | string;
         };
         BrandingRequest: {
             /** @default Ar */
@@ -2405,6 +2415,7 @@ export interface components {
             reviewUrl: null | string;
             /** Format: int64 */
             revision: number;
+            socialUrl?: null | string;
             status: string;
             vapidPublicKey?: null | string;
         };
@@ -2487,15 +2498,61 @@ export interface components {
             /** Format: byte */
             image: string;
         };
+        ReportDayResponse: {
+            /** Format: int64 */
+            cancelled: number;
+            /** Format: int64 */
+            collected: number;
+            /** Format: int64 */
+            created: number;
+            /** Format: date */
+            date: string;
+        };
+        ReportHourResponse: {
+            /** Format: int64 */
+            created: number;
+            /** Format: int32 */
+            hour: number;
+        };
+        ReportMetrics: {
+            /** Format: int64 */
+            active: number;
+            /** Format: double */
+            cancellationRate?: null | number;
+            /** Format: int64 */
+            cancelled: number;
+            /** Format: int64 */
+            collected: number;
+            /** Format: double */
+            completionRate?: null | number;
+            /** Format: int64 */
+            created: number;
+            /** Format: double */
+            pickupAverageSeconds: null | number;
+            /** Format: double */
+            pickupMedianSeconds: null | number;
+            /** Format: double */
+            prepareAverageSeconds: null | number;
+            /** Format: double */
+            prepareMedianSeconds: null | number;
+        };
         ReportResponse: {
             branches: components["schemas"]["BranchReportResponse"][];
+            daily: components["schemas"]["ReportDayResponse"][];
             /** Format: date */
             fromDate: string;
             /** Format: date-time */
             fromUtc: string;
+            hourly: components["schemas"]["ReportHourResponse"][];
             period: string;
+            previous: components["schemas"]["ReportMetrics"];
+            /** Format: date */
+            previousFromDate: string;
+            /** Format: date */
+            previousToDate: string;
             /** Format: uuid */
             restaurantId: string;
+            summary: components["schemas"]["ReportMetrics"];
             timeZone: string;
             /** Format: date */
             toDate: string;
@@ -2663,6 +2720,7 @@ export interface components {
         };
         ReviewUrlRequest: {
             reviewUrl: null | string;
+            socialUrl?: null | string;
         };
         RunResponse: {
             /** Format: int32 */

@@ -2,8 +2,6 @@
   "common": {
     "powered": "Powered by Qubell",
     "signOut": "Sign out",
-    "useDark": "Use dark theme",
-    "useLight": "Use light theme",
     "close": "Close",
     "save": "Save",
     "retry": "Try again",
@@ -13,7 +11,7 @@
     "next": "Next",
     "generate": "Generate",
     "newPassword": "New password",
-    "passwordRule": "At least 12 characters with upper and lower case, a number and a symbol.",
+    "passwordRule": "At least 8 characters with upper and lower case, a number and a symbol.",
     "passwordSaved": "Password saved. Copy it now; it won't be shown again.",
     "resetPassword": "Reset password",
     "notFoundTitle": "Page not found",
@@ -27,7 +25,7 @@
   },
   "validation": {
     "required": "This field is required.",
-    "password": "Use at least 12 characters with upper and lower case, a number and a symbol.",
+    "password": "Use at least 8 characters with upper and lower case, a number and a symbol.",
     "code": "Enter the 6-digit code.",
     "receipt": "Enter a valid receipt number.",
     "color": "Use a color like #14BBA6.",
@@ -80,6 +78,7 @@
     }
   },
   "auth": {
+    "logoutFailed": "Could not sign out. Please try again.",
     "counterTitle": "Counter sign-in",
     "ownerTitle": "Owner sign-in",
     "adminTitle": "Admin sign-in",
@@ -113,6 +112,7 @@
     "collectAtCounter": "Collect it at the counter",
     "enjoy": "Enjoy your meal",
     "cancelledMessage": "This order was cancelled. Please ask the counter if you need help.",
+    "follow": "Follow us on social media",
     "reviewPrompt": "Enjoyed your order?",
     "review": "Review us on Google",
     "followOrder": "Follow my order",
@@ -175,6 +175,8 @@
     }
   },
   "counter": {
+    "elapsed": "{minutes} min",
+    "activeCount": "{count} active",
     "actions": "Counter actions",
     "orders": "Orders",
     "newOrder": "New order",
@@ -215,6 +217,7 @@
     "resetDone": "Numbering reset. The next order starts at 1."
   },
   "owner": {
+    "totalOrders": "{count} orders",
     "navigation": "Owner pages",
     "tabs": {
       "orders": "Orders",
@@ -232,9 +235,26 @@
     "periods": {
       "Today": "Today",
       "Last7Days": "Last 7 days",
-      "Last30Days": "Last 30 days"
+      "Last30Days": "Last 30 days",
+      "Custom": "Custom dates"
     },
     "exportCsv": "Export CSV",
+    "reportFrom": "Start date",
+    "reportTo": "End date",
+    "reportDateHint": "Choose a range of up to 90 days, including both dates.",
+    "completionRate": "Completion rate",
+    "cancellationRate": "Cancellation rate",
+    "percentagePoints": "{value} pp",
+    "comparedWith": "Changes vs. {range}",
+    "reportDateRange": "{from} – {to}",
+    "reportOverview": "Overview",
+    "reportRatesNote": "Rates use orders created during the selected dates. The current day may be incomplete.",
+    "dailyTrend": "Daily trend",
+    "trendMetric": "Daily trend metric",
+    "peakHours": "Orders by hour",
+    "busiestHour": "Busiest local hour starts at {hour}",
+    "chartValue": "{label} · {count}",
+    "branchBreakdown": "Branch breakdown",
     "noReport": "No report data for this period.",
     "created": "Orders",
     "collectedCount": "Collected",
@@ -257,21 +277,19 @@
     "logoSaved": "Logo saved.",
     "logoPreview": "Saved logo",
     "reviewUrl": "Google review link",
+    "socialUrl": "Social media page link",
+    "socialHint": "Optional. Guests see your profile link after pickup.",
     "reviewHint": "Guests see it after collection. Leave empty to hide it.",
-    "reviewSaved": "Review link saved.",
+    "reviewSaved": "Links saved.",
     "branchArchived": "This branch is archived.",
     "noBranches": "No branches yet. The Qubell team adds them for you.",
-    "resetBranchPassword": "Reset password for {name}",
-    "kitchenScene": "What guests see while they wait",
-    "kitchenHint": "A kitchen scene that gets busier as the guest’s turn gets closer.",
-    "scenes": {
-      "GRILL": "Grill",
-      "COFFEE": "Coffee bar",
-      "BAKERY": "Bakery",
-      "JUICE": "Juice bar"
-    }
+    "resetBranchPassword": "Reset password for {name}"
   },
   "admin": {
+    "searchRestaurants": "Search by restaurant or code",
+    "searchOwners": "Search by name or login",
+    "noMatch": "No matches. Try another search.",
+    "results": "{shown} of {total}",
     "console": "Qubell admin",
     "navigation": "Admin pages",
     "tabs": {

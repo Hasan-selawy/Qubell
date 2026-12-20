@@ -24,6 +24,11 @@ export function AdminRestaurants() {
   const client = useQueryClient();
   const restaurants = useQuery({ queryKey: RESTAURANTS_KEY, queryFn: fetchRestaurants });
   const owners = useQuery({ queryKey: ["admin", "owners"], queryFn: fetchOwners });
+  const [search, setSearch] = useState("");
+  const filter = search.trim().toLowerCase();
+  const visible = (restaurants.data ?? []).filter((item) =>
+    [item.name, item.slug].some((value) => value.toLowerCase().includes(filter)),
+  );
   const [error, setError] = useState<string | null>(null);
 
   const form = useForm<RestaurantValues>({
@@ -49,15 +54,15 @@ export function AdminRestaurants() {
   });
 
   return (
-    <div className="grid gap-8">
+    <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.65fr)]">
       <form
-        className="grid gap-4 rounded-card border border-line bg-surface p-5"
+        className="grid min-w-0 gap-3 rounded-card border border-line bg-surface p-4 shadow-card"
         noValidate
         onSubmit={(event) => void submit(event)}
       >
         <h2 className="text-xl font-bold">{t("newRestaurant")}</h2>
         {error ? <Notice>{error}</Notice> : null}
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
           <Field label={t("name")} error={message(form.formState.errors.name?.message)} {...form.register("name")} />
           <Field
             label={t("slug")}
@@ -100,18 +105,33 @@ export function AdminRestaurants() {
         </Button>
       </form>
 
-      {restaurants.isError ? <Notice>{errorText(restaurants.error)}</Notice> : null}
-      {restaurants.data && restaurants.data.length > 0 ? (
-        <ul className="grid gap-4">
-          {restaurants.data.map((restaurant) => (
-            <RestaurantRow key={restaurant.id} restaurant={restaurant} />
-          ))}
-        </ul>
-      ) : (
-        <p className="rounded-card border border-dashed border-line-strong p-4 text-sm text-muted">
-          {restaurants.isPending ? common("loading") : t("noRestaurants")}
-        </p>
-      )}
+      <div className="grid min-w-0 gap-3">
+        <div className="flex items-center gap-3">
+          <input
+            type="search"
+            className="min-h-tap min-w-0 flex-1 rounded-control border border-line-strong bg-surface px-3 text-strong placeholder:text-muted"
+            aria-label={t("searchRestaurants")}
+            placeholder={t("searchRestaurants")}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <span className="text-sm font-bold tabular-nums text-muted" role="status">
+            {t("results", { shown: visible.length, total: restaurants.data?.length ?? 0 })}
+          </span>
+        </div>
+        {restaurants.isError ? <Notice>{errorText(restaurants.error)}</Notice> : null}
+        {visible.length > 0 ? (
+          <ul className="grid gap-3">
+            {visible.map((restaurant) => (
+              <RestaurantRow key={restaurant.id} restaurant={restaurant} />
+            ))}
+          </ul>
+        ) : (
+          <p className="rounded-card border border-dashed border-line-strong p-4 text-sm text-muted">
+            {restaurants.isPending ? common("loading") : filter ? t("noMatch") : t("noRestaurants")}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

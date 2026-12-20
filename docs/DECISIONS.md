@@ -63,7 +63,7 @@ Cookie contains only a session id; each request revalidates account and tenant m
 
 ## Phase 3 restaurants and branches
 
-Admin provisions tenants and branch accounts, archives/restores, and changes numbering mode in one PUT /admin/restaurants/{id}/numbering-mode. Owners manage branding, normalized PNG logos, review URLs and branch passwords. Logos are accepted as JSON base64 (2 MiB max), decoded only as PNG/JPEG, stripped of metadata, and fitted to 512x512. Public logos return image bytes. Slugs remain permanent. Branch archival locks the branch, checks active/undoable orders, and revokes sessions; restore never restores old sessions.
+Admin provisions tenants and branch accounts, archives/restores, and changes numbering mode in one PUT /admin/restaurants/{id}/numbering-mode. Owners manage branding, normalized PNG logos, review and social URLs and branch passwords. Owner and branch passwords need at least 8 characters with the four character classes; generated passwords stay 12 characters. Identity still requires 12 characters for the platform administrator bootstrap. Logos are accepted as JSON base64 (2 MiB max), decoded only as PNG/JPEG, stripped of metadata, and fitted to 512x512. Public logos return image bytes. Slugs remain permanent. Branch archival locks the branch, checks active/undoable orders, and revokes sessions; restore never restores old sessions.
 
 ## Phase 3 orders
 
@@ -71,11 +71,11 @@ Order writes lock branch then branch_counters until commit. AUTO skips reserved 
 
 ## Phase 3 guests and push subscriptions
 
-Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery remains Phase 4.
+Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review and social URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery remains Phase 4.
 
 ## Phase 3 reports
 
-Owner reports use Today, Last7Days or Last30Days in the restaurant IANA time zone. Calendar boundaries handle daylight-saving gaps/overlaps. One parameterized PostgreSQL aggregate computes per-branch counts, preparation median/average, and pickup wait median/average. Report cohorts use order creation time, with duration samples limited to the selected window as in pager.Net. CSV quotes fields, uses invariant numbers, and prefixes formula-leading cells. Optional branchId is checked against the current tenant. Reports and CSV share the same service authorization and validation.
+Compare each report with the immediately preceding span of the same number of local calendar days. Presets include today, so the current period can be in progress. Completion and cancellation rates divide each status count by orders created in the cohort. Rates are absent for zero orders. Overall timing medians and means use individual order timings. Volume charts use the local creation date and hour.
 
 ## Phase 3 contract and authentication hardening
 
@@ -252,3 +252,13 @@ Use Qubell teal and navy for the initial hero, closing section and marketing con
 
 Use the supplied Arabic wording and align the English FAQ with it. The POS answer describes coordination with the restaurant's provider and the two receipt numbering options. The new final answer invites visitors to request a demo with their logo and colours.
 
+
+## 2026-12-20 — Simplify restaurant workspaces
+
+Use one light palette and one animated receipt queue. Preserve legacy scene data during rollout. Restaurant identity comes from the logo, primary actions and secondary accents. Use the existing scoped branch settings for one optional social profile alongside the review link, so branches can promote different accounts.
+
+Owner and branch passwords accept eight or more characters with the existing four character classes. This trades some minimum length for easier staff entry. Keep generated passwords at 12 characters, existing credentials valid, and platform bootstrap requirements unchanged. Separate the platform entry point from public restaurant sign-in. Redirect by verified account role and return to the public homepage only after confirmed logout.
+
+Keep creation and account lists side by side on larger displays. Search owners by login or name and restaurants by name or code. The cashier toolbar leaves the available width for queues, with elapsed minutes measured from creation or readiness.
+
+Pin the existing Microsoft.AspNetCore and EF Core packages at 10.0.16 so restore stays warning-free under TreatWarningsAsErrors. Identity 10.0.14 is covered by GHSA-47j5-f64q-w7xc and GHSA-fq9x-gv3c-8fxr. Keep the other package pins unchanged.

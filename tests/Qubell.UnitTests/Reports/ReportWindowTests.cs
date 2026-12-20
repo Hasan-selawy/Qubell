@@ -20,6 +20,17 @@ public sealed class ReportWindowTests
         var now = new DateTimeOffset(2026, 11, 4, 22, 0, 0, TimeSpan.Zero); var window = ReportPeriodWindow.Create("Last7Days", "Asia/Amman", now);
         window.FromDate.ShouldBe(new DateOnly(2026, 10, 30)); window.FromUtc.ShouldBe(new DateTimeOffset(2026, 10, 29, 21, 0, 0, TimeSpan.Zero)); window.ToDate.ShouldBe(new DateOnly(2026, 11, 5));
     }
+    [Fact]
+    public void Previous_window_uses_same_local_day_count_across_dst()
+    {
+        var day = new DateOnly(2026, 3, 9);
+        var current = ReportPeriodWindow.Create("Custom", "America/New_York", default, day, day);
+        var previous = current.Previous("America/New_York");
+        previous.FromDate.ShouldBe(day.AddDays(-1));
+        previous.ToDate.ShouldBe(previous.FromDate);
+        previous.ToUtc.ShouldBe(current.FromUtc);
+        (previous.ToUtc - previous.FromUtc).TotalHours.ShouldBe(23);
+    }
     [Theory]
     [InlineData("=1+1")]
     [InlineData("  @SUM(1)")]

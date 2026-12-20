@@ -11,7 +11,6 @@ import { OrderCard } from "@/features/counter/components/OrderCard";
 import { Button } from "@/shared/ui/Button";
 import { Notice } from "@/shared/ui/Notice";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
-import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
 import { useNow } from "@/shared/hooks/useNow";
 import { undoSecondsLeft } from "@/shared/lib/orders";
@@ -130,7 +129,6 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           <LanguageSwitch />
-          <ThemeSwitch />
           <Button variant="secondary" disabled={busy} onClick={() => void end()}>
             {t("end")}
           </Button>

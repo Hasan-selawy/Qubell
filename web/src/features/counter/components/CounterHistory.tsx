@@ -28,7 +28,7 @@ export function CounterHistory() {
   const errorText = useApiErrorText();
   const tenant = useTenant();
   const scope = useWorkspacePrefix();
-  const signOut = useSignOut("/counter/login");
+  const signOut = useSignOut();
   const client = useQueryClient();
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);

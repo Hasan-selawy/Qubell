@@ -17,14 +17,6 @@
   width: 138px;
   height: 40px;
 }
-[data-theme="dark"] .qb-mark {
-  background-image: url("/brand/qubell-logo-reversed.svg");
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .qb-mark {
-    background-image: url("/brand/qubell-logo-reversed.svg");
-  }
-}
 
 .qb-rule {
   height: var(--rule);
@@ -105,7 +97,6 @@
   height: 48px;
   border-radius: var(--r-md);
   border: 2px solid var(--ink);
-  /* Logos are drawn for light paper; keep them on a light tile in dark mode too. */
   background: #ffffff;
   padding: 3px;
 }
@@ -128,7 +119,7 @@
 }
 .lb-card h3 {
   font-family: var(--fd);
-  font-size: 3.25rem;
+  font-size: 2.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -141,6 +132,9 @@
   overflow: hidden;
   background: var(--surface);
 }
+.lb-col[data-column="READY"] {
+  background: color-mix(in srgb, var(--brand) 6%, var(--surface));
+}
 .lb-col + .lb-col {
   border-block-start: 1.5px solid var(--line);
 }
@@ -149,7 +143,7 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  padding: 16px 16px 12px;
+  padding: 4px 4px 8px;
   border-bottom: var(--rule) solid var(--ink);
 }
 .lb-count {

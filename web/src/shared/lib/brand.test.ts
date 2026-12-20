@@ -29,7 +29,7 @@ describe("brand helpers", () => {
     const appearance = brandAppearance("#a63d27", "#f7e21a");
     expect(appearance.branded).toBe(true);
     expect(appearance.twoTone).toBe(true);
-    expect(appearance.css).toContain(':root,:root[data-theme="light"],:root[data-theme="dark"]{');
+    expect(appearance.css).toContain(":root{");
   });
 
   it("applies brand variables directly to documentElement and clears them without leaking", () => {

@@ -55,7 +55,7 @@ Server Components render the landing page, the tenant layout's branding, and the
 
 The browser connects to `/hubs/orders`. Counters call `JoinBranch`, owners call `JoinRestaurant`, guests call `FollowOrder`, and `Changed` / `QueueChanged` (plus reconnect catch-up) refetch the TanStack Query cache. Polling remains the safety net when the socket is down.
 
-`next-intl` keeps the language out of the URL. Arabic is the default; the choice is the `qubell-locale` cookie. `<html lang dir>` follows it, and layout uses logical Tailwind properties. Light and dark follow the `qubell-theme` cookie and `data-theme`; with no cookie the page is light, whatever the OS setting.
+`next-intl` keeps the language out of the URL. Arabic is the default; the choice is the `qubell-locale` cookie. `<html lang dir>` follows it, and layout uses logical Tailwind properties. The interface uses a single light palette, including when the OS requests a different colour scheme.
 
 `public/sw.js` handles only `push` and `notificationclick`. The payload may include `orderId`, `tag`, `orderNumber`, `locale`, `title`, `body`, `icon`, and `badge`. It never includes the guest URL. Subscribing writes `orderId` → token in IndexedDB (`qubell` / `orders`) so a click can focus or open that guest page.
 
@@ -63,7 +63,7 @@ Waiting games (Memory Match, Catch It!) stay on the guest page while the order i
 
 ## Status
 
-Phases 1–5 are implemented. Playwright covers guest, counter, owner, and admin in Arabic and English, light and dark, at phone width, against the gateway described in `docs/RUNBOOK.md`. See `docs/PLAN.md`.
+Phases 1–5 are implemented. Playwright covers guest, counter, owner, and admin in Arabic and English at phone width, against the gateway described in `docs/RUNBOOK.md`. See `docs/PLAN.md`.
 
 ## Phase 4 real-time and workers
 
@@ -75,7 +75,7 @@ Phases 1–5 are implemented. Playwright covers guest, counter, owner, and admin
 
 ## Phase 3 foundation
 
-API uses versioned controllers and common result envelopes. Application registers infrastructure and FluentValidation. UnitOfWork owns commits; repositories never save. HTTP tenant adapters replace the migrator default. Signals remain no-op until Phase 4. Run the API with ConnectionStrings__Qubell and App__RootDomain; API never migrates.
+API uses versioned controllers and common result envelopes. Application registers infrastructure and FluentValidation. UnitOfWork owns commits; repositories never save. HTTP tenant adapters replace the migrator default. Signals remain no-op until Phase 4. Run the API with ConnectionStrings__Qubell and App__RootDomain; API never migrates. Microsoft.AspNetCore and EF Core packages are pinned at 10.0.16.
 
 ## Phase 3 accounts
 
@@ -83,7 +83,7 @@ Cookie contains only a session id; each request revalidates account and tenant m
 
 ## Phase 3 restaurants and branches
 
-Admin provisions tenants and branch accounts, archives/restores, and changes numbering mode in one PUT /admin/restaurants/{id}/numbering-mode. Owners manage branding, normalized PNG logos, review URLs and branch passwords. Logos are accepted as JSON base64 (2 MiB max), decoded only as PNG/JPEG, stripped of metadata, and fitted to 512x512. Public logos return image bytes. Slugs remain permanent. Branch archival locks the branch, checks active/undoable orders, and revokes sessions; restore never restores old sessions.
+Admin provisions tenants and branch accounts, archives/restores, and changes numbering mode in one PUT /admin/restaurants/{id}/numbering-mode. Owners manage branding, normalized PNG logos, review and social URLs and branch passwords. Owner and branch passwords need at least 8 characters with the four character classes; generated passwords stay 12 characters. Identity still requires 12 characters for the platform administrator bootstrap. Logos are accepted as JSON base64 (2 MiB max), decoded only as PNG/JPEG, stripped of metadata, and fitted to 512x512. Public logos return image bytes. Slugs remain permanent. Branch archival locks the branch, checks active/undoable orders, and revokes sessions; restore never restores old sessions.
 
 ## Phase 3 orders
 
@@ -91,11 +91,11 @@ Order writes lock branch then branch_counters until commit. AUTO skips reserved 
 
 ## Phase 3 guests and push subscriptions
 
-Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery is handled in Phase 4.
+Guest links are 32 random bytes encoded as 64 lowercase hex characters, hashed with SHA-256, and expire after 24 hours. Guest reads reveal review and social URLs only after collection. Subscriptions use known push provider HTTPS hosts and validated key sizes. Branch/counter locks serialize subscriptions with order transitions. Five endpoints maximum per order; an existing endpoint updates in place. Collection/cancellation deletes subscriptions; cancellation revokes guest links. Delivery is handled in Phase 4.
 
 ## Phase 3 reports
 
-Owner reports use Today, Last7Days or Last30Days in the restaurant IANA time zone. Calendar boundaries handle daylight-saving gaps/overlaps. One parameterized PostgreSQL aggregate computes per-branch counts, preparation median/average, and pickup wait median/average. Report cohorts use order creation time, with duration samples limited to the selected window as in pager.Net. CSV quotes fields, uses invariant numbers, and prefixes formula-leading cells. Optional branchId is checked against the current tenant. Reports and CSV share the same service authorization and validation.
+Owner reports and CSV share a service and one tenant-scoped PostgreSQL query. The query returns overall and per-branch metrics for two periods, plus daily and hourly volume for the current period. Date boundaries follow the restaurant’s IANA time zone and handle daylight-saving gaps and overlaps. Preparation and pickup samples retain the pager.Net creation-cohort and event-window rules.
 
 ## Phase 3 contract and authentication hardening
 
@@ -162,17 +162,22 @@ Manual branch receipt lookup records the first claim timestamp too. It can still
 
 ## Guest waiting world
 
-Public branding (`GET /api/v1/public/tenants/{slug}/branding`) now carries `kitchenScene` (`GRILL`, `COFFEE`, `BAKERY` or `JUICE`) and `logoUrl`. The logo URL is same-origin and content-addressed (`/api/v1/public/logos/{restaurantId}/{sha256}`), so a new upload changes the URL. `RestaurantService.PublicAsync` reads only the logo hash, never the image bytes. The tenant layout passes both values through `TenantProvider`; `toKitchenScene` in `web/src/shared/lib/kitchen.ts` is plain TypeScript, so the server layout can call it.
+Public branding supplies the logo URL and both colours. The legacy kitchen setting stays in the contract for compatibility. All restaurants share the receipt and live rail.
 
-The guest page (`GuestOrderPage`) has three pieces in `web/src/features/guest/components/`:
+The guest page (`GuestOrderPage`) has two pieces in `web/src/features/guest/components/`:
 
-- `KitchenScene` draws the owner's kitchen as line geometry in the restaurant colour. `kitchenHeat(status, ordersAhead)` gives 0 (idle) to 5 (ready), and CSS in `web/src/styles/kitchen.css` reads `data-heat`. No timer drives it.
 - `TicketRail` places the guest's ticket and up to four ahead tickets by slot from the bell (`--slot`). Ahead tickets are keyed by distance from the guest's ticket, so the one nearest the bell leaves and the rest slide. A short-lived ghost lifts off at the bell on each decrease. An unknown count hides the rail.
 - `BrandSplash` covers the first open of each order token in a tab (sessionStorage), and the branch QR claim. It shows for at least 1.4 seconds, leaves when the order loads, and never stays past 3 seconds. The guest page continues the branch page's splash when the URL has `from`. The demo has no splash.
 
-The guest page follows the receipt-printer design. The neutral theme surface dominates the receipt and page. The restaurant's primary colour fills the printer body and Follow button. Its secondary colour fills the printer lip, active ticket clip, games button and optional review link. The live rail overlays a low-contrast rendering of the restaurant's kitchen scene and fits the available width. Ready centres the guest's rail ticket and stamps the receipt stub. Collected shows a separate stamped slip and the optional review ticket. Reduced motion stops scene, rail and splash animations. The landing hero and guest journey use Arabic and English recordings of the same page. Two stills at the end of the journey show sample restaurant branding.
+The guest page follows the receipt-printer design. The neutral theme surface dominates the receipt and page. The restaurant's primary colour fills the printer body and Follow button. Its secondary colour fills the printer lip, active ticket clip, games button and optional review link. The live ticket rail fits the available width. Ready centres the guest's rail ticket and stamps the receipt stub. Collected shows a separate stamped slip and the optional review ticket. Reduced motion stops rail and splash animations. The landing hero and guest journey use Arabic and English recordings of the same page. Two stills at the end of the journey show sample restaurant branding.
 
 The public FAQ renders `landing.faqs` from the active locale. The Arabic and English lists contain nine question-and-answer pairs in the same order and use a shared accordion.
+
+## Staff navigation and branch links
+
+The public form only offers restaurant sign-in. The hosted platform team signs in at `/admin/login`. Login pages verify an existing session in the selected workspace before routing to the matching dashboard. The last restaurant code on a shared host is an optional routing hint. Only the API establishes identity and membership. A successful sign-out clears the query cache and returns to the marketing homepage.
+
+Owners manage independent review and social URLs per branch. Both links require HTTPS without embedded credentials. The guest API only returns the links for collected orders. The same branch and tenant checks cover both settings. The optional `socialUrl` request member preserves its previous value when omitted and clears it when sent as an empty string.
 
 ## Single-address workspaces
 

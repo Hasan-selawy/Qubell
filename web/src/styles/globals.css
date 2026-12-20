@@ -3,8 +3,6 @@
 @import "./tokens.css";
 @import "./line-bell.css";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

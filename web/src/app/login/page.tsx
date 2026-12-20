@@ -17,7 +17,7 @@ export default async function FinderPage({ searchParams }: Props) {
     <NextIntlClientProvider messages={await getMessages()}>
       {serverConfig.singleHost ? (
         <Providers>
-          <LoginForm title={t("signIn")} identifierLabel={t("ownerLogin")} redirectTo="/counter" staff />
+          <LoginForm title={t("signIn")} identifierLabel={t("ownerLogin")} staff />
         </Providers>
       ) : (
         <RestaurantFinder rootDomain={serverConfig.rootDomain} initialRole={role === "counter" ? "counter" : "owner"} />

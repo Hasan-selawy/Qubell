@@ -40,13 +40,13 @@ test("wears the restaurant's logo and colours", async ({ page, request, appLocal
   await expectAccessible(page);
 });
 
-test("runs a manual receipt from creation to undo", async ({ page, request, appLocale, theme }) => {
+test("runs a manual receipt from creation to undo", async ({ page, request, appLocale }) => {
   const t = copy(appLocale);
   const slug = await createTenant(request, { numbering: "MANUAL" });
 
   await page.goto(tenantUrl(slug, "/counter/login"));
   await expect(page.getByRole("heading", { name: t.auth.counterTitle })).toBeVisible();
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
 
   await page.getByLabel(t.auth.branchLogin).fill("counter");
@@ -55,7 +55,7 @@ test("runs a manual receipt from creation to undo", async ({ page, request, appL
   await expect(page.getByTestId("notice")).toHaveText(t.errors.auth.invalid_login);
 
   await signIn(page, slug, appLocale);
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
 
   // Manual numbering: the receipt number is required and validated.
@@ -135,11 +135,11 @@ test("numbers automatically, cancels, and resets", async ({ page, request, appLo
   await expect(page.getByRole("dialog").getByRole("heading", { name: "#1" })).toBeVisible();
 });
 
-test("matches automatic numbering to the till receipt", async ({ page, request, appLocale, theme }) => {
+test("matches automatic numbering to the till receipt", async ({ page, request, appLocale }) => {
   const t = copy(appLocale);
   const slug = await createTenant(request, { numbering: "AUTO" });
   await signIn(page, slug, appLocale);
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
 
   const newOrder = page.getByTestId("new-order");
   await expect(newOrder).toHaveText(t.counter.newOrderNumbered.replace("{number}", "1"));

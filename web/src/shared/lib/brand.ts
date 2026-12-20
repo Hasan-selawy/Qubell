@@ -72,12 +72,11 @@ export function brandAppearance(primary: string | null, secondary: string | null
   const second = vars["--restaurant-secondary"]!;
   const twoTone = second.toLowerCase() !== primary.toLowerCase();
   const declarations = Object.entries(vars).map(([name, value]) => `${name}:${value}`);
-  // Match [data-theme] specificity so theme rules in tokens.css never mask restaurant colors.
   return {
     branded: true,
     twoTone,
     vars,
-    css: `:root,:root[data-theme="light"],:root[data-theme="dark"]{${declarations.join(";")}}`,
+    css: `:root{${declarations.join(";")}}`,
   };
 }
 

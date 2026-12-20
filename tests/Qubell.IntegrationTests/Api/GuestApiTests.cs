@@ -57,11 +57,11 @@ public sealed class GuestApiTests(Database.PostgresAssemblyFixture postgres)
         (await other.DeleteAsync(path + $"/push-subscriptions/{id}", ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
         (await guest.DeleteAsync(path + $"/push-subscriptions/{id}", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await guest.PostAsJsonAsync(path + "/collect", new { }, ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
-        await using (var db = PostgresFixture.CreateDbContext(app.ConnectionString)) { var branch = await db.Branches.SingleAsync(b => b.Id == app.BranchId, ct); branch.ReviewUrl = "https://example.com/review"; await db.SaveChangesAsync(ct); }
-        var before = (await guest.GetFromJsonAsync<ResponseModel<GuestResponse>>(path, ct))!.Data!; before.ReviewUrl.ShouldBeNull();
+        await using (var db = PostgresFixture.CreateDbContext(app.ConnectionString)) { var branch = await db.Branches.SingleAsync(b => b.Id == app.BranchId, ct); branch.ReviewUrl = "https://example.com/review"; branch.SocialUrl = "https://example.org/social"; await db.SaveChangesAsync(ct); }
+        var before = (await guest.GetFromJsonAsync<ResponseModel<GuestResponse>>(path, ct))!.Data!; before.ReviewUrl.ShouldBeNull(); before.SocialUrl.ShouldBeNull();
         (await counter.PostAsJsonAsync($"/api/v1/counter/orders/{created.Order.Id}/ready", new OrderChangeRequest(0), ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await counter.PostAsJsonAsync($"/api/v1/counter/orders/{created.Order.Id}/collect", new OrderChangeRequest(1), ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
-        var after = (await guest.GetFromJsonAsync<ResponseModel<GuestResponse>>(path, ct))!.Data!; after.ReviewUrl.ShouldBe("https://example.com/review");
+        var after = (await guest.GetFromJsonAsync<ResponseModel<GuestResponse>>(path, ct))!.Data!; after.ReviewUrl.ShouldBe("https://example.com/review"); after.SocialUrl.ShouldBe("https://example.org/social");
         (await guest.PostAsJsonAsync(path + "/push-subscriptions", Push(0), ct)).StatusCode.ShouldBe(HttpStatusCode.Conflict);
         await using var check = PostgresFixture.CreateDbContext(app.ConnectionString); (await check.PushSubscriptions.CountAsync(ct)).ShouldBe(0);
         var link = await check.GuestLinks.SingleAsync(ct); link.TokenHash.Length.ShouldBe(32); link.ExpiresAt.ShouldBeGreaterThan(link.CreatedAt.AddHours(23));

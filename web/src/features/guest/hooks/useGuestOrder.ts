@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { ApiError } from "@/shared/api/errors";
 import { useOrdersHub } from "@/shared/hooks/useOrdersHub";
 import { UNDO_COLLECT_SECONDS } from "@/shared/lib/orders";
@@ -26,7 +26,7 @@ const subscribeOnline = (notify: () => void) => {
 /** Live order state: SignalR when connected, a 15-second poll as the safety net. Older revisions are ignored. */
 export function useGuestOrder(token: string, demo = false) {
   const client = useQueryClient();
-  const key = guestKey(token, demo);
+  const key = useMemo(() => guestKey(token, demo), [token, demo]);
   const collectedSince = useRef<number | undefined>(undefined);
 
   const query = useQuery({

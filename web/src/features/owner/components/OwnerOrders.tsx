@@ -49,7 +49,7 @@ export function OwnerOrders() {
 
   return (
     <section className="grid gap-4" aria-label={t("tabs.orders")}>
-      <div className="grid gap-4 sm:grid-cols-2 md:max-w-xl">
+      <div className="grid items-end gap-3 rounded-card border border-line bg-surface p-3 sm:grid-cols-2 md:grid-cols-[1fr_1fr_auto]">
         <BranchSelect
           value={branchId}
           onChange={(value) => {
@@ -78,6 +78,12 @@ export function OwnerOrders() {
             ))}
           </select>
         </div>
+        <span
+          className="flex min-h-tap items-center rounded-control bg-brand-soft px-4 font-bold tabular-nums text-strong"
+          role="status"
+        >
+          {t("totalOrders", { count: orders.data?.total ?? 0 })}
+        </span>
       </div>
       {orders.isError ? <Notice>{errorText(orders.error)}</Notice> : null}
       {items.length > 0 ? (
@@ -85,7 +91,7 @@ export function OwnerOrders() {
           {items.map((order) => (
             <li
               key={order.id}
-              className="flex flex-wrap items-center gap-3 border-b border-line p-4 last:border-b-0"
+              className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 last:border-b-0"
               data-testid={`owner-order-${order.number}`}
             >
               <strong className="min-w-16 text-xl font-extrabold text-strong" dir="ltr">

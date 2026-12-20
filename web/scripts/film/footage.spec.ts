@@ -20,37 +20,29 @@ import { copy } from "../../e2e/support/text";
  */
 const FPS = 30;
 const STEP = 1000 / FPS;
-const OUT = path.resolve(__dirname, "../../.film");
+const OUT = path.resolve(__dirname, "../../.film/receipt");
 
 const SAMPLES = {
   ar: {
     journey: "شاورما الجبل",
     GRILL: "فحم وملح",
     COFFEE: "بن الصباح",
-    BAKERY: "فرن الحارة",
-    JUICE: "عصير الوادي",
   },
   en: {
     journey: "Jabal Shawarma",
     GRILL: "Coal & Salt",
     COFFEE: "Sabah Coffee",
-    BAKERY: "Hara Oven",
-    JUICE: "Wadi Juice",
   },
 } as const;
 const COLOURS = {
   journey: "#9f2a1f",
   GRILL: "#7c2d12",
   COFFEE: "#2f4b43",
-  BAKERY: "#a8485f",
-  JUICE: "#c2571a",
 } as const;
 const SECONDARY_COLOURS = {
   journey: "#efb808",
   GRILL: "#f6bb57",
   COFFEE: "#e7bd85",
-  BAKERY: "#f2c360",
-  JUICE: "#b4d374",
 } as const;
 
 class Reel {
@@ -149,10 +141,7 @@ async function counterPage(browser: Browser, locale: "ar" | "en") {
     locale: locale === "ar" ? "ar-JO" : "en-US",
   });
   const cookie = { domain: `.${ROOT}`, path: "/", sameSite: "Lax" as const };
-  await context.addCookies([
-    { name: "qubell-locale", value: locale, ...cookie },
-    { name: "qubell-theme", value: "light", ...cookie },
-  ]);
+  await context.addCookies([{ name: "qubell-locale", value: locale, ...cookie }]);
   return context.newPage();
 }
 
@@ -161,7 +150,6 @@ test("guest journey", async ({ page, request, appLocale }) => {
     name: SAMPLES[appLocale].journey,
     primaryColor: COLOURS.journey,
     secondaryColor: SECONDARY_COLOURS.journey,
-    kitchenScene: "GRILL",
     defaultLanguage: appLocale === "ar" ? "Ar" : "En",
   });
   const ahead = [];
@@ -188,23 +176,22 @@ test("guest journey", async ({ page, request, appLocale }) => {
   reel.save();
 });
 
-for (const scene of ["GRILL", "COFFEE", "BAKERY", "JUICE"] as const) {
-  test(`kitchen ${scene}`, async ({ page, request, appLocale }) => {
+for (const sample of ["GRILL", "COFFEE"] as const) {
+  test(`branding ${sample}`, async ({ page, request, appLocale }) => {
     const slug = await createTenant(request, {
-      name: SAMPLES[appLocale][scene],
-      primaryColor: COLOURS[scene],
-      secondaryColor: SECONDARY_COLOURS[scene],
-      kitchenScene: scene,
+      name: SAMPLES[appLocale][sample],
+      primaryColor: COLOURS[sample],
+      secondaryColor: SECONDARY_COLOURS[sample],
       defaultLanguage: appLocale === "ar" ? "Ar" : "En",
     });
     for (const number of [27, 28]) await seedOrder(request, slug, number);
     const mine = await seedOrder(request, slug, 29);
     await page.clock.install();
     await page.goto(tenantUrl(slug, mine.guestPath));
-    const reel = new Reel(page, path.join(OUT, appLocale, `kitchen-${scene.toLowerCase()}`));
+    const reel = new Reel(page, path.join(OUT, appLocale, `kitchen-${sample.toLowerCase()}`));
     await reel.skip(3500);
     await expect(page.getByTestId("brand-splash")).toHaveCount(0);
-    await reel.roll(4000);
+    await reel.roll(100);
     reel.save();
   });
 }

@@ -19,7 +19,7 @@ export function RequireAccount({ kind, loginPath, children }: Props) {
   const t = useTranslations("auth");
   const router = useRouter();
   const { data: account, isPending, isError, refetch } = useAccount();
-  const signOut = useSignOut(loginPath);
+  const signOut = useSignOut();
   const destination = useWorkspacePrefix() + loginPath;
 
   useEffect(() => {

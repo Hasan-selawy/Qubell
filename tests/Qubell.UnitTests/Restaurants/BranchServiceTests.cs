@@ -15,6 +15,28 @@ namespace Qubell.UnitTests.Restaurants;
 
 public sealed class BranchServiceTests
 {
+    [Theory]
+    [InlineData("https://example.com/profile", true)]
+    [InlineData("", true)]
+    [InlineData(null, true)]
+    [InlineData("https://user@example.com/", false)]
+    [InlineData("http://example.com/", false)]
+    [InlineData("javascript:alert(1)", false)]
+    public void Social_link_is_optional_and_https_only(string? url, bool valid)
+    {
+        new ReviewUrlRequestValidator().Validate(new Qubell.Application.ApiModels.BranchDtos.ReviewUrlRequest(null, url))
+            .IsValid.ShouldBe(valid);
+    }
+
+    [Theory]
+    [InlineData("Abcd12!x", true)]
+    [InlineData("Abcd12!", false)]
+    [InlineData("Abcd1234", false)]
+    public void Staff_password_minimum_preserves_complexity(string password, bool valid)
+    {
+        new PasswordValueValidator().Validate(password).IsValid.ShouldBe(valid);
+    }
+
     [Fact]
     public async Task Archive_checks_30_second_undo_window()
     {

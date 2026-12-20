@@ -896,6 +896,22 @@
             }
           },
           {
+            "name": "FromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "ToDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
             "name": "version",
             "in": "path",
             "required": true,
@@ -947,6 +963,22 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "FromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "ToDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
             }
           },
           {
@@ -3301,6 +3333,7 @@
         "required": [
           "branchId",
           "branchName",
+          "previous",
           "created",
           "collected",
           "cancelled",
@@ -3318,6 +3351,9 @@
           },
           "branchName": {
             "type": "string"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/ReportMetrics"
           },
           "created": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -3386,6 +3422,24 @@
               "string"
             ],
             "format": "double"
+          },
+          "completionRate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "cancellationRate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
           }
         }
       },
@@ -3419,7 +3473,8 @@
           "restaurantId",
           "name",
           "reviewUrl",
-          "archived"
+          "archived",
+          "socialUrl"
         ],
         "type": "object",
         "properties": {
@@ -3442,6 +3497,12 @@
           },
           "archived": {
             "type": "boolean"
+          },
+          "socialUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -3602,6 +3663,12 @@
               "string"
             ],
             "format": "int32"
+          },
+          "socialUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -3908,6 +3975,171 @@
           }
         }
       },
+      "ReportDayResponse": {
+        "required": [
+          "date",
+          "created",
+          "collected",
+          "cancelled"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "created": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "collected": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "cancelled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "ReportHourResponse": {
+        "required": [
+          "hour",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "hour": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "created": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "ReportMetrics": {
+        "required": [
+          "created",
+          "collected",
+          "cancelled",
+          "active",
+          "prepareMedianSeconds",
+          "prepareAverageSeconds",
+          "pickupMedianSeconds",
+          "pickupAverageSeconds"
+        ],
+        "type": "object",
+        "properties": {
+          "created": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "collected": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "cancelled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "active": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "prepareMedianSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "prepareAverageSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "pickupMedianSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "pickupAverageSeconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "completionRate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "cancellationRate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
       "ReportResponse": {
         "required": [
           "restaurantId",
@@ -3917,7 +4149,13 @@
           "toDate",
           "fromUtc",
           "toUtc",
-          "branches"
+          "branches",
+          "summary",
+          "previous",
+          "previousFromDate",
+          "previousToDate",
+          "daily",
+          "hourly"
         ],
         "type": "object",
         "properties": {
@@ -3951,6 +4189,32 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/BranchReportResponse"
+            }
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ReportMetrics"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/ReportMetrics"
+          },
+          "previousFromDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "previousToDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "daily": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportDayResponse"
+            }
+          },
+          "hourly": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportHourResponse"
             }
           }
         }
@@ -4860,6 +5124,12 @@
         "type": "object",
         "properties": {
           "reviewUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "socialUrl": {
             "type": [
               "null",
               "string"

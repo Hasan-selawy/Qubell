@@ -1,9 +1,9 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ApiError } from "@/shared/api/errors";
-import { useWorkspacePrefix } from "@/shared/ui/Providers";
+import { useHomeDomain } from "@/shared/ui/Providers";
 import { fetchAccount, logout, type Account } from "../api/authApi";
 
 export const ACCOUNT_KEY = ["account"];
@@ -24,15 +24,25 @@ export function useAccount() {
   });
 }
 
-export function useSignOut(loginPath: string) {
+export const LAST_RESTAURANT = "qubell-last-restaurant";
+
+export function useSignOut() {
   const client = useQueryClient();
-  const router = useRouter();
-  const scope = useWorkspacePrefix();
+  const homeDomain = useHomeDomain();
+  const t = useTranslations("auth");
   return useMutation({
     mutationFn: logout,
-    onSettled: () => {
+    onSuccess: () => {
       client.clear();
-      router.replace(scope + loginPath);
+      try {
+        localStorage.removeItem(LAST_RESTAURANT);
+      } catch {
+        /* Storage may be disabled. */
+      }
+      const home = new URL("/", window.location.href);
+      if (homeDomain) home.hostname = homeDomain;
+      window.location.replace(home.href);
     },
+    onError: () => window.alert(t("logoutFailed")),
   });
 }

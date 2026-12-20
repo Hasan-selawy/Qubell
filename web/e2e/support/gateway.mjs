@@ -30,7 +30,6 @@ function provision({
   primaryColor = null,
   secondaryColor = null,
   defaultLanguage = "Ar",
-  kitchenScene = "GRILL",
   logo = false,
   name = "Layali Cafe",
 } = {}) {
@@ -47,7 +46,6 @@ function provision({
       defaultLanguage,
       orderNumberingMode: numbering,
       archived: false,
-      kitchenScene,
       logoUrl: logo ? `/api/v1/public/logos/${id}/0a1b2c` : null,
     },
     branches: [
@@ -56,6 +54,7 @@ function provision({
         restaurantId: id,
         name: "Abdoun",
         reviewUrl: "https://g.page/r/layali/review",
+        socialUrl: "https://example.org/layali",
         archived: false,
       },
       { id: randomUUID(), restaurantId: id, name: "Sweifieh", reviewUrl: null, archived: false },
@@ -295,6 +294,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
               (o) => o.branchId === order.branchId && o.status === "PREPARING" && o.queueSequence < order.queueSequence,
             ).length
           : null,
+      socialUrl: order.status === "COLLECTED" ? tenant.branches[0].socialUrl : null,
       reviewUrl: order.status === "COLLECTED" ? tenant.branches[0].reviewUrl : null,
     });
   }
@@ -383,28 +383,39 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
     }
     if (method === "GET" && path === "/owner/reports") {
       const branch = query.get("BranchId");
+      const fromDate = query.get("FromDate") ?? "2026-11-04";
+      const toDate = query.get("ToDate") ?? "2026-11-04";
+      const empty = fromDate === "2026-11-01";
+      const metrics = (created) => ({
+        created,
+        collected: created ? created - 3 : 0,
+        cancelled: created ? 1 : 0,
+        active: created ? 2 : 0,
+        completionRate: created ? (created - 3) / created : null,
+        cancellationRate: created ? 1 / created : null,
+        prepareMedianSeconds: created ? 420 : null,
+        prepareAverageSeconds: created ? 451.5 : null,
+        pickupMedianSeconds: created ? 45 : null,
+        pickupAverageSeconds: created ? 62 : null,
+      });
+      const branches = tenant.branches.filter((entry) => !branch || entry.id === branch)
+        .map((entry) => ({ branchId: entry.id, branchName: entry.name, ...metrics(empty ? 0 : 12), previous: metrics(0) }));
+      const summary = metrics(branches.reduce((total, entry) => total + entry.created, 0));
       return ok(res, {
         restaurantId: tenant.restaurant.id,
         timeZone: tenant.restaurant.timeZone,
         period: query.get("Period"),
-        fromDate: "2026-11-04",
-        toDate: "2026-11-04",
+        fromDate,
+        toDate,
         fromUtc: "2026-11-03T22:00:00Z",
         toUtc: "2026-11-04T22:00:00Z",
-        branches: tenant.branches
-          .filter((entry) => !branch || entry.id === branch)
-          .map((entry, index) => ({
-            branchId: entry.id,
-            branchName: entry.name,
-            created: 12 - index,
-            collected: 9 - index,
-            cancelled: 1,
-            active: 2,
-            prepareMedianSeconds: index ? null : 420,
-            prepareAverageSeconds: index ? null : 451.5,
-            pickupMedianSeconds: index ? null : 45,
-            pickupAverageSeconds: index ? null : 62,
-          })),
+        branches,
+        summary,
+        previous: metrics(0),
+        previousFromDate: "2026-11-03",
+        previousToDate: "2026-11-03",
+        daily: [{ date: fromDate, created: summary.created, collected: summary.collected, cancelled: summary.cancelled }],
+        hourly: Array.from({ length: 24 }, (_, hour) => ({ hour, created: hour === 12 ? summary.created : 0 })),
       });
     }
     if (method === "GET" && path === "/owner/reports.csv") {
@@ -422,6 +433,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
       const branch = tenant.branches.find((entry) => entry.id === match[1]);
       if (!branch) return fail(res, 404, "branch.not_found");
       branch.reviewUrl = body.reviewUrl;
+      if (body.socialUrl != null) branch.socialUrl = body.socialUrl || null;
       return ok(res, branch);
     }
     if ((match = path.match(/^\/owner\/branches\/([^/]+)\/reset-password$/)) && method === "POST") {
@@ -462,7 +474,6 @@ function adminApi(req, res, path, session, body) {
       defaultLanguage: "Ar",
       orderNumberingMode: "MANUAL",
       archived: false,
-      kitchenScene: "GRILL",
       logoUrl: null,
     };
     world.restaurants.push(restaurant);
@@ -480,7 +491,6 @@ function adminApi(req, res, path, session, body) {
       primaryColor: body.primaryColor.toLowerCase(),
       secondaryColor: body.secondaryColor ? body.secondaryColor.toLowerCase() : null,
       defaultLanguage: body.defaultLanguage ?? restaurant.defaultLanguage,
-      kitchenScene: body.kitchenScene ?? restaurant.kitchenScene,
     });
     return ok(res, restaurant);
   }

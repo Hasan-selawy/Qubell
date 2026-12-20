@@ -28,7 +28,7 @@ export function CounterBoard() {
   const client = useQueryClient();
   const tenant = useTenant();
   const scope = useWorkspacePrefix();
-  const signOut = useSignOut("/counter/login");
+  const signOut = useSignOut();
   const { query: active, hub } = useActiveOrders();
   const mode = useNumberingMode();
   const automatic = mode.data === "AUTO";
@@ -149,16 +149,19 @@ export function CounterBoard() {
         onSignOut={() => signOut.mutate()}
       />
       <main>
-        <div className="grid items-start gap-6 p-4 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:p-6">
-          <aside className="grid gap-3" aria-label={t("actions")}>
+        <div className="mx-auto grid max-w-[110rem] items-start gap-3 p-3 md:p-4">
+          <aside
+            className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface p-2 shadow-card"
+            aria-label={t("actions")}
+          >
             <Button
-              className="w-full min-h-tap-lg rounded-[1.5rem] text-xl font-extrabold lg:min-h-64 lg:flex-col lg:text-3xl"
+              className="min-h-tap-lg grow basis-full text-xl font-extrabold sm:basis-auto sm:grow-0"
               disabled={!mode.data || create.isPending || numberingBusy}
               onClick={startOrder}
               aria-keyshortcuts="N"
               data-testid="new-order"
             >
-              <Plus size={32} aria-hidden="true" />
+              <Plus size={24} aria-hidden="true" />
               {create.isPending
                 ? common("working")
                 : nextNumber == null
@@ -196,7 +199,7 @@ export function CounterBoard() {
             ) : null}
             <Link
               href={scope + "/counter/history"}
-              className="flex min-h-tap-lg items-center gap-3 rounded-control border border-line bg-surface p-4 font-semibold text-strong no-underline hover:bg-surface-2"
+              className="flex min-h-tap items-center gap-2 rounded-control border border-line bg-surface px-3 sm:ms-auto font-semibold text-strong no-underline hover:bg-surface-2"
             >
               <History size={22} aria-hidden="true" />
               {t("history")}
@@ -213,8 +216,13 @@ export function CounterBoard() {
             ) : null}
           </aside>
 
-          <section className="grid min-w-0 gap-4">
-            <h1 className="text-2xl font-extrabold">{t("orders")}</h1>
+          <section className="grid min-w-0 gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <h1 className="text-xl font-extrabold">{t("orders")}</h1>
+              <span className="text-sm font-semibold tabular-nums text-muted">
+                {t("activeCount", { count: orders.length })}
+              </span>
+            </div>
             {error ? <Notice>{error}</Notice> : null}
             {success ? <Notice tone="success">{success}</Notice> : null}
             {active.isError ? <Notice>{errorText(active.error)}</Notice> : null}
@@ -222,7 +230,7 @@ export function CounterBoard() {
               {columns.map((column) => (
                 <section
                   key={column.status}
-                  className="lb-col grid min-w-0 content-start gap-3 p-4"
+                  className="lb-col grid min-w-0 content-start gap-2 p-2 md:p-3"
                   data-column={column.status}
                   aria-labelledby={`column-${column.status}`}
                 >
@@ -233,7 +241,7 @@ export function CounterBoard() {
                     </span>
                   </h2>
                   {column.items.length > 0 ? (
-                    <ul className="grid gap-3">
+                    <ul className="grid items-start gap-2 min-[1500px]:grid-cols-2">
                       {column.items.map((order) => (
                         <OrderCard
                           key={order.id}
@@ -246,7 +254,7 @@ export function CounterBoard() {
                       ))}
                     </ul>
                   ) : (
-                    <p className="rounded-card border border-dashed border-line-strong p-4 text-sm text-muted">
+                    <p className="rounded-card border border-dashed border-line-strong p-4 text-sm text-body">
                       {active.isPending ? common("loading") : t("emptyColumn")}
                     </p>
                   )}

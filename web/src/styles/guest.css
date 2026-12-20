@@ -88,10 +88,6 @@
   color: var(--text-strong);
   overflow-wrap: anywhere;
 }
-html[data-theme="dark"] .customer-pager {
-  --receipt-shadow: rgba(0, 0, 0, 0.42);
-  --stamp-ink: #77ddc7;
-}
 .customer-branded {
   --top-bg: var(--accent);
   --top-ink: var(--accent-ink);
@@ -106,7 +102,6 @@ html[data-theme="dark"] .customer-pager {
 .customer-top {
   --pass-bg: var(--top-bg);
   --pass-ink: var(--top-ink);
-  --kitchen-tint: var(--top-ink);
   position: relative;
   z-index: 1;
   border-radius: 1.6rem 1.6rem 1rem 1rem;
@@ -803,4 +798,19 @@ html[dir="rtl"] .customer-review svg {
   .memory-card {
     transition: none;
   }
+}
+
+.customer-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  margin: 1rem var(--receipt-inset) 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-weight: 650;
+  text-decoration: none;
 }

@@ -6,24 +6,25 @@ export const brandingSchema = z.object({
   primaryColor: hexColor,
   secondaryColor: z.union([hexColor, z.literal("")]),
   defaultLanguage: z.enum(["Ar", "En"]),
-  kitchenScene: z.enum(["GRILL", "COFFEE", "BAKERY", "JUICE"]),
 });
 export type BrandingValues = z.infer<typeof brandingSchema>;
 
+const optionalLink = z
+  .string()
+  .trim()
+  .max(2048, "reviewUrl")
+  .refine((value) => {
+    if (value === "") return true;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password && !value.includes("\\");
+    } catch {
+      return false;
+    }
+  }, "reviewUrl");
 export const reviewUrlSchema = z.object({
-  reviewUrl: z
-    .string()
-    .trim()
-    .max(2048, "reviewUrl")
-    .refine((value) => {
-      if (value === "") return true;
-      try {
-        const url = new URL(value);
-        return url.protocol === "https:" && !url.username;
-      } catch {
-        return false;
-      }
-    }, "reviewUrl"),
+  reviewUrl: optionalLink,
+  socialUrl: optionalLink,
 });
 export type ReviewUrlValues = z.infer<typeof reviewUrlSchema>;
 

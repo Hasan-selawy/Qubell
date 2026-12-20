@@ -14,7 +14,6 @@ export default async function DemoLayout({ children }: { children: ReactNode }) 
           branded: false,
           twoTone: false,
           logoUrl: null,
-          kitchenScene: "COFFEE",
         }}
       >
         <Providers>{children}</Providers>

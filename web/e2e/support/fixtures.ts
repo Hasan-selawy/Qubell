@@ -4,7 +4,6 @@ import { expect, test as base, type APIRequestContext, type Page } from "@playwr
 
 export interface Options {
   appLocale: "ar" | "en";
-  theme: "light" | "dark";
 }
 
 interface TenantSeed {
@@ -12,7 +11,6 @@ interface TenantSeed {
   primaryColor?: string;
   secondaryColor?: string;
   defaultLanguage?: "Ar" | "En";
-  kitchenScene?: "GRILL" | "COFFEE" | "BAKERY" | "JUICE";
   logo?: boolean;
   name?: string;
 }
@@ -52,26 +50,20 @@ export async function expectAccessible(page: Page) {
   expect(summary).toEqual([]);
 }
 
-/** Every journey starts by proving the language and theme of this matrix cell reached the document. */
-export async function expectDocument(page: Page, appLocale: Options["appLocale"], theme: Options["theme"]) {
+export async function expectDocument(page: Page, appLocale: Options["appLocale"]) {
   const html = page.locator("html");
   await expect(html).toHaveAttribute("lang", appLocale);
   await expect(html).toHaveAttribute("dir", appLocale === "ar" ? "rtl" : "ltr");
-  await expect(html).toHaveAttribute("data-theme", theme);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 }
 
 export const test = base.extend<Options & { signalPreferences: void }>({
   appLocale: ["ar", { option: true }],
-  theme: ["light", { option: true }],
   signalPreferences: [
-    async ({ context, appLocale, theme }, use) => {
+    async ({ context, appLocale }, use) => {
       const cookie = { domain: `.${ROOT}`, path: "/", sameSite: "Lax" as const };
-      await context.addCookies([
-        { name: "qubell-locale", value: appLocale, ...cookie },
-        { name: "qubell-theme", value: theme, ...cookie },
-      ]);
+      await context.addCookies([{ name: "qubell-locale", value: appLocale, ...cookie }]);
       await use();
     },
     { auto: true },

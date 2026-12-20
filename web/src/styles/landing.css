@@ -31,16 +31,6 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-[data-theme="dark"] .call {
-  --c-bg: var(--qb-navy);
-  --c-bg-2: #141d2f;
-  --c-fg: #eef1f0;
-  --c-muted: #a7b1ad;
-  --c-line: #39424a;
-  --c-whisper: #262d33;
-  --c-focus: var(--qb-teal);
-  --c-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7), 0 4px 14px -6px rgb(0 0 0 / 0.5);
-}
 
 html:has(.call),
 body:has(.call) {
@@ -234,10 +224,6 @@ html:has(.call) {
 .call-hero[data-volume="quiet"] {
   --hero-bg: var(--c-bg);
   color: var(--c-fg);
-}
-[data-theme="dark"] .call-hero[data-volume="quiet"] .call-btn[data-v="ink"] {
-  background: var(--c-shout);
-  color: var(--c-shout-ink);
 }
 
 /* The shouts live in their own band above the headline, beside the phone: they never sit under words. */
