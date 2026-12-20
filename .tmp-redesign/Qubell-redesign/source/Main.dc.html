@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qubell landing page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb lp" lang="{{lang}}" dir="{{dir}}" data-theme="{{theme}}">
+
+  <header class="lp-wrap lp-nav">
+    <a class="qb-mark" href="#top" aria-label="Qubell"><i></i>Qubell</a>
+    <nav class="lp-links" aria-label="{{t.navLabel}}">
+      <a href="#how">{{t.nHow}}</a>
+      <a href="#guest">{{t.nGuest}}</a>
+      <a href="#counter">{{t.nCounter}}</a>
+      <a href="#owners">{{t.nOwners}}</a>
+      <a href="Demo.dc.html">{{t.nDemo}}</a>
+      <a href="#faq">{{t.nFaq}}</a>
+    </nav>
+    <div class="lp-navend">
+      <button class="qb-tog" onClick="{{toggleLang}}" lang="{{otherLang}}">{{t.langBtn}}</button>
+      <a class="qb-btn lp-hide-s" data-v="quiet" data-z="sm" href="SignIn.dc.html">{{t.signin}}</a>
+      <a class="qb-btn" data-v="ink" data-z="sm" href="Demo.dc.html">{{t.try}}</a>
+    </div>
+  </header>
+  <div class="qb-rule"></div>
+
+  <main id="top">
+    <section class="lp-wrap lp-hero">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <span class="qb-eye">{{t.eyebrow}}</span>
+        <h1 class="lp-h1">{{t.h1a}}<em>{{t.h1b}}</em></h1>
+        <p class="lp-lead">{{t.sub}}</p>
+        <div class="lp-cta">
+          <a class="qb-btn" data-v="bell" data-z="xl" href="Demo.dc.html">{{t.try}}</a>
+          <a class="qb-btn" data-v="quiet" data-z="lg" href="mailto:info@qubell.store">{{t.talk}}</a>
+        </div>
+        <ul class="lp-facts">
+          <li>{{t.f1}}</li>
+          <li>{{t.f2}}</li>
+          <li>{{t.f3}}</li>
+        </ul>
+      </div>
+
+      <div class="lp-stage">
+        <div class="lp-side">
+          <div style="display:flex;justify-content:space-between;gap:6px 12px;align-items:center;flex-wrap:wrap">
+            <span class="qb-eye">{{t.sceneTop}}</span>
+            <span class="qb-muted" style="font-size:13px">{{t.sceneNote}}</span>
+          </div>
+          <div class="lp-orders">
+            <sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+              <div class="lp-o" data-s="{{o.s}}" data-me="{{o.me}}"><b>{{o.n}}</b><span><i class="qb-g" data-s="{{o.s}}"></i>{{o.word}}</span></div>
+            </sc-for>
+          </div>
+          <button class="qb-btn" data-v="{{act.v}}" data-z="lg" data-w="full" onClick="{{adv}}">{{act.label}}</button>
+        </div>
+        <div class="lp-g {{g.cls}}" aria-live="polite">
+          <span class="qb-eye">{{t.sceneBot}}</span>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap">
+            <span class="qb-n lp-gnum">144</span>
+            <span style="display:flex;flex-direction:column;gap:2px;padding-bottom:4px">
+              <span class="qb-d" style="font-size:26px;display:flex;gap:10px;align-items:center"><i class="qb-g" data-s="{{g.s}}"></i>{{g.word}}</span>
+              <span style="font-weight:500">{{g.line}}</span>
+            </span>
+          </div>
+          <sc-if value="{{g.rail}}" hint-placeholder-val="{{true}}">
+            <div class="qb-rail" aria-hidden="true">
+              <span class="qb-tab" data-me="1">144</span>
+              <sc-for list="{{g.tabs}}" as="tb" hint-placeholder-count="3"><span class="qb-tab"></span></sc-for>
+              <span class="qb-belldot"></span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <div class="qb-rule"></div>
+
+    <section class="lp-wrap lp-sec" id="how">
+      <div class="lp-head">
+        <h2 class="lp-h2">{{t.howH}}</h2>
+        <p class="lp-lead">{{t.howP}}</p>
+      </div>
+      <div class="lp-seq">
+        <sc-for list="{{moments}}" as="m" hint-placeholder-count="4">
+          <div class="lp-m">
+            <div class="lp-mc" data-n="{{m.n}}"><span class="qb-eye">{{t.sideC}}</span><p style="font-weight:500;font-size:17px">{{m.c}}</p></div>
+            <div class="lp-mg" data-n="{{m.n}}"><span class="qb-eye">{{t.sideG}}</span><p class="qb-muted">{{m.g}}</p></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section class="lp-sec" id="guest" style="background:var(--raised);border-block:1.5px solid var(--line)">
+      <div class="lp-wrap lp-split">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <h2 class="lp-h2">{{t.guestH}}</h2>
+          <p class="lp-lead">{{t.guestP}}</p>
+        </div>
+        <div class="lp-shots">
+          <figure class="lp-shot"><div class="lp-z"><dc-import name="Guest" cfg="{{g1}}" hint-size="390px,844px"></dc-import></div><figcaption>{{t.cap1}}</figcaption></figure>
+          <figure class="lp-shot"><div class="lp-z"><dc-import name="Guest" cfg="{{g2}}" hint-size="390px,844px"></dc-import></div><figcaption>{{t.cap2}}</figcaption></figure>
+          <figure class="lp-shot"><div class="lp-z"><dc-import name="Guest" cfg="{{g3}}" hint-size="390px,844px"></dc-import></div><figcaption>{{t.cap3}}</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-sec" data-k="ink">
+      <div class="lp-wrap" style="display:flex;flex-direction:column;gap:36px">
+        <div class="lp-count" aria-hidden="true"><span>{{t.c3}}</span><span>2</span><span>1</span><span style="opacity:1">{{t.next}}</span><b>{{t.readyShort}}</b></div>
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+          <h2 class="lp-h3" style="font-size:28px">{{t.countH}}</h2>
+          <p style="font-size:18px;opacity:.86">{{t.countP}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-wrap lp-sec" id="counter">
+      <div class="lp-head">
+        <h2 class="lp-h2">{{t.ctH}}</h2>
+        <p class="lp-lead">{{t.ctP}}</p>
+      </div>
+      <div class="lp-counter"><div class="lp-cz"><dc-import name="Counter" cfg="{{c1}}" hint-size="100%,860px"></dc-import></div></div>
+      <p class="qb-muted" style="font-size:14px;margin-top:12px">{{t.ctCap}}</p>
+      <div class="lp-three" style="margin-top:clamp(32px,5cqi,56px)">
+        <div><h3 class="lp-h3">{{t.ct1}}</h3><p class="qb-muted">{{t.ct1d}}</p></div>
+        <div><h3 class="lp-h3">{{t.ct2}}</h3><p class="qb-muted">{{t.ct2d}}</p></div>
+        <div><h3 class="lp-h3">{{t.ct3}}</h3><p class="qb-muted">{{t.ct3d}}</p></div>
+      </div>
+    </section>
+
+    <section class="lp-sec" id="owners" style="background:var(--raised);border-block:1.5px solid var(--line)">
+      <div class="lp-wrap">
+        <div class="lp-head"><h2 class="lp-h2">{{t.owH}}</h2></div>
+        <div class="lp-two">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <h3 class="lp-h3">{{t.brH}}</h3>
+            <p class="qb-muted">{{t.brP}}</p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span class="qb-eye">{{t.brPick}}</span>
+              <div class="lp-sw">
+                <sc-for list="{{swatches}}" as="sw" hint-placeholder-count="4">
+                  <button aria-label="{{sw.name}}" aria-pressed="{{sw.on}}" onClick="{{sw.pick}}" style="background: {{sw.hex}}"></button>
+                </sc-for>
+              </div>
+            </div>
+            <div class="qb-card" data-k="ink" style="overflow:hidden;max-width:400px">
+              <div class="lp-band" style="background: {{brand.hex}}; color: {{brand.fg}}">
+                <span class="lp-logo">{{t.initials}}</span>
+                <span style="display:flex;flex-direction:column;line-height:1.3"><b class="qb-d" style="font-size:19px">{{t.rest}}</b><span style="font-size:13px">{{t.branch}}</span></span>
+              </div>
+              <div class="qb-rule"></div>
+              <div style="padding:16px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+                <span class="qb-n" style="font-size:60px">144</span>
+                <span style="font-weight:600;display:flex;gap:8px;align-items:center"><i class="qb-g" data-s="preparing"></i>{{t.preparing}}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+            <h3 class="lp-h3">{{t.rpH}}</h3>
+            <p class="qb-muted">{{t.rpP}}</p>
+            <div class="qb-card lp-scroll">
+              <table class="qb-tbl lp-tbl" style="min-width:440px">
+                <thead><tr><th>{{t.thB}}</th><th>{{t.thCr}}</th><th>{{t.thCo}}</th><th>{{t.thCa}}</th><th>{{t.thPr}}</th><th>{{t.thPk}}</th></tr></thead>
+                <tbody>
+                  <tr><td><b>{{t.b1}}</b></td><td>212</td><td>204</td><td>5</td><td>{{t.d1}}</td><td>{{t.d2}}</td></tr>
+                  <tr><td><b>{{t.b2}}</b></td><td>164</td><td>158</td><td>4</td><td>{{t.d3}}</td><td>{{t.d4}}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="qb-muted" style="font-size:14px">{{t.rpNote}}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-wrap lp-sec">
+      <div class="lp-head"><h2 class="lp-h2">{{t.suH}}</h2><p class="lp-lead">{{t.suP}}</p></div>
+      <div class="lp-three">
+        <div><h3 class="lp-h3">{{t.su1}}</h3><p class="qb-muted">{{t.su1d}}</p></div>
+        <div><h3 class="lp-h3">{{t.su2}}</h3><p class="qb-muted">{{t.su2d}}</p></div>
+        <div><h3 class="lp-h3">{{t.su3}}</h3><p class="qb-muted">{{t.su3d}}</p><a class="qb-btn" data-v="line" data-z="sm" href="mailto:info@qubell.store" style="align-self:flex-start;margin-top:6px">{{t.talk}}</a></div>
+      </div>
+    </section>
+
+    <section class="lp-wrap lp-sec" id="faq" style="padding-top:0">
+      <div class="lp-split">
+        <h2 class="lp-h2">{{t.faqH}}</h2>
+        <div class="lp-faq">
+          <sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
+            <details><summary>{{q.q}}</summary><p>{{q.a}}</p></details>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-sec qb-ready">
+      <div class="lp-wrap" style="display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+        <h2 class="lp-h1">{{t.endH}}</h2>
+        <p style="font-size:19px;max-width:52ch;font-weight:500">{{t.endP}}</p>
+        <div class="lp-cta">
+          <a class="qb-btn" data-v="ink" data-z="xl" href="Demo.dc.html">{{t.try}}</a>
+          <a class="qb-btn" data-v="quiet" data-z="lg" href="mailto:info@qubell.store">{{t.talk}}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-wrap lp-foot">
+    <a class="qb-mark" href="#top" aria-label="Qubell" style="font-size:20px"><i></i>Qubell</a>
+    <span class="qb-muted" style="margin-inline-end:auto">{{t.footLine}}</span>
+    <a href="Demo.dc.html">{{t.nDemo}}</a>
+    <a href="SignIn.dc.html">{{t.signin}}</a>
+    <a href="mailto:info@qubell.store"><span class="qb-ltr">info@qubell.store</span></a>
+    <span class="qb-muted">© 2026 Qubell</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","ar"],"default":"en"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":7300}}'>
+class Component extends DCLogic {
+  copy() {
+    return {
+      en: {
+        navLabel: "Sections", nHow: "How it works", nGuest: "Guest screen", nCounter: "Counter", nOwners: "Owners", nDemo: "Demo", nFaq: "FAQ",
+        langBtn: "العربية", signin: "Staff sign in", try: "Try it now", talk: "Talk to us",
+        eyebrow: "Order pickup, called on the guest's own phone",
+        h1a: "Tap Ready.", h1b: "The right guest looks up.",
+        sub: "Qubell is a pickup pager that runs in your guests' browsers. Staff mark an order ready at the counter, and that guest's phone tells them to come and collect it. Nothing to install, and nobody shouting numbers across the room.",
+        f1: "No app", f2: "No guest account", f3: "Arabic and English",
+        sceneTop: "At the counter", sceneBot: "On the guest's phone", sceneNote: "Interactive example · sample orders",
+        preparing: "Preparing", ready: "Ready", collected: "Collected",
+        readyLine: "Collect it at the counter", doneLine: "Enjoy your order",
+        markReady: "Mark {n} ready", markCollected: "Mark 144 collected", again: "Play it again",
+        howH: "One line. Two sides of it.",
+        howP: "Everything Qubell does happens along the pass: what your staff tap on one side, and what the guest sees on the other.",
+        sideC: "Counter", sideG: "Guest",
+        m: [
+          ["Take the order the way you always do, then add its number: typed from your receipt, or assigned automatically.", "Leaves the till with a QR code on a slip."],
+          ["Keep working. The board holds every open order, oldest first.", "Scans the code and the order page opens in the browser. No name, phone number or account is asked for."],
+          ["Tap Ready.", "The page changes at once and says where to collect. If they chose to follow the order, the phone alerts them too, where the browser allows it."],
+          ["Hand it over and tap Collected. Tapped too early? Undo it within three minutes.", "Sees the order is complete, plus your review link if you have set one."]
+        ],
+        guestH: "A page, not an app.",
+        guestP: "These are the real guest screens. They carry your restaurant's name and colour, show how many orders are still ahead, and turn unmistakable when it is time to collect.",
+        cap1: "Preparing, 3 orders ahead", cap2: "You're next, in Arabic", cap3: "Ready to collect",
+        c3: "3 ahead", next: "You're next", readyShort: "Ready",
+        countH: "Orders ahead, never minutes.",
+        countP: "Qubell counts the orders still being prepared before this one at the same branch. It does not guess a waiting time, so it never has to apologise for one.",
+        ctH: "Made for the rush.",
+        ctP: "One board per branch. Big numbers, one obvious action per order, and nothing that needs a refresh.",
+        ctCap: "The cashier board, shown with sample orders.",
+        ct1: "Two taps per order", ct1d: "Ready, then Collected. The button sits in the same place on every card.",
+        ct2: "Mistakes are reversible", ct2d: "Undo Ready any time before pickup. Undo Collected for three minutes. Cancel always asks first.",
+        ct3: "Several cashiers, one board", ct3d: "A change made on one screen appears on the others by itself.",
+        owH: "Your name on their screen. Every branch on yours.",
+        brH: "Your colours, your language", brP: "Set a primary colour, an optional second colour, and whether guests see Arabic or English first.", brPick: "Try a colour",
+        rest: "Layali Cafe", branch: "Abdoun", initials: "LC",
+        rpH: "Reports that stick to what happened",
+        rpP: "Orders created, collected and cancelled for each branch, how long preparation took, and how long ready orders waited to be picked up. Export any period as CSV.",
+        thB: "Branch", thCr: "Created", thCo: "Collected", thCa: "Cancelled", thPr: "Avg. preparation", thPk: "Avg. pickup wait",
+        b1: "Abdoun", b2: "Sweifieh", d1: "6 min 40 s", d2: "1 min 55 s", d3: "7 min 10 s", d4: "2 min 20 s",
+        rpNote: "Example figures for a fictional restaurant, last 7 days.",
+        suH: "It sits beside your till.", suP: "We set up your restaurant, its branches and the numbering style with you.",
+        su1: "Automatic numbers", su1d: "Tap New order and Qubell gives the next number with its QR code.",
+        su2: "Your receipt numbers", su2d: "Type the number already printed on your receipt and Qubell makes the QR code for it.",
+        su3: "Thinking about a POS connection?", su3d: "Tell us what you run. We will say plainly what is possible today.",
+        faqH: "Fair questions",
+        faq: [
+          ["Do guests need an app or an account?", "No. The QR code opens a web page. Guests never enter a name, phone number or email."],
+          ["How does a guest know the order is ready?", "The page changes the moment staff tap Ready. Guests who tapped Follow my order also hear a sound, and get a notification where their browser supports it. Phones differ, so keeping the page open is the dependable way."],
+          ["Does it show a waiting time?", "No. It shows how many orders are still ahead. We do not estimate minutes."],
+          ["Does it connect to my POS?", "Today, order numbers are assigned automatically or typed from your receipt. If you need an integration, talk to us about your setup."],
+          ["Can it carry my brand and several branches?", "Yes. Colours and default language are yours to set. Each branch has its own cashier sign-in and its own permanent QR code, and the owner sees them all."],
+          ["What happens in the demo?", "You get a private sandbox counter for about 30 minutes and up to 20 orders, with a guest phone beside it. Nothing in it touches a real restaurant."]
+        ],
+        endH: "Run a rush yourself.", endP: "Open the demo, create a few orders and watch the phone beside the counter. No sign-up.",
+        footLine: "Order pickup alerts for restaurants"
+      },
+      ar: {
+        navLabel: "الأقسام", nHow: "كيف يعمل", nGuest: "شاشة الزائر", nCounter: "الكاونتر", nOwners: "للمالك", nDemo: "التجربة", nFaq: "أسئلة",
+        langBtn: "English", signin: "دخول الموظفين", try: "جرّب الآن", talk: "تواصل معنا",
+        eyebrow: "نداء الطلبات على جوال الزائر نفسه",
+        h1a: "اضغط «جاهز».", h1b: "فينتبه صاحب الطلب.",
+        sub: "Qubell جهاز نداء للطلبات يعمل من متصفح زوّارك. يضغط الموظف «جاهز» عند الكاونتر، فيخبر الجوال صاحب الطلب أن يأتي لاستلامه. بلا تطبيق، وبلا مناداة على الأرقام في الصالة.",
+        f1: "بلا تطبيق", f2: "بلا حساب للزائر", f3: "عربي وإنجليزي",
+        sceneTop: "عند الكاونتر", sceneBot: "على جوال الزائر", sceneNote: "مثال تفاعلي · طلبات تجريبية",
+        preparing: "قيد التحضير", ready: "جاهز", collected: "تم الاستلام",
+        readyLine: "تفضّل إلى الكاونتر", doneLine: "صحتين وعافية",
+        markReady: "الطلب {n} جاهز", markCollected: "تم استلام الطلب 144", again: "أعد المثال",
+        howH: "خطّ واحد… وطرفان.",
+        howP: "كل ما يفعله Qubell يحدث على خط التسليم: ما يضغطه موظفك من جهة، وما يراه الزائر من الجهة الأخرى.",
+        sideC: "الكاونتر", sideG: "الزائر",
+        m: [
+          ["خذ الطلب كعادتك، ثم أضف رقمه: اكتبه من الإيصال، أو دع النظام يعطيه الرقم التالي.", "يغادر الكاشير ومعه رمز QR على القسيمة."],
+          ["أكمل عملك. اللوحة تعرض كل الطلبات المفتوحة، الأقدم أولاً.", "يمسح الرمز فتفتح صفحة طلبه في المتصفح. لا اسم، ولا رقم هاتف، ولا حساب."],
+          ["اضغط «جاهز».", "تتغيّر الصفحة فوراً وتدلّه أين يستلم. وإن اختار متابعة طلبه، ينبّهه الجوال أيضاً حيث يسمح المتصفح."],
+          ["سلّم الطلب واضغط «تم الاستلام». ضغطت قبل الأوان؟ تراجع خلال ثلاث دقائق.", "يرى أن طلبه اكتمل، ومعه رابط تقييمك إن أضفته."]
+        ],
+        guestH: "صفحة… لا تطبيق.",
+        guestP: "هذه شاشات الزائر الفعلية. تحمل اسم مطعمك ولونه، وتعرض عدد الطلبات التي تسبقه، وتتحوّل بوضوح حين يحين وقت الاستلام.",
+        cap1: "قيد التحضير، 3 طلبات قبله", cap2: "«طلبك التالي» بالعربية", cap3: "جاهز للاستلام",
+        c3: "3 قبلك", next: "طلبك التالي", readyShort: "جاهز",
+        countH: "طلبات قبلك… لا دقائق.",
+        countP: "يعدّ Qubell الطلبات التي ما زالت قيد التحضير قبل هذا الطلب في الفرع نفسه. لا يخمّن وقت انتظار، فلا يضطر للاعتذار عنه.",
+        ctH: "مصمَّم لساعة الزحمة.",
+        ctP: "لوحة لكل فرع. أرقام كبيرة، وإجراء واحد واضح لكل طلب، ولا حاجة لتحديث الصفحة.",
+        ctCap: "لوحة الكاشير، معروضة بطلبات تجريبية.",
+        ct1: "ضغطتان لكل طلب", ct1d: "«جاهز» ثم «تم الاستلام». والزر في المكان نفسه على كل بطاقة.",
+        ct2: "الخطأ يُصلَّح", ct2d: "تراجع عن «جاهز» في أي وقت قبل الاستلام، وعن «تم الاستلام» خلال ثلاث دقائق. والإلغاء يطلب تأكيدك أولاً.",
+        ct3: "أكثر من كاشير، ولوحة واحدة", ct3d: "ما يتغيّر على شاشة يظهر على بقية الشاشات تلقائياً.",
+        owH: "اسمك على شاشتهم. وكل فروعك على شاشتك.",
+        brH: "ألوانك ولغتك", brP: "اختر لوناً أساسياً، ولوناً ثانياً إن أردت، واللغة التي يراها الزائر أولاً: العربية أو الإنجليزية.", brPick: "جرّب لوناً",
+        rest: "مقهى ليالي", branch: "عبدون", initials: "م ل",
+        rpH: "تقارير تلتزم بما حدث فعلاً",
+        rpP: "الطلبات المنشأة والمستلمة والملغاة لكل فرع، ومدة التحضير، ومدة انتظار الطلب الجاهز حتى استلامه. مع تصدير أي فترة بصيغة CSV.",
+        thB: "الفرع", thCr: "المنشأة", thCo: "المستلمة", thCa: "الملغاة", thPr: "متوسط التحضير", thPk: "متوسط انتظار الاستلام",
+        b1: "عبدون", b2: "الصويفية", d1: "6 د 40 ث", d2: "1 د 55 ث", d3: "7 د 10 ث", d4: "2 د 20 ث",
+        rpNote: "أرقام توضيحية لمطعم افتراضي، آخر 7 أيام.",
+        suH: "يعمل بجانب الكاشير الذي عندك.", suP: "نجهّز معك المطعم وفروعه وطريقة الترقيم.",
+        su1: "ترقيم تلقائي", su1d: "اضغط «طلب جديد» فيعطيك Qubell الرقم التالي مع رمز QR.",
+        su2: "أرقام إيصالاتك", su2d: "اكتب الرقم المطبوع على إيصالك، ويُنشئ Qubell رمز QR له.",
+        su3: "تفكّر بربطه مع نظام الكاشير؟", su3d: "أخبرنا بالنظام الذي تستخدمه، ونقول لك بصراحة ما المتاح اليوم.",
+        faqH: "أسئلة في محلّها",
+        faq: [
+          ["هل يحتاج الزائر تطبيقاً أو حساباً؟", "لا. رمز QR يفتح صفحة ويب. لا يُدخل الزائر اسماً ولا رقم هاتف ولا بريداً إلكترونياً."],
+          ["كيف يعرف الزائر أن طلبه جاهز؟", "تتغيّر الصفحة لحظة يضغط الموظف «جاهز». ومن ضغط «تابِع طلبي» يسمع تنبيهاً، ويصله إشعار إن كان متصفحه يدعم ذلك. تختلف الأجهزة، لذا إبقاء الصفحة مفتوحة هو الطريقة المضمونة."],
+          ["هل يعرض وقت انتظار؟", "لا. يعرض عدد الطلبات التي تسبق طلبه فقط، ولا نقدّر الدقائق."],
+          ["هل يرتبط بنظام الكاشير عندي؟", "حالياً تُعطى أرقام الطلبات تلقائياً أو تُكتب من الإيصال. إن احتجت ربطاً، حدّثنا عن نظامك."],
+          ["هل يحمل هويتي ويدعم عدة فروع؟", "نعم. الألوان واللغة الافتراضية بيدك. ولكل فرع دخول كاشير خاص ورمز QR دائم، والمالك يرى الفروع كلها."],
+          ["ماذا يحدث في التجربة؟", "تحصل على كاونتر تجريبي خاص لنحو 30 دقيقة وحتى 20 طلباً، وبجانبه جوال الزائر. لا شيء فيه يمسّ مطعماً حقيقياً."]
+        ],
+        endH: "جرّب ساعة الزحمة بنفسك.", endP: "افتح التجربة، أنشئ بضعة طلبات، وراقب الجوال بجانب الكاونتر. بلا تسجيل.",
+        footLine: "تنبيهات استلام الطلبات للمطاعم"
+      }
+    };
+  }
+  ahead(n, lang) {
+    if (lang === 'ar') {
+      if (n === 0) return 'طلبك التالي';
+      if (n === 1) return 'طلب واحد قبلك';
+      if (n === 2) return 'طلبان قبلك';
+      if (n <= 10) return n + ' طلبات قبلك';
+      return n + ' طلباً قبلك';
+    }
+    if (n === 0) return "You're next";
+    return n === 1 ? '1 order ahead of yours' : n + ' orders ahead of yours';
+  }
+  fg(hex) {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    const l = 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    return l > 0.4 ? '#0B1220' : '#FFFFFF';
+  }
+  renderVals() {
+    const s = this.state || {};
+    const lang = s.lang || this.props.lang || 'en';
+    const theme = this.props.theme || 'light';
+    const t = this.copy()[lang];
+    const step = s.step || 0;
+    const nums = [141, 142, 143, 144];
+    const orders = nums.map((n, i) => {
+      let st = 'preparing';
+      if (i < 3 && step > i) st = 'ready';
+      if (i === 3 && step >= 4) st = 'ready';
+      if (i === 3 && step >= 5) st = 'collected';
+      return { n: n, s: st, me: i === 3 ? '1' : '0', word: t[st] };
+    });
+    const aheadN = Math.max(0, 3 - step);
+    const g = step >= 5
+      ? { s: 'collected', word: t.collected, line: t.doneLine, rail: false, tabs: [], cls: '' }
+      : step === 4
+        ? { s: 'ready', word: t.ready, line: t.readyLine, rail: false, tabs: [], cls: 'qb-ready' }
+        : { s: 'preparing', word: t.preparing, line: this.ahead(aheadN, lang), rail: true, tabs: nums.slice(0, aheadN), cls: '' };
+    const act = step < 3
+      ? { v: 'bell', label: t.markReady.replace('{n}', nums[step]) }
+      : step === 3 ? { v: 'bell', label: t.markReady.replace('{n}', 144) }
+        : step === 4 ? { v: 'ink', label: t.markCollected } : { v: 'line', label: t.again };
+    const hexes = [['#8C2F39', 'Maroon'], ['#27306E', 'Indigo'], ['#1F5F4A', 'Green'], ['#FFD84D', 'Yellow']];
+    const bi = s.brand || 0;
+    return {
+      lang: lang, dir: lang === 'ar' ? 'rtl' : 'ltr', theme: theme, t: t,
+      otherLang: lang === 'ar' ? 'en' : 'ar',
+      toggleLang: () => this.setState({ lang: lang === 'ar' ? 'en' : 'ar' }),
+      orders: orders, g: g, act: act,
+      adv: () => this.setState({ step: step >= 5 ? 0 : step + 1 }),
+      moments: t.m.map((m, i) => ({ n: String(i + 1), c: m[0], g: m[1] })),
+      faq: t.faq.map((q) => ({ q: q[0], a: q[1] })),
+      swatches: hexes.map((h, i) => ({ hex: h[0], name: h[1], on: i === bi ? 'true' : 'false', pick: () => this.setState({ brand: i }) })),
+      brand: { hex: hexes[bi][0], fg: this.fg(hexes[bi][0]) },
+      g1: { state: 'preparing', ahead: 3, lang: lang, theme: theme, num: '144', embed: true },
+      g2: { state: 'preparing', ahead: 0, lang: 'ar', theme: theme, num: '144', alerts: 'on', embed: true },
+      g3: { state: 'ready', lang: lang, theme: theme, num: '144', alerts: 'on', embed: true },
+      c1: { scene: 'board', lang: lang, theme: theme, h: 860, embed: true }
+    };
+  }
+}
+</script>
+</body>
+</html>

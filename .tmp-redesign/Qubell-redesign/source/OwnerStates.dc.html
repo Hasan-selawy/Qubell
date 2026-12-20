@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Owner views and states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 6020px; min-height: 6800px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="8">
+    <div class="bd-cell" data-w="1440">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="1440"><dc-import name="Owner" cfg="{{c.cfg}}" hint-size="1440px,1000px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":6020,"height":6800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, scene, x) => ({ t: t, d: d, cfg: Object.assign({ scene: scene, h: 1000 }, x || {}) });
+    return {
+      cells: [
+        C('Orders · all branches', 'Read-only oversight. No Ready, Collected or Cancel actions here.', 'orders'),
+        C('Orders · filtered', 'One branch, one status.', 'ordersFiltered'),
+        C('Orders · loading', 'Skeleton rows under the real column headings.', 'ordersLoading'),
+        C('Orders · nothing matches', 'Says why, and offers to clear the filters.', 'ordersEmpty'),
+
+        C('Orders · load error', 'Filters stay usable; one retry.', 'ordersError'),
+        C('Reports · last 7 days', 'Counts first, then preparation and pickup wait as separate measures.', 'reports'),
+        C('Reports · today, missing durations', 'Unavailable is written out. Never shown as zero.', 'reportsToday'),
+        C('Reports · loading', '', 'reportsLoading'),
+
+        C('Reports · empty period', '', 'reportsEmpty'),
+        C('Reports · CSV export pending', 'Button shows progress and blocks a second request.', 'exportPending'),
+        C('Reports · CSV export failed', 'States that nothing was downloaded.', 'exportFail'),
+        C('Branding', 'Live preview is a proposal built on the real guest component.', 'branding'),
+
+        C('Branding · logo too large', 'Validation beside the field; Save is held.', 'brandingError'),
+        C('Branding · saved', 'Confirmation at the top of the page.', 'brandingSaved'),
+        C('Branches', 'Review link, counter password, permanent QR. No Add branch button.', 'branches'),
+        C('Branches · reset password', 'Dialog with focus on the field; Escape cancels.', 'branchesPw'),
+
+        C('Branches · password updated', 'Outcome stated with the branch name.', 'branchesPwDone'),
+        C('Branches · permanent QR preview', 'Sample code, not scannable.', 'branchesQr'),
+        C('Branches · QR failed to load', '', 'branchesQrErr'),
+        C('Branches · none yet', 'Explains that Qubell provisions branches.', 'branchesEmpty'),
+
+        C('Arabic · Reports', 'Durations use Arabic unit abbreviations; digits stay Western.', 'reports', { lang: 'ar' }),
+        C('Arabic, dark · Branding', '', 'branding', { lang: 'ar', theme: 'dark' }),
+        C('Dark · Orders', '', 'orders', { theme: 'dark' }),
+        C('Arabic · Branches', '', 'branches', { lang: 'ar' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

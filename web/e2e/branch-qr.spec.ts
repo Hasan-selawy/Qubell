@@ -12,12 +12,7 @@ import {
 import en from "../src/i18n/messages/en.json";
 import ar from "../src/i18n/messages/ar.json";
 
-test("branch scan falls back to receipt entry when no fresh order exists", async ({
-  page,
-  request,
-  appLocale,
-  theme,
-}) => {
+test("branch scan falls back to receipt entry when no fresh order exists", async ({ page, request, appLocale }) => {
   const t = (appLocale === "ar" ? ar : en).branchQr;
   const slug = await createTenant(request);
   const { order } = await seedOrder(request, slug, 42);
@@ -26,7 +21,7 @@ test("branch scan falls back to receipt entry when no fresh order exists", async
   await page.goto(tenantUrl(slug, `/b/${order.branchId}`));
   await noOrder;
   await expect(page.getByRole("heading", { name: "Abdoun" })).toBeVisible();
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
   await page.getByLabel(t.number).fill("42");
   await page.getByRole("button", { name: t.view }).click();
@@ -34,12 +29,7 @@ test("branch scan falls back to receipt entry when no fresh order exists", async
   await expect(page.getByRole("heading", { level: 1 })).toContainText("42");
 });
 
-test("branch scans open different orders and allow a receipt correction", async ({
-  page,
-  request,
-  appLocale,
-  theme,
-}) => {
+test("branch scans open different orders and allow a receipt correction", async ({ page, request, appLocale }) => {
   const t = (appLocale === "ar" ? ar : en).branchQr;
   const slug = await createTenant(request);
   const { order } = await seedOrder(request, slug, 42);
@@ -53,7 +43,7 @@ test("branch scans open different orders and allow a receipt correction", async 
   await page.goto(branchUrl);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("#98");
   await expect(page.getByTestId("guest-page")).toHaveAttribute("data-status", "PREPARING");
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
 
   await page.goto(branchUrl);
@@ -71,7 +61,7 @@ test("branch scans open different orders and allow a receipt correction", async 
   await expect(page.getByRole("link", { name: t.notYourNumber })).toHaveCount(0);
 });
 
-test("owner prints a branch poster and downloads its PNG", async ({ page, request, appLocale, theme }) => {
+test("owner prints a branch poster and downloads its PNG", async ({ page, request, appLocale }) => {
   const copy = appLocale === "ar" ? ar : en;
   const t = copy.branchQr;
   const slug = await createTenant(request);
@@ -94,7 +84,7 @@ test("owner prints a branch poster and downloads its PNG", async ({ page, reques
   await page.goto(tenantUrl(slug, "/owner/branches"));
   await page.getByRole("button", { name: t.title }).first().click();
   await expect(page.getByRole("img", { name: t.alt })).toBeVisible();
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: t.download }).click();

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Owner workspace</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb ow" lang="{{lang}}" dir="{{dir}}" data-theme="{{theme}}" style="height: {{hpx}}">
+  <header class="ct-bar">
+    <span class="qb-mark"><i></i>Qubell</span>
+    <span class="ct-where"><b>{{t.rest}}</b><span>{{t.owner}}</span></span>
+    <div class="ct-end">
+      <button class="qb-tog" onClick="{{toggleLang}}" aria-label="{{t.langL}}">{{t.langBtn}}</button>
+      <button class="gs-ic" data-ic="theme" onClick="{{toggleTheme}}" aria-label="{{t.themeL}}"></button>
+      <button class="qb-btn" data-v="quiet" data-z="sm">{{t.signout}}</button>
+    </div>
+  </header>
+  <nav class="ow-nav" aria-label="{{t.navL}}">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><button aria-current="{{n.cur}}" onClick="{{n.go}}">{{n.label}}</button></sc-for>
+  </nav>
+
+  <div class="ow-body">
+    <div class="ow-wrap">
+
+      <sc-if value="{{is.orders}}" hint-placeholder-val="{{true}}">
+        <div class="ow-h"><h1>{{t.orders}}</h1><span class="qb-chip">{{t.ro}}</span><span class="qb-muted" style="font-size:14px">{{t.refresh}}</span></div>
+        <div class="ow-filters">
+          <select class="ow-select" aria-label="{{t.hBranch}}" value="{{fb}}" onChange="{{onBranch}}">
+            <option value="all">{{t.allBranches}}</option><option value="a">{{t.bA}}</option><option value="s">{{t.bS}}</option>
+          </select>
+          <div class="qb-seg" style="overflow-x:auto">
+            <sc-for list="{{statusTabs}}" as="s" hint-placeholder-count="5"><button aria-pressed="{{s.on}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+          </div>
+        </div>
+        <sc-if value="{{o.err}}" hint-placeholder-val="{{false}}"><div class="qb-ban" data-k="bad" role="alert"><span style="flex:1">{{t.oErr}}</span><button class="qb-btn" data-v="line" data-z="sm">{{t.retry}}</button></div></sc-if>
+        <div>
+          <div class="ow-row" data-h="1"><span>{{t.hNum}}</span><span>{{t.hBranch}}</span><span>{{t.hStatus}}</span><span>{{t.hCreated}}</span></div>
+          <sc-if value="{{o.loading}}" hint-placeholder-val="{{false}}">
+            <div role="status" aria-label="{{t.loading}}" style="display:flex;flex-direction:column;gap:10px;padding-top:12px"><div class="qb-sk" style="height:52px"></div><div class="qb-sk" style="height:52px"></div><div class="qb-sk" style="height:52px"></div><div class="qb-sk" style="height:52px"></div><div class="qb-sk" style="height:52px"></div></div>
+          </sc-if>
+          <sc-for list="{{o.rows}}" as="r" hint-placeholder-count="8">
+            <div class="ow-row"><span class="qb-n">{{r.n}}</span><span>{{r.branch}}</span><span><span class="qb-chip" data-s="{{r.st}}"><i class="qb-g" data-s="{{r.st}}"></i>{{r.word}}</span></span><span class="qb-muted"><span class="qb-ltr">{{r.at}}</span></span></div>
+          </sc-for>
+          <sc-if value="{{o.empty}}" hint-placeholder-val="{{false}}">
+            <div class="ct-empty" style="min-height:260px"><div style="display:flex;flex-direction:column;gap:12px;align-items:center"><span>{{t.oEmpty}}</span><button class="qb-btn" data-v="line" data-z="sm" onClick="{{clearFilters}}">{{t.clear}}</button></div></div>
+          </sc-if>
+        </div>
+        <sc-if value="{{o.hasRows}}" hint-placeholder-val="{{true}}">
+          <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span class="qb-muted" style="font-size:14px;margin-inline-end:auto">{{o.pageInfo}}</span><button class="qb-btn" data-v="line" data-z="sm" disabled>{{t.prev}}</button><button class="qb-btn" data-v="line" data-z="sm">{{t.next}}</button></div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{is.reports}}" hint-placeholder-val="{{false}}">
+        <div class="ow-h"><h1>{{t.reports}}</h1><span class="qb-muted" style="font-size:14px"><span class="qb-ltr">{{r.range}}</span> · {{t.tz}}</span></div>
+        <div class="ow-filters">
+          <div class="qb-seg" style="overflow-x:auto">
+            <sc-for list="{{rangeTabs}}" as="s" hint-placeholder-count="3"><button aria-pressed="{{s.on}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+          </div>
+          <select class="ow-select" aria-label="{{t.hBranch}}" value="{{fb}}" onChange="{{onBranch}}">
+            <option value="all">{{t.allBranches}}</option><option value="a">{{t.bA}}</option><option value="s">{{t.bS}}</option>
+          </select>
+          <button class="qb-btn" data-v="ink" style="margin-inline-start:auto" disabled="{{r.exporting}}"><sc-if value="{{r.exporting}}" hint-placeholder-val="{{false}}"><span class="qb-spin"></span></sc-if>{{r.exportLabel}}</button>
+        </div>
+        <sc-if value="{{r.exportFail}}" hint-placeholder-val="{{false}}"><div class="qb-ban" data-k="bad" role="alert"><span style="flex:1">{{t.exportFail}}</span><button class="qb-btn" data-v="line" data-z="sm">{{t.retry}}</button></div></sc-if>
+        <sc-if value="{{r.loading}}" hint-placeholder-val="{{false}}"><div role="status" aria-label="{{t.loading}}" style="display:flex;flex-direction:column;gap:14px"><div class="qb-sk" style="height:260px;border-radius:14px"></div><div class="qb-sk" style="height:260px;border-radius:14px"></div></div></sc-if>
+        <sc-if value="{{r.empty}}" hint-placeholder-val="{{false}}"><div class="ct-empty qb-card" style="min-height:260px">{{t.rEmpty}}</div></sc-if>
+        <sc-for list="{{r.cards}}" as="b" hint-placeholder-count="2">
+          <section class="qb-card" style="padding:20px 22px;display:flex;flex-direction:column;gap:18px">
+            <h2 class="qb-d" style="font-size:24px">{{b.name}}</h2>
+            <div class="ow-tiles">
+              <div class="ow-tile">{{t.created}}<span class="qb-n">{{b.created}}</span></div>
+              <div class="ow-tile">{{t.collected}}<span class="qb-n">{{b.collected}}</span></div>
+              <div class="ow-tile">{{t.cancelled}}<span class="qb-n">{{b.cancelled}}</span></div>
+              <div class="ow-tile">{{t.active}}<span class="qb-n">{{b.active}}</span></div>
+            </div>
+            <div class="ow-dur">
+              <div class="ow-durc"><div><b>{{t.prepT}}</b><div class="qb-muted" style="font-size:14px">{{t.prepD}}</div></div><div class="ow-pair"><div>{{t.avg}}<b>{{b.pa}}</b></div><div>{{t.med}}<b>{{b.pm}}</b></div></div></div>
+              <div class="ow-durc"><div><b>{{t.waitT}}</b><div class="qb-muted" style="font-size:14px">{{t.waitD}}</div></div><div class="ow-pair"><div>{{t.avg}}<b>{{b.wa}}</b></div><div>{{t.med}}<b>{{b.wm}}</b></div></div><sc-if value="{{b.naNote}}" hint-placeholder-val="{{false}}"><span class="qb-muted" style="font-size:14px">{{t.naD}}</span></sc-if></div>
+            </div>
+          </section>
+        </sc-for>
+        <p class="qb-muted" style="font-size:14px">{{t.sample}}</p>
+      </sc-if>
+
+      <sc-if value="{{is.branding}}" hint-placeholder-val="{{false}}">
+        <div class="ow-h"><h1>{{t.branding}}</h1></div>
+        <sc-if value="{{br.saved}}" hint-placeholder-val="{{false}}"><div class="qb-ban" role="status"><i class="qb-g" data-s="collected"></i><span style="flex:1">{{t.saved}}</span></div></sc-if>
+        <sc-if value="{{br.failed}}" hint-placeholder-val="{{false}}"><div class="qb-ban" data-k="bad" role="alert"><span style="flex:1">{{t.saveFail}}</span><button class="qb-btn" data-v="line" data-z="sm" onClick="{{save}}">{{t.retry}}</button></div></sc-if>
+        <div class="ow-two">
+          <div class="ow-form">
+            <div class="ow-fs">
+              <span class="ow-leg">{{t.primary}}</span>
+              <span class="qb-help" style="margin:0">{{t.primaryHelp}}</span>
+              <div class="ow-sw">
+                <sc-for list="{{br.swatches}}" as="sw" hint-placeholder-count="5"><button aria-label="{{sw.hex}}" aria-pressed="{{sw.on}}" onClick="{{sw.pick}}" style="background: {{sw.hex}}"></button></sc-for>
+                <input class="qb-input" style="width:140px;direction:ltr" aria-label="{{t.hex}}" value="{{br.hexIn}}" onChange="{{onHex}}" aria-invalid="{{br.hexBad}}">
+              </div>
+              <sc-if value="{{br.hexErr}}" hint-placeholder-val="{{false}}"><p class="qb-err" role="alert" style="margin:0">{{t.hexErr}}</p></sc-if>
+              <span class="qb-help" style="margin:0">{{br.contrast}}</span>
+            </div>
+            <div class="ow-fs">
+              <span class="ow-leg">{{t.secondary}}</span>
+              <div class="ow-sw">
+                <button aria-label="{{t.none}}" aria-pressed="{{br.noSecond}}" onClick="{{pickNoSecond}}" style="background:var(--raised);border-style:dashed"></button>
+                <sc-for list="{{br.seconds}}" as="sw" hint-placeholder-count="3"><button aria-label="{{sw.hex}}" aria-pressed="{{sw.on}}" onClick="{{sw.pick}}" style="background: {{sw.hex}}"></button></sc-for>
+                <span class="qb-muted" style="font-size:14px">{{br.secondLabel}}</span>
+              </div>
+            </div>
+            <div class="ow-fs">
+              <span class="ow-leg">{{t.dlang}}</span>
+              <div class="qb-seg" style="align-self:flex-start"><button aria-pressed="{{br.arOn}}" onClick="{{pickAr}}">العربية</button><button aria-pressed="{{br.enOn}}" onClick="{{pickEn}}">English</button></div>
+            </div>
+            <div class="ow-fs">
+              <span class="ow-leg">{{t.logo}}</span>
+              <div class="ow-drop">
+                <span class="gs-logo" aria-hidden="true">{{t.initials}}</span>
+                <span style="flex:1;min-width:160px"><b><span class="qb-ltr">{{br.file}}</span></b><div class="qb-help" style="margin:0">{{t.logoHelp}}</div></span>
+                <button class="qb-btn" data-v="line" data-z="sm">{{t.choose}}</button>
+              </div>
+              <sc-if value="{{br.logoBig}}" hint-placeholder-val="{{false}}"><p class="qb-err" role="alert" style="margin:0">{{t.logoBig}}</p></sc-if>
+              <div class="qb-ban" data-k="warn"><span>{{t.logoGap}}</span></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <button class="qb-btn" data-v="ink" data-z="lg" onClick="{{save}}" disabled="{{br.saveOff}}"><sc-if value="{{br.saving}}" hint-placeholder-val="{{false}}"><span class="qb-spin"></span></sc-if>{{br.saveLabel}}</button>
+              <span class="qb-muted" style="font-size:14px">{{t.statusNote}}</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span class="qb-eye">{{t.preview}}</span>
+            <div class="qb-seg" style="align-self:flex-start"><button aria-pressed="{{br.pPrepOn}}" onClick="{{prevPrep}}">{{t.pPrep}}</button><button aria-pressed="{{br.pReadyOn}}" onClick="{{prevReady}}">{{t.pReady}}</button></div>
+            <div class="ow-prev"><dc-import name="Guest" cfg="{{br.guest}}" hint-size="390px,720px"></dc-import></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{is.branches}}" hint-placeholder-val="{{false}}">
+        <div class="ow-h"><h1>{{t.branches}}</h1></div>
+        <sc-if value="{{bx.ban}}" hint-placeholder-val="{{false}}"><div class="qb-ban" data-k="{{bx.banK}}" role="status"><span style="flex:1">{{bx.banText}}</span><sc-if value="{{bx.banRetry}}" hint-placeholder-val="{{false}}"><button class="qb-btn" data-v="line" data-z="sm">{{t.retry}}</button></sc-if></div></sc-if>
+        <sc-if value="{{bx.empty}}" hint-placeholder-val="{{false}}"><div class="ct-empty qb-card" style="min-height:260px">{{t.bEmpty}}</div></sc-if>
+        <sc-for list="{{bx.list}}" as="b" hint-placeholder-count="3">
+          <section class="qb-card ow-branch">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 class="qb-d" style="font-size:24px">{{b.name}}</h2><span class="qb-chip" data-s="{{b.chip}}">{{b.status}}</span></div>
+            <sc-if value="{{b.archived}}" hint-placeholder-val="{{false}}"><p class="qb-muted">{{t.archivedNote}}</p></sc-if>
+            <sc-if value="{{b.live}}" hint-placeholder-val="{{true}}">
+              <div class="ow-brow">
+                <label class="qb-label" style="margin:0;flex:1;min-width:240px">{{t.review}}<input class="qb-input" style="margin-top:6px;direction:ltr" placeholder="https://" value="{{b.url}}"></label>
+                <button class="qb-btn" data-v="line">{{t.saveLink}}</button>
+              </div>
+              <span class="qb-help" style="margin:0">{{t.reviewHelp}}</span>
+              <div class="ow-brow" style="align-items:center">
+                <button class="qb-btn" data-v="line" data-z="sm" onClick="{{b.pw}}">{{t.resetPw}}</button>
+                <span class="qb-muted" style="margin-inline-start:auto;font-weight:600;font-size:14px">{{t.qr}}</span>
+                <button class="qb-btn" data-v="line" data-z="sm" onClick="{{b.qr}}">{{t.qrPrev}}</button>
+                <button class="qb-btn" data-v="line" data-z="sm">{{t.print}}</button>
+                <button class="qb-btn" data-v="line" data-z="sm">{{t.download}}</button>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="qb-muted">{{t.addNote}}</span><a class="qb-btn" data-v="line" data-z="sm" href="mailto:info@qubell.store">{{t.talk}}</a></div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{dlg.open}}" hint-placeholder-val="{{false}}">
+    <div class="qb-scrim">
+      <div class="qb-dlg ct-dcol" role="dialog" aria-modal="true" aria-label="{{dlg.title}}">
+        <h2 class="qb-d" style="font-size:26px">{{dlg.title}}</h2>
+        <p>{{dlg.body}}</p>
+        <sc-if value="{{dlg.isPw}}" hint-placeholder-val="{{false}}">
+          <label class="qb-label" style="margin:0">{{t.pwNew}}<input class="qb-input" style="margin-top:6px" type="password" value="{{dlg.pw}}" onChange="{{dlg.onPw}}" aria-invalid="{{dlg.pwBad}}"></label>
+          <sc-if value="{{dlg.pwErr}}" hint-placeholder-val="{{false}}"><p class="qb-err" role="alert" style="margin:0">{{t.pwRule}}</p></sc-if>
+          <div class="ct-drow"><button class="qb-btn" data-v="line" onClick="{{closeDlg}}">{{t.cancel}}</button><button class="qb-btn" data-v="ink" onClick="{{dlg.setPw}}">{{t.pwDo}}</button></div>
+        </sc-if>
+        <sc-if value="{{dlg.isQr}}" hint-placeholder-val="{{false}}">
+          <svg class="ct-qr" viewBox="0 0 25 25" role="img" aria-label="{{t.qrAlt}}" shape-rendering="crispEdges"><path d="{{dlg.qr}}" fill="#0B1220"></path><rect x="7.5" y="10" width="10" height="5" fill="#fff"></rect><text x="12.5" y="13.4" text-anchor="middle" font-size="2.2" font-weight="700" font-family="Rubik, sans-serif" fill="#0B1220">SAMPLE</text></svg>
+          <p class="qb-muted" style="text-align:center;font-size:13px"><span class="qb-ltr">layali.qubell.store/b/sample-branch</span></p>
+          <div class="ct-drow"><button class="qb-btn" data-v="line">{{t.print}}</button><button class="qb-btn" data-v="line">{{t.download}}</button><button class="qb-btn" data-v="ink" onClick="{{closeDlg}}">{{t.close}}</button></div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["orders","ordersFiltered","ordersLoading","ordersEmpty","ordersError","reports","reportsToday","reportsLoading","reportsEmpty","exportPending","exportFail","branding","brandingError","brandingSaved","branches","branchesPw","branchesPwDone","branchesQr","branchesQrErr","branchesEmpty"],"default":"orders"},"lang":{"editor":"enum","options":["en","ar"],"default":"en"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"cfg":{"editor":null},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  copy() {
+    return {
+      en: {
+        rest: "Layali Cafe", owner: "Owner workspace", signout: "Sign out", navL: "Workspace", initials: "LC",
+        orders: "Orders", reports: "Reports", branding: "Branding", branches: "Branches",
+        ro: "Read-only", refresh: "Refreshes about every 15 seconds · Updated 12:47:08", allBranches: "All branches", all: "All", bA: "Abdoun", bS: "Sweifieh", bJ: "Jabal Amman",
+        preparing: "Preparing", ready: "Ready", collected: "Collected", cancelled: "Cancelled",
+        hNum: "Receipt", hBranch: "Branch", hStatus: "Status", hCreated: "Created", pageInfo: "1–{n} of {m}", prev: "Previous", next: "Next",
+        oEmpty: "No orders match these filters.", clear: "Clear filters", oErr: "Orders couldn't be loaded.", retry: "Try again", loading: "Loading",
+        today: "Today", d7: "Last 7 days", d30: "Last 30 days", tz: "times in Asia/Amman", exportCsv: "Export CSV", exporting: "Preparing CSV…",
+        exportFail: "The CSV couldn't be created. Nothing was downloaded.", rEmpty: "No orders in this period.",
+        created: "Created", active: "Active now", prepT: "Preparation time", prepD: "From created to ready", waitT: "Pickup wait", waitD: "From ready to collected",
+        avg: "Average", med: "Median", na: "Not available", naD: "Too few collected orders in this period to measure.", sample: "Example data for a fictional restaurant.",
+        min: "min", sec: "s",
+        primary: "Primary colour", primaryHelp: "Fills the band at the top of the guest page.", hex: "Hex colour", hexErr: "Use a six-digit hex colour, like #8C2F39.",
+        cW: "White text on this colour: {r}:1", cD: "Dark text on this colour: {r}:1 (chosen automatically)",
+        secondary: "Secondary colour (optional)", none: "None", dlang: "Language guests see first",
+        logo: "Logo", logoHelp: "PNG or JPEG, up to 2 MB.", choose: "Choose file", noFile: "No file chosen",
+        logoBig: "That file is 3.4 MB. Choose a PNG or JPEG up to 2 MB.", logoGap: "Your logo is stored with these settings. The guest page shows initials until logo display is switched on.",
+        save: "Save changes", saving: "Saving…", saved: "Saved. Guests see the change on their next update.", saveFail: "Couldn't save. Your changes are still on this page.",
+        statusNote: "Status colours stay Qubell's, so Ready looks the same in every restaurant.", preview: "Guest page preview", pPrep: "Preparing", pReady: "Ready",
+        activeS: "Active", archivedS: "Archived", review: "Review link", reviewHelp: "Offered to guests only after they collect.", saveLink: "Save link",
+        resetPw: "Reset counter password", qr: "Permanent QR", qrPrev: "Preview", print: "Print", download: "Download", close: "Close", qrAlt: "Sample QR code, not scannable",
+        archivedNote: "Archived by Qubell. Its QR code and counter sign-in are switched off.", addNote: "Branches are set up by Qubell. Need another one?", talk: "Talk to us",
+        pwT: "Reset the counter password for {b}", pwB: "Staff at this branch will need the new password to sign in.", pwNew: "New password", pwRule: "Use at least 8 characters.", cancel: "Cancel", pwDo: "Set password",
+        pwDone: "Password updated for {b}. Share it with your staff.", qrT: "Permanent QR · {b}", qrB: "Guests scan this, then type their receipt number.", qrErr: "The QR code couldn't be loaded.",
+        bEmpty: "No branches yet. Qubell sets up branches with you.", langBtn: "ع", langL: "التبديل إلى العربية", themeL: "Switch light or dark"
+      },
+      ar: {
+        rest: "مقهى ليالي", owner: "مساحة المالك", signout: "خروج", navL: "مساحة العمل", initials: "م ل",
+        orders: "الطلبات", reports: "التقارير", branding: "الهوية", branches: "الفروع",
+        ro: "للعرض فقط", refresh: "تتحدّث كل 15 ثانية تقريباً · آخر تحديث 12:47:08", allBranches: "كل الفروع", all: "الكل", bA: "عبدون", bS: "الصويفية", bJ: "جبل عمّان",
+        preparing: "قيد التحضير", ready: "جاهز", collected: "تم الاستلام", cancelled: "ملغى",
+        hNum: "الإيصال", hBranch: "الفرع", hStatus: "الحالة", hCreated: "وقت الإنشاء", pageInfo: "1–{n} من {m}", prev: "السابق", next: "التالي",
+        oEmpty: "لا طلبات تطابق هذه التصفية.", clear: "امسح التصفية", oErr: "تعذّر تحميل الطلبات.", retry: "حاول مجدداً", loading: "جارٍ التحميل",
+        today: "اليوم", d7: "آخر 7 أيام", d30: "آخر 30 يوماً", tz: "الأوقات بتوقيت عمّان", exportCsv: "تصدير CSV", exporting: "نجهّز الملف…",
+        exportFail: "تعذّر إنشاء ملف CSV. لم يُنزَّل شيء.", rEmpty: "لا طلبات في هذه الفترة.",
+        created: "المنشأة", active: "مفتوحة الآن", prepT: "مدة التحضير", prepD: "من الإنشاء حتى الجاهزية", waitT: "انتظار الاستلام", waitD: "من الجاهزية حتى الاستلام",
+        avg: "المتوسط", med: "الوسيط", na: "غير متاح", naD: "عدد الطلبات المستلمة في هذه الفترة لا يكفي للقياس.", sample: "بيانات توضيحية لمطعم افتراضي.",
+        min: "د", sec: "ث",
+        primary: "اللون الأساسي", primaryHelp: "يملأ الشريط أعلى صفحة الزائر.", hex: "رمز اللون", hexErr: "استخدم رمز لون من ستة أرقام، مثل ‎#8C2F39.",
+        cW: "نص أبيض على هذا اللون: ‎{r}:1", cD: "نص داكن على هذا اللون: ‎{r}:1 (يُختار تلقائياً)",
+        secondary: "اللون الثاني (اختياري)", none: "بدون", dlang: "اللغة التي يراها الزائر أولاً",
+        logo: "الشعار", logoHelp: "PNG أو JPEG، حتى 2 ميغابايت.", choose: "اختر ملفاً", noFile: "لم يُختر ملف",
+        logoBig: "حجم هذا الملف 3.4 ميغابايت. اختر PNG أو JPEG حتى 2 ميغابايت.", logoGap: "شعارك محفوظ مع هذه الإعدادات. تعرض صفحة الزائر الأحرف الأولى إلى أن يُفعَّل عرض الشعار.",
+        save: "احفظ التغييرات", saving: "جارٍ الحفظ…", saved: "حُفظت. يرى الزوار التغيير عند تحديثهم التالي.", saveFail: "تعذّر الحفظ. تغييراتك ما زالت في هذه الصفحة.",
+        statusNote: "ألوان الحالة تبقى ألوان Qubell، ليظهر «جاهز» بالشكل نفسه في كل مطعم.", preview: "معاينة صفحة الزائر", pPrep: "قيد التحضير", pReady: "جاهز",
+        activeS: "نشط", archivedS: "مؤرشف", review: "رابط التقييم", reviewHelp: "يُعرض على الزائر بعد الاستلام فقط.", saveLink: "احفظ الرابط",
+        resetPw: "أعد تعيين كلمة مرور الكاونتر", qr: "رمز QR الدائم", qrPrev: "معاينة", print: "اطبع", download: "نزّل", close: "إغلاق", qrAlt: "رمز QR تجريبي غير قابل للمسح",
+        archivedNote: "أرشفه فريق Qubell. رمز QR ودخول الكاونتر متوقفان.", addNote: "يُنشئ فريق Qubell الفروع. تحتاج فرعاً آخر؟", talk: "تواصل معنا",
+        pwT: "إعادة تعيين كلمة مرور الكاونتر لفرع {b}", pwB: "سيحتاج موظفو هذا الفرع كلمة المرور الجديدة للدخول.", pwNew: "كلمة المرور الجديدة", pwRule: "استخدم 8 أحرف على الأقل.", cancel: "إلغاء", pwDo: "عيّن كلمة المرور",
+        pwDone: "حُدّثت كلمة المرور لفرع {b}. شاركها مع موظفيك.", qrT: "رمز QR الدائم · {b}", qrB: "يمسحه الزائر ثم يكتب رقم إيصاله.", qrErr: "تعذّر تحميل رمز QR.",
+        bEmpty: "لا فروع بعد. يُنشئ فريق Qubell الفروع معك.", langBtn: "EN", langL: "Switch to English", themeL: "تبديل الوضع الفاتح أو الداكن"
+      }
+    };
+  }
+  lum(hex) {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  qr(seed) {
+    let x = seed * 9301 + 49297, p = '';
+    const N = 25, fin = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= N - 7) || (r >= N - 7 && c < 7);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      let on;
+      if (fin(r, c)) { const rr = r >= N - 7 ? r - (N - 7) : r, cc = c >= N - 7 ? c - (N - 7) : c; on = rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4); }
+      else { x = (x * 1103515245 + 12345) % 2147483648; on = x / 2147483648 > 0.52; }
+      if (on) p += 'M' + c + ' ' + r + 'h1v1h-1z';
+    }
+    return p;
+  }
+  renderVals() {
+    const p = this.props || {}, s = this.state || {};
+    const c = Object.assign({ scene: p.scene || 'orders', lang: p.lang || 'en', theme: p.theme || 'light', h: 1000 }, p.cfg || {});
+    const lang = s.lang || c.lang, theme = s.theme || c.theme, t = this.copy()[lang], sc = c.scene;
+    const view = s.view || (sc.indexOf('report') === 0 || sc.indexOf('export') === 0 ? 'reports' : sc.indexOf('branding') === 0 ? 'branding' : sc.indexOf('branches') === 0 ? 'branches' : 'orders');
+    const touched = !!s.view;
+    const sceneIs = (x) => !touched && sc === x;
+    const bName = { a: t.bA, s: t.bS, j: t.bJ };
+    const fb = s.fb || (sceneIs('ordersFiltered') ? 's' : 'all');
+    const fs = s.fs || (sceneIs('ordersFiltered') ? 'ready' : sceneIs('ordersEmpty') ? 'cancelled' : 'all');
+    const all = [['146', 'a', 'preparing', '12:45'], ['212', 's', 'preparing', '12:44'], ['145', 'a', 'preparing', '12:43'], ['211', 's', 'ready', '12:42'], ['144', 'a', 'ready', '12:41'], ['143', 'a', 'preparing', '12:40'], ['210', 's', 'collected', '12:39'], ['142', 'a', 'preparing', '12:38'], ['209', 's', 'ready', '12:37'], ['141', 'a', 'ready', '12:36'], ['140', 'a', 'cancelled', '12:33'], ['139', 'a', 'collected', '12:31']];
+    let rows = all.filter((r) => (fb === 'all' || r[1] === fb) && (fs === 'all' || r[2] === fs));
+    if (sceneIs('ordersEmpty')) rows = rows.filter((r) => r[1] === 'x');
+    const oLoading = sceneIs('ordersLoading'), oErr = sceneIs('ordersError');
+    if (oLoading || oErr) rows = [];
+    const range = s.range || (sceneIs('reportsToday') ? 'today' : 'd7');
+    const D = (sec) => sec === null ? t.na : Math.floor(sec / 60) + ' ' + t.min + ' ' + ('0' + (sec % 60)).slice(-2) + ' ' + t.sec;
+    const R = {
+      today: [['a', 38, 33, 1, 4, 370, 340, 105, 70], ['s', 27, 24, 1, 2, 440, 410, null, null]],
+      d7: [['a', 212, 204, 5, 3, 400, 365, 115, 80], ['s', 164, 158, 4, 2, 430, 395, 140, 95]],
+      d30: [['a', 918, 893, 19, 6, 395, 360, 120, 85], ['s', 702, 681, 17, 4, 425, 390, 135, 90]]
+    };
+    const rLoading = sceneIs('reportsLoading'), rEmpty = sceneIs('reportsEmpty');
+    const cards = rLoading || rEmpty ? [] : R[range].filter((r) => fb === 'all' || r[0] === fb).map((r) => ({ name: bName[r[0]], created: r[1], collected: r[2], cancelled: r[3], active: r[4], pa: D(r[5]), pm: D(r[6]), wa: D(r[7]), wm: D(r[8]), naNote: r[7] === null }));
+    const exporting = sceneIs('exportPending');
+    const b0 = { color: '#8C2F39', second: '', dlang: 'ar', save: sceneIs('brandingSaved') ? 'saved' : 'idle', prev: 'preparing' };
+    const br = Object.assign(b0, s.br || {});
+    const setBr = (o) => this.setState({ br: Object.assign({}, br, { save: 'idle' }, o) });
+    const hexIn = br.hexIn !== undefined ? br.hexIn : br.color;
+    const hexBad = !/^#[0-9a-fA-F]{6}$/.test(hexIn);
+    const L = this.lum(br.color), cw = (1.05) / (L + 0.05), cd = (L + 0.05) / (0.0056 + 0.05);
+    const dark = L > 0.4;
+    const save = () => {
+      this.setState({ br: Object.assign({}, br, { save: 'saving' }) });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this.setState({ br: Object.assign({}, br, { save: 'saved' }) }), 900);
+    };
+    const bScene = touched ? '' : sc;
+    const dl = s.dlg !== undefined ? s.dlg : (bScene === 'branchesPw' ? { k: 'pw', b: 'a', pw: '' } : bScene === 'branchesQr' ? { k: 'qr', b: 'a' } : null);
+    const ban = s.bban !== undefined ? s.bban : (bScene === 'branchesPwDone' ? { k: '', text: t.pwDone.replace('{b}', t.bA) } : bScene === 'branchesQrErr' ? { k: 'bad', text: t.qrErr, retry: true } : null);
+    const closeDlg = () => this.setState({ dlg: null });
+    let dlg = { open: false };
+    if (dl && dl.k === 'pw') dlg = { open: true, isPw: true, title: t.pwT.replace('{b}', bName[dl.b]), body: t.pwB, pw: dl.pw || '', pwErr: !!dl.err, pwBad: dl.err ? 'true' : 'false', onPw: (e) => this.setState({ dlg: { k: 'pw', b: dl.b, pw: e.target.value } }), setPw: () => { if ((dl.pw || '').length < 8) this.setState({ dlg: { k: 'pw', b: dl.b, pw: dl.pw || '', err: true } }); else this.setState({ dlg: null, bban: { k: '', text: t.pwDone.replace('{b}', bName[dl.b]) } }); } };
+    if (dl && dl.k === 'qr') dlg = { open: true, isQr: true, title: t.qrT.replace('{b}', bName[dl.b]), body: t.qrB, qr: this.qr(dl.b === 'a' ? 11 : 23) };
+    const go = (v) => () => this.setState({ view: v, dlg: null, bban: null });
+    return {
+      lang: lang, dir: lang === 'ar' ? 'rtl' : 'ltr', theme: theme, t: t, hpx: c.h + 'px',
+      nav: ['orders', 'reports', 'branding', 'branches'].map((v) => ({ label: t[v], cur: v === view ? 'page' : 'false', go: go(v) })),
+      is: { orders: view === 'orders', reports: view === 'reports', branding: view === 'branding', branches: view === 'branches' },
+      fb: fb, onBranch: (e) => this.setState({ fb: e.target.value }),
+      statusTabs: ['all', 'preparing', 'ready', 'collected', 'cancelled'].map((k) => ({ label: t[k], on: fs === k ? 'true' : 'false', pick: () => this.setState({ fs: k }) })),
+      clearFilters: () => this.setState({ fb: 'all', fs: 'all', view: 'orders' }),
+      o: { rows: rows.map((r) => ({ n: r[0], branch: bName[r[1]], st: r[2], word: t[r[2]], at: r[3] })), loading: oLoading, err: oErr, empty: !oLoading && !oErr && rows.length === 0, hasRows: rows.length > 0, pageInfo: t.pageInfo.replace('{n}', rows.length).replace('{m}', rows.length > 10 ? 46 : rows.length) },
+      rangeTabs: ['today', 'd7', 'd30'].map((k) => ({ label: t[k], on: range === k ? 'true' : 'false', pick: () => this.setState({ range: k }) })),
+      r: { range: { today: '12 Nov 2026', d7: '6 – 12 Nov 2026', d30: '14 Oct – 12 Nov 2026' }[range], cards: cards, loading: rLoading, empty: rEmpty || (!rLoading && cards.length === 0), exporting: exporting, exportLabel: exporting ? t.exporting : t.exportCsv, exportFail: sceneIs('exportFail') },
+      br: {
+        swatches: ['#8C2F39', '#27306E', '#1F5F4A', '#C2410C', '#FFD84D'].map((h) => ({ hex: h, on: br.color === h ? 'true' : 'false', pick: () => setBr({ color: h, hexIn: h }) })),
+        hexIn: hexIn, hexBad: hexBad ? 'true' : 'false', hexErr: hexBad,
+        contrast: (dark ? t.cD : t.cW).replace('{r}', (dark ? cd : cw).toFixed(1)),
+        noSecond: br.second ? 'false' : 'true', secondLabel: br.second ? br.second : t.none,
+        seconds: ['#E9C98F', '#F1F5F9', '#0B1220'].map((h) => ({ hex: h, on: br.second === h ? 'true' : 'false', pick: () => setBr({ second: h }) })),
+        arOn: br.dlang === 'ar' ? 'true' : 'false', enOn: br.dlang === 'en' ? 'true' : 'false',
+        file: sceneIs('brandingError') ? 'layali-logo-print.png' : 'layali-logo.png', logoBig: sceneIs('brandingError'),
+        saving: br.save === 'saving', saved: br.save === 'saved', failed: br.save === 'failed', saveOff: br.save === 'saving' || hexBad || sceneIs('brandingError'),
+        saveLabel: br.save === 'saving' ? t.saving : t.save,
+        pPrepOn: br.prev === 'preparing' ? 'true' : 'false', pReadyOn: br.prev === 'ready' ? 'true' : 'false',
+        guest: { state: br.prev, ahead: 3, lang: br.dlang, theme: theme, color: br.color, alerts: 'on', num: '144', h: 720 }
+      },
+      onHex: (e) => { const v = e.target.value; if (/^#[0-9a-fA-F]{6}$/.test(v)) setBr({ color: v, hexIn: v }); else setBr({ hexIn: v }); },
+      pickNoSecond: () => setBr({ second: '' }), pickAr: () => setBr({ dlang: 'ar' }), pickEn: () => setBr({ dlang: 'en' }),
+      prevPrep: () => setBr({ prev: 'preparing' }), prevReady: () => setBr({ prev: 'ready' }), save: save,
+      bx: {
+        ban: !!ban, banK: ban ? ban.k : '', banText: ban ? ban.text : '', banRetry: !!(ban && ban.retry), empty: bScene === 'branchesEmpty',
+        list: bScene === 'branchesEmpty' ? [] : [['a', 'active', 'https://maps.example.com/layali-abdoun'], ['s', 'active', ''], ['j', 'archived', '']].map((b) => ({
+          name: bName[b[0]], chip: b[1] === 'active' ? 'ready' : 'collected', status: b[1] === 'active' ? t.activeS : t.archivedS, archived: b[1] !== 'active', live: b[1] === 'active', url: b[2],
+          pw: () => this.setState({ dlg: { k: 'pw', b: b[0], pw: '' } }), qr: () => this.setState({ dlg: { k: 'qr', b: b[0] } })
+        }))
+      },
+      dlg: dlg, closeDlg: closeDlg,
+      toggleLang: () => this.setState({ lang: lang === 'ar' ? 'en' : 'ar' }),
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' })
+    };
+  }
+}
+</script>
+</body>
+</html>

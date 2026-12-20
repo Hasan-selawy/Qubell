@@ -8,15 +8,13 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { reviewDestination } from "@/shared/lib/orders";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
 import { useWorkspacePrefix } from "@/shared/ui/Providers";
-import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { useTenant } from "@/shared/ui/TenantProvider";
 import { useFollowAlerts } from "../hooks/useFollowAlerts";
 import { useGuestOrder } from "../hooks/useGuestOrder";
 import { BrandSplash, restaurantInitials } from "./BrandSplash";
-import { KitchenScene, kitchenHeat } from "./KitchenScene";
 import { TicketRail } from "./TicketRail";
 import "@/styles/guest.css";
-import "@/styles/kitchen.css";
+import "@/styles/queue.css";
 
 const WaitingGames = dynamic(() => import("./WaitingGames"), { ssr: false });
 
@@ -53,6 +51,7 @@ export function GuestOrderPage({
   const ready = status === "READY";
   const collected = status === "COLLECTED";
   const cancelled = status === "CANCELLED";
+  const socialUrl = collected ? reviewDestination(order?.socialUrl) : null;
   const reviewUrl = collected ? reviewDestination(order?.reviewUrl) : null;
   const connectionProblem = problem === "offline" || problem === "temporary";
 
@@ -74,7 +73,6 @@ export function GuestOrderPage({
     order ? "" : "customer-empty-state",
   ].join(" ");
 
-  const heat = kitchenHeat(status, order?.ordersAhead);
   // An unknown queue count shows no rail: an empty rail would read as "you're next".
   const showRail = ready || (preparing && order?.ordersAhead != null);
 
@@ -119,11 +117,9 @@ export function GuestOrderPage({
                 <p className="customer-restaurant-name">{order.restaurantName}</p>
               </div>
             </div>
-            <ThemeSwitch className="customer-language" />
             <LanguageSwitch className="customer-language" iconOnly />
           </header>
           <div className="customer-pass">
-            {preparing || ready ? <KitchenScene scene={tenant.kitchenScene} heat={heat} /> : null}
             <p className="customer-pass-status" aria-hidden="true">
               {preparing
                 ? t(showRail ? "liveQueue" : "preparing")
@@ -243,6 +239,11 @@ export function GuestOrderPage({
             </div>
           ) : null}
 
+          {socialUrl ? (
+            <a className="customer-social" href={socialUrl} target="_blank" rel="noopener noreferrer">
+              {t("follow")} <ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
+            </a>
+          ) : null}
           {reviewUrl ? (
             <a className="customer-review" href={reviewUrl} target="_blank" rel="noopener noreferrer">
               <span className="customer-review-copy">

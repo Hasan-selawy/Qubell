@@ -9,7 +9,7 @@ const PORT = Number(process.env.GATEWAY_PORT ?? 4300);
 const WEB_PORT = Number(process.env.WEB_PORT ?? 3100);
 const ROOT = process.env.ROOT_DOMAIN ?? "qubell.localhost";
 const portless = (host) => host?.split(":")[0]?.toLowerCase() ?? "";
-const UNDO_MS = 180000;
+const UNDO_MS = 30000;
 const QR_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
 const PASSWORDS = { owner: "Owner-Pass-123!", counter: "Counter-Pass-123!", admin: "Admin-Pass-1234!" };
@@ -30,7 +30,6 @@ function provision({
   primaryColor = null,
   secondaryColor = null,
   defaultLanguage = "Ar",
-  kitchenScene = "GRILL",
   logo = false,
   name = "Layali Cafe",
 } = {}) {
@@ -47,7 +46,6 @@ function provision({
       defaultLanguage,
       orderNumberingMode: numbering,
       archived: false,
-      kitchenScene,
       logoUrl: logo ? `/api/v1/public/logos/${id}/0a1b2c` : null,
     },
     branches: [
@@ -56,6 +54,7 @@ function provision({
         restaurantId: id,
         name: "Abdoun",
         reviewUrl: "https://g.page/r/layali/review",
+        socialUrl: "https://example.org/layali",
         archived: false,
       },
       { id: randomUUID(), restaurantId: id, name: "Sweifieh", reviewUrl: null, archived: false },
@@ -99,6 +98,7 @@ function createOrder(tenant, number) {
     cancelledAt: null,
   };
   tenant.orders.push(order);
+  broadcast(tenant, order);
   return order;
 }
 
@@ -141,9 +141,17 @@ function send(connection, message) {
 
 function broadcast(tenant, order) {
   const message = { type: 1, target: "Changed", arguments: [order.id, order.revision] };
+  const queueMessage = { type: 1, target: "QueueChanged", arguments: [] };
   for (const connection of hubConnections.values()) {
-    if (connection.groups.has(`branch:${order.branchId}`) || connection.groups.has(`order:${order.id}`)) {
+    if (
+      connection.groups.has(`branch:${order.branchId}`) ||
+      connection.groups.has(`restaurant:${tenant.restaurant.id}`) ||
+      connection.groups.has(`order:${order.id}`)
+    ) {
       send(connection, message);
+    }
+    if (connection.groups.has(`branch-queue:${order.branchId}`)) {
+      send(connection, queueMessage);
     }
   }
 }
@@ -286,6 +294,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
               (o) => o.branchId === order.branchId && o.status === "PREPARING" && o.queueSequence < order.queueSequence,
             ).length
           : null,
+      socialUrl: order.status === "COLLECTED" ? tenant.branches[0].socialUrl : null,
       reviewUrl: order.status === "COLLECTED" ? tenant.branches[0].reviewUrl : null,
     });
   }
@@ -374,28 +383,39 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
     }
     if (method === "GET" && path === "/owner/reports") {
       const branch = query.get("BranchId");
+      const fromDate = query.get("FromDate") ?? "2026-11-04";
+      const toDate = query.get("ToDate") ?? "2026-11-04";
+      const empty = fromDate === "2026-11-01";
+      const metrics = (created) => ({
+        created,
+        collected: created ? created - 3 : 0,
+        cancelled: created ? 1 : 0,
+        active: created ? 2 : 0,
+        completionRate: created ? (created - 3) / created : null,
+        cancellationRate: created ? 1 / created : null,
+        prepareMedianSeconds: created ? 420 : null,
+        prepareAverageSeconds: created ? 451.5 : null,
+        pickupMedianSeconds: created ? 45 : null,
+        pickupAverageSeconds: created ? 62 : null,
+      });
+      const branches = tenant.branches.filter((entry) => !branch || entry.id === branch)
+        .map((entry) => ({ branchId: entry.id, branchName: entry.name, ...metrics(empty ? 0 : 12), previous: metrics(0) }));
+      const summary = metrics(branches.reduce((total, entry) => total + entry.created, 0));
       return ok(res, {
         restaurantId: tenant.restaurant.id,
         timeZone: tenant.restaurant.timeZone,
         period: query.get("Period"),
-        fromDate: "2026-11-04",
-        toDate: "2026-11-04",
+        fromDate,
+        toDate,
         fromUtc: "2026-11-03T22:00:00Z",
         toUtc: "2026-11-04T22:00:00Z",
-        branches: tenant.branches
-          .filter((entry) => !branch || entry.id === branch)
-          .map((entry, index) => ({
-            branchId: entry.id,
-            branchName: entry.name,
-            created: 12 - index,
-            collected: 9 - index,
-            cancelled: 1,
-            active: 2,
-            prepareMedianSeconds: index ? null : 420,
-            prepareAverageSeconds: index ? null : 451.5,
-            pickupMedianSeconds: index ? null : 45,
-            pickupAverageSeconds: index ? null : 62,
-          })),
+        branches,
+        summary,
+        previous: metrics(0),
+        previousFromDate: "2026-11-03",
+        previousToDate: "2026-11-03",
+        daily: [{ date: fromDate, created: summary.created, collected: summary.collected, cancelled: summary.cancelled }],
+        hourly: Array.from({ length: 24 }, (_, hour) => ({ hour, created: hour === 12 ? summary.created : 0 })),
       });
     }
     if (method === "GET" && path === "/owner/reports.csv") {
@@ -413,6 +433,7 @@ async function tenantApi(req, res, path, query, tenant, session, body) {
       const branch = tenant.branches.find((entry) => entry.id === match[1]);
       if (!branch) return fail(res, 404, "branch.not_found");
       branch.reviewUrl = body.reviewUrl;
+      if (body.socialUrl != null) branch.socialUrl = body.socialUrl || null;
       return ok(res, branch);
     }
     if ((match = path.match(/^\/owner\/branches\/([^/]+)\/reset-password$/)) && method === "POST") {
@@ -453,7 +474,6 @@ function adminApi(req, res, path, session, body) {
       defaultLanguage: "Ar",
       orderNumberingMode: "MANUAL",
       archived: false,
-      kitchenScene: "GRILL",
       logoUrl: null,
     };
     world.restaurants.push(restaurant);
@@ -471,7 +491,6 @@ function adminApi(req, res, path, session, body) {
       primaryColor: body.primaryColor.toLowerCase(),
       secondaryColor: body.secondaryColor ? body.secondaryColor.toLowerCase() : null,
       defaultLanguage: body.defaultLanguage ?? restaurant.defaultLanguage,
-      kitchenScene: body.kitchenScene ?? restaurant.kitchenScene,
     });
     return ok(res, restaurant);
   }
@@ -699,12 +718,20 @@ function invokeHub(connection, { target, arguments: args }) {
     const orderId = tenant.links.get(args[0]);
     if (!orderId) return false;
     connection.groups.add(`order:${orderId}`);
+    const order = tenant.orders.find((entry) => entry.id === orderId);
+    if (order) connection.groups.add(`branch-queue:${order.branchId}`);
     return true;
   }
   if (target === "JoinBranch") {
     const session = sessions.get(connection.cookies["qubell-session"]);
     if (session?.kind !== "Branch") return false;
     connection.groups.add(`branch:${session.branchId}`);
+    return true;
+  }
+  if (target === "JoinRestaurant") {
+    const session = sessions.get(connection.cookies["qubell-session"]);
+    if (session?.kind !== "Owner") return false;
+    connection.groups.add(`restaurant:${tenant.restaurant.id}`);
     return true;
   }
   return false;

@@ -3,7 +3,7 @@ import { z } from "zod";
 /** Mirrors PasswordValueValidator on the API. Messages are translation keys under `validation`. */
 export const passwordSchema = z
   .string()
-  .min(12, "password")
+  .min(8, "password")
   .max(128, "password")
   .regex(/[a-z]/, "password")
   .regex(/[A-Z]/, "password")

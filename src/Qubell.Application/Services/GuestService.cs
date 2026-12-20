@@ -23,6 +23,6 @@ public sealed class GuestService(IGuestLinkRepository links, IRestaurantReposito
         var branch = await branches.FindAsync(r.Id, link.Order.BranchId, false, ct);
         var o = link.Order;
         int? ahead = o.Status == OrderStatus.Preparing ? await orders.CountPreparingBeforeAsync(r.Id, o.BranchId, o.QueueSequence, ct) : null;
-        return ServiceResult<GuestResponse>.Success(new(o.Id, o.Number, o.Status.ToString().ToUpperInvariant(), o.Revision, r.Name, o.Status == OrderStatus.Collected ? branch?.ReviewUrl : null, push?.Value.IsConfigured == true ? push.Value.PublicKey : null, ahead));
+        return ServiceResult<GuestResponse>.Success(new(o.Id, o.Number, o.Status.ToString().ToUpperInvariant(), o.Revision, r.Name, o.Status == OrderStatus.Collected ? branch?.ReviewUrl : null, push?.Value.IsConfigured == true ? push.Value.PublicKey : null, ahead, o.BranchId, o.Status == OrderStatus.Collected ? branch?.SocialUrl : null));
     }
 }

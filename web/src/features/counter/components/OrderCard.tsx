@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useTranslations, useNow } from "next-intl";
 import { Button } from "@/shared/ui/Button";
 import { StatusBadge } from "@/shared/ui/StatusBadge";
 import type { Order, OrderAction } from "../api/counterApi";
@@ -16,10 +16,13 @@ interface Props {
 export function OrderCard({ order, busy, onAction, onCancel, onQr }: Props) {
   const t = useTranslations("counter");
   const format = useFormatter();
+  const now = useNow({ updateInterval: 15000 });
   const preparing = order.status === "PREPARING";
+  const since = preparing ? order.createdAt : (order.readyAt ?? order.createdAt);
+  const minutes = Math.max(0, Math.floor((now.getTime() - Date.parse(since)) / 60000));
   return (
     <li
-      className={`lb-card grid gap-3 rounded-card bg-surface p-4 ${preparing ? "border border-line" : "border-2 border-strong"}`}
+      className={`lb-card grid min-w-0 gap-2 rounded-control bg-surface p-3 ${preparing ? "border border-line" : "border-2 border-strong"}`}
       data-testid={`order-${order.number}`}
       data-status={order.status}
       aria-label={t("orderLabel", { number: order.number })}
@@ -29,11 +32,13 @@ export function OrderCard({ order, busy, onAction, onCancel, onQr }: Props) {
           #{order.number}
         </h3>
         <StatusBadge status={order.status} />
-        <time className="text-sm text-muted" dateTime={order.createdAt}>
-          {format.dateTime(new Date(order.createdAt), { hour: "numeric", minute: "numeric" })}
+        <time className="ms-auto text-sm tabular-nums text-muted" dateTime={since}>
+          {format.dateTime(new Date(since), { hour: "numeric", minute: "numeric" })}
+          {" ? "}
+          <strong>{t("elapsed", { minutes })}</strong>
         </time>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5 [&>button]:grow [&>button]:px-2 [&>button]:text-sm">
         {preparing ? (
           <>
             <Button disabled={busy} onClick={() => onAction(order, "ready")}>

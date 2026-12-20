@@ -2,14 +2,26 @@ namespace Qubell.Application.Services;
 
 public sealed record ReportPeriodWindow(DateOnly FromDate, DateOnly ToDate, DateTimeOffset FromUtc, DateTimeOffset ToUtc)
 {
-    public static ReportPeriodWindow Create(string period, string timeZone, DateTimeOffset now)
+    public static ReportPeriodWindow Create(string period, string timeZone, DateTimeOffset now,
+        DateOnly? from = null, DateOnly? to = null)
     {
         var zone = TimeZoneInfo.FindSystemTimeZoneById(timeZone);
+        if (period == "Custom" && from is { } startDate && to is { } endDate)
+        {
+            return Between(startDate, endDate, zone);
+        }
         var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, zone).DateTime);
         var days = period switch { "Today" => 1, "Last7Days" => 7, "Last30Days" => 30, _ => throw new ArgumentOutOfRangeException(nameof(period)) };
-        var start = today.AddDays(1 - days); var end = today.AddDays(1);
-        return new(start, end.AddDays(-1), Boundary(start, zone), Boundary(end, zone));
+        return Between(today.AddDays(1 - days), today, zone);
     }
+
+    public ReportPeriodWindow Previous(string timeZone) => Between(
+        FromDate.AddDays(FromDate.DayNumber - ToDate.DayNumber - 1), FromDate.AddDays(-1),
+        TimeZoneInfo.FindSystemTimeZoneById(timeZone));
+
+    private static ReportPeriodWindow Between(DateOnly start, DateOnly end, TimeZoneInfo zone) =>
+        new(start, end, Boundary(start, zone), Boundary(end.AddDays(1), zone));
+
     private static DateTimeOffset Boundary(DateOnly date, TimeZoneInfo zone)
     {
         var local = date.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);

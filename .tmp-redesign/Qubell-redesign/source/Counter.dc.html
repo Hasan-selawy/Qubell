@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cashier board</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb ct" lang="{{lang}}" dir="{{dir}}" data-theme="{{theme}}" style="height: {{hpx}}">
+  <header class="ct-bar">
+    <span class="qb-mark" style="font-size:20px"><i></i><span class="ct-hide-s">Qubell</span></span>
+    <span class="ct-where"><b>{{rest}}</b><span>{{branch}}</span></span>
+    <span class="ct-conn" data-k="{{conn.k}}" role="status"><i></i>{{conn.label}}</span>
+    <div class="ct-end">
+      <div class="qb-seg">
+        <button aria-pressed="{{v.boardOn}}" onClick="{{goBoard}}">{{t.board}}</button>
+        <button aria-pressed="{{v.histOn}}" onClick="{{goHist}}">{{t.history}}</button>
+      </div>
+      <sc-if value="{{showSignOut}}" hint-placeholder-val="{{true}}">
+        <button class="qb-tog" onClick="{{toggleLang}}" aria-label="{{t.langL}}">{{t.langBtn}}</button>
+        <button class="gs-ic" data-ic="theme" onClick="{{toggleTheme}}" aria-label="{{t.themeL}}"></button>
+        <button class="qb-btn ct-hide-s" data-v="quiet" data-z="sm">{{t.signout}}</button>
+      </sc-if>
+    </div>
+  </header>
+  <div class="qb-rule"></div>
+
+  <sc-if value="{{ban.show}}" hint-placeholder-val="{{false}}">
+    <div class="ct-banner">
+      <div class="qb-ban" data-k="{{ban.k}}" role="alert">
+        <span style="flex:1;min-width:200px;font-weight:500">{{ban.text}}</span>
+        <sc-if value="{{ban.hasCta}}" hint-placeholder-val="{{false}}"><button class="qb-btn" data-v="line" data-z="sm" onClick="{{ban.act}}">{{ban.cta}}</button></sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <div class="ct-body">
+    <sc-if value="{{v.isBoard}}" hint-placeholder-val="{{true}}">
+      <aside class="ct-new">
+        <sc-if value="{{mode.auto}}" hint-placeholder-val="{{true}}">
+          <button class="ct-newbtn" onClick="{{create}}" disabled="{{createOff}}">
+            <b>{{t.newOrder}}</b>
+            <span>{{t.nextNum}} <span class="qb-n" style="font-size:20px">{{next}}</span><span class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        </sc-if>
+        <sc-if value="{{mode.manual}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label class="qb-label" style="margin:0">{{t.receipt}}
+              <input class="qb-input" style="margin-top:6px;font:800 28px var(--fd);min-height:64px;direction:ltr" inputmode="numeric" autocomplete="off" placeholder="141" value="{{input}}" onChange="{{onInput}}" onKeyDown="{{onKey}}" aria-invalid="{{errOn}}">
+            </label>
+            <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="qb-err" role="alert" style="margin:0">{{err}}</p></sc-if>
+            <button class="qb-btn" data-v="ink" data-z="xl" data-w="full" onClick="{{create}}" disabled="{{createOff}}">{{t.create}}</button>
+            <p class="qb-help ct-xtra" style="margin:0">{{manualHelp}}</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{limitHit}}" hint-placeholder-val="{{false}}"><div class="qb-ban" data-k="warn" role="status">{{t.limit}}</div></sc-if>
+        <sc-if value="{{last.show}}" hint-placeholder-val="{{false}}">
+          <div class="qb-card ct-xtra" style="padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <span style="flex:1;min-width:90px"><span class="qb-eye">{{t.lastMade}}</span><br><span class="qb-n" style="font-size:34px;margin-top:6px">{{last.n}}</span></span>
+            <button class="qb-btn" data-v="line" data-z="sm" onClick="{{last.qr}}">{{t.showQr}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{mode.auto}}" hint-placeholder-val="{{true}}">
+          <button class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top:auto;align-self:flex-start" onClick="{{askReset}}">{{t.resetNum}}</button>
+        </sc-if>
+      </aside>
+
+      <section class="ct-cols" data-tab="{{tab}}">
+        <div class="qb-seg ct-tabs">
+          <button aria-pressed="{{tabPrepOn}}" onClick="{{tabPrep}}">{{t.preparing}} · {{prepCount}}</button>
+          <button aria-pressed="{{tabReadyOn}}" onClick="{{tabReady}}">{{t.ready}} · {{readyCount}}</button>
+        </div>
+        <div class="ct-col" data-c="preparing">
+          <h2 class="ct-colh"><i class="qb-g" data-s="preparing"></i>{{t.preparing}}<span class="ct-count qb-ltr">{{prepCount}}</span></h2>
+          <sc-if value="{{loading}}" hint-placeholder-val="{{false}}">
+            <div class="ct-list" role="status" aria-label="{{t.loading}}"><div class="qb-sk" style="height:112px;border-radius:14px"></div><div class="qb-sk" style="height:112px;border-radius:14px"></div><div class="qb-sk" style="height:112px;border-radius:14px"></div></div>
+          </sc-if>
+          <sc-if value="{{prepEmpty}}" hint-placeholder-val="{{false}}"><div class="ct-empty">{{prepEmptyText}}</div></sc-if>
+          <sc-if value="{{hasPrep}}" hint-placeholder-val="{{true}}">
+            <div class="ct-list">
+              <sc-for list="{{prep}}" as="o" hint-placeholder-count="3">
+                <article class="ct-card" data-s="preparing" data-sel="{{o.sel}}">
+                  <button class="ct-numb" onClick="{{o.pick}}" disabled="{{o.noPick}}" aria-label="{{o.aria}}"><span class="qb-n ct-num">{{o.n}}</span><sc-if value="{{o.isSel}}" hint-placeholder-val="{{false}}"><span class="qb-chip" data-s="ready">{{t.onPhone}}</span></sc-if></button>
+                  <button class="qb-btn ct-main" data-v="bell" onClick="{{o.ready}}" disabled="{{o.busy}}"><sc-if value="{{o.busy}}" hint-placeholder-val="{{false}}"><span class="qb-spin"></span></sc-if>{{o.mainLabel}}</button>
+                  <span class="ct-meta">{{t.created}} <span class="qb-ltr">{{o.at}}</span></span>
+                  <span class="ct-sec"><button class="qb-btn" data-v="line" data-z="sm" onClick="{{o.qr}}">{{t.showQr}}</button><button class="qb-btn" data-v="quiet" data-z="sm" onClick="{{o.cancel}}">{{t.cancel}}</button></span>
+                </article>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div class="ct-col" data-c="ready">
+          <h2 class="ct-colh"><i class="qb-g" data-s="ready"></i>{{t.ready}}<span class="ct-count qb-ltr">{{readyCount}}</span></h2>
+          <sc-if value="{{loading}}" hint-placeholder-val="{{false}}">
+            <div class="ct-list"><div class="qb-sk" style="height:112px;border-radius:14px"></div><div class="qb-sk" style="height:112px;border-radius:14px"></div></div>
+          </sc-if>
+          <sc-if value="{{readyEmpty}}" hint-placeholder-val="{{false}}"><div class="ct-empty">{{t.emptyReady}}</div></sc-if>
+          <sc-if value="{{hasReady}}" hint-placeholder-val="{{true}}">
+            <div class="ct-list">
+              <sc-for list="{{rdy}}" as="o" hint-placeholder-count="2">
+                <article class="ct-card" data-s="ready" data-sel="{{o.sel}}">
+                  <button class="ct-numb" onClick="{{o.pick}}" disabled="{{o.noPick}}" aria-label="{{o.aria}}"><span class="qb-n ct-num">{{o.n}}</span><sc-if value="{{o.isSel}}" hint-placeholder-val="{{false}}"><span class="qb-chip" data-s="ready">{{t.onPhone}}</span></sc-if></button>
+                  <button class="qb-btn ct-main" data-v="ink" onClick="{{o.collect}}">{{t.collect}}</button>
+                  <span class="ct-meta">{{t.readyAt}} <span class="qb-ltr">{{o.rdy}}</span></span>
+                  <span class="ct-sec"><button class="qb-btn" data-v="line" data-z="sm" onClick="{{o.undoReady}}">{{t.undoReady}}</button><button class="qb-btn" data-v="quiet" data-z="sm" onClick="{{o.cancel}}">{{t.cancel}}</button></span>
+                </article>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{v.isHist}}" hint-placeholder-val="{{false}}">
+      <section class="ct-hist">
+        <h2 class="ct-colh">{{t.history}}<span class="qb-muted" style="margin-inline-start:auto;font:500 14px var(--ft)">{{t.page}}</span></h2>
+        <sc-if value="{{histEmpty}}" hint-placeholder-val="{{false}}"><div class="ct-empty" style="min-height:240px">{{t.noHist}}</div></sc-if>
+        <sc-for list="{{hist}}" as="o" hint-placeholder-count="5">
+          <div class="ct-hrow">
+            <span class="qb-n">{{o.n}}</span>
+            <span class="qb-chip" data-s="{{o.st}}"><i class="qb-g" data-s="{{o.st}}"></i>{{o.word}}</span>
+            <span class="ct-meta">{{t.created}} <span class="qb-ltr">{{o.at}}</span> · {{o.doneLabel}} <span class="qb-ltr">{{o.done}}</span></span>
+            <sc-if value="{{o.canUndo}}" hint-placeholder-val="{{false}}"><button class="qb-btn" data-v="line" data-z="sm" onClick="{{o.undo}}">{{o.undoLabel}}</button></sc-if>
+          </div>
+        </sc-for>
+        <div style="display:flex;gap:10px;justify-content:flex-end;padding-top:16px"><button class="qb-btn" data-v="line" data-z="sm" disabled>{{t.newer}}</button><button class="qb-btn" data-v="line" data-z="sm">{{t.older}}</button></div>
+      </section>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{just.show}}" hint-placeholder-val="{{false}}">
+    <footer class="ct-just">
+      <b>{{t.justT}}</b>
+      <sc-for list="{{just.list}}" as="o" hint-placeholder-count="1">
+        <span class="qb-chip" style="min-height:48px;padding-inline-end:4px;gap:10px"><span class="qb-n" style="font-size:20px">{{o.n}}</span><button class="qb-btn" data-v="ink" data-z="sm" style="border-radius:999px" onClick="{{o.undo}}">{{o.undoLabel}}</button></span>
+      </sc-for>
+    </footer>
+  </sc-if>
+
+  <sc-if value="{{dlg.open}}" hint-placeholder-val="{{false}}">
+    <div class="qb-scrim">
+      <div class="qb-dlg ct-dcol" role="dialog" aria-modal="true" aria-label="{{dlg.title}}">
+        <sc-if value="{{dlg.isSlip}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="qb-eye">{{t.slipT}}</span><span class="qb-n" style="font-size:72px">{{dlg.n}}</span></div>
+          <sc-if value="{{dlg.qrOk}}" hint-placeholder-val="{{true}}">
+            <svg class="ct-qr" viewBox="0 0 25 25" role="img" aria-label="{{t.qrAlt}}" shape-rendering="crispEdges"><path d="{{dlg.qr}}" fill="#1B1420"></path><rect x="7.5" y="10" width="10" height="5" fill="#fff"></rect><text x="12.5" y="13.4" text-anchor="middle" font-size="2.2" font-weight="700" font-family="Rubik, sans-serif" fill="#1B1420">SAMPLE</text></svg>
+            <p style="text-align:center;font-weight:600">{{t.slipScan}}</p>
+            <p class="qb-muted" style="text-align:center;font-size:13px"><span class="qb-ltr">layali.qubell.store/o/sample-token</span></p>
+          </sc-if>
+          <sc-if value="{{dlg.qrFail}}" hint-placeholder-val="{{false}}">
+            <div class="qb-ban" data-k="bad" role="alert"><div style="flex:1;min-width:200px"><b>{{dlg.failT}}</b><div style="font-size:14px">{{t.qrFailB}}</div></div><button class="qb-btn" data-v="line" data-z="sm" onClick="{{dlg.retry}}">{{t.retryQr}}</button></div>
+          </sc-if>
+          <div class="ct-drow">
+            <button class="qb-btn" data-v="line" onClick="{{dlg.openGuest}}" disabled="{{dlg.qrFail}}">{{t.openGuest}}</button>
+            <button class="qb-btn" data-v="line" disabled="{{dlg.qrFail}}">{{t.print}}</button>
+            <button class="qb-btn" data-v="ink" onClick="{{closeDlg}}">{{t.close}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{dlg.isText}}" hint-placeholder-val="{{false}}">
+          <h2 class="qb-d" style="font-size:28px">{{dlg.title}}</h2>
+          <p style="font-size:17px">{{dlg.body}}</p>
+          <div class="ct-drow">
+            <sc-if value="{{dlg.hasNo}}" hint-placeholder-val="{{true}}"><button class="qb-btn" data-v="line" onClick="{{closeDlg}}">{{dlg.no}}</button></sc-if>
+            <button class="qb-btn" data-v="{{dlg.yesV}}" onClick="{{dlg.yesAct}}">{{dlg.yes}}</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["board","empty","loading","manual","manualError","slip","qrfail","cancel","history","reset","resetBlocked","offline","failed","stale","invalid","pending"],"default":"board"},"lang":{"editor":"enum","options":["en","ar"],"default":"en"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"cfg":{"editor":null},"onSnap":{"editor":null},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  copy() {
+    return {
+      en: {
+        board: "Board", history: "History", live: "Live", reconnecting: "Reconnecting…", signout: "Sign out",
+        newOrder: "New order", nextNum: "Next number", receipt: "Receipt number", create: "Create order",
+        manualHelp: "Type the number printed on the receipt, then press Enter.", demoHelp: "Any number works in the demo. Press Enter to create.",
+        errEmpty: "Enter a receipt number.", errNum: "Use digits only, starting from 1.", errTaken: "Number {n} is already open at this branch.",
+        lastMade: "Just created", showQr: "Show QR", resetNum: "Reset numbering",
+        preparing: "Preparing", ready: "Ready", collected: "Collected", cancelled: "Cancelled",
+        markReady: "Mark ready", sending: "Sending…", collect: "Collected", undoReady: "Undo ready", cancel: "Cancel",
+        created: "Created", readyAt: "Ready since", cancelledAt: "Cancelled", collectedAt: "Collected",
+        emptyPrep: "Nothing being prepared.", emptyReady: "Nothing waiting for pickup.", emptyAll: "No open orders. Create one to start.",
+        justT: "Just collected", undo: "Undo", slipT: "Order", slipScan: "Scan to follow this order", qrAlt: "Sample QR code, not scannable",
+        openGuest: "Open guest page", print: "Print", close: "Close",
+        qrFailT: "Order {n} was created, but its QR code didn't load.", qrFailB: "Don't create it again. Retry the code.", retryQr: "Retry QR",
+        cancelT: "Cancel order {n}?", cancelB: "This can't be undone. The guest's page stops working and the order moves to History.", keep: "Keep order", cancelDo: "Cancel order",
+        resetT: "Reset numbering?", resetB: "The next order will be number 1. History is kept.", notNow: "Not now", resetDo: "Reset to 1",
+        blockT: "Numbering can't be reset yet", blockB: "Finish or cancel the open orders first, and wait until collected orders can no longer be undone.", ok: "OK",
+        offB: "Connection lost. Retrying. Orders may be out of date, and actions wait until we are back.",
+        failB: "Couldn't mark 142 ready. Nothing changed.", tryAgain: "Try again",
+        staleB: "Order 143 was changed on another screen. You're seeing the latest.",
+        invalidB: "Order 139 can no longer be undone. The 3-minute window has passed.", dismiss: "Dismiss",
+        page: "Page 1 of 4", newer: "Newer", older: "Older", noHist: "No completed orders yet.",
+        onPhone: "On the phone", limit: "Demo limit reached: 20 orders.", loading: "Loading orders",
+        langBtn: "ع", langL: "التبديل إلى العربية", themeL: "Switch light or dark", rest: "Layali Cafe", branch: "Abdoun branch", select: "Show order {n} on the phone"
+      },
+      ar: {
+        board: "اللوحة", history: "السجل", live: "متصل", reconnecting: "نعيد الاتصال…", signout: "خروج",
+        newOrder: "طلب جديد", nextNum: "الرقم التالي", receipt: "رقم الإيصال", create: "أنشئ الطلب",
+        manualHelp: "اكتب الرقم المطبوع على الإيصال ثم اضغط Enter.", demoHelp: "أي رقم يصلح في التجربة. اضغط Enter للإنشاء.",
+        errEmpty: "أدخل رقم الإيصال.", errNum: "استخدم أرقاماً فقط، ابتداءً من 1.", errTaken: "الرقم {n} مفتوح حالياً في هذا الفرع.",
+        lastMade: "أُنشئ للتو", showQr: "اعرض الرمز", resetNum: "أعد الترقيم",
+        preparing: "قيد التحضير", ready: "جاهز", collected: "تم الاستلام", cancelled: "ملغى",
+        markReady: "جاهز", sending: "جارٍ الإرسال…", collect: "تم الاستلام", undoReady: "تراجع عن «جاهز»", cancel: "إلغاء",
+        created: "أُنشئ", readyAt: "جاهز منذ", cancelledAt: "أُلغي", collectedAt: "استُلم",
+        emptyPrep: "لا طلبات قيد التحضير.", emptyReady: "لا طلبات بانتظار الاستلام.", emptyAll: "لا طلبات مفتوحة. أنشئ طلباً للبدء.",
+        justT: "استُلم للتو", undo: "تراجع", slipT: "الطلب", slipScan: "امسح الرمز لمتابعة هذا الطلب", qrAlt: "رمز QR تجريبي غير قابل للمسح",
+        openGuest: "افتح صفحة الزائر", print: "اطبع", close: "إغلاق",
+        qrFailT: "أُنشئ الطلب {n}، لكن رمز QR لم يُحمَّل.", qrFailB: "لا تُنشئه مجدداً. أعد تحميل الرمز.", retryQr: "أعد تحميل الرمز",
+        cancelT: "إلغاء الطلب {n}؟", cancelB: "لا يمكن التراجع عن الإلغاء. تتوقف صفحة الزائر عن العمل وينتقل الطلب إلى السجل.", keep: "أبقِ الطلب", cancelDo: "ألغِ الطلب",
+        resetT: "إعادة الترقيم؟", resetB: "سيبدأ الطلب التالي من الرقم 1. ويبقى السجل كما هو.", notNow: "ليس الآن", resetDo: "ابدأ من 1",
+        blockT: "لا يمكن إعادة الترقيم الآن", blockB: "أنهِ الطلبات المفتوحة أو ألغِها أولاً، وانتظر حتى تنتهي مهلة التراجع عن الطلبات المستلمة.", ok: "حسناً",
+        offB: "انقطع الاتصال. نعيد المحاولة. قد لا تكون الطلبات محدّثة، والإجراءات تنتظر عودة الاتصال.",
+        failB: "تعذّر تحويل الطلب 142 إلى «جاهز». لم يتغيّر شيء.", tryAgain: "حاول مجدداً",
+        staleB: "تغيّر الطلب 143 من شاشة أخرى. تشاهد أحدث حالة.",
+        invalidB: "لم يعد التراجع عن الطلب 139 ممكناً. انتهت مهلة الدقائق الثلاث.", dismiss: "إخفاء",
+        page: "صفحة 1 من 4", newer: "الأحدث", older: "الأقدم", noHist: "لا طلبات منجزة بعد.",
+        onPhone: "على الجوال", limit: "بلغت حدّ التجربة: 20 طلباً.", loading: "نحمّل الطلبات",
+        langBtn: "EN", langL: "Switch to English", themeL: "تبديل الوضع الفاتح أو الداكن", rest: "مقهى ليالي", branch: "فرع عبدون", select: "اعرض الطلب {n} على الجوال"
+      }
+    };
+  }
+  cfg() {
+    const p = this.props || {}, s = this.state || {};
+    const o = { scene: 'board', lang: 'en', theme: 'light', h: 1000, demo: false, live: !p.cfg, max: 20 };
+    ['scene', 'lang', 'theme'].forEach((k) => { if (p[k]) o[k] = p[k]; });
+    Object.assign(o, p.cfg || {});
+    if (s.lang) o.lang = s.lang;
+    if (s.theme) o.theme = s.theme;
+    return o;
+  }
+  seed(scene, demo) {
+    const O = (n, st, at, x) => Object.assign({ id: 'o' + n, n: String(n), st: st, seq: n, at: at }, x || {});
+    const hist = [O(139, 'collected', '12:31', { done: '12:46', undo: 161 }), O(140, 'cancelled', '12:33', { done: '12:39' }), O(138, 'collected', '12:28', { done: '12:40' }), O(137, 'collected', '12:25', { done: '12:37' }), O(136, 'collected', '12:22', { done: '12:33' }), O(135, 'cancelled', '12:20', { done: '12:24' })];
+    const board = [O(141, 'ready', '12:36', { rdy: '12:44' }), O(142, 'preparing', '12:38'), O(143, 'preparing', '12:40'), O(144, 'ready', '12:41', { rdy: '12:46' }), O(145, 'preparing', '12:43'), O(146, 'preparing', '12:45')];
+    const d = { orders: board.concat(hist), next: 147, seqc: 146, mode: demo ? 'manual' : 'auto', view: 'board', tab: 'preparing', dlg: null, input: '', err: '', banner: '', sel: '', made: 0, last: '', loading: false, busy: '' };
+    const j = /^j(\d)$/.exec(scene);
+    if (j) {
+      const k = Number(j[1]);
+      d.orders = k === 0 ? [] : [141, 142, 143, 144].map((n, i) => {
+        let st = 'preparing';
+        if (i < 3 && k - 1 > i) st = 'ready';
+        if (i === 3 && k >= 5) st = 'ready';
+        if (i === 3 && k >= 6) st = 'collected';
+        return O(n, st, '12:4' + i, st === 'ready' ? { rdy: '12:47' } : st === 'collected' ? { done: '12:49', undo: 172 } : {});
+      });
+      d.made = k === 0 ? 0 : 4; d.sel = k === 0 ? '' : 'o144'; d.last = k === 1 ? 'o144' : ''; d.seqc = 144;
+      if (k >= 5) d.tab = 'ready';
+    }
+    if (scene === 'empty' || scene === 'reset') { d.orders = scene === 'reset' ? hist.slice(1) : []; }
+    if (scene === 'loading') { d.orders = []; d.loading = true; }
+    if (scene === 'manual') d.mode = 'manual';
+    if (scene === 'manualError') { d.mode = 'manual'; d.input = '142'; d.err = 'taken'; }
+    if (scene === 'slip') { d.orders.push(O(147, 'preparing', '12:47')); d.next = 148; d.last = 'o147'; d.dlg = { k: 'slip', id: 'o147' }; }
+    if (scene === 'qrfail') { d.orders.push(O(147, 'preparing', '12:47')); d.next = 148; d.last = 'o147'; d.dlg = { k: 'slip', id: 'o147', fail: true }; }
+    if (scene === 'cancel') d.dlg = { k: 'cancel', id: 'o143' };
+    if (scene === 'history') d.view = 'history';
+    if (scene === 'reset') d.dlg = { k: 'reset' };
+    if (scene === 'resetBlocked') d.dlg = { k: 'blocked' };
+    if (scene === 'offline' || scene === 'failed' || scene === 'stale' || scene === 'invalid') d.banner = scene;
+    if (scene === 'pending') d.busy = 'o142';
+    if (scene === 'limit') d.made = 20;
+    if (scene === 'ready') d.tab = 'ready';
+    return d;
+  }
+  data() { const s = this.state || {}; return s.d || this.seed(this.cfg().scene, this.cfg().demo); }
+  snap(d) {
+    const sel = d.orders.filter((o) => o.id === d.sel)[0];
+    return {
+      made: d.made,
+      orders: d.orders.slice().sort((a, b) => a.seq - b.seq).map((o) => ({ id: o.id, n: o.n, st: o.st })),
+      sel: sel ? { id: sel.id, n: sel.n, st: sel.st, ahead: d.orders.filter((o) => o.st === 'preparing' && o.seq < sel.seq).length } : null
+    };
+  }
+  emit(d) { const f = (this.props.cfg || {}).onSnap || this.props.onSnap; if (f) f(this.snap(d)); }
+  change(fn) { const d = JSON.parse(JSON.stringify(this.data())); fn(d); this.setState({ d: d }); this.emit(d); }
+  now() { const x = new Date(); return ('0' + x.getHours()).slice(-2) + ':' + ('0' + x.getMinutes()).slice(-2); }
+  componentDidMount() {
+    this.emit(this.data());
+    if (this.cfg().live) this._i = setInterval(() => {
+      const d = this.data();
+      if (d.orders.some((o) => o.undo > 0)) this.change((x) => x.orders.forEach((o) => { if (o.undo > 0) o.undo -= 1; }));
+    }, 1000);
+  }
+  componentDidUpdate(prev) {
+    const ra = (prev.cfg || {}).runId, rb = (this.props.cfg || {}).runId;
+    if (ra !== rb) { this.setState({ d: null }); this.emit(this.seed(this.cfg().scene, this.cfg().demo)); return; }
+    const a = (prev.cfg || {}).pick, b = (this.props.cfg || {}).pick;
+    if (b && b !== a) this.change((d) => { d.sel = String(b).split('@')[0]; });
+  }
+  componentWillUnmount() { clearInterval(this._i); }
+  qr(seed) {
+    let x = (Number(seed) || 7) * 9301 + 49297, p = '';
+    const N = 25, fin = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= N - 7) || (r >= N - 7 && c < 7);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      let on;
+      if (fin(r, c)) { const rr = r >= N - 7 ? r - (N - 7) : r, cc = c >= N - 7 ? c - (N - 7) : c; on = rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4); }
+      else { x = (x * 1103515245 + 12345) % 2147483648; on = x / 2147483648 > 0.52; }
+      if (on) p += 'M' + c + ' ' + r + 'h1v1h-1z';
+    }
+    return p;
+  }
+  mmss(sec) { return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2); }
+  renderVals() {
+    const c = this.cfg(), lang = c.lang, t = this.copy()[lang], d = this.data();
+    const by = (id) => d.orders.filter((o) => o.id === id)[0];
+    const active = (o) => o.st === 'preparing' || o.st === 'ready';
+    const limitHit = c.demo && d.made >= c.max;
+    const create = () => {
+      if (limitHit) return;
+      const dd = this.data();
+      let n;
+      if (dd.mode === 'manual') {
+        const v = String(dd.input || '').trim();
+        if (!v) { this.change((x) => { x.err = 'empty'; }); return; }
+        if (!/^[1-9][0-9]{0,8}$/.test(v)) { this.change((x) => { x.err = 'num'; }); return; }
+        if (dd.orders.some((o) => o.n === v && active(o))) { this.change((x) => { x.err = 'taken'; }); return; }
+        n = v;
+      } else n = String(dd.next);
+      const at = this.now();
+      this.change((x) => {
+        x.seqc += 1;
+        const id = 'n' + x.seqc;
+        x.orders.push({ id: id, n: n, st: 'preparing', seq: x.seqc, at: at });
+        if (x.mode !== 'manual') x.next += 1;
+        x.input = ''; x.err = ''; x.made += 1; x.last = id; x.sel = id; x.dlg = { k: 'slip', id: id }; x.view = 'board';
+      });
+    };
+    const set = (id, fn) => () => this.change((x) => { const o = x.orders.filter((q) => q.id === id)[0]; if (o) fn(o, x); });
+    const item = (o) => ({
+      n: o.n, at: o.at, rdy: o.rdy || o.at, sel: c.demo && d.sel === o.id ? '1' : '0', isSel: c.demo && d.sel === o.id, noPick: !c.demo,
+      aria: t.select.replace('{n}', o.n), busy: d.busy === o.id, mainLabel: d.busy === o.id ? t.sending : t.markReady,
+      pick: () => this.change((x) => { x.sel = o.id; }),
+      ready: set(o.id, (q) => { q.st = 'ready'; q.rdy = this.now(); }),
+      undoReady: set(o.id, (q) => { q.st = 'preparing'; }),
+      collect: set(o.id, (q) => { q.st = 'collected'; q.done = this.now(); q.undo = 180; }),
+      qr: () => this.change((x) => { x.dlg = { k: 'slip', id: o.id }; }),
+      cancel: () => this.change((x) => { x.dlg = { k: 'cancel', id: o.id }; })
+    });
+    const sorted = d.orders.slice().sort((a, b) => a.seq - b.seq);
+    const prep = sorted.filter((o) => o.st === 'preparing').map(item);
+    const rdy = sorted.filter((o) => o.st === 'ready').map(item);
+    const undoItem = (o) => ({ n: o.n, undoLabel: t.undo + ' ' + this.mmss(o.undo), undo: set(o.id, (q) => { if (q.undo > 0) { q.st = 'ready'; q.undo = 0; } }) });
+    const hist = d.orders.filter((o) => !active(o)).sort((a, b) => (b.done || '').localeCompare(a.done || '') || b.seq - a.seq).map((o) => Object.assign(undoItem(o), {
+      st: o.st, word: t[o.st], at: o.at, done: o.done || '', doneLabel: o.st === 'cancelled' ? t.cancelledAt : t.collectedAt, canUndo: o.st === 'collected' && o.undo > 0
+    }));
+    const justList = d.orders.filter((o) => o.st === 'collected' && o.undo > 0).map(undoItem);
+    const g = d.dlg, go = g && g.id ? by(g.id) : null;
+    const closeDlg = () => this.change((x) => { x.dlg = null; });
+    let dlg = { open: false };
+    if (g && g.k === 'slip' && go) dlg = { open: true, isSlip: true, title: t.slipT + ' ' + go.n, n: go.n, qrOk: !g.fail, qrFail: !!g.fail, qr: this.qr(go.n), failT: t.qrFailT.replace('{n}', go.n), retry: () => this.change((x) => { x.dlg = { k: 'slip', id: go.id }; }), openGuest: () => this.change((x) => { x.sel = go.id; x.dlg = null; }) };
+    if (g && g.k === 'cancel' && go) dlg = { open: true, isText: true, title: t.cancelT.replace('{n}', go.n), body: t.cancelB, hasNo: true, no: t.keep, yes: t.cancelDo, yesV: 'danger', yesAct: () => this.change((x) => { const o = x.orders.filter((q) => q.id === go.id)[0]; o.st = 'cancelled'; o.done = this.now(); x.dlg = null; }) };
+    if (g && g.k === 'reset') dlg = { open: true, isText: true, title: t.resetT, body: t.resetB, hasNo: true, no: t.notNow, yes: t.resetDo, yesV: 'ink', yesAct: () => this.change((x) => { x.next = 1; x.dlg = null; }) };
+    if (g && g.k === 'blocked') dlg = { open: true, isText: true, title: t.blockT, body: t.blockB, hasNo: false, yes: t.ok, yesV: 'ink', yesAct: closeDlg };
+    const bans = { offline: { k: 'warn', text: t.offB }, failed: { k: 'bad', text: t.failB, cta: t.tryAgain }, stale: { k: '', text: t.staleB, cta: t.dismiss }, invalid: { k: 'warn', text: t.invalidB, cta: t.dismiss } };
+    const b = bans[d.banner];
+    const errText = { empty: t.errEmpty, num: t.errNum, taken: t.errTaken.replace('{n}', d.input) }[d.err] || '';
+    const lastO = d.last ? by(d.last) : null;
+    return {
+      lang: lang, dir: lang === 'ar' ? 'rtl' : 'ltr', theme: c.theme, t: t, hpx: c.h + 'px',
+      rest: c.rest || t.rest, branch: c.branch || t.branch, showSignOut: !c.demo,
+      conn: d.banner === 'offline' ? { k: 'off', label: t.reconnecting } : { k: 'on', label: t.live },
+      v: { isBoard: d.view === 'board', isHist: d.view === 'history', boardOn: d.view === 'board' ? 'true' : 'false', histOn: d.view === 'history' ? 'true' : 'false' },
+      goBoard: () => this.change((x) => { x.view = 'board'; }), goHist: () => this.change((x) => { x.view = 'history'; }),
+      ban: b ? { show: true, k: b.k, text: b.text, hasCta: !!b.cta, cta: b.cta || '', act: () => this.change((x) => { x.banner = ''; }) } : { show: false },
+      mode: { auto: d.mode !== 'manual', manual: d.mode === 'manual' }, next: d.next,
+      input: d.input, err: errText, hasErr: !!errText, errOn: errText ? 'true' : 'false',
+      manualHelp: c.demo ? t.demoHelp : t.manualHelp, limitHit: limitHit, createOff: limitHit || d.banner === 'offline',
+      onInput: (e) => { const v = e.target.value; this.change((x) => { x.input = v; x.err = ''; }); },
+      onKey: (e) => { if (e.key === 'Enter') create(); },
+      create: create,
+      last: lastO && active(lastO) ? { show: true, n: lastO.n, qr: () => this.change((x) => { x.dlg = { k: 'slip', id: lastO.id }; }) } : { show: false },
+      askReset: () => this.change((x) => { x.dlg = { k: x.orders.some((o) => active(o) || o.undo > 0) ? 'blocked' : 'reset' }; }),
+      tab: d.tab, tabPrepOn: d.tab === 'preparing' ? 'true' : 'false', tabReadyOn: d.tab === 'ready' ? 'true' : 'false',
+      tabPrep: () => this.change((x) => { x.tab = 'preparing'; }), tabReady: () => this.change((x) => { x.tab = 'ready'; }),
+      loading: d.loading, prep: prep, rdy: rdy, prepCount: prep.length, readyCount: rdy.length,
+      hasPrep: prep.length > 0, hasReady: rdy.length > 0,
+      prepEmpty: !d.loading && prep.length === 0, readyEmpty: !d.loading && rdy.length === 0,
+      prepEmptyText: rdy.length === 0 ? t.emptyAll : t.emptyPrep,
+      hist: hist, histEmpty: hist.length === 0,
+      just: { show: d.view === 'board' && justList.length > 0, list: justList },
+      dlg: dlg, closeDlg: closeDlg,
+      toggleLang: () => this.setState({ lang: lang === 'ar' ? 'en' : 'ar' }),
+      toggleTheme: () => this.setState({ theme: c.theme === 'dark' ? 'light' : 'dark' })
+    };
+  }
+}
+</script>
+</body>
+</html>

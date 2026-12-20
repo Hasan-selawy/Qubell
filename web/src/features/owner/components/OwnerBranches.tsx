@@ -28,24 +28,27 @@ function BranchRow({ branch, onResetPassword }: { branch: Branch; onResetPasswor
   const [saved, setSaved] = useState(false);
   const form = useForm<ReviewUrlValues>({
     resolver: zodResolver(reviewUrlSchema),
-    defaultValues: { reviewUrl: branch.reviewUrl ?? "" },
+    defaultValues: { reviewUrl: branch.reviewUrl ?? "", socialUrl: branch.socialUrl ?? "" },
   });
   const fieldError = form.formState.errors.reviewUrl?.message;
 
-  const submit = form.handleSubmit(async ({ reviewUrl }) => {
+  const submit = form.handleSubmit(async ({ reviewUrl, socialUrl }) => {
     setError(null);
     setSaved(false);
     try {
-      await saveReviewUrl(branch.id, reviewUrl || null);
+      await saveReviewUrl(branch.id, reviewUrl || null, socialUrl);
       setSaved(true);
       await client.invalidateQueries({ queryKey: ["owner", "branches"] });
     } catch (failure) {
-      if (!applyFieldErrors(failure, form.setError, ["reviewUrl"])) setError(errorText(failure));
+      if (!applyFieldErrors(failure, form.setError, ["reviewUrl", "socialUrl"])) setError(errorText(failure));
     }
   });
 
   return (
-    <li className="grid gap-4 rounded-card border border-line bg-surface p-5" data-testid="owner-branch">
+    <li
+      className="grid min-w-0 gap-3 rounded-card border border-line bg-surface p-4 shadow-card"
+      data-testid="owner-branch"
+    >
       <h2 className="text-xl font-bold [overflow-wrap:anywhere]">{branch.name}</h2>
       {!branch.archived ? <BranchQrButton id={branch.id} name={branch.name} restaurantName={restaurantName} /> : null}
       {branch.archived ? <Notice tone="warning">{t("branchArchived")}</Notice> : null}
@@ -59,6 +62,14 @@ function BranchRow({ branch, onResetPassword }: { branch: Branch; onResetPasswor
           hint={t("reviewHint")}
           error={fieldError ? (tv.has(fieldError) ? tv(fieldError) : fieldError) : undefined}
           {...form.register("reviewUrl")}
+        />
+        <Field
+          label={t("socialUrl")}
+          type="url"
+          dir="ltr"
+          hint={t("socialHint")}
+          error={form.formState.errors.socialUrl ? tv("reviewUrl") : undefined}
+          {...form.register("socialUrl")}
         />
         <div className="flex flex-wrap gap-2">
           <Button type="submit" disabled={form.formState.isSubmitting}>
@@ -84,7 +95,7 @@ export function OwnerBranches() {
     <section className="grid gap-4" aria-label={t("tabs.branches")}>
       {branches.isError ? <Notice>{errorText(branches.error)}</Notice> : null}
       {branches.data && branches.data.length > 0 ? (
-        <ul className="grid gap-4">
+        <ul className="grid items-start gap-4 lg:grid-cols-2">
           {branches.data.map((branch) => (
             <BranchRow key={branch.id} branch={branch} onResetPassword={() => setResetting(branch)} />
           ))}

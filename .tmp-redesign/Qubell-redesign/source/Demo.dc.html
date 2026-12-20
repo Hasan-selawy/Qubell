@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qubell open demo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb dm" lang="{{lang}}" dir="{{dir}}" data-theme="{{theme}}" data-pane="{{pane}}" style="height: {{hpx}}">
+  <header class="dm-bar">
+    <a class="qb-mark" href="Main.dc.html" aria-label="{{t.back}}"><i></i>Qubell</a>
+    <span class="qb-chip" data-s="ready">{{t.demo}}</span>
+    <span class="qb-muted dm-hide-s" style="font-size:14px">{{t.sandbox}}</span>
+    <div class="ct-end">
+      <sc-if value="{{is.run}}" hint-placeholder-val="{{true}}">
+        <span class="dm-meter">{{meter}}</span>
+        <span class="dm-meter">{{ends}}</span>
+      </sc-if>
+      <button class="qb-tog" onClick="{{toggleLang}}" aria-label="{{t.langL}}">{{t.langBtn}}</button>
+      <button class="gs-ic" data-ic="theme" onClick="{{toggleTheme}}" aria-label="{{t.themeL}}"></button>
+      <a class="qb-btn dm-hide-s" data-v="quiet" data-z="sm" href="Main.dc.html">{{t.back}}</a>
+      <sc-if value="{{is.run}}" hint-placeholder-val="{{true}}"><button class="qb-btn" data-v="line" data-z="sm" onClick="{{endDemo}}">{{t.end}}</button></sc-if>
+    </div>
+  </header>
+  <div class="qb-rule"></div>
+
+  <sc-if value="{{is.panel}}" hint-placeholder-val="{{false}}">
+    <div class="dm-panel">
+      <div class="qb-card" data-k="ink" style="padding:36px;max-width:520px;width:100%;display:flex;flex-direction:column;gap:16px" role="status">
+        <sc-if value="{{panel.busy}}" hint-placeholder-val="{{false}}"><span class="qb-spin" style="width:28px;height:28px"></span></sc-if>
+        <h1 class="qb-d" style="font-size:34px">{{panel.title}}</h1>
+        <p class="qb-muted" style="font-size:17px">{{panel.body}}</p>
+        <sc-if value="{{panel.hasCta}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="qb-btn" data-v="bell" data-z="lg" onClick="{{restart}}">{{panel.cta}}</button>
+            <a class="qb-btn" data-v="line" data-z="lg" href="Main.dc.html">{{t.back}}</a>
+            <a class="qb-btn" data-v="quiet" data-z="lg" href="mailto:info@qubell.store">{{t.talk}}</a>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.run}}" hint-placeholder-val="{{true}}">
+    <div class="dm-body">
+      <div class="dm-counter"><dc-import name="Counter" cfg="{{counterCfg}}" hint-size="100%,900px"></dc-import></div>
+      <aside class="dm-phone" aria-label="{{t.phoneT}}">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <span class="qb-eye">{{t.phoneT}}</span>
+          <sc-if value="{{hasOrders}}" hint-placeholder-val="{{false}}">
+            <div class="dm-sel" role="group" aria-label="{{t.choose}}">
+              <sc-for list="{{chips}}" as="o" hint-placeholder-count="4"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.n}}</button></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div class="dm-frame">
+          <sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}"><dc-import name="Guest" cfg="{{guestCfg}}" hint-size="390px,800px"></dc-import></sc-if>
+          <sc-if value="{{noSel}}" hint-placeholder-val="{{true}}">
+            <div class="dm-none">
+              <span class="qb-g" data-s="preparing" style="font-size:40px;align-self:center;color:var(--ink-2)"></span>
+              <h2 class="qb-d" style="font-size:26px">{{t.emptyT}}</h2>
+              <p class="qb-muted">{{t.emptyB}}</p>
+            </div>
+          </sc-if>
+        </div>
+        <a class="qb-btn" data-v="line" data-z="sm" href="Guest.dc.html">{{t.second}}</a>
+        <p class="qb-muted" style="font-size:13px;text-align:center;max-width:340px">{{t.poll}}</p>
+      </aside>
+    </div>
+    <button class="dm-peek" onClick="{{togglePane}}"><span>{{peek}}</span><span aria-hidden="true">{{peekArrow}}</span></button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["j0","j1","j2","j3","j4","j5","j6","jr","start","startFail","limit","expired","ended"],"default":"j0"},"lang":{"editor":"enum","options":["en","ar"],"default":"en"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"cfg":{"editor":null},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  copy() {
+    return {
+      en: {
+        demo: "Demo", sandbox: "A private sandbox. Nothing here touches a real restaurant.", meter: "Orders {n} of 20", ends: "Ends in about {m} min",
+        back: "Back to Qubell", end: "End demo", talk: "Talk to us", phoneT: "Guest's phone", choose: "Order shown on the phone",
+        emptyT: "No order on this phone yet", emptyB: "Create an order at the counter. Its guest page opens here.",
+        second: "No second phone? Open the guest page", poll: "Updates about every 3 seconds. The demo plays sound only and never sends notifications. A real phone can scan the QR on any order's slip.",
+        startT: "Opening your demo counter…", startB: "A private session for about 30 minutes and up to 20 orders.",
+        failT: "The demo couldn't start", failB: "Nothing was created. Try again in a moment.", retry: "Try again",
+        expT: "This demo has expired", endT: "Demo ended", expB: "Its counter and guest links are switched off. Start a fresh one whenever you like.", restart: "Start a new demo",
+        peekTo: "Guest phone", peekBack: "Back to the counter", noOrder: "no order yet",
+        preparing: "Preparing", ready: "Ready", collected: "Collected", cancelled: "Cancelled",
+        rest: "Layali Cafe", branch: "Demo counter", langBtn: "ع", langL: "التبديل إلى العربية", themeL: "Switch light or dark"
+      },
+      ar: {
+        demo: "تجربة", sandbox: "مساحة تجريبية خاصة. لا شيء هنا يمسّ مطعماً حقيقياً.", meter: "الطلبات {n} من 20", ends: "تنتهي بعد نحو {m} دقيقة",
+        back: "العودة إلى Qubell", end: "أنهِ التجربة", talk: "تواصل معنا", phoneT: "جوال الزائر", choose: "الطلب المعروض على الجوال",
+        emptyT: "لا طلب على هذا الجوال بعد", emptyB: "أنشئ طلباً من الكاونتر، فتفتح صفحة الزائر هنا.",
+        second: "لا جوال آخر؟ افتح صفحة الزائر", poll: "تتحدّث كل 3 ثوانٍ تقريباً. التجربة تشغّل الصوت فقط ولا ترسل إشعارات. ويمكن لجوال حقيقي مسح رمز QR على قسيمة أي طلب.",
+        startT: "نفتح لك كاونتر التجربة…", startB: "جلسة خاصة لنحو 30 دقيقة وحتى 20 طلباً.",
+        failT: "تعذّر بدء التجربة", failB: "لم يُنشأ شيء. حاول بعد لحظات.", retry: "حاول مجدداً",
+        expT: "انتهت مدة هذه التجربة", endT: "انتهت التجربة", expB: "أُوقف الكاونتر وروابط الزائر الخاصة بها. ابدأ تجربة جديدة متى شئت.", restart: "ابدأ تجربة جديدة",
+        peekTo: "جوال الزائر", peekBack: "العودة إلى الكاونتر", noOrder: "لا طلب بعد",
+        preparing: "قيد التحضير", ready: "جاهز", collected: "تم الاستلام", cancelled: "ملغى",
+        rest: "مقهى ليالي", branch: "كاونتر التجربة", langBtn: "EN", langL: "Switch to English", themeL: "تبديل الوضع الفاتح أو الداكن"
+      }
+    };
+  }
+  ahead(n, lang) {
+    if (lang === 'ar') return n === 0 ? 'طلبك التالي' : n === 1 ? 'طلب واحد قبلك' : n === 2 ? 'طلبان قبلك' : n <= 10 ? n + ' طلبات قبلك' : n + ' طلباً قبلك';
+    return n === 0 ? "You're next" : n + ' ahead';
+  }
+  componentDidMount() {
+    const live = !(this.props || {}).cfg;
+    if (live) this._i = setInterval(() => {
+      const s = this.state || {}, left = s.left === undefined ? 28 : s.left;
+      if (left <= 1) this.setState({ left: 0, over: 'expired' }); else this.setState({ left: left - 1 });
+    }, 60000);
+  }
+  componentWillUnmount() { clearInterval(this._i); }
+  renderVals() {
+    const p = this.props || {}, s = this.state || {};
+    const c = Object.assign({ scene: p.scene || 'j0', lang: p.lang || 'en', theme: p.theme || 'light', h: 1000, pane: 'counter', live: !p.cfg }, p.cfg || {});
+    const lang = s.lang || c.lang, theme = s.theme || c.theme, t = this.copy()[lang];
+    const run = s.run || 0;
+    const scene = s.over || (run > 0 ? 'j0' : c.scene);
+    const isRun = /^j/.test(scene) || scene === 'limit';
+    const panels = {
+      start: { busy: true, title: t.startT, body: t.startB },
+      startFail: { title: t.failT, body: t.failB, cta: t.retry },
+      expired: { title: t.expT, body: t.expB, cta: t.restart },
+      ended: { title: t.endT, body: t.expB, cta: t.restart }
+    };
+    const pn = panels[scene] || {};
+    const snap = s.snap || { made: 0, orders: [], sel: null };
+    const sel = snap.sel;
+    const pane = s.pane || c.pane;
+    const left = s.left === undefined ? 28 : s.left;
+    const peekText = sel ? sel.n + ' · ' + t[sel.st] + (sel.st === 'preparing' ? ' · ' + this.ahead(sel.ahead, lang) : '') : t.noOrder;
+    return {
+      lang: lang, dir: lang === 'ar' ? 'rtl' : 'ltr', theme: theme, t: t, hpx: c.h + 'px', pane: pane,
+      is: { run: isRun, panel: !isRun },
+      panel: { busy: !!pn.busy, title: pn.title || '', body: pn.body || '', hasCta: !!pn.cta, cta: pn.cta || '' },
+      meter: t.meter.replace('{n}', snap.made), ends: t.ends.replace('{m}', left),
+      counterCfg: { scene: scene === 'jr' ? 'j6' : scene, lang: lang, theme: theme, demo: true, live: c.live, h: 900, rest: t.rest, branch: t.branch, runId: run, pick: s.pick || '', onSnap: (x) => this.setState({ snap: x }) },
+      hasOrders: snap.orders.length > 0, hasSel: !!sel, noSel: !sel,
+      chips: snap.orders.map((o) => ({ n: o.n, on: sel && sel.id === o.id ? 'true' : 'false', pick: () => this.setState({ pick: o.id + '@' + Date.now() }) })),
+      guestCfg: sel ? Object.assign({ state: sel.st, ahead: sel.ahead, num: sel.n, lang: lang, theme: theme, demo: true, review: scene === 'jr', h: 800 }, c.alerts ? { alerts: c.alerts } : {}) : {},
+      peek: pane === 'phone' ? t.peekBack : t.peekTo + ': ' + peekText, peekArrow: pane === 'phone' ? '' : '›',
+      togglePane: () => this.setState({ pane: pane === 'phone' ? 'counter' : 'phone' }),
+      endDemo: () => this.setState({ over: 'ended' }),
+      restart: () => this.setState({ over: '', run: run + 1, snap: null, pick: '', left: 28 }),
+      toggleLang: () => this.setState({ lang: lang === 'ar' ? 'en' : 'ar' }),
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' })
+    };
+  }
+}
+</script>
+</body>
+</html>

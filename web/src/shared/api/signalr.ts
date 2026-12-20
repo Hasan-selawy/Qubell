@@ -6,7 +6,7 @@ export async function createOrdersConnection(): Promise<HubConnection> {
   const { HubConnectionBuilder, LogLevel } = await import("@microsoft/signalr");
   return new HubConnectionBuilder()
     .withUrl(currentWorkspacePrefix() + "/hubs/orders")
-    .withAutomaticReconnect([0, 2000, 10000, 30000])
+    .withAutomaticReconnect([0, 1000, 3000, 10000])
     .configureLogging(LogLevel.None)
     .build();
 }

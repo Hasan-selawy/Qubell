@@ -59,7 +59,7 @@ export function AdminBranches() {
   });
 
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-4">
       <div className="grid gap-2 md:max-w-md">
         <label htmlFor="branch-restaurant" className="font-semibold text-strong">
           {t("restaurant")}
@@ -85,14 +85,14 @@ export function AdminBranches() {
       {error ? <Notice>{error}</Notice> : null}
       {handover ? <Notice tone="success">{handover}</Notice> : null}
       {restaurantId ? (
-        <>
+        <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.65fr)]">
           <form
-            className="grid gap-4 rounded-card border border-line bg-surface p-5"
+            className="grid min-w-0 gap-3 rounded-card border border-line bg-surface p-4 shadow-card"
             noValidate
             onSubmit={(event) => void submit(event)}
           >
             <h2 className="text-xl font-bold">{t("newBranch")}</h2>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               <Field
                 label={t("name")}
                 error={message(form.formState.errors.name?.message)}
@@ -186,7 +186,7 @@ export function AdminBranches() {
               </Button>
             </form>
           </section>
-        </>
+        </div>
       ) : null}
       <PasswordDialog
         open={Boolean(resetting)}

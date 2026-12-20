@@ -6,9 +6,10 @@ namespace Qubell.API.Services;
 
 public sealed class SignalROrderSignals(IHubContext<OrdersHub, IOrdersHubClient> hub) : IOrderSignals
 {
-    public async Task ChangedAsync(Guid restaurantId, Guid branchId, Guid orderId, long revision, CancellationToken ct)
-    {
-        await hub.Clients.Group(HubGroups.Branch(branchId)).Changed(orderId, revision);
-        await hub.Clients.Group(HubGroups.Order(orderId)).Changed(orderId, revision);
-    }
+    public Task ChangedAsync(Guid restaurantId, Guid branchId, Guid orderId, long revision, CancellationToken ct) =>
+        Task.WhenAll(
+            hub.Clients.Group(HubGroups.Branch(branchId)).Changed(orderId, revision),
+            hub.Clients.Group(HubGroups.Restaurant(restaurantId)).Changed(orderId, revision),
+            hub.Clients.Group(HubGroups.Order(orderId)).Changed(orderId, revision),
+            hub.Clients.Group(HubGroups.BranchQueue(branchId)).QueueChanged());
 }

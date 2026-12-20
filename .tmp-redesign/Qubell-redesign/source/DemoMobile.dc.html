@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo at phone width</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 2260px; min-height: 1010px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="5">
+    <div class="bd-cell" data-w="390">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="390"><dc-import name="Demo" cfg="{{c.cfg}}" hint-size="390px,844px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2260,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, scene, x) => ({ t: t, d: d, cfg: Object.assign({ scene: scene, h: 844, live: false, alerts: 'on' }, x || {}) });
+    return {
+      cells: [
+        C('Counter pane', 'One pane at a time. The teal bar keeps the guest\'s live status in view.', 'j1'),
+        C('Guest pane', 'The real guest page at phone width, not a shrunken frame. Scrolls.', 'j1', { pane: 'phone' }),
+        C('Guest pane · Ready', '', 'j5', { pane: 'phone' }),
+        C('Expired', '', 'expired'),
+        C('Arabic, dark', 'Counter pane after 142 is ready.', 'j3', { lang: 'ar', theme: 'dark' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

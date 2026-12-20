@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { restaurantInitials } from "@/shared/lib/brand";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { ThemeSwitch } from "./ThemeSwitch";
 
 const toolClass =
   "inline-flex min-h-tap min-w-tap items-center justify-center rounded-control px-3 font-semibold text-strong hover:bg-surface-2";
@@ -55,7 +54,6 @@ export function AppHeader({ title, brand, subtitle, status, onSignOut, className
       </div>
       {status}
       <div className="flex items-center gap-1">
-        <ThemeSwitch className={toolClass} />
         <LanguageSwitch className={toolClass} />
         <button type="button" className={toolClass} aria-label={t("signOut")} title={t("signOut")} onClick={onSignOut}>
           <LogOut size={20} aria-hidden="true" className="rtl:-scale-x-100" />

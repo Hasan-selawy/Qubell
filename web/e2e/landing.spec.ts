@@ -26,7 +26,7 @@ test("animated order numbers stay clear of the hero copy", async ({ page }) => {
   await expect(field.locator(".call-shout").first()).toHaveCSS("animation-name", "call-shout");
 });
 
-test("the rush goes quiet with one Ready tap", async ({ page, appLocale, theme }) => {
+test("the rush goes quiet with one Ready tap", async ({ page, appLocale }) => {
   const t = copy(appLocale).landing;
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(t.heroTitle);
@@ -46,7 +46,7 @@ test("the rush goes quiet with one Ready tap", async ({ page, appLocale, theme }
 
   await ready.click();
   await expect(hero).toHaveAttribute("data-volume", "quiet");
-  await expect(hero).toHaveCSS("background-color", theme === "dark" ? "rgb(11, 18, 32)" : "rgb(243, 245, 244)");
+  await expect(hero).toHaveCSS("background-color", "rgb(243, 245, 244)");
   await expect(page.getByRole("status")).toHaveText(t.quietLine);
   await expect(page.getByLabel(t.readyVideo)).toBeVisible();
   await expect(page.getByLabel(t.heroVideo)).toBeHidden();
@@ -115,11 +115,10 @@ test("reduced motion keeps the counter quiet and the footage still", async ({ pa
   await expect(page.getByRole("button", { name: t.pause }).first()).toBeVisible();
 });
 
-test("starts in light mode even when the device prefers dark", async ({ page, context }) => {
-  await context.clearCookies({ name: "qubell-theme" });
+test("starts in light mode even when the device prefers dark", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
 });
 
 test("switches language through the URL-free cookie", async ({ page, appLocale }) => {

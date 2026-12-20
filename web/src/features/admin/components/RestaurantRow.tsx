@@ -75,7 +75,7 @@ export function RestaurantRow({ restaurant }: { restaurant: Restaurant }) {
 
   return (
     <li
-      className="grid gap-3 rounded-card border border-line bg-surface p-5"
+      className="grid min-w-0 gap-3 rounded-card border border-line bg-surface p-3 shadow-card md:p-4"
       data-testid={`restaurant-${restaurant.slug}`}
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

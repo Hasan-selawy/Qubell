@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Owner at phone width</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 2700px; min-height: 1010px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="6">
+    <div class="bd-cell" data-w="390">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="390"><dc-import name="Owner" cfg="{{c.cfg}}" hint-size="390px,844px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2700,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, scene, x) => ({ t: t, d: d, cfg: Object.assign({ scene: scene, h: 844 }, x || {}) });
+    return {
+      cells: [
+        C('Orders', 'Rows become two-line items; the header row is dropped. Scrolls inside the viewport.', 'orders'),
+        C('Reports', 'Tiles go two-up; the two duration groups stack.', 'reports'),
+        C('Branding', 'Form first, preview below it.', 'branding'),
+        C('Branches', 'Actions wrap under each field.', 'branches'),
+        C('Reset password dialog', '', 'branchesPw'),
+        C('Arabic, dark · Reports', '', 'reportsToday', { lang: 'ar', theme: 'dark' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

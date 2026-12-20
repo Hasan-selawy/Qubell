@@ -36,7 +36,7 @@ const pushAndAudioStubs = () => {
   PushManager.prototype.getSubscription = async () => null;
 };
 
-test("follows an order from preparing to review", async ({ page, request, appLocale, theme }) => {
+test("follows an order from preparing to review", async ({ page, request, appLocale }) => {
   const t = copy(appLocale);
   const slug = await createTenant(request, { primaryColor: "#a63d27", secondaryColor: "#17664e" });
   const { order, guestPath } = await seedOrder(request, slug, 42);
@@ -45,7 +45,7 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
   await page.goto(tenantUrl(slug, guestPath));
   await expect(page.getByRole("heading", { level: 2, name: t.guest.preparing })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("#42");
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
 
   // One gesture: sound, permission, service worker, subscription.
@@ -115,21 +115,23 @@ test("follows an order from preparing to review", async ({ page, request, appLoc
   await page.getByRole("button", { name: t.guest.onMyWay }).click();
   await expect(page.getByTestId("follow-order")).toHaveText(t.guest.followOrder);
 
+  await expect(page.getByRole("link", { name: t.guest.follow })).toHaveCount(0);
   // Only the counter can collect; the guest then sees the branch review link.
   await transition(request, slug, order.id, "collect");
   await expect(page.getByRole("heading", { level: 2, name: t.guest.collected })).toBeVisible();
+  await expect(page.getByRole("link", { name: t.guest.follow })).toHaveAttribute("href", "https://example.org/layali");
   const review = page.getByRole("link", { name: t.guest.review });
   await expect(review).toHaveAttribute("href", "https://g.page/r/layali/review");
   await expect(page.getByTestId("follow-order")).toHaveCount(0);
   await expectAccessible(page);
 });
 
-test("explains a link that no longer works", async ({ page, request, appLocale, theme }) => {
+test("explains a link that no longer works", async ({ page, request, appLocale }) => {
   const t = copy(appLocale);
   const slug = await createTenant(request);
   await page.goto(tenantUrl(slug, `/o/${"0".repeat(64)}`));
   await expect(page.getByRole("heading", { level: 1, name: t.guest.unavailable })).toBeVisible();
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
 });
 

@@ -11,7 +11,7 @@ import {
 } from "./support/fixtures";
 import { copy } from "./support/text";
 
-test("watches orders, reports, branding and branches", async ({ page, request, appLocale, theme }) => {
+test("watches orders, reports, branding and branches", async ({ page, request, appLocale }) => {
   const t = copy(appLocale);
   const slug = await createTenant(request);
   const { order } = await seedOrder(request, slug, 21);
@@ -28,7 +28,7 @@ test("watches orders, reports, branding and branches", async ({ page, request, a
 
   await expect(page.getByTestId("owner-order-21")).toBeVisible();
   await expect(page.getByTestId("owner-order-22")).toBeVisible();
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await expectAccessible(page);
 
   await page.getByLabel(t.owner.statusFilter).selectOption("READY");
@@ -51,6 +51,25 @@ test("watches orders, reports, branding and branches", async ({ page, request, a
   expect(csv.type).toContain("text/csv");
   expect(csv.text).toContain("Abdoun");
 
+  await page.getByLabel(t.owner.trendMetric).selectOption("collected");
+  await expect(page.getByRole("group", { name: t.owner.collectedCount }).getByRole("button")).toHaveCount(1);
+  const hours = page.getByRole("group", { name: t.owner.created, exact: true }).getByRole("button");
+  await hours.first().click();
+  await expect(hours.first()).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel(t.owner.period).selectOption("Custom");
+  await expect(page.getByTestId("report-csv")).toHaveCount(0);
+  await page.getByLabel(t.owner.reportFrom).fill("2026-11-01");
+  await page.getByLabel(t.owner.reportTo).fill("2026-11-02");
+  await expect(page.getByText(t.owner.noReport)).toBeVisible();
+  await expect(page.getByTestId("report-csv")).toHaveAttribute(
+    "href",
+    "/api/v1/owner/reports.csv?Period=Custom&FromDate=2026-11-01&ToDate=2026-11-02",
+  );
+  await page.getByLabel(t.owner.reportFrom).fill("2026-11-02");
+  await expect(page.getByRole("heading", { name: t.owner.dailyTrend })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await expectAccessible(page);
+
   await nav.getByRole("link", { name: t.owner.tabs.branding }).click();
   await expect(page.getByLabel(t.owner.primaryColor).nth(1)).toHaveValue("#14bba6");
   await expectAccessible(page);
@@ -58,12 +77,9 @@ test("watches orders, reports, branding and branches", async ({ page, request, a
   await page.getByRole("button", { name: t.common.save }).click();
   await expect(page.getByText(t.validation.color)).toBeVisible();
   await page.getByLabel(t.owner.primaryColor).nth(1).fill("#3053b5");
-  await expect(page.getByRole("radio", { name: t.owner.scenes.GRILL })).toBeChecked();
-  await page.getByRole("radio", { name: t.owner.scenes.BAKERY }).check();
   await page.getByRole("button", { name: t.common.save }).click();
   await expect(page.getByText(t.owner.brandingSaved)).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("radio", { name: t.owner.scenes.BAKERY })).toBeChecked();
   await expect
     .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent")))
     .toBe("#3053b5");
@@ -86,6 +102,7 @@ test("watches orders, reports, branding and branches", async ({ page, request, a
   await branch.getByRole("button", { name: t.common.save }).click();
   await expect(branch.getByText(t.validation.reviewUrl)).toBeVisible();
   await branch.getByLabel(t.owner.reviewUrl).fill("https://g.page/r/layali/new");
+  await branch.getByLabel(t.owner.socialUrl).fill("https://example.org/layali");
   await branch.getByRole("button", { name: t.common.save }).click();
   await expect(branch.getByText(t.owner.reviewSaved)).toBeVisible();
 
@@ -99,7 +116,7 @@ test("watches orders, reports, branding and branches", async ({ page, request, a
   await dialog.getByRole("button", { name: t.common.close }).first().click();
 
   await page.getByRole("button", { name: t.common.signOut }).click();
-  await page.waitForURL("**/owner/login");
+  await page.waitForURL("http://qubell.localhost:4300/");
 });
 
 test("won't let a counter account into the owner workspace", async ({ page, request, appLocale }) => {
@@ -109,5 +126,7 @@ test("won't let a counter account into the owner workspace", async ({ page, requ
   await page.getByLabel(t.auth.ownerLogin).fill("counter");
   await page.getByLabel(t.auth.password).fill(PASSWORDS.counter);
   await page.getByRole("button", { name: t.auth.signIn }).click();
-  await expect(page.getByText(t.auth.wrongAccount)).toBeVisible();
+  await page.waitForURL("**/counter");
+  await page.goto(tenantUrl(slug, "/owner/login"));
+  await page.waitForURL("**/counter");
 });

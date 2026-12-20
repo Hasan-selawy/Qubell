@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform admin, restaurants</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb ow" style="width: 1440px; height: 1000px">
+  <header class="ct-bar">
+    <span class="qb-mark"><i></i>Qubell</span>
+    <span class="ct-where"><b>Platform admin</b><span>admin.qubell.store</span></span>
+    <div class="ct-end">
+      <button class="qb-tog">ع</button>
+      <button class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+      <button class="qb-btn" data-v="quiet" data-z="sm">Sign out</button>
+    </div>
+  </header>
+  <nav class="ow-nav" aria-label="Admin">
+    <button aria-current="page">Restaurants</button>
+    <button aria-current="false">Owners</button>
+    <button aria-current="false">Branches</button>
+  </nav>
+  <div class="ow-body">
+    <div class="ow-wrap">
+      <div class="ow-h">
+        <h1 style="flex-grow: 1">Restaurants</h1>
+        <button class="qb-btn" data-v="bell">New restaurant</button>
+      </div>
+      <div class="ow-filters">
+        <input class="qb-input" style="max-width: 320px" aria-label="Search restaurants" placeholder="Search by name or address">
+        <div class="qb-seg"><button aria-pressed="true">Active</button><button aria-pressed="false">Archived</button></div>
+      </div>
+      <div class="qb-card" style="overflow-x: auto">
+        <table class="qb-tbl" style="min-width: 900px">
+          <thead><tr><th>Restaurant</th><th>Address</th><th>Numbering</th><th>Branches</th><th>Owner</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Layali Cafe</b></td><td><span class="qb-ltr">layali.qubell.store</span></td><td>Automatic</td><td>3</td><td>1 account</td><td><span class="qb-chip" data-s="ready">Active</span></td><td style="text-align: end"><button class="qb-btn" data-v="line" data-z="sm">Edit</button> <button class="qb-btn" data-v="quiet" data-z="sm">Archive</button></td></tr>
+            <tr><td><b>Sample Bakery</b></td><td><span class="qb-ltr">sample-bakery.qubell.store</span></td><td>Manual receipt numbers</td><td>1</td><td>1 account</td><td><span class="qb-chip" data-s="ready">Active</span></td><td style="text-align: end"><button class="qb-btn" data-v="line" data-z="sm">Edit</button> <button class="qb-btn" data-v="quiet" data-z="sm">Archive</button></td></tr>
+            <tr><td><b>Sample Juice Bar</b></td><td><span class="qb-ltr">sample-juice.qubell.store</span></td><td>Automatic</td><td>2</td><td>Disabled</td><td><span class="qb-chip" data-s="collected">Archived</span></td><td style="text-align: end"><button class="qb-btn" data-v="line" data-z="sm">Restore</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="qb-muted" style="font-size: 14px">Sample rows. The admin area reuses the owner shell, table, dialog and form components unchanged; only the restaurant list is drawn here. Owners and Branches follow the same pattern (see the handoff board for the mapping and the branch-directory limitation).</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

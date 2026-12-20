@@ -2,8 +2,6 @@
   "common": {
     "powered": "بواسطة Qubell",
     "signOut": "تسجيل الخروج",
-    "useDark": "حوّل للوضع الغامق",
-    "useLight": "حوّل للوضع الفاتح",
     "close": "سكّر",
     "save": "احفظ",
     "retry": "جرّب كمان مرة",
@@ -13,7 +11,7 @@
     "next": "التالي",
     "generate": "اقترح",
     "newPassword": "كلمة سر جديدة",
-    "passwordRule": "12 حرف على الأقل، فيها حرف كبير وحرف صغير ورقم ورمز.",
+    "passwordRule": "8 حروف على الأقل، فيها حرف كبير وحرف صغير ورقم ورمز.",
     "passwordSaved": "انحفظت كلمة السر. انسخها هسّا لأنها ما رح تبيّن مرة ثانية.",
     "resetPassword": "غيّر كلمة السر",
     "notFoundTitle": "الصفحة مش موجودة",
@@ -27,7 +25,7 @@
   },
   "validation": {
     "required": "لازم تعبّي هاد الحقل.",
-    "password": "استخدم 12 حرف على الأقل، فيها حرف كبير وحرف صغير ورقم ورمز.",
+    "password": "استخدم 8 حروف على الأقل، فيها حرف كبير وحرف صغير ورقم ورمز.",
     "code": "دخّل الرمز اللي من 6 أرقام.",
     "receipt": "دخّل رقم إيصال صحيح.",
     "color": "اكتب اللون بهالشكل: ‎#14BBA6.",
@@ -80,6 +78,7 @@
     }
   },
   "auth": {
+    "logoutFailed": "تعذّر تسجيل الخروج. حاول مرة ثانية.",
     "counterTitle": "دخول الكاونتر",
     "ownerTitle": "دخول صاحب المطعم",
     "adminTitle": "دخول الإدارة",
@@ -113,6 +112,7 @@
     "collectAtCounter": "تفضّل استلم طلبك من الكاونتر",
     "enjoy": "صحتين وعافية",
     "cancelledMessage": "انلغى هالطلب. إذا بدك مساعدة اسأل عالكاونتر.",
+    "follow": "تابعنا على السوشال ميديا",
     "reviewPrompt": "عجبك الطلب؟",
     "review": "قيّمنا على Google",
     "followOrder": "نبّهني لما يجهز",
@@ -175,6 +175,8 @@
     }
   },
   "counter": {
+    "elapsed": "{minutes} د",
+    "activeCount": "{count} قيد المتابعة",
     "actions": "أزرار الكاونتر",
     "orders": "الطلبات",
     "newOrder": "طلب جديد",
@@ -215,6 +217,7 @@
     "resetDone": "بلّشنا الترقيم من جديد، والطلب الجاي من 1."
   },
   "owner": {
+    "totalOrders": "عدد الطلبات {count}",
     "navigation": "صفحات صاحب المطعم",
     "tabs": {
       "orders": "الطلبات",
@@ -232,14 +235,31 @@
     "periods": {
       "Today": "اليوم",
       "Last7Days": "آخر 7 أيام",
-      "Last30Days": "آخر 30 يوم"
+      "Last30Days": "آخر 30 يوم",
+      "Custom": "فترة مخصصة"
     },
     "exportCsv": "نزّل CSV",
+    "reportFrom": "تاريخ البداية",
+    "reportTo": "تاريخ النهاية",
+    "reportDateHint": "اختر تاريخ بداية ونهاية لفترة لا تتجاوز ٩٠ يوماً شاملة التاريخين.",
+    "completionRate": "نسبة الاستلام",
+    "cancellationRate": "نسبة الإلغاء",
+    "percentagePoints": "{value} نقطة مئوية",
+    "comparedWith": "التغيّر مقارنةً بـ {range}",
+    "reportDateRange": "{from} – {to}",
+    "reportOverview": "نظرة عامة",
+    "reportRatesNote": "النسب محسوبة من الطلبات اللي انعملت خلال الفترة المختارة. أرقام اليوم ممكن تكون لسه مش كاملة.",
+    "dailyTrend": "حركة الطلبات اليومية",
+    "trendMetric": "مقياس الطلبات اليومية",
+    "peakHours": "الطلبات حسب الساعة",
+    "busiestHour": "أكثر ساعة ازدحاماً تبدأ عند {hour}",
+    "chartValue": "{label} · {count}",
+    "branchBreakdown": "تفاصيل الفروع",
     "noReport": "ما في بيانات لهالفترة.",
     "created": "الطلبات",
     "collectedCount": "المستلمة",
     "cancelledCount": "الملغية",
-    "activeCount": "المفتوحة",
+    "activeCount": "{count} قيد المتابعة",
     "prepareMedian": "مدة التحضير (الوسيط)",
     "prepareAverage": "معدل مدة التحضير",
     "pickupMedian": "انتظار الاستلام (الوسيط)",
@@ -257,21 +277,19 @@
     "logoSaved": "انحفظ اللوغو.",
     "logoPreview": "اللوغو المحفوظ",
     "reviewUrl": "رابط تقييم Google",
+    "socialUrl": "رابط صفحة التواصل الاجتماعي",
+    "socialHint": "رابط اختياري لصفحتك، بظهر للزبون بعد الاستلام.",
     "reviewHint": "بيطلع للزبون بعد ما يستلم. خلّيه فاضي إذا ما بدك يطلع.",
-    "reviewSaved": "انحفظ رابط التقييم.",
+    "reviewSaved": "تم حفظ الروابط.",
     "branchArchived": "هالفرع مؤرشف.",
     "noBranches": "لسا ما في فروع. فريق Qubell بضيفها إلك.",
-    "resetBranchPassword": "غيّر كلمة سر {name}",
-    "kitchenScene": "شو بيشوف الزبون وهو بستنى؟",
-    "kitchenHint": "مشهد مطبخ بيتحرك كل ما يقرب دور الزبون.",
-    "scenes": {
-      "GRILL": "مشاوي",
-      "COFFEE": "قهوة",
-      "BAKERY": "مخبز",
-      "JUICE": "عصير"
-    }
+    "resetBranchPassword": "غيّر كلمة سر {name}"
   },
   "admin": {
+    "searchRestaurants": "ابحث باسم المطعم أو رمزه",
+    "searchOwners": "ابحث بالاسم أو اسم الدخول",
+    "noMatch": "ما في نتائج. جرّب بحث ثاني.",
+    "results": "{shown} من {total}",
     "console": "إدارة Qubell",
     "navigation": "صفحات الإدارة",
     "tabs": {
@@ -437,7 +455,7 @@
       },
       {
         "title": "غلطت؟ ارجع عنها",
-        "body": "رجّع الطلب الجاهز للتحضير، وارجع عن الاستلام خلال 3 دقايق."
+        "body": "رجّع الطلب الجاهز للتحضير، وارجع عن الاستلام خلال 30 ثانية."
       }
     ],
     "copyright": "© 2026 Qubell"

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 // sharp ships with Next (image optimisation); borrow it for the poster stills.
 const sharp = createRequire(createRequire(import.meta.url).resolve("next/package.json"))("sharp");
-const FILM = path.resolve(here, "../../.film");
+const FILM = path.resolve(here, "../../.film/receipt");
 const OUT = path.resolve(here, "../../public/media/landing");
 const PW = path.join(process.env.LOCALAPPDATA ?? path.join(process.env.HOME ?? "", ".cache"), "ms-playwright");
 const ffmpegDir = readdirSync(PW)
@@ -27,47 +27,47 @@ const CLIPS = {
   counter: ["counter", null, null, 1280],
   "kitchen-grill": ["kitchen-grill", null, null, 420],
   "kitchen-coffee": ["kitchen-coffee", null, null, 420],
-  "kitchen-bakery": ["kitchen-bakery", null, null, 420],
-  "kitchen-juice": ["kitchen-juice", null, null, 420],
 };
 
-async function encode(frames, width, fps, target, poster) {
-  const input = Buffer.concat(frames.map((file) => readFileSync(file)));
-  const video = spawnSync(
-    FFMPEG,
-    [
-      "-hide_banner",
-      "-loglevel",
-      "error",
-      "-y",
-      "-f",
-      "image2pipe",
-      "-c:v",
-      "mjpeg",
-      "-framerate",
-      String(fps),
-      "-i",
-      "pipe:0",
-      "-vf",
-      `scale=${width}:-2:flags=lanczos,format=yuv420p`,
-      "-c:v",
-      "libvpx-vp9",
-      "-b:v",
-      "0",
-      "-crf",
-      "30",
-      "-row-mt",
-      "1",
-      "-deadline",
-      "good",
-      "-cpu-used",
-      "2",
-      "-an",
-      `${target}.webm`,
-    ],
-    { input, maxBuffer: 1 << 30 },
-  );
-  if (video.status !== 0) throw new Error(video.stderr.toString());
+async function encode(frames, width, fps, target, poster, stillOnly) {
+  if (!stillOnly) {
+    const input = Buffer.concat(frames.map((file) => readFileSync(file)));
+    const video = spawnSync(
+      FFMPEG,
+      [
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-f",
+        "image2pipe",
+        "-c:v",
+        "mjpeg",
+        "-framerate",
+        String(fps),
+        "-i",
+        "pipe:0",
+        "-vf",
+        `scale=${width}:-2:flags=lanczos,format=yuv420p`,
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "0",
+        "-crf",
+        "30",
+        "-row-mt",
+        "1",
+        "-deadline",
+        "good",
+        "-cpu-used",
+        "2",
+        "-an",
+        `${target}.webm`,
+      ],
+      { input, maxBuffer: 1 << 30 },
+    );
+    if (video.status !== 0) throw new Error(video.stderr.toString());
+  }
   const still = frames[poster ?? Math.min(frames.length - 1, Math.round(frames.length * 0.6))];
   return sharp(readFileSync(still)).resize({ width }).jpeg({ quality: 78, mozjpeg: true }).toFile(`${target}.jpg`);
 }
@@ -88,7 +88,14 @@ for (const locale of ["ar", "en"]) {
     for (let frame = first + 1; frame <= last; frame++)
       files.push(path.join(dir, `f-${String(frame).padStart(5, "0")}.jpg`));
     // The waiting poster shows the full queue before staff begin calling orders.
-    await encode(files, width, fps, path.join(OUT, locale, clip), clip === "rail" ? 0 : undefined);
+    await encode(
+      files,
+      width,
+      fps,
+      path.join(OUT, locale, clip),
+      clip === "rail" ? 0 : undefined,
+      clip.startsWith("kitchen-"),
+    );
     console.log(`${locale}/${clip}: ${files.length} frames`);
   }
 }

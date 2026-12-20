@@ -3,8 +3,6 @@
 @import "./tokens.css";
 @import "./line-bell.css";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -16,6 +14,8 @@
   --color-muted: var(--text-muted);
   --color-brand: var(--brand);
   --color-on-brand: var(--on-brand);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
   --color-brand-text: var(--brand-text);
   --color-brand-soft: var(--brand-soft);
   --color-warn: var(--warn-fg);

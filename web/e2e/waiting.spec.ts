@@ -3,7 +3,7 @@ import { copy } from "./support/text";
 
 test("the ticket rail follows the real queue toward the bell", async ({ page, request, appLocale }) => {
   const t = copy(appLocale);
-  const slug = await createTenant(request, { kitchenScene: "GRILL" });
+  const slug = await createTenant(request);
   const earlier = [];
   for (const number of [11, 12, 13, 14, 15, 16]) earlier.push(await seedOrder(request, slug, number));
   const target = await seedOrder(request, slug, 98);
@@ -24,8 +24,6 @@ test("the ticket rail follows the real queue toward the bell", async ({ page, re
   const ticket = (await page.getByTestId("ticket-mine").boundingBox())!;
   expect(ticket.x).toBeGreaterThanOrEqual(railBox.x - 1);
   expect(ticket.x + ticket.width).toBeLessThanOrEqual(railBox.x + railBox.width + 1);
-  await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-scene", "GRILL");
-  await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-heat", "1");
   await expectAccessible(page);
 
   const mineBefore = (await page.getByTestId("ticket-mine").boundingBox())!.x;
@@ -33,7 +31,6 @@ test("the ticket rail follows the real queue toward the bell", async ({ page, re
   await expect(rail).toHaveAttribute("data-ahead", "2");
   await expect(page.getByTestId("ticket-ahead")).toHaveCount(2);
   await expect(page.getByTestId("ticket-more")).toHaveCount(0);
-  await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-heat", "2");
   // The guest's ticket has moved toward the bell, whichever side the bell is on.
   await expect
     .poll(async () => Math.abs((await page.getByTestId("ticket-mine").boundingBox())!.x - mineBefore))
@@ -42,7 +39,6 @@ test("the ticket rail follows the real queue toward the bell", async ({ page, re
   for (const order of earlier.slice(4)) await transition(request, slug, order.order.id, "ready");
   await expect(page.getByTestId("orders-ahead")).toHaveText(t.guest.next);
   await expect(page.getByTestId("ticket-ahead")).toHaveCount(0);
-  await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-heat", "4");
 });
 
 test("the bell sits at the end of the reading direction", async ({ page, request, appLocale }) => {
@@ -65,22 +61,18 @@ for (const palette of [
     page,
     request,
     appLocale,
-    theme,
   }) => {
     const t = copy(appLocale);
-    const surface = theme === "light" ? "rgb(255, 255, 255)" : "rgb(20, 29, 47)";
+    const surface = "rgb(255, 255, 255)";
     const slug = await createTenant(request, {
       primaryColor: palette.primary,
       secondaryColor: palette.secondary,
-      kitchenScene: "COFFEE",
     });
     const { order, guestPath } = await seedOrder(request, slug, 31);
     await page.goto(tenantUrl(slug, guestPath));
     const top = page.locator(".customer-top");
     const slot = page.locator(".customer-slot");
     const paper = page.locator(".customer-receipt");
-    const kitchen = page.getByTestId("kitchen-scene");
-    await expect(kitchen).toHaveAttribute("data-scene", "COFFEE");
     await expect(top).toHaveCSS("background-color", palette.primaryRgb);
     await expect(paper).toHaveCSS("background-color", surface);
     await expect(slot).toHaveCSS("background-color", palette.secondaryRgb);
@@ -97,19 +89,8 @@ for (const palette of [
     await expect(paper).toHaveCSS("background-color", surface);
     await expect(slot).toHaveCSS("background-color", palette.secondaryRgb);
     await expect(page.getByTestId("ticket-rail")).toHaveAttribute("data-state", "ready");
-    await expect(kitchen).toHaveAttribute("data-heat", "5");
     await expect(page.getByTestId("brand-splash")).toHaveCount(0);
     await expectAccessible(page);
-  });
-}
-
-for (const scene of ["BAKERY", "JUICE"] as const) {
-  test(`renders the ${scene.toLowerCase()} kitchen`, async ({ page, request }) => {
-    const slug = await createTenant(request, { kitchenScene: scene });
-    const { guestPath } = await seedOrder(request, slug, 5);
-    await page.goto(tenantUrl(slug, guestPath));
-    await expect(page.getByTestId("kitchen-scene")).toHaveAttribute("data-scene", scene);
-    await expect(page.locator(scene === "BAKERY" ? ".ks-oven" : ".ks-jar")).toBeVisible();
   });
 }
 
@@ -134,7 +115,7 @@ test("opens with the restaurant's logo once per order", async ({ page, request }
 
 test("reduced motion keeps the page still", async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const slug = await createTenant(request, { kitchenScene: "JUICE" });
+  const slug = await createTenant(request);
   await seedOrder(request, slug, 1);
   const target = await seedOrder(request, slug, 2);
   await page.goto(tenantUrl(slug, target.guestPath));

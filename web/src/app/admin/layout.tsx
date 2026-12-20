@@ -11,7 +11,9 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <NextIntlClientProvider messages={await getMessages()}>
-      <Providers scope={serverConfig.singleHost ? "/admin" : ""}>{children}</Providers>
+      <Providers homeDomain={serverConfig.rootDomain} scope={serverConfig.singleHost ? "/admin" : ""}>
+        {children}
+      </Providers>
     </NextIntlClientProvider>
   );
 }

@@ -8,14 +8,36 @@ namespace Qubell.IntegrationTests.Api;
 public sealed class RestaurantApiTests(Database.PostgresAssemblyFixture postgres)
 {
     [Fact]
+    public async Task Social_link_can_be_saved_independently_and_cleared()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var app = await ApiTestContext.CreateAsync(postgres, ct);
+        using var owner = await app.ClientAsync("Owner", ct: ct);
+        var path = $"/api/v1/owner/branches/{app.BranchId}/review-url";
+        const string social = "https://example.org/social";
+        var saved = await owner.PutAsJsonAsync(path, new { socialUrl = social }, ct);
+        saved.EnsureSuccessStatusCode();
+        using var data = JsonDocument.Parse(await saved.Content.ReadAsStringAsync(ct));
+        data.RootElement.GetProperty("data").GetProperty("socialUrl").GetString().ShouldBe(social);
+
+        var legacy = await owner.PutAsJsonAsync(path, new { reviewUrl = "https://example.org/review" }, ct);
+        legacy.EnsureSuccessStatusCode();
+        (await legacy.Content.ReadAsStringAsync(ct)).ShouldContain(social);
+
+        var cleared = await owner.PutAsJsonAsync(path, new { socialUrl = "" }, ct);
+        cleared.EnsureSuccessStatusCode();
+        (await cleared.Content.ReadAsStringAsync(ct)).ShouldNotContain(social);
+    }
+
+    [Fact]
     public async Task Management_journey_and_tenant_isolation()
     {
         var ct = TestContext.Current.CancellationToken; await using var app = await ApiTestContext.CreateAsync(postgres, ct);
         using var admin = await app.ClientAsync("Admin", "admin", ct); using var owner = await app.ClientAsync("Owner", ct: ct);
         (await admin.GetAsync("/api/v1/admin/owners", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
-        var created = await admin.PostAsJsonAsync("/api/v1/admin/owners", new { login = "newowner", name = "New Owner", password = "GoodPassword123!" }, ct); created.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var created = await admin.PostAsJsonAsync("/api/v1/admin/owners", new { login = "newowner", name = "New Owner", password = "Eight9!x" }, ct); created.StatusCode.ShouldBe(HttpStatusCode.OK);
         var uid = JsonDocument.Parse(await created.Content.ReadAsStringAsync(ct)).RootElement.GetProperty("data").GetProperty("id").GetGuid();
-        (await admin.PostAsJsonAsync($"/api/v1/admin/owners/{uid}/reset-password", new { password = "NewPassword123!" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await admin.PostAsJsonAsync($"/api/v1/admin/owners/{uid}/reset-password", new { password = "Test2!xy" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await admin.PostAsync($"/api/v1/admin/owners/{uid}/disable", null, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await admin.GetAsync("/api/v1/admin/restaurants", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await admin.PostAsJsonAsync("/api/v1/admin/restaurants", new { name = "Third", slug = "third", ownerId = app.OwnerId, timeZone = "Asia/Amman" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
@@ -24,11 +46,11 @@ public sealed class RestaurantApiTests(Database.PostgresAssemblyFixture postgres
         (await owner.GetAsync("/api/v1/owner/restaurant", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await owner.PutAsJsonAsync("/api/v1/owner/branding", new { primaryColor = "#123456", secondaryColor = "#654321", defaultLanguage = "En" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         (await owner.GetAsync("/api/v1/owner/branches", ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
-        (await owner.PutAsJsonAsync($"/api/v1/owner/branches/{app.BranchId}/review-url", new { reviewUrl = "https://example.com/review" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
-        (await owner.PutAsJsonAsync($"/api/v1/owner/branches/{app.OtherBranchId}/review-url", new { reviewUrl = "https://example.com/review" }, ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
-        (await owner.PostAsJsonAsync($"/api/v1/owner/branches/{app.OtherBranchId}/reset-password", new { password = "NewPassword123!" }, ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
-        (await owner.PostAsJsonAsync($"/api/v1/owner/branches/{app.BranchId}/reset-password", new { password = "NewPassword123!" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
-        (await admin.PostAsJsonAsync("/api/v1/admin/branches", new { restaurantId = app.RestaurantId, name = "Second", login = "second", password = "GoodPassword123!" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await owner.PutAsJsonAsync($"/api/v1/owner/branches/{app.BranchId}/review-url", new { reviewUrl = "https://example.com/review", socialUrl = "https://example.org/social" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await owner.PutAsJsonAsync($"/api/v1/owner/branches/{app.OtherBranchId}/review-url", new { reviewUrl = "https://example.com/review", socialUrl = "https://example.org/social" }, ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        (await owner.PostAsJsonAsync($"/api/v1/owner/branches/{app.OtherBranchId}/reset-password", new { password = "Test2!xy" }, ct)).StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        (await owner.PostAsJsonAsync($"/api/v1/owner/branches/{app.BranchId}/reset-password", new { password = "Test2!xy" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await admin.PostAsJsonAsync("/api/v1/admin/branches", new { restaurantId = app.RestaurantId, name = "Second", login = "second", password = "Eight9!x" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         foreach (var action in new[] { "archive", "restore" }) { (await admin.PostAsync($"/api/v1/admin/branches/{app.RestaurantId}/{app.BranchId}/{action}", null, ct)).StatusCode.ShouldBe(HttpStatusCode.OK); }
         (await admin.PostAsJsonAsync($"/api/v1/admin/branches/{app.RestaurantId}/{app.BranchId}/reset-password", new { password = "ThirdPassword123!" }, ct)).StatusCode.ShouldBe(HttpStatusCode.OK);
         using var guest = app.Factory.CreateClient(new() { BaseAddress = new Uri("https://aaa.qubell.test") });

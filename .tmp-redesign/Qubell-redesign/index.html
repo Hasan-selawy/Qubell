@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qubell redesign — Line &amp; Bell</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="qb.css">
+<style>
+body{margin:0}
+.ix{min-height:100vh;padding:clamp(20px,5vw,64px);display:flex;flex-direction:column;gap:36px}
+.ix header{display:flex;flex-direction:column;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:24px}
+.ix h1{font:800 clamp(32px,5vw,56px)/1.05 var(--fd)}
+.ix section{display:flex;flex-direction:column;gap:14px}
+.ix h2{font-size:26px}
+.ix-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
+.ix-a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1.5px solid var(--line-2);border-radius:14px;background:var(--raised);color:var(--ink);text-decoration:none;min-height:44px}
+.ix-a:hover{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.ix-a span{font-size:13px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="qb ix">
+<header>
+<span class="qb-mark" data-z="lg"><i></i>Qubell</span>
+<h1>Qubell redesign — Line &amp; Bell</h1>
+<p class="qb-muted" style="max-width:70ch">Every board from the design canvas, saved as a standalone page. Open any of them in a browser; no server is needed. These are snapshots: layout, styles, both languages and both themes are real, but buttons and toggles do not respond. The working prototype stays on the canvas.</p>
+</header>
+<section><h2 class="qb-d">Landing</h2><div class="ix-g"><a class="ix-a" href="Main.html"><b>Landing · desktop · English</b><span>1440 px wide</span></a><a class="ix-a" href="LandingAr.html"><b>Landing · desktop · Arabic</b><span>1440 px wide</span></a><a class="ix-a" href="LandingMobile.html"><b>Landing · 390 · English · full length</b><span>390 px wide</span></a><a class="ix-a" href="LandingMobileAr.html"><b>Landing · 390 · Arabic · full length</b><span>390 px wide</span></a><a class="ix-a" href="LandingPhone.html"><b>Landing · phone viewport · English · scrolls in Play</b><span>390 px wide</span></a><a class="ix-a" href="LandingPhoneAr.html"><b>Landing · phone viewport · Arabic · scrolls in Play</b><span>390 px wide</span></a></div></section>
+<section><h2 class="qb-d">Guest phone</h2><div class="ix-g"><a class="ix-a" href="Guest.html"><b>Guest order page (live component)</b><span>390 px wide</span></a><a class="ix-a" href="Lookup.html"><b>Branch QR lookup (live component)</b><span>390 px wide</span></a><a class="ix-a" href="GuestStates.html"><b>Guest · every state</b><span>4030 px wide</span></a><a class="ix-a" href="LookupStates.html"><b>Branch QR lookup · states</b><span>4030 px wide</span></a><a class="ix-a" href="GuestSmall.html"><b>Guest · 320 / 360 / 430 with long names and numbers</b><span>1790 px wide</span></a></div></section>
+<section><h2 class="qb-d">Cashier</h2><div class="ix-g"><a class="ix-a" href="Counter.html"><b>Cashier board (live component)</b><span>1440 px wide</span></a><a class="ix-a" href="CounterMobile.html"><b>Cashier · 390</b><span>2700 px wide</span></a><a class="ix-a" href="CounterStates.html"><b>Cashier · states, dialogs and errors</b><span>6020 px wide</span></a><a class="ix-a" href="SignIn.html"><b>Restaurant finder and sign-in</b><span>2700 px wide</span></a></div></section>
+<section><h2 class="qb-d">Owner</h2><div class="ix-g"><a class="ix-a" href="Owner.html"><b>Owner workspace (live component)</b><span>1440 px wide</span></a><a class="ix-a" href="OwnerMobile.html"><b>Owner · 390</b><span>2700 px wide</span></a><a class="ix-a" href="OwnerStates.html"><b>Owner · views and states</b><span>6020 px wide</span></a></div></section>
+<section><h2 class="qb-d">Open demo</h2><div class="ix-g"><a class="ix-a" href="Demo.html"><b>Open demo · interactive prototype</b><span>1440 px wide</span></a><a class="ix-a" href="DemoMobile.html"><b>Open demo · 390</b><span>2260 px wide</span></a><a class="ix-a" href="DemoJourney.html"><b>Journey · four orders to collected</b><span>4576 px wide</span></a><a class="ix-a" href="DemoStates.html"><b>Open demo · start, limit and expiry</b><span>6020 px wide</span></a></div></section>
+<section><h2 class="qb-d">Direction &amp; system</h2><div class="ix-g"><a class="ix-a" href="Directions.html"><b>Three creative directions</b><span>2400 px wide</span></a><a class="ix-a" href="System.html"><b>Design system · Line &amp; Bell</b><span>1440 px wide</span></a><a class="ix-a" href="Sitemap.html"><b>Sitemap and role boundaries</b><span>1440 px wide</span></a></div></section>
+<section><h2 class="qb-d">Admin &amp; handoff</h2><div class="ix-g"><a class="ix-a" href="Handoff.html"><b>Implementation handoff</b><span>1440 px wide</span></a><a class="ix-a" href="Admin.html"><b>Platform admin · restaurants</b><span>1440 px wide</span></a></div></section>
+
+<p class="qb-muted" style="font-size:14px">Shared styles and tokens: <a href="qb.css">qb.css</a> · Logos: assets/ · Canvas source files: source/ · Notes: README.txt</p>
+</div>
+</body>
+</html>

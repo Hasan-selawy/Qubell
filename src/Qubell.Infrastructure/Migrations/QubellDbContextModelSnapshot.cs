@@ -327,6 +327,11 @@ namespace Qubell.Infrastructure.Migrations
                         .HasColumnType("character varying(2048)")
                         .HasColumnName("review_url");
 
+                    b.Property<string>("SocialUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)")
+                        .HasColumnName("social_url");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")

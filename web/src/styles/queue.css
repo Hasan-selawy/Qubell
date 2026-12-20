@@ -1,0 +1,345 @@
+.customer-pass {
+  position: relative;
+  min-block-size: 6.2rem;
+  padding: 0.55rem var(--receipt-inset) 0.2rem;
+}
+.customer-pass-status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0 auto 0.28rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--top-bg);
+  font-weight: 650;
+  font-size: var(--fs-small);
+  text-align: center;
+}
+.customer-pass-status::before {
+  content: "";
+  flex: none;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  border-radius: 50%;
+  background: #31dc91;
+  box-shadow: 0 0 0.5rem #31dc91;
+}
+.customer-pager:is([data-status="COLLECTED"], [data-status="CANCELLED"]) .customer-pass-status::before {
+  background: currentColor;
+  box-shadow: none;
+}
+.customer-pager[data-status="COLLECTED"] .customer-pass-status::before {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 0;
+  background: #bde9ae;
+  mask: url("/brand/status-collected.svg") center / contain no-repeat;
+}
+.customer-rail {
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+}
+.customer-idle-rail {
+  position: relative;
+  block-size: 4.35rem;
+  border-block-start: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  margin-block-start: 0.55rem;
+}
+.customer-idle-rail::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.35rem;
+  inset-inline: 0.4rem 3.35rem;
+  block-size: 0.2rem;
+  border-radius: 1rem;
+  background: currentColor;
+  opacity: 0.24;
+}
+.customer-idle-rail > span {
+  position: absolute;
+  inset-block-start: 0.43rem;
+  inset-inline-end: 0.2rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.customer-idle-rail > span::before {
+  content: "";
+  inline-size: 60%;
+  block-size: 60%;
+  background: currentColor;
+  mask: url("/brand/status-ready.svg") center / contain no-repeat;
+}
+
+/* ---------- Ticket rail ---------- */
+
+.tr {
+  /* Fit five intervals after reserving room for the guest's ticket and the bell. */
+  --pitch: clamp(1rem, calc((100cqi - 8rem) / 5), 2.65rem);
+  --tw: min(2.15rem, calc(var(--pitch) - 0.25rem));
+  --th: 2.85rem;
+  --bell-size: 2.2rem;
+  --away: -1;
+  --paper: #fffcf4;
+  --paper-ink: #0b1220;
+  --tr-ink: var(--pass-ink, var(--top-ink, var(--qb-navy)));
+  position: relative;
+  block-size: 4.35rem;
+  color: var(--tr-ink);
+}
+html[dir="rtl"] .tr {
+  --away: 1;
+}
+.tr-bar {
+  position: absolute;
+  /* The rail ends at the bell's crown, so the bell hangs from it instead of being crossed by it. */
+  inset-inline: 0 calc(var(--bell-size) / 2);
+  inset-block-start: 0.55rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 58%, transparent);
+  box-shadow: 0 1.45rem 0 1px color-mix(in srgb, currentColor 25%, transparent);
+}
+.tr-bell {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 1rem;
+  display: grid;
+  place-items: center;
+  inline-size: var(--bell-size);
+  block-size: var(--bell-size);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 0 0.3rem 0.55rem rgb(0 0 0 / 24%);
+}
+.tr-bell::before {
+  content: "";
+  inline-size: 62%;
+  block-size: 62%;
+  background: currentColor;
+  mask: url("/brand/status-ready.svg") center / contain no-repeat;
+}
+.tr-ticket,
+.tr-more {
+  position: absolute;
+  inset-block-start: 0.95rem;
+  inset-inline-end: calc(var(--bell-size) + 0.5rem);
+  transform: translateX(calc(var(--away) * (var(--slot, 1) - 1) * var(--pitch)));
+  transition:
+    transform 0.7s var(--ease),
+    opacity 0.4s var(--ease);
+}
+.tr-ticket {
+  inline-size: var(--tw);
+  block-size: var(--th);
+  border-radius: 0.26rem 0.26rem 0.08rem 0.08rem;
+  /* Printed order lines on the slip. */
+  background:
+    linear-gradient(#0b122030, #0b122030) 50% 0.8rem / 60% 2px no-repeat,
+    linear-gradient(#0b122030, #0b122030) 50% 1.25rem / 40% 2px no-repeat,
+    linear-gradient(#0b122030, #0b122030) 50% 1.7rem / 52% 2px no-repeat,
+    rgb(255 252 244 / 50%);
+  color: var(--paper-ink);
+  box-shadow: 0 8px 12px -8px color-mix(in srgb, var(--paper-ink) 55%, transparent);
+}
+/* The clip that holds the slip on the rail. */
+.tr-ticket::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  inset-block-start: -0.3rem;
+  inline-size: 0.55rem;
+  block-size: 0.77rem;
+  border-radius: 2px;
+  background: rgb(255 252 244 / 55%);
+  translate: -50% 0;
+}
+@starting-style {
+  .tr-ticket:not(.tr-leaving) {
+    opacity: 0;
+  }
+}
+.tr-mine {
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  inset-block-start: 0.8rem;
+  inline-size: 4.5rem;
+  block-size: 4rem;
+  padding: 0.95rem 0.2rem 0.15rem;
+  background: linear-gradient(var(--printer-accent) 0.85rem, var(--paper) 0.85rem);
+  font: 800 min(1.2rem, calc(4.1rem / (var(--chars, 3) * 0.62)))/1 var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+.tr-mine::before {
+  inline-size: 0.73rem;
+  background: var(--printer-accent);
+  box-shadow: 0 0.31rem 0 -0.17rem rgb(0 0 0 / 35%);
+}
+.tr-mine::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% - 0.5px);
+  block-size: 0.2rem;
+  background: var(--paper);
+  mask: conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) 0 0 / 0.4rem 100% repeat-x;
+}
+.tr-more {
+  inset-block-start: 1.3rem;
+  inline-size: var(--tw);
+  text-align: center;
+  font-weight: 800;
+  font-size: var(--fs-small);
+}
+.tr-leaving {
+  animation: tr-leave 0.9s var(--ease) forwards;
+}
+@keyframes tr-leave {
+  to {
+    transform: translateY(-1.6rem) rotate(-10deg);
+    opacity: 0;
+  }
+}
+.tr[data-state="ready"] .tr-bell::before {
+  animation: qb-ring 1.2s var(--ease) infinite;
+}
+.tr[data-state="ready"] .tr-bell {
+  box-shadow:
+    0 0 0 0.22rem color-mix(in srgb, var(--paper) 22%, transparent),
+    0 0 0.65rem var(--paper);
+}
+.tr[data-state="ready"] .tr-mine {
+  --bell-offset: calc((100cqi - 4.5rem) / 2);
+  transform: translateX(calc(var(--away) * (var(--bell-offset) - var(--bell-size) - 0.5rem)));
+}
+.tr[data-stale="1"] {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+/* ---------- Branded opening ---------- */
+
+.bs {
+  --bs-bg: var(--top-bg, var(--accent, var(--qb-teal)));
+  --bs-ink: var(--top-ink, var(--accent-ink, var(--qb-navy)));
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+  background: var(--bs-bg);
+  color: var(--bs-ink);
+  text-align: center;
+  transition:
+    translate 0.6s cubic-bezier(0.7, 0, 0.84, 0),
+    visibility 0s linear 0.6s;
+}
+/* Leaves like a curtain lifting off the pass; its text never fades through low contrast. */
+.bs[data-phase="out"] {
+  translate: 0 -100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.bs-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 7rem;
+  block-size: 7rem;
+  margin-block-end: var(--sp-3);
+  animation: bs-arrive 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.bs-logo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.bs-initials {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bs-ink) 14%, var(--bs-bg));
+  font: 800 2.6rem/1 var(--font-display);
+}
+.bs-ring {
+  position: absolute;
+  inset: -0.8rem;
+  border: var(--rule) solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bs-breathe 1.6s ease-out 0.5s both;
+}
+.bs-name {
+  font: 800 var(--fs-h2) / 1.15 var(--font-display);
+  animation: bs-rise 0.9s var(--ease) 0.25s both;
+}
+.bs-note {
+  font-weight: 600;
+  animation: bs-rise 0.9s var(--ease) 0.45s both;
+}
+/* Picked up from the branch QR page: already in place, nothing replays. */
+.bs[data-continued="1"] :is(.bs-mark, .bs-ring, .bs-name, .bs-note) {
+  animation: none;
+}
+/* Entrances move from an already visible default, so text never passes through low contrast. */
+@keyframes bs-arrive {
+  from {
+    scale: 0.92;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes bs-breathe {
+  0% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  35% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+@keyframes bs-rise {
+  from {
+    translate: 0 0.5rem;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr *,
+  .bs,
+  .bs * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .tr-leaving {
+    display: none;
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 4030px; min-height: 3180px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="9">
+    <div class="bd-cell" data-w="390">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="390"><dc-import name="Guest" cfg="{{c.cfg}}" hint-size="390px,844px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4030,"height":3180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, cfg) => ({ t: t, d: d, cfg: Object.assign({ num: '144' }, cfg) });
+    return {
+      cells: [
+        C('1 · Checking', 'No order number and no queue count until the server answers.', { state: 'loading' }),
+        C('2 · Preparing, alerts off', '3 earlier orders still preparing. Follow my order is the one action.', { state: 'preparing', ahead: 3 }),
+        C('3 · Setting up alerts', 'After the tap: sound unlocked, permission requested where supported.', { state: 'preparing', ahead: 3, alerts: 'setting' }),
+        C('4 · Alerts on, 2 ahead', 'Stop alerts replaces the follow button.', { state: 'preparing', ahead: 2, alerts: 'on' }),
+        C('5 · 1 ahead', 'English singular.', { state: 'preparing', ahead: 1, alerts: 'on' }),
+        C('6 · You\'re next', 'Zero ahead. Still Preparing, not Ready.', { state: 'preparing', ahead: 0, alerts: 'on' }),
+        C('7 · Ready', 'Same dark teal surface in both themes. The button only silences this phone.', { state: 'ready', alerts: 'on' }),
+        C('8 · Collected', 'No review link configured.', { state: 'collected' }),
+        C('9 · Collected with review link', 'Example: shown only when the branch has a review URL.', { state: 'collected', review: true }),
+
+        C('10 · Queue count unavailable', 'The rail is omitted. Never shown as zero.', { state: 'preparing', ahead: null, alerts: 'on' }),
+        C('11 · More than five ahead', 'Five tabs, then a +N overflow. No percentage, no minutes.', { state: 'preparing', ahead: 9 }),
+        C('12 · Notifications denied', 'Sound fallback while the page stays open.', { state: 'preparing', ahead: 3, alerts: 'denied' }),
+        C('13 · Notifications unsupported', 'For browsers without Web Push.', { state: 'preparing', ahead: 3, alerts: 'unsupported' }),
+        C('14 · Alert setup failed', 'Retry in place. The page keeps updating.', { state: 'preparing', ahead: 3, alerts: 'failed' }),
+        C('15 · After a reload', 'Push subscription kept; audio needs another tap.', { state: 'preparing', ahead: 2, alerts: 'resound' }),
+        C('16 · Offline, last known state', 'Marked as last known with its time. Retry is offered.', { state: 'preparing', ahead: 2, alerts: 'on', net: 'offline' }),
+        C('17 · Link unavailable or expired', 'Also what a real cancelled order returns: access is revoked.', { state: 'unavailable' }),
+        C('18 · Cancelled (demo only)', 'The explicit cancelled screen exists in the component and can occur in the demo.', { state: 'cancelled' }),
+
+        C('19 · Memory Match open', 'Optional and secondary. Page scrolls; frame shown taller.', { state: 'preparing', ahead: 3, alerts: 'on', game: 'memory', preset: true, h: 1090 }),
+        C('20 · Catch It open', 'Timed tapping game, mid-round. Removed when the order leaves Preparing.', { state: 'preparing', ahead: 3, alerts: 'on', game: 'catch', preset: true, h: 1090 }),
+        C('21 · Ready, never followed', 'No alert control to stop, so no button.', { state: 'ready', alerts: 'off' }),
+        C('22 · Arabic · 3 ahead', 'Plural for 3 to 10: طلبات.', { state: 'preparing', ahead: 3, lang: 'ar' }),
+        C('23 · Arabic · 2 ahead', 'Dual form: طلبان.', { state: 'preparing', ahead: 2, lang: 'ar', alerts: 'on' }),
+        C('24 · Arabic dark · You\'re next', 'RTL rail: the counter is at the inline end.', { state: 'preparing', ahead: 0, lang: 'ar', theme: 'dark', alerts: 'on' }),
+        C('25 · Arabic · Ready', '', { state: 'ready', lang: 'ar', alerts: 'on' }),
+        C('26 · Arabic dark · 11 ahead', 'Plural for 11 and above: طلباً.', { state: 'preparing', ahead: 11, lang: 'ar', theme: 'dark' }),
+        C('27 · Light brand colour, dark theme', 'Band text flips to ink when the restaurant colour is light.', { state: 'preparing', ahead: 3, theme: 'dark', color: '#FFD84D', alerts: 'on' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

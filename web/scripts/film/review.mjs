@@ -1,16 +1,16 @@
 // Usage: node scripts/film/review.mjs <out-dir> [base-url]
-// Review captures of the landing page (desktop + mobile, both languages, light + dark, loud + quiet).
+// Review captures of the landing page (desktop + mobile, both languages, loud + quiet).
 import { chromium } from "@playwright/test";
 const out = process.argv[2];
 const base = process.argv[3] ?? "https://qubell.localhost:3443";
 const shots = [
-  ["desktop", 1440, 900, "ar", "light"],
-  ["desktop-en", 1440, 900, "en", "light"],
-  ["mobile", 390, 844, "ar", "light"],
-  ["mobile-en-dark", 390, 844, "en", "dark"],
+  ["desktop", 1440, 900, "ar"],
+  ["desktop-en", 1440, 900, "en"],
+  ["mobile", 390, 844, "ar"],
+  ["mobile-en", 390, 844, "en"],
 ];
 const browser = await chromium.launch();
-for (const [name, width, height, locale, theme] of shots) {
+for (const [name, width, height, locale] of shots) {
   const context = await browser.newContext({
     viewport: { width, height },
     ignoreHTTPSErrors: true,
@@ -18,9 +18,7 @@ for (const [name, width, height, locale, theme] of shots) {
     reducedMotion: "reduce",
   });
   const host = new URL(base).hostname;
-  await context.addCookies(
-    ["qubell-locale", "qubell-theme"].map((n, i) => ({ name: n, value: i ? theme : locale, domain: host, path: "/" })),
-  );
+  await context.addCookies([{ name: "qubell-locale", value: locale, domain: host, path: "/" }]);
   const page = await context.newPage();
   await page.goto(base + "/", { waitUntil: "load" });
   await page.waitForTimeout(2500);

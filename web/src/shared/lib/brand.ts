@@ -12,35 +12,72 @@ export function inkFor(color: string): "#000000" | "#ffffff" {
   return (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05) ? "#000000" : "#ffffff";
 }
 
+export const BRAND_CSS_KEYS = [
+  "--accent",
+  "--accent-ink",
+  "--restaurant-secondary",
+  "--restaurant-secondary-ink",
+  "--secondary",
+  "--on-secondary",
+  "--brand",
+  "--on-brand",
+  "--ready-bg",
+  "--ready-fg",
+] as const;
+
 export interface BrandAppearance {
   branded: boolean;
   twoTone: boolean;
+  vars: Record<string, string> | null;
   css: string;
 }
 
-export function brandVariables(primary: string, secondary: string | null): Record<string, string> | null {
+export function brandVariables(primary: string | null, secondary: string | null): Record<string, string> | null {
   if (!isBrandColor(primary)) return null;
   const second = isBrandColor(secondary) ? secondary : primary;
+  const primaryInk = inkFor(primary);
+  const secondaryInk = inkFor(second);
   return {
     "--accent": primary,
-    "--accent-ink": inkFor(primary),
+    "--accent-ink": primaryInk,
     "--restaurant-secondary": second,
-    "--restaurant-secondary-ink": inkFor(second),
+    "--restaurant-secondary-ink": secondaryInk,
+    "--secondary": second,
+    "--on-secondary": secondaryInk,
     "--brand": primary,
-    "--on-brand": inkFor(primary),
+    "--on-brand": primaryInk,
     "--ready-bg": primary,
-    "--ready-fg": inkFor(primary),
+    "--ready-fg": primaryInk,
   };
 }
 
+export function applyBrandVars(vars: Record<string, string> | null): void {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement.style;
+  if (!vars) {
+    for (const name of BRAND_CSS_KEYS) root.removeProperty(name);
+    return;
+  }
+  for (const name of BRAND_CSS_KEYS) {
+    const value = vars[name];
+    if (value) root.setProperty(name, value);
+    else root.removeProperty(name);
+  }
+}
+
 export function brandAppearance(primary: string | null, secondary: string | null): BrandAppearance {
-  if (!isBrandColor(primary)) return { branded: false, twoTone: false, css: "" };
+  if (!isBrandColor(primary)) return { branded: false, twoTone: false, vars: null, css: "" };
   const vars = brandVariables(primary, secondary);
-  if (!vars) return { branded: false, twoTone: false, css: "" };
+  if (!vars) return { branded: false, twoTone: false, vars: null, css: "" };
   const second = vars["--restaurant-secondary"]!;
   const twoTone = second.toLowerCase() !== primary.toLowerCase();
   const declarations = Object.entries(vars).map(([name, value]) => `${name}:${value}`);
-  return { branded: true, twoTone, css: `:root{${declarations.join(";")}}` };
+  return {
+    branded: true,
+    twoTone,
+    vars,
+    css: `:root{${declarations.join(";")}}`,
+  };
 }
 
 /** Up to two initials, for a restaurant that has not uploaded a logo. */

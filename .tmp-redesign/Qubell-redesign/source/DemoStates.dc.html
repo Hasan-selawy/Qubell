@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo start, limit and expiry</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 6020px; min-height: 1192px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="4">
+    <div class="bd-cell" data-w="1440">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="1440"><dc-import name="Demo" cfg="{{c.cfg}}" hint-size="1440px,1000px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":6020,"height":1192}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, scene, x) => ({ t: t, d: d, cfg: Object.assign({ scene: scene, h: 1000, live: false }, x || {}) });
+    return {
+      cells: [
+        C('Start failed', 'Nothing was created; retry or go back.', 'startFail'),
+        C('Order limit reached', '20 of 20. Creating is disabled; existing orders still work.', 'limit'),
+        C('Session expired', 'About 30 minutes. Cashier access and guest links are revoked.', 'expired'),
+        C('Ended by the visitor, Arabic', 'Same revocation; restart offered.', 'ended', { lang: 'ar' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

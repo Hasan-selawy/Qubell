@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest order page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb gs {{rootCls}}" lang="{{lang}}" dir="{{dir}}" data-theme="{{theme}}" data-st="{{st}}" style="height: {{hpx}}">
+  <header class="gs-band" style="background: {{band.bg}}; color: {{band.fg}}">
+    <span class="gs-logo" aria-hidden="true">{{initials}}</span>
+    <span class="gs-name"><b>{{rest}}</b><span>{{branch}}</span></span>
+    <button class="gs-ic" onClick="{{toggleLang}}" aria-label="{{t.langL}}">{{t.langBtn}}</button>
+    <button class="gs-ic" data-ic="theme" onClick="{{toggleTheme}}" aria-label="{{t.themeL}}"></button>
+  </header>
+  <div class="qb-rule"></div>
+
+  <main class="gs-main">
+    <sc-if value="{{offline}}" hint-placeholder-val="{{false}}">
+      <div class="qb-ban" data-k="bad" role="status">
+        <i class="qb-g" data-s="cancelled"></i>
+        <div style="flex:1;min-width:170px"><b>{{t.offT}}</b><div style="font-size:14px">{{t.offB}}</div></div>
+        <button class="qb-btn" data-v="line" data-z="sm">{{t.offRetry}}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+      <div class="gs-center" role="status">
+        <div class="qb-sk" style="width:90px;height:14px"></div>
+        <div class="qb-sk" style="width:210px;height:104px;border-radius:16px"></div>
+        <div class="qb-sk" style="width:160px;height:28px"></div>
+        <p style="font-weight:600;font-size:17px">{{t.loading}}</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isGone}}" hint-placeholder-val="{{false}}">
+      <div class="gs-center">
+        <h1 class="qb-d" style="font-size:32px">{{t.goneH}}</h1>
+        <p class="qb-muted" style="font-size:17px">{{t.goneP}}</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{hasOrder}}" hint-placeholder-val="{{true}}">
+      <sc-if value="{{isReady}}" hint-placeholder-val="{{false}}"><div class="gs-rings" aria-hidden="true"><i></i><i></i><i></i></div></sc-if>
+      <div class="gs-top">
+        <span class="qb-eye">{{t.yourOrder}}</span>
+        <span class="qb-n gs-num" data-len="{{numLen}}">{{num}}</span>
+      </div>
+      <div class="gs-status" role="status" aria-live="assertive" tabindex="-1">
+        <h1 class="qb-d gs-word"><i class="qb-g" data-s="{{st}}"></i>{{word}}</h1>
+        <p style="font-size:17px;font-weight:500">{{line}}</p>
+        <sc-if value="{{offline}}" hint-placeholder-val="{{false}}"><span class="qb-chip" style="align-self:flex-start;margin-top:6px">{{t.stale}}</span></sc-if>
+      </div>
+
+      <sc-if value="{{rail.show}}" hint-placeholder-val="{{true}}">
+        <div>
+          <p class="gs-ahead"><sc-if value="{{rail.hasBig}}" hint-placeholder-val="{{true}}"><b class="qb-n">{{rail.big}}</b></sc-if><span>{{rail.text}}</span></p>
+          <div class="qb-rail" aria-hidden="true">
+            <span class="qb-tab" data-me="1">{{numShort}}</span>
+            <sc-for list="{{rail.tabs}}" as="tb" hint-placeholder-count="3"><span class="qb-tab"></span></sc-for>
+            <sc-if value="{{rail.hasMore}}" hint-placeholder-val="{{false}}"><span class="qb-more">{{rail.more}}</span></sc-if>
+            <span class="qb-belldot"></span>
+          </div>
+          <div class="gs-railcap" aria-hidden="true">{{t.counter}}</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{al.btn}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="qb-btn" data-v="bell" data-z="lg" data-w="full" onClick="{{follow}}" disabled="{{al.busy}}"><sc-if value="{{al.busy}}" hint-placeholder-val="{{false}}"><span class="qb-spin"></span></sc-if>{{al.label}}</button>
+          <p class="qb-help" style="margin:0">{{t.followHelp}}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{al.ban}}" hint-placeholder-val="{{false}}">
+        <div class="qb-ban" data-k="{{al.k}}" role="status">
+          <i class="qb-g" data-s="{{al.g}}"></i>
+          <div style="flex:1;min-width:170px"><b>{{al.title}}</b><div style="font-size:14px">{{al.body}}</div></div>
+          <button class="qb-btn" data-v="line" data-z="sm" onClick="{{al.act}}">{{al.cta}}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{rd.stop}}" hint-placeholder-val="{{false}}">
+        <div style="display:flex;flex-direction:column;gap:8px;align-self:stretch;position:relative;z-index:1;margin-top:10px">
+          <button class="qb-btn" data-v="ink" data-z="lg" data-w="full" onClick="{{stopAlerts}}">{{t.gotIt}}</button>
+          <p style="font-size:14px;font-weight:500">{{t.gotHelp}}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{rd.stopped}}" hint-placeholder-val="{{false}}"><p style="font-weight:600;position:relative;z-index:1">{{t.stopped}}</p></sc-if>
+
+      <sc-if value="{{showReview}}" hint-placeholder-val="{{false}}">
+        <div class="qb-card" data-k="ink" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+          <b class="qb-d" style="font-size:22px">{{t.reviewH}}</b>
+          <p class="qb-muted">{{t.reviewP}}</p>
+          <a class="qb-btn" data-v="ink" data-w="full" href="#review">{{t.reviewBtn}}</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{games.show}}" hint-placeholder-val="{{true}}">
+        <div class="gs-games">
+          <button class="gs-gtog" aria-expanded="{{games.open}}" onClick="{{toggleGames}}"><span>{{t.games}}</span><span class="qb-d" style="font-size:24px" aria-hidden="true">{{games.sign}}</span></button>
+          <sc-if value="{{games.isOpen}}" hint-placeholder-val="{{false}}">
+            <div class="gs-gbody">
+              <div class="qb-seg" style="align-self:flex-start">
+                <button aria-pressed="{{games.memOn}}" onClick="{{pickMem}}">{{t.mem}}</button>
+                <button aria-pressed="{{games.catchOn}}" onClick="{{pickCatch}}">{{t.catch}}</button>
+              </div>
+              <sc-if value="{{games.isMem}}" hint-placeholder-val="{{true}}">
+                <div class="gs-gmeta"><span>{{t.moves}}: {{mem.moves}}</span><span>{{t.pairs}}: {{mem.pairs}}/6</span></div>
+                <div class="gs-grid">
+                  <sc-for list="{{mem.cards}}" as="c" hint-placeholder-count="12">
+                    <button class="gs-cardb" data-up="{{c.up}}" data-f="{{c.f}}" aria-label="{{c.label}}" onClick="{{c.flip}}"><i></i></button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{mem.done}}" hint-placeholder-val="{{false}}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>{{t.memDone}}</b><button class="qb-btn" data-v="line" data-z="sm" onClick="{{mem.reset}}">{{t.again}}</button></div>
+                </sc-if>
+              </sc-if>
+              <sc-if value="{{games.isCatch}}" hint-placeholder-val="{{false}}">
+                <div class="gs-gmeta"><span>{{t.score}}: {{ct.score}}</span><span>{{t.time}}: {{ct.left}} {{t.sec}}</span></div>
+                <div class="gs-catch">
+                  <sc-for list="{{ct.cells}}" as="c" hint-placeholder-count="9">
+                    <button class="gs-cell" data-on="{{c.on}}" aria-label="{{c.label}}" onClick="{{c.tap}}"></button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ct.idle}}" hint-placeholder-val="{{false}}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>{{ct.msg}}</b><button class="qb-btn" data-v="line" data-z="sm" onClick="{{ct.start}}">{{ct.cta}}</button></div>
+                </sc-if>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </sc-if>
+  </main>
+
+  <footer class="gs-foot">
+    <span>{{foot}}</span>
+    <span class="gs-by">{{t.by}}<span class="qb-mark" aria-hidden="true"><i></i></span></span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["loading","preparing","ready","collected","cancelled","unavailable"],"default":"preparing"},"ahead":{"editor":"int","min":-1,"max":12,"default":3},"alerts":{"editor":"enum","options":["off","setting","on","denied","unsupported","failed","resound"],"default":"off"},"lang":{"editor":"enum","options":["en","ar"],"default":"en"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"net":{"editor":"enum","options":["online","offline"],"default":"online"},"review":{"editor":"boolean","default":false},"cfg":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  copy() {
+    return {
+      en: {
+        yourOrder: "Your order", preparing: "Preparing", prepLine: "We'll tell you the moment it's ready.", prepLineOff: "This page updates by itself.",
+        ready: "Ready", readyLine: "Collect it at the counter.", collected: "Collected", collLine: "Enjoy your order!",
+        cancelled: "Cancelled", cancLine: "This order was cancelled. Please ask at the counter.",
+        goneH: "This order link is no longer available",
+        goneP: "Order links stop working about a day after they are created, or sooner once the order is closed. If you are still waiting, ask at the counter.",
+        loading: "Checking your order…", counter: "Counter",
+        follow: "Follow my order", followHelp: "Switches on sound and asks your browser to allow notifications.", setting: "Setting up alerts…",
+        onT: "Alerts are on", onB: "Keep this page open so the sound can play.", stop: "Stop alerts",
+        denT: "Notifications are blocked for this site", denB: "Sound still plays while this page stays open. You can allow notifications in your browser settings.",
+        unsT: "This browser can't show notifications", unsB: "Keep this page open. It will play a sound and change when your order is ready.",
+        failT: "Alerts couldn't be switched on", failB: "The page still updates by itself. You can try again.", retry: "Try again",
+        resT: "Notifications are still on", resB: "Sound needs one more tap after a reload.", resBtn: "Turn sound on",
+        demoB: "Demo: sound only. Real orders can also send notifications.",
+        gotIt: "Got it, stop alerts", gotHelp: "This only silences your phone.", stopped: "Alerts stopped.",
+        games: "Play while you wait", mem: "Memory Match", catch: "Catch It", moves: "Moves", pairs: "Pairs", memDone: "All pairs found!", again: "Play again",
+        start: "Start", score: "Score", time: "Time", sec: "s", catchIdle: "Tap the bell as it moves.", catchDone: "Time's up!", card: "Card", cell: "Spot",
+        offT: "No connection", offB: "Showing the last update we received, at 12:41.", offRetry: "Retry", stale: "Last update 12:41",
+        updated: "Updated just now", by: "Pickup alerts by Qubell", reviewH: "How was it?", reviewP: "Layali Cafe would love a quick review.", reviewBtn: "Leave a review",
+        langBtn: "ع", langL: "التبديل إلى العربية", themeL: "Switch light or dark", rest: "Layali Cafe", branch: "Abdoun", initials: "LC"
+      },
+      ar: {
+        yourOrder: "طلبك", preparing: "قيد التحضير", prepLine: "سننبّهك لحظة يجهز.", prepLineOff: "هذه الصفحة تتحدّث تلقائياً.",
+        ready: "جاهز للاستلام", readyLine: "تفضّل إلى الكاونتر.", collected: "تم الاستلام", collLine: "صحتين وعافية!",
+        cancelled: "أُلغي الطلب", cancLine: "أُلغي هذا الطلب. راجع الكاونتر من فضلك.",
+        goneH: "رابط الطلب لم يعد متاحاً",
+        goneP: "تتوقف روابط الطلبات عن العمل بعد يوم تقريباً من إنشائها، أو قبل ذلك عند إغلاق الطلب. إن كنت ما زلت تنتظر، اسأل عند الكاونتر.",
+        loading: "نتحقق من طلبك…", counter: "الكاونتر",
+        follow: "تابِع طلبي", followHelp: "يشغّل الصوت ويطلب من متصفحك السماح بالإشعارات.", setting: "نجهّز التنبيهات…",
+        onT: "التنبيهات مفعّلة", onB: "أبقِ هذه الصفحة مفتوحة ليعمل الصوت.", stop: "أوقِف التنبيهات",
+        denT: "الإشعارات محظورة لهذا الموقع", denB: "الصوت يعمل ما دامت الصفحة مفتوحة. يمكنك السماح بالإشعارات من إعدادات المتصفح.",
+        unsT: "هذا المتصفح لا يعرض الإشعارات", unsB: "أبقِ الصفحة مفتوحة. ستصدر صوتاً وتتغيّر حين يجهز طلبك.",
+        failT: "تعذّر تفعيل التنبيهات", failB: "الصفحة تتحدّث تلقائياً على أي حال. يمكنك المحاولة مجدداً.", retry: "حاول مجدداً",
+        resT: "الإشعارات ما زالت مفعّلة", resB: "الصوت يحتاج ضغطة أخرى بعد إعادة التحميل.", resBtn: "شغّل الصوت",
+        demoB: "تجربة: صوت فقط. الطلبات الحقيقية ترسل إشعارات أيضاً.",
+        gotIt: "تمام، أوقِف التنبيه", gotHelp: "هذا يُسكت جوالك فقط.", stopped: "أُوقفت التنبيهات.",
+        games: "العب وأنت تنتظر", mem: "لعبة الذاكرة", catch: "التقِطها", moves: "المحاولات", pairs: "الأزواج", memDone: "وجدت كل الأزواج!", again: "العب مجدداً",
+        start: "ابدأ", score: "النقاط", time: "الوقت", sec: "ث", catchIdle: "اضغط الجرس كلما تحرّك.", catchDone: "انتهى الوقت!", card: "بطاقة", cell: "خانة",
+        offT: "لا يوجد اتصال", offB: "نعرض آخر تحديث وصلنا، الساعة 12:41.", offRetry: "أعد المحاولة", stale: "آخر تحديث 12:41",
+        updated: "حُدّثت للتو", by: "تنبيهات الاستلام من Qubell", reviewH: "كيف كانت تجربتك؟", reviewP: "يسعد مقهى ليالي بتقييم سريع منك.", reviewBtn: "اكتب تقييماً",
+        langBtn: "EN", langL: "Switch to English", themeL: "تبديل الوضع الفاتح أو الداكن", rest: "مقهى ليالي", branch: "عبدون", initials: "م ل"
+      }
+    };
+  }
+  cfg() {
+    const p = this.props || {}, s = this.state || {};
+    const o = { state: 'preparing', ahead: 3, alerts: 'off', lang: 'en', theme: 'light', net: 'online', review: false, num: '144', game: '', h: 844 };
+    ['state', 'ahead', 'alerts', 'lang', 'theme', 'net', 'review'].forEach((k) => { if (p[k] !== undefined && p[k] !== null && p[k] !== '') o[k] = p[k]; });
+    Object.assign(o, p.cfg || {});
+    o.num = String(o.num);
+    if (s.lang) o.lang = s.lang;
+    if (s.theme) o.theme = s.theme;
+    if (s.alerts && s.alertsNum === o.num) o.alerts = s.alerts;
+    return o;
+  }
+  fg(hex) {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] > 0.4 ? '#0B1220' : '#FFFFFF';
+  }
+  aheadParts(n, lang) {
+    if (lang === 'ar') {
+      if (n === 0) return ['', 'طلبك التالي'];
+      if (n === 1) return ['', 'طلب واحد قبلك'];
+      if (n === 2) return ['', 'طلبان قبلك'];
+      if (n <= 10) return [String(n), 'طلبات قبلك'];
+      return [String(n), 'طلباً قبلك'];
+    }
+    if (n === 0) return ['', "You're next"];
+    return [String(n), n === 1 ? 'order ahead of yours' : 'orders ahead of yours'];
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearInterval(this._i); }
+  startCatch() {
+    clearInterval(this._i);
+    this.setState({ ct: { on: true, left: 20, score: 0, cell: 4 } });
+    this._i = setInterval(() => {
+      const c = (this.state || {}).ct;
+      if (!c || !c.on || this.cfg().state !== 'preparing') { clearInterval(this._i); return; }
+      if (c.left <= 1) { clearInterval(this._i); this.setState({ ct: { on: false, left: 0, score: c.score, cell: -1, over: true } }); }
+      else this.setState({ ct: Object.assign({}, c, { left: c.left - 1 }) });
+    }, 1000);
+  }
+  renderVals() {
+    const s = this.state || {}, c = this.cfg(), lang = c.lang, t = this.copy()[lang];
+    const st = c.state === 'unavailable' || c.state === 'loading' ? c.state : c.state;
+    const hasOrder = ['preparing', 'ready', 'collected', 'cancelled'].indexOf(st) >= 0;
+    const prep = st === 'preparing';
+    const n = c.ahead === null || c.ahead === undefined || c.ahead < 0 ? null : Number(c.ahead);
+    const parts = n === null ? ['', ''] : this.aheadParts(n, lang);
+    const shown = n === null ? 0 : Math.min(n, 5);
+    const a = c.alerts;
+    const setAl = (v) => this.setState({ alerts: v, alertsNum: c.num });
+    const follow = () => {
+      setAl('setting');
+      clearTimeout(this._t);
+      this._t = setTimeout(() => setAl(c.followResult || 'on'), 900);
+    };
+    const bans = {
+      on: { k: '', g: 'ready', title: t.onT, body: c.demo ? t.demoB : t.onB, cta: t.stop, act: () => setAl('off') },
+      denied: { k: 'warn', g: 'cancelled', title: t.denT, body: t.denB, cta: t.stop, act: () => setAl('off') },
+      unsupported: { k: 'warn', g: 'cancelled', title: t.unsT, body: t.unsB, cta: t.stop, act: () => setAl('off') },
+      failed: { k: 'bad', g: 'cancelled', title: t.failT, body: t.failB, cta: t.retry, act: follow },
+      resound: { k: 'warn', g: 'ready', title: t.resT, body: t.resB, cta: t.resBtn, act: () => setAl('on') }
+    };
+    const al = !prep ? { btn: false, ban: false }
+      : (a === 'off' || a === 'setting' || a === 'stopped') ? { btn: true, ban: false, busy: a === 'setting', label: a === 'setting' ? t.setting : t.follow }
+        : Object.assign({ btn: false, ban: true }, bans[a] || bans.on);
+    const alertsLive = ['on', 'denied', 'unsupported', 'resound'].indexOf(a) >= 0;
+    const word = { preparing: t.preparing, ready: t.ready, collected: t.collected, cancelled: t.cancelled }[st] || '';
+    const line = { preparing: alertsLive ? t.prepLine : t.prepLineOff, ready: t.readyLine, collected: t.collLine, cancelled: t.cancLine }[st] || '';
+    const deck = [0, 3, 1, 5, 2, 4, 4, 1, 0, 2, 5, 3];
+    const m = s.mem || (c.preset ? { up: [4], done: [0, 8, 1, 11], moves: 5 } : { up: [], done: [], moves: 0 });
+    const flip = (i) => {
+      if (m.done.indexOf(i) >= 0 || m.up.indexOf(i) >= 0) return;
+      if (m.up.length === 2) { this.setState({ mem: { up: [i], done: m.done, moves: m.moves } }); return; }
+      const up = m.up.concat([i]);
+      if (up.length === 2 && deck[up[0]] === deck[up[1]]) this.setState({ mem: { up: [], done: m.done.concat(up), moves: m.moves + 1 } });
+      else this.setState({ mem: { up: up, done: m.done, moves: m.moves + (up.length === 2 ? 1 : 0) } });
+    };
+    const gameTab = s.gameTab || c.game || 'memory';
+    const gamesOpen = s.gamesOpen !== undefined ? s.gamesOpen : !!c.game;
+    const ct = s.ct || (c.preset && c.game === 'catch' ? { on: true, left: 12, score: 5, cell: 4 } : { on: false, left: 20, score: 0, cell: -1 });
+    const tap = (i) => {
+      if (!ct.on || i !== ct.cell) return;
+      let nx = Math.floor(Math.random() * 9);
+      if (nx === i) nx = (nx + 4) % 9;
+      this.setState({ ct: Object.assign({}, ct, { score: ct.score + 1, cell: nx }) });
+    };
+    const color = c.color || '#8C2F39';
+    return {
+      lang: lang, dir: lang === 'ar' ? 'rtl' : 'ltr', theme: c.theme, t: t, st: st, hpx: c.h + 'px',
+      rootCls: st === 'ready' ? 'qb-ready' : '',
+      band: { bg: color, fg: this.fg(color) },
+      rest: c.name || t.rest, branch: c.branch || t.branch, initials: c.initials || t.initials,
+      num: c.num, numShort: c.num.length > 5 ? '…' + c.num.slice(-3) : c.num, numLen: c.num.length <= 4 ? 's' : c.num.length <= 6 ? 'l' : 'xl',
+      isLoading: st === 'loading', isGone: st === 'unavailable', hasOrder: hasOrder, isReady: st === 'ready',
+      offline: c.net === 'offline' && hasOrder,
+      word: word, line: line,
+      rail: { show: prep && n !== null, hasBig: parts[0] !== '', big: parts[0], text: parts[1], tabs: new Array(shown).fill(0), hasMore: n !== null && n > 5, more: n !== null && n > 5 ? '+' + (n - 5) : '' },
+      al: al, follow: follow,
+      rd: { stop: st === 'ready' && alertsLive, stopped: st === 'ready' && s.alerts === 'stopped' },
+      stopAlerts: () => setAl('stopped'),
+      showReview: st === 'collected' && !!c.review,
+      games: { show: prep, open: gamesOpen ? 'true' : 'false', isOpen: gamesOpen, sign: gamesOpen ? '–' : '+', isMem: gameTab === 'memory', isCatch: gameTab === 'catch', memOn: gameTab === 'memory' ? 'true' : 'false', catchOn: gameTab === 'catch' ? 'true' : 'false' },
+      toggleGames: () => this.setState({ gamesOpen: !gamesOpen }),
+      pickMem: () => this.setState({ gameTab: 'memory' }),
+      pickCatch: () => this.setState({ gameTab: 'catch' }),
+      mem: {
+        moves: m.moves, pairs: m.done.length / 2, done: m.done.length === 12,
+        reset: () => this.setState({ mem: { up: [], done: [], moves: 0 } }),
+        cards: deck.map((f, i) => ({ f: String(f), up: m.done.indexOf(i) >= 0 ? '2' : m.up.indexOf(i) >= 0 ? '1' : '0', label: t.card + ' ' + (i + 1), flip: () => flip(i) }))
+      },
+      ct: {
+        score: ct.score, left: ct.left, idle: !ct.on, msg: ct.over ? t.catchDone : t.catchIdle, cta: ct.over ? t.again : t.start,
+        start: () => this.startCatch(),
+        cells: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ on: ct.on && ct.cell === i ? '1' : '0', label: t.cell + ' ' + (i + 1), tap: () => tap(i) }))
+      },
+      foot: c.net === 'offline' ? t.stale : st === 'loading' ? '' : t.updated,
+      toggleLang: () => this.setState({ lang: lang === 'ar' ? 'en' : 'ar' }),
+      toggleTheme: () => this.setState({ theme: c.theme === 'dark' ? 'light' : 'dark' })
+    };
+  }
+}
+</script>
+</body>
+</html>

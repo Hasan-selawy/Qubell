@@ -1,14 +1,11 @@
 import { test, expect, expectDocument, expectAccessible } from "./support/fixtures";
 import { copy } from "./support/text";
-test("landing opens anonymous cashier and live guest phone", async ({ page, appLocale, theme }) => {
+test("landing opens anonymous cashier and live guest phone", async ({ page, appLocale }) => {
   const t = copy(appLocale);
   await page.goto("/");
-  await page
-    .getByRole("link", { name: t.landing.tryNow, exact: true })
-    .first()
-    .click();
+  await page.getByRole("link", { name: t.landing.tryNow, exact: true }).first().click();
   await expect(page.getByTestId("demo-cashier")).toBeVisible();
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   await page.getByTestId("new-order").click();
   await page.getByLabel(t.counter.receiptNumber).fill("142");
   await page.getByRole("button", { name: t.counter.generateQr }).click();
@@ -22,7 +19,7 @@ test("landing opens anonymous cashier and live guest phone", async ({ page, appL
   await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
   await page.getByRole("dialog").getByRole("button", { name: t.common.close }).click();
   await expectAccessible(page);
-  await expectDocument(page, appLocale, theme);
+  await expectDocument(page, appLocale);
   const guestLink = page.getByRole("link", {
     name: t.demo.openGuest,
   });

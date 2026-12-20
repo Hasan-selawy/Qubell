@@ -1,0 +1,373 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Admin.dc.html": {
+   "h": 1000,
+   "page": "handoff",
+   "title": "Platform admin · restaurants",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Counter.dc.html": {
+   "h": 1000,
+   "is_interactive": true,
+   "page": "cashier",
+   "title": "Cashier board (live component)",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "CounterMobile.dc.html": {
+   "h": 1030,
+   "page": "cashier",
+   "title": "Cashier · 390",
+   "w": 2700,
+   "x": 1520,
+   "y": 0
+  },
+  "CounterStates.dc.html": {
+   "h": 5660,
+   "page": "cashier",
+   "title": "Cashier · states, dialogs and errors",
+   "w": 6020,
+   "x": 0,
+   "y": 1120
+  },
+  "Demo.dc.html": {
+   "h": 1000,
+   "is_interactive": true,
+   "page": "demo",
+   "title": "Open demo · interactive prototype",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "DemoJourney.dc.html": {
+   "h": 3456,
+   "page": "demo",
+   "title": "Journey · four orders to collected",
+   "w": 4576,
+   "x": 0,
+   "y": 1120
+  },
+  "DemoMobile.dc.html": {
+   "h": 1030,
+   "page": "demo",
+   "title": "Open demo · 390",
+   "w": 2260,
+   "x": 1520,
+   "y": 0
+  },
+  "DemoStates.dc.html": {
+   "h": 1192,
+   "page": "demo",
+   "title": "Open demo · start, limit and expiry",
+   "w": 6020,
+   "x": 0,
+   "y": 4696
+  },
+  "Directions.dc.html": {
+   "h": 1060,
+   "page": "system",
+   "title": "Three creative directions",
+   "w": 2400,
+   "x": 0,
+   "y": 0
+  },
+  "Guest.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "guest",
+   "radius": 28,
+   "title": "Guest order page (live component)",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "GuestSmall.dc.html": {
+   "h": 1030,
+   "page": "guest",
+   "title": "Guest · 320 / 360 / 430 with long names and numbers",
+   "w": 1790,
+   "x": 4580,
+   "y": 0
+  },
+  "GuestStates.dc.html": {
+   "h": 3230,
+   "page": "guest",
+   "title": "Guest · every state",
+   "w": 4030,
+   "x": 470,
+   "y": 0
+  },
+  "Handoff.dc.html": {
+   "h": 4020,
+   "page": "handoff",
+   "title": "Implementation handoff",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "LandingAr.dc.html": {
+   "h": 7300,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing · desktop · Arabic",
+   "w": 1440,
+   "x": 1520,
+   "y": 0,
+   "expand": "fill"
+  },
+  "LandingMobile.dc.html": {
+   "h": 7900,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing · 390 · English · full length",
+   "w": 390,
+   "x": 3040,
+   "y": 0
+  },
+  "LandingMobileAr.dc.html": {
+   "h": 7900,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing · 390 · Arabic · full length",
+   "w": 390,
+   "x": 3510,
+   "y": 0
+  },
+  "Lookup.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "page": "guest",
+   "radius": 28,
+   "title": "Branch QR lookup (live component)",
+   "w": 390,
+   "x": 0,
+   "y": 964
+  },
+  "LookupStates.dc.html": {
+   "h": 1030,
+   "page": "guest",
+   "title": "Branch QR lookup · states",
+   "w": 4030,
+   "x": 470,
+   "y": 3300
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 7300,
+   "is_interactive": true,
+   "page": "landing",
+   "title": "Landing · desktop · English",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Owner.dc.html": {
+   "h": 1000,
+   "is_interactive": true,
+   "page": "owner",
+   "title": "Owner workspace (live component)",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "OwnerMobile.dc.html": {
+   "h": 1030,
+   "page": "owner",
+   "title": "Owner · 390",
+   "w": 2700,
+   "x": 1520,
+   "y": 0
+  },
+  "OwnerStates.dc.html": {
+   "h": 6800,
+   "page": "owner",
+   "title": "Owner · views and states",
+   "w": 6020,
+   "x": 0,
+   "y": 1120
+  },
+  "SignIn.dc.html": {
+   "h": 2420,
+   "page": "cashier",
+   "title": "Restaurant finder and sign-in",
+   "w": 2700,
+   "x": 6100,
+   "y": 1120
+  },
+  "Sitemap.dc.html": {
+   "h": 1420,
+   "page": "system",
+   "title": "Sitemap and role boundaries",
+   "w": 1440,
+   "x": 1520,
+   "y": 1180
+  },
+  "System.dc.html": {
+   "h": 2540,
+   "page": "system",
+   "title": "Design system · Line & Bell",
+   "w": 1440,
+   "x": 0,
+   "y": 1180
+  },
+  "LandingPhone.dc.html": {
+   "x": 3980,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Landing · phone viewport · English · scrolls in Play",
+   "page": "landing",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "LandingPhoneAr.dc.html": {
+   "x": 4450,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Landing · phone viewport · Arabic · scrolls in Play",
+   "page": "landing",
+   "is_interactive": true,
+   "radius": 28
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-12T08:40:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "landing",
+  "view": "canvas"
+ },
+ "notes": {
+  "n-cashier": {
+   "kind": "title1",
+   "maxW": 4200,
+   "page": "cashier",
+   "text": "Cashier and sign-in",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "n-demo": {
+   "kind": "title1",
+   "maxW": 3780,
+   "page": "demo",
+   "text": "Open demo: working prototype and the scripted journey",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "n-guest": {
+   "kind": "title1",
+   "maxW": 4500,
+   "page": "guest",
+   "text": "Guest phone: live component and every state",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "n-handoff": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "handoff",
+   "text": "Handoff and platform admin",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "n-landing": {
+   "kind": "title1",
+   "maxW": 4840,
+   "page": "landing",
+   "text": "Landing: Play it, then press Try it now",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "n-owner": {
+   "kind": "title1",
+   "maxW": 4200,
+   "page": "owner",
+   "text": "Owner workspace",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "n-system": {
+   "kind": "title1",
+   "maxW": 2400,
+   "page": "system",
+   "text": "Direction and design system",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "LandingAr.dc.html",
+  "LandingMobile.dc.html",
+  "LandingMobileAr.dc.html",
+  "LandingPhone.dc.html",
+  "LandingPhoneAr.dc.html",
+  "Guest.dc.html",
+  "Lookup.dc.html",
+  "GuestStates.dc.html",
+  "LookupStates.dc.html",
+  "GuestSmall.dc.html",
+  "Counter.dc.html",
+  "CounterMobile.dc.html",
+  "CounterStates.dc.html",
+  "SignIn.dc.html",
+  "Owner.dc.html",
+  "OwnerMobile.dc.html",
+  "OwnerStates.dc.html",
+  "Demo.dc.html",
+  "DemoMobile.dc.html",
+  "DemoJourney.dc.html",
+  "DemoStates.dc.html",
+  "Directions.dc.html",
+  "System.dc.html",
+  "Sitemap.dc.html",
+  "Handoff.dc.html",
+  "Admin.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "landing",
+   "name": "Landing"
+  },
+  {
+   "id": "guest",
+   "name": "Guest phone"
+  },
+  {
+   "id": "cashier",
+   "name": "Cashier"
+  },
+  {
+   "id": "owner",
+   "name": "Owner"
+  },
+  {
+   "id": "demo",
+   "name": "Open demo"
+  },
+  {
+   "id": "system",
+   "name": "Direction & system"
+  },
+  {
+   "id": "handoff",
+   "name": "Admin & handoff"
+  }
+ ],
+ "title": "Qubell redesign — Line & Bell"
+}

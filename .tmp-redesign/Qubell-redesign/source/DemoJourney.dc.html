@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo journey</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 4576px; min-height: 3456px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="9">
+    <div class="bd-cell" data-w="1440">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="1440"><dc-import name="Demo" cfg="{{c.cfg}}" hint-size="1440px,1000px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4576,"height":3456}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, scene, x) => ({ t: t, d: d, cfg: Object.assign({ scene: scene, h: 1000, live: false, alerts: 'on' }, x || {}) });
+    return {
+      cells: [
+        C('1 · Landing → Try it now', 'The dedicated start route creates the isolated session. Loading the landing page never does.', 'start'),
+        C('2 · Cashier and an empty phone', 'Manual receipt entry. The phone explains what to do first.', 'j0'),
+        C('3 · Four orders created', 'The newest, 144, is selected on the phone: Preparing, 3 orders ahead.', 'j1'),
+        C('4 · 141 marked ready', 'The phone still says Preparing. Queue: 2 ahead.', 'j2'),
+        C('5 · 142 marked ready', 'Queue: 1 ahead.', 'j3'),
+        C('6 · 143 marked ready', 'Queue: zero ahead reads "You\'re next". Status is still Preparing.', 'j4'),
+        C('7 · 144 marked ready', 'Status changes to Ready with the collection instruction. The queue rail is gone.', 'j5'),
+        C('8 · 144 collected', 'Guest sees completion. The cashier keeps Undo for 180 seconds.', 'j6'),
+        C('Separate example · review link configured', 'Same step as 8 for a branch that has a review URL. Mock data.', 'jr')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

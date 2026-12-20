@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { ApiError } from "@/shared/api/errors";
 import { useOrdersHub } from "@/shared/hooks/useOrdersHub";
 import { UNDO_COLLECT_SECONDS } from "@/shared/lib/orders";
@@ -26,7 +26,7 @@ const subscribeOnline = (notify: () => void) => {
 /** Live order state: SignalR when connected, a 15-second poll as the safety net. Older revisions are ignored. */
 export function useGuestOrder(token: string, demo = false) {
   const client = useQueryClient();
-  const key = guestKey(token, demo);
+  const key = useMemo(() => guestKey(token, demo), [token, demo]);
   const collectedSince = useRef<number | undefined>(undefined);
 
   const query = useQuery({
@@ -70,12 +70,30 @@ export function useGuestOrder(token: string, demo = false) {
   );
   const invalid = query.error instanceof ApiError && query.error.status === 404;
 
+  useEffect(() => {
+    if (!demo || typeof BroadcastChannel === "undefined") return;
+    const channel = new BroadcastChannel("qubell-demo");
+    channel.onmessage = () => {
+      void client.invalidateQueries({ queryKey: key });
+    };
+    return () => channel.close();
+  }, [demo, client, key]);
+
   useOrdersHub({
     enabled: !demo && Boolean(order) && !invalid && status !== "CANCELLED",
     join: ["FollowOrder", token],
-    onChanged: (_orderId, revision) => {
+    onChanged: (orderId, revision) => {
       const current = client.getQueryData<GuestOrder>(key);
-      if (!current || revision > current.revision) void client.invalidateQueries({ queryKey: key });
+      if (!current || (orderId === current.orderId ? revision > current.revision : current.status === "PREPARING")) {
+        void client.invalidateQueries({ queryKey: key });
+      }
+    },
+    onQueueChanged: () => {
+      const current = client.getQueryData<GuestOrder>(key);
+      if (!current || current.status === "PREPARING") void client.invalidateQueries({ queryKey: key });
+    },
+    onSync: () => {
+      void client.invalidateQueries({ queryKey: key });
     },
   });
 

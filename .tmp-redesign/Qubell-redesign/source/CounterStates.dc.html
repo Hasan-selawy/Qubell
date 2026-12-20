@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cashier states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 6020px; min-height: 5660px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="8">
+    <div class="bd-cell" data-w="1440">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="1440"><dc-import name="Counter" cfg="{{c.cfg}}" hint-size="1440px,1000px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":6020,"height":5660}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, scene, x) => ({ t: t, d: d, cfg: Object.assign({ scene: scene, h: 1000, live: false }, x || {}) });
+    return {
+      cells: [
+        C('Board · automatic numbering', 'New order assigns the next number. Preparing and Ready with counts; oldest first.', 'board'),
+        C('New order created · QR slip', 'Opens straight after creating. Open guest page, Print, Close.', 'slip'),
+        C('Board · manual numbering', 'The mode is set per restaurant by the platform operator. No switch for cashiers.', 'manual'),
+        C('Manual numbering · number unavailable', 'Existing validation kept: empty, non-numeric, already open.', 'manualError'),
+        C('Order created, QR failed to load', 'The order exists. Retry the code; do not create again.', 'qrfail'),
+        C('Request in flight', 'The pressed button shows progress and blocks a second submit.', 'pending'),
+        C('Cancel · confirmation', 'No undo. History keeps it; the guest link is revoked.', 'cancel'),
+        C('History', 'Collected and cancelled with completion times. Undo while the 180-second window is open.', 'history'),
+        C('Reset numbering · confirmation', 'Next run starts at 1. History is kept.', 'reset'),
+        C('Reset numbering · blocked', 'Open orders or a still-undoable collection block the reset.', 'resetBlocked'),
+        C('Disconnected, reconnecting', 'SignalR with polling fallback. Creating is paused; nothing asks for a manual refresh.', 'offline'),
+        C('Request failed', 'States what did not happen and offers one retry.', 'failed'),
+        C('Changed by another cashier', 'Stale revision: the card updates and says why.', 'stale'),
+        C('Action no longer valid', 'Collection undo attempted after 180 seconds.', 'invalid'),
+        C('Empty board', 'One message, and the New order action stays in place.', 'empty'),
+        C('Initial loading', 'Skeleton cards. Counts read zero only after data arrives.', 'loading'),
+        C('Arabic', 'Mirrored: New order at the inline start, primary action at the inline end of each card.', 'board', { lang: 'ar' }),
+        C('Arabic, dark · History', 'Numbers and clock times stay left-to-right.', 'history', { lang: 'ar', theme: 'dark' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

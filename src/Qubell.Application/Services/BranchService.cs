@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Qubell.Application.ApiModels.AdminDtos;
 using Qubell.Application.ApiModels.BranchDtos;
 using Qubell.Application.Mappers;
+using Qubell.Application.Options;
 using Qubell.Application.Services.Abstractions;
 using Qubell.Infrastructure.Models;
 using Qubell.Infrastructure.Models.Enums;
@@ -42,7 +43,7 @@ public sealed class BranchService(IBranchRepository branches, IRestaurantReposit
         await uow.BeginAsync(ct); await branches.LockAsync(restaurantId, id, ct);
         var branch = await branches.FindAsync(restaurantId, id, true, ct);
         if (branch is null) { await uow.RollbackAsync(ct); return Missing(); }
-        if (archive && await branches.HasBlockersAsync(restaurantId, id, clock.GetUtcNow().AddSeconds(-180), ct)) { await uow.RollbackAsync(ct); return ServiceResult<BranchResponse>.Fail(ErrorType.Conflict, "branch.archive_blocked", "Clear active and undoable orders first."); }
+        if (archive && await branches.HasBlockersAsync(restaurantId, id, clock.GetUtcNow() - OrderPolicy.CollectionUndoWindow, ct)) { await uow.RollbackAsync(ct); return ServiceResult<BranchResponse>.Fail(ErrorType.Conflict, "branch.archive_blocked", "Clear active and undoable orders first."); }
         branch.ArchivedAt = archive ? clock.GetUtcNow() : null;
         if (archive && await branches.AccountAsync(restaurantId, id, true, ct) is { } account) { await accounts.RevokeAsync(account.UserId, clock.GetUtcNow(), ct); }
         Audit(archive ? "branch.archive" : "branch.restore", id);
@@ -64,7 +65,11 @@ public sealed class BranchService(IBranchRepository branches, IRestaurantReposit
         if (tenant.RestaurantId is not { } rid || !await AllowedAsync(rid, ct)) { return Missing(); }
         if (await ServiceValidation.CheckAsync<ReviewUrlRequest, BranchResponse>(request, reviewValidator, ct) is { } invalid) { return invalid; }
         if (await branches.FindAsync(rid, id, false, ct) is not { } branch) { return Missing(); }
-        branch.ReviewUrl = request.ReviewUrl; await uow.CommitAsync(ct); return ServiceResult<BranchResponse>.Success(RestaurantMapper.Map(branch));
+        branch.ReviewUrl = request.ReviewUrl;
+        // Older clients only send the review URL. An empty social URL explicitly clears it.
+        if (request.SocialUrl is { } socialUrl) { branch.SocialUrl = socialUrl.Length == 0 ? null : socialUrl; }
+        await uow.CommitAsync(ct);
+        return ServiceResult<BranchResponse>.Success(RestaurantMapper.Map(branch));
     }
     private void Audit(string action, Guid id) => accounts.Audit(new AdminAuditLog { ActorUserId = current.UserId!.Value, Action = action, EntityType = "branch", EntityId = id, CreatedAt = clock.GetUtcNow() });
     private static ServiceResult<BranchResponse> Missing() => ServiceResult<BranchResponse>.Fail(ErrorType.NotFound, "branch.not_found", "Not found.");

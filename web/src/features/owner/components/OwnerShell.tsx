@@ -21,7 +21,7 @@ const tabs = [
 function Workspace({ title, children }: { title: string; children: ReactNode }) {
   const t = useTranslations("owner");
   const tenant = useTenant();
-  const signOut = useSignOut("/owner/login");
+  const signOut = useSignOut();
   const scope = useWorkspacePrefix();
   const pathname = usePathname();
   return (
@@ -48,8 +48,8 @@ function Workspace({ title, children }: { title: string; children: ReactNode }) 
           );
         })}
       </nav>
-      <main className="mx-auto grid w-full max-w-6xl gap-6 p-4 md:p-6">
-        <h1 className="text-3xl font-extrabold [overflow-wrap:anywhere]">{title}</h1>
+      <main className="mx-auto grid w-full max-w-[94rem] gap-4 p-3 md:p-5">
+        <h1 className="text-2xl font-extrabold [overflow-wrap:anywhere]">{title}</h1>
         {children}
       </main>
     </div>

@@ -1,6 +1,4 @@
-/* Qubell design tokens. <html data-theme> is always set: light by default, dark when the visitor picks it. */
-:root,
-[data-theme="light"] {
+:root {
   color-scheme: light;
   --qb-teal: #14bba6;
   --qb-navy: #0b1220;
@@ -18,6 +16,8 @@
   /* Bell fill with navy text. Teal is a fill only; readable teal text uses --brand-text. */
   --brand: #14bba6;
   --on-brand: #0b1220;
+  --secondary: #f8c437;
+  --on-secondary: #0b1220;
   --brand-text: #0f766e;
   --brand-soft: #d7f5f0;
   --focus: #0f766e;
@@ -38,66 +38,6 @@
 
   --shadow-1: 0 1px 2px rgb(11 18 32 / 0.06), 0 4px 16px rgb(11 18 32 / 0.06);
   --shadow-2: 0 12px 40px rgb(11 18 32 / 0.16);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0b1220;
-    --surface: #141d2f;
-    --surface-2: #070c16;
-    --line: #253047;
-    --line-strong: #5b6b85;
-    --text-strong: #f1f5f9;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --brand: #14bba6;
-    --on-brand: #0b1220;
-    --brand-text: #2dd4bf;
-    --brand-soft: #0d3534;
-    --focus: #22d3ee;
-    --preparing-fg: #fcd34d;
-    --preparing-bg: #3a2a0a;
-    --collected-fg: #cbd5e1;
-    --collected-line: #5b6b85;
-    --warn-fg: #fcd34d;
-    --warn-bg: #3a2a0a;
-    --danger-fg: #fca5a5;
-    --danger-bg: #3a1518;
-    --danger: #f87171;
-    --on-danger: #0b1220;
-    --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06);
-    --shadow-2: 0 12px 40px rgb(0 0 0 / 0.5);
-  }
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0b1220;
-  --surface: #141d2f;
-  --surface-2: #070c16;
-  --line: #253047;
-  --line-strong: #5b6b85;
-  --text-strong: #f1f5f9;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --brand: #14bba6;
-  --on-brand: #0b1220;
-  --brand-text: #2dd4bf;
-  --brand-soft: #0d3534;
-  --focus: #22d3ee;
-  --preparing-fg: #fcd34d;
-  --preparing-bg: #3a2a0a;
-  --collected-fg: #cbd5e1;
-  --collected-line: #5b6b85;
-  --warn-fg: #fcd34d;
-  --warn-bg: #3a2a0a;
-  --danger-fg: #fca5a5;
-  --danger-bg: #3a1518;
-  --danger: #f87171;
-  --on-danger: #0b1220;
-  --shadow-1: 0 0 0 1px rgb(255 255 255 / 0.06);
-  --shadow-2: 0 12px 40px rgb(0 0 0 / 0.5);
 }
 
 :root {

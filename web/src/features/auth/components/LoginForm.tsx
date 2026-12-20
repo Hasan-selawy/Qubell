@@ -1,11 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
 import { Button } from "@/shared/ui/Button";
@@ -14,9 +11,8 @@ import { Field } from "@/shared/ui/Field";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
 import { Notice } from "@/shared/ui/Notice";
 import { useWorkspacePrefix } from "@/shared/ui/Providers";
-import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
-import { login, type Account } from "../api/authApi";
-import { ACCOUNT_KEY } from "../hooks/useAccount";
+import { fetchAccount, login, type Account } from "../api/authApi";
+import { LAST_RESTAURANT } from "../hooks/useAccount";
 import { loginSchema, type LoginValues } from "../schemas/login";
 
 const toolClass = "inline-flex min-h-tap min-w-tap items-center justify-center rounded-control px-3 font-semibold";
@@ -24,18 +20,21 @@ const toolClass = "inline-flex min-h-tap min-w-tap items-center justify-center r
 interface Props {
   title: string;
   subtitle?: string | undefined;
-  redirectTo: string;
   identifierLabel: string;
   staff?: boolean;
 }
 
-export function LoginForm({ title, subtitle, redirectTo, identifierLabel, staff = false }: Props) {
+function openDashboard(scope: string, account: Account) {
+  const path = account.kind === "Admin" ? "/restaurants" : account.kind === "Owner" ? "/owner" : "/counter";
+  // Discard the login page and any cached workspace styles on this identity change.
+  window.location.replace(scope + path);
+}
+
+export function LoginForm({ title, subtitle, identifierLabel, staff = false }: Props) {
   const t = useTranslations("auth");
   const tv = useTranslations("validation");
   const finder = useTranslations("finder");
   const errorText = useApiErrorText();
-  const client = useQueryClient();
-  const router = useRouter();
   const workspace = useWorkspacePrefix();
   const [error, setError] = useState<string | null>(null);
   const [slug, setSlug] = useState("");
@@ -46,10 +45,30 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel, staff 
     defaultValues: { identifier: "", password: "" },
   });
 
-  function finish(account: Account | null, scope: string) {
-    client.setQueryData(ACCOUNT_KEY, account);
-    router.replace(scope + (staff ? (account?.kind === "Owner" ? "/owner" : "/counter") : redirectTo));
-  }
+  useEffect(() => {
+    let active = true;
+    let scope = workspace;
+    if (staff) {
+      // The public sign-in page has no tenant context. Only restore a server-verified session.
+      try {
+        const last = localStorage.getItem(LAST_RESTAURANT);
+        if (!last || !isRestaurantSlug(last)) return;
+        scope = "/r/" + last;
+      } catch {
+        return;
+      }
+    }
+    void fetchAccount(scope)
+      .then((account) => {
+        if (active) openDashboard(scope, account);
+      })
+      .catch(() => {
+        /* No active session. Keep the form available. */
+      });
+    return () => {
+      active = false;
+    };
+  }, [staff, workspace]);
 
   const submitCredentials = credentials.handleSubmit(async (values) => {
     setError(null);
@@ -61,7 +80,18 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel, staff 
     const scope = staff ? `/r/${code}` : workspace;
     try {
       const result = await login(values, scope);
-      finish(result.account, scope);
+      if (!result.account) {
+        setError(t("loadFailed"));
+        return;
+      }
+      if (scope.startsWith("/r/")) {
+        try {
+          localStorage.setItem(LAST_RESTAURANT, scope.slice(3));
+        } catch {
+          /* Optional shortcut. */
+        }
+      }
+      openDashboard(scope, result.account);
     } catch (failure) {
       setError(errorText(failure));
     }
@@ -72,7 +102,6 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel, staff 
   return (
     <main className="flex min-h-svh flex-col items-center justify-center gap-6 p-5">
       <div className="flex w-full max-w-md items-center justify-end gap-2">
-        <ThemeSwitch className={toolClass} />
         <LanguageSwitch className={toolClass} />
       </div>
       <section className="grid w-full max-w-md gap-5 rounded-card border-2 border-strong bg-surface p-6">
@@ -115,11 +144,6 @@ export function LoginForm({ title, subtitle, redirectTo, identifierLabel, staff 
             {t("signIn")}
           </Button>
         </form>
-        {staff ? (
-          <Link href="/admin/login" className="font-semibold text-brand-text">
-            {t("adminTitle")}
-          </Link>
-        ) : null}
       </section>
     </main>
   );

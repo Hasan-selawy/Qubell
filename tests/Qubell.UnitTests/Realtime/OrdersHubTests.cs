@@ -55,6 +55,22 @@ public sealed class OrdersHubTests
     }
 
     [Fact]
+    public async Task FollowOrder_with_branch_id_joins_order_and_branch_queue_groups()
+    {
+        var orderId = Guid.CreateVersion7();
+        var branchId = Guid.CreateVersion7();
+        var guests = Substitute.For<IGuestService>();
+        guests.GetAsync("token", Arg.Any<CancellationToken>())
+            .Returns(ServiceResult<GuestResponse>.Success(new(orderId, 1, "PREPARING", 0, "A", null, BranchId: branchId)));
+
+        var hub = CreateHub(guests, out var groups, out var context);
+        (await hub.FollowOrder("token")).ShouldBeTrue();
+        context.Aborted.ShouldBeFalse();
+        groups.Added.ShouldContain((context.ConnectionId, HubGroups.Order(orderId)));
+        groups.Added.ShouldContain((context.ConnectionId, HubGroups.BranchQueue(branchId)));
+    }
+
+    [Fact]
     public async Task JoinBranch_with_branch_claim_joins_branch_group()
     {
         var branchId = Guid.CreateVersion7();
@@ -63,22 +79,43 @@ public sealed class OrdersHubTests
         groups.Added.ShouldContain((context.ConnectionId, HubGroups.Branch(branchId)));
     }
 
-    private static OrdersHub CreateHub(IGuestService guests, out FakeGroupManager groups, out FakeHubCallerContext context, Guid? branchId = null)
+    [Fact]
+    public async Task JoinRestaurant_with_restaurant_claim_joins_restaurant_group()
+    {
+        var restaurantId = Guid.CreateVersion7();
+        var hub = CreateHub(Substitute.For<IGuestService>(), out var groups, out var context, restaurantId: restaurantId);
+        (await hub.JoinRestaurant()).ShouldBeTrue();
+        groups.Added.ShouldContain((context.ConnectionId, HubGroups.Restaurant(restaurantId)));
+    }
+
+    [Fact]
+    public async Task JoinRestaurant_second_call_aborts()
+    {
+        var restaurantId = Guid.CreateVersion7();
+        var hub = CreateHub(Substitute.For<IGuestService>(), out _, out var context, restaurantId: restaurantId);
+        (await hub.JoinRestaurant()).ShouldBeTrue();
+        (await hub.JoinRestaurant()).ShouldBeFalse();
+        context.Aborted.ShouldBeTrue();
+    }
+
+    private static OrdersHub CreateHub(IGuestService guests, out FakeGroupManager groups, out FakeHubCallerContext context, Guid? branchId = null, Guid? restaurantId = null)
     {
         var hub = new OrdersHub(guests)
         {
-            Context = context = new FakeHubCallerContext(branchId),
+            Context = context = new FakeHubCallerContext(branchId, restaurantId),
             Groups = groups = new FakeGroupManager(),
         };
         return hub;
     }
 
-    private sealed class FakeHubCallerContext(Guid? branchId) : HubCallerContext
+    private sealed class FakeHubCallerContext(Guid? branchId, Guid? restaurantId) : HubCallerContext
     {
         private readonly Dictionary<object, object?> _items = [];
         private readonly ClaimsPrincipal _user = branchId is { } id
             ? new(new ClaimsIdentity([new Claim("branch_id", id.ToString()), new Claim(ClaimTypes.Role, "Branch")], "test"))
-            : new(new ClaimsIdentity());
+            : restaurantId is { } rid
+                ? new(new ClaimsIdentity([new Claim("restaurant_id", rid.ToString()), new Claim(ClaimTypes.Role, "Owner")], "test"))
+                : new(new ClaimsIdentity());
 
         public bool Aborted { get; private set; }
         public override string ConnectionId { get; } = Guid.NewGuid().ToString("N");

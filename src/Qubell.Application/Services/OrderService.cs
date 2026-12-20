@@ -64,7 +64,7 @@ public sealed class OrderService(IOrderRepository orders, IRestaurantRepository 
         if (await orders.LockCounterAsync(rid, bid, ct) is not { } counter || await orders.FindAsync(rid, bid, id, ct) is not { } order) { await uow.RollbackAsync(ct); return ServiceResult<OrderResponse>.Fail(ErrorType.NotFound, "order.not_found", "Not found."); }
         if (order.Revision != request.ExpectedRevision) { await uow.RollbackAsync(ct); return ServiceResult<OrderResponse>.Fail(ErrorType.Conflict, "order.stale_revision", "Refresh the order."); }
         var from = order.Status; var now = clock.GetUtcNow(); var evt = OrderEventType.OrderStatusChanged;
-        var valid = action switch { "ready" => from == OrderStatus.Preparing, "undo-ready" => from == OrderStatus.Ready, "collect" => from == OrderStatus.Ready, "undo-collect" => from == OrderStatus.Collected && order.CollectedAt.HasValue && now < order.CollectedAt.Value.AddSeconds(180), "cancel" => from is OrderStatus.Preparing or OrderStatus.Ready, _ => false };
+        var valid = action switch { "ready" => from == OrderStatus.Preparing, "undo-ready" => from == OrderStatus.Ready, "collect" => from == OrderStatus.Ready, "undo-collect" => from == OrderStatus.Collected && order.CollectedAt.HasValue && now < order.CollectedAt.Value + OrderPolicy.CollectionUndoWindow, "cancel" => from is OrderStatus.Preparing or OrderStatus.Ready, _ => false };
         if (!valid) { await uow.RollbackAsync(ct); return ServiceResult<OrderResponse>.Fail(ErrorType.Conflict, "order.invalid_transition", "Order cannot make this transition."); }
         switch (action)
         {
@@ -90,7 +90,7 @@ public sealed class OrderService(IOrderRepository orders, IRestaurantRepository 
         if (await ServiceValidation.CheckAsync<ResetRunRequest, RunResponse>(request, resetValidator, ct) is { } invalid) { return invalid; }
         var rid = tenant.RestaurantId!.Value; var bid = current.BranchId!.Value; await uow.BeginAsync(ct);
         if (await orders.LockCounterAsync(rid, bid, ct) is not { } counter) { await uow.RollbackAsync(ct); return ServiceResult<RunResponse>.Fail(ErrorType.NotFound, "branch.not_found", "Not found."); }
-        if (counter.Run != request.ExpectedRun || counter.Run == long.MaxValue || await orders.BlockersAsync(rid, bid, clock.GetUtcNow().AddSeconds(-180), ct)) { await uow.RollbackAsync(ct); return ServiceResult<RunResponse>.Fail(ErrorType.Conflict, "order.reset_blocked", "Refresh and clear active and undoable orders."); }
+        if (counter.Run != request.ExpectedRun || counter.Run == long.MaxValue || await orders.BlockersAsync(rid, bid, clock.GetUtcNow() - OrderPolicy.CollectionUndoWindow, ct)) { await uow.RollbackAsync(ct); return ServiceResult<RunResponse>.Fail(ErrorType.Conflict, "order.reset_blocked", "Refresh and clear active and undoable orders."); }
         counter.Run++; counter.LastNumber = 0; counter.QueueRevision++;
         await uow.CommitAsync(ct); return ServiceResult<RunResponse>.Success(new(counter.Run, counter.LastNumber, counter.QueueRevision));
     }

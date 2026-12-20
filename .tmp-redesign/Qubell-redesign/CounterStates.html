@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashier · states, dialogs and errors · Qubell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&amp;family=El+Messiri:wght@600;700&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="qb.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="CounterStates"><div data-dc-tpl="3" class="bd" style="width: 6020px; min-height: 5660px;">
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Board · automatic numbering</span></b><span data-dc-tpl="8"><span class="sc-interp">New order assigns the next number. Preparing and Ready with counts; oldest first.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">New order created · QR slip</span></b><span data-dc-tpl="8"><span class="sc-interp">Opens straight after creating. Open guest page, Print, Close.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">148</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+          <div data-dc-tpl="48" class="qb-card ct-xtra" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span data-dc-tpl="49" style="flex: 1 1 0%; min-width: 90px;"><span data-dc-tpl="50" class="qb-eye"><span class="sc-interp">Just created</span></span><br data-dc-tpl="51"><span data-dc-tpl="52" class="qb-n" style="font-size: 34px; margin-top: 6px;"><span class="sc-interp">147</span></span></span>
+            <button data-dc-tpl="53" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button>
+          </div>
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">5</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">5</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 147 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">147</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:47</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  
+    <div data-dc-tpl="138" class="qb-scrim">
+      <div data-dc-tpl="139" class="qb-dlg ct-dcol" role="dialog" aria-modal="true" aria-label="Order 147">
+        
+          <div data-dc-tpl="141" style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;"><span data-dc-tpl="142" class="qb-eye"><span class="sc-interp">Order</span></span><span data-dc-tpl="143" class="qb-n" style="font-size: 72px;"><span class="sc-interp">147</span></span></div>
+          
+            <svg data-dc-tpl="145" class="ct-qr" viewBox="0 0 25 25" role="img" aria-label="Sample QR code, not scannable" shape-rendering="crispEdges"><path data-dc-tpl="146" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1z" fill="#1B1420"></path><rect data-dc-tpl="147" x="7.5" y="10" width="10" height="5" fill="#fff"></rect><text data-dc-tpl="148" x="12.5" y="13.4" text-anchor="middle" font-size="2.2" font-weight="700" font-family="Rubik, sans-serif" fill="#1B1420">SAMPLE</text></svg>
+            <p data-dc-tpl="149" style="text-align: center; font-weight: 600;"><span class="sc-interp">Scan to follow this order</span></p>
+            <p data-dc-tpl="150" class="qb-muted" style="text-align: center; font-size: 13px;"><span data-dc-tpl="151" class="qb-ltr">layali.qubell.store/o/sample-token</span></p>
+          
+          
+          <div data-dc-tpl="158" class="ct-drow">
+            <button data-dc-tpl="159" class="qb-btn" data-v="line"><span class="sc-interp">Open guest page</span></button>
+            <button data-dc-tpl="160" class="qb-btn" data-v="line"><span class="sc-interp">Print</span></button>
+            <button data-dc-tpl="161" class="qb-btn" data-v="ink"><span class="sc-interp">Close</span></button>
+          </div>
+        
+        
+      </div>
+    </div>
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Board · manual numbering</span></b><span data-dc-tpl="8"><span class="sc-interp">The mode is set per restaurant by the platform operator. No switch for cashiers.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+        
+          <div data-dc-tpl="38" style="display: flex; flex-direction: column; gap: 10px;">
+            <label data-dc-tpl="39" class="qb-label" style="margin: 0px;"><span class="sc-interp">Receipt number</span>
+              <input data-dc-tpl="40" class="qb-input" inputmode="numeric" autocomplete="off" placeholder="141" aria-invalid="false" value="" style="margin-top: 6px; font: 800 28px var(--fd); min-height: 64px; direction: ltr;">
+            </label>
+            
+            <button data-dc-tpl="43" class="qb-btn" data-v="ink" data-z="xl" data-w="full"><span class="sc-interp">Create order</span></button>
+            <p data-dc-tpl="44" class="qb-help ct-xtra" style="margin: 0px;"><span class="sc-interp">Type the number printed on the receipt, then press Enter.</span></p>
+          </div>
+        
+        
+        
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Manual numbering · number unavailable</span></b><span data-dc-tpl="8"><span class="sc-interp">Existing validation kept: empty, non-numeric, already open.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+        
+          <div data-dc-tpl="38" style="display: flex; flex-direction: column; gap: 10px;">
+            <label data-dc-tpl="39" class="qb-label" style="margin: 0px;"><span class="sc-interp">Receipt number</span>
+              <input data-dc-tpl="40" class="qb-input" inputmode="numeric" autocomplete="off" placeholder="141" aria-invalid="true" value="142" style="margin-top: 6px; font: 800 28px var(--fd); min-height: 64px; direction: ltr;">
+            </label>
+            <p data-dc-tpl="42" class="qb-err" role="alert" style="margin: 0px;"><span class="sc-interp">Number 142 is already open at this branch.</span></p>
+            <button data-dc-tpl="43" class="qb-btn" data-v="ink" data-z="xl" data-w="full"><span class="sc-interp">Create order</span></button>
+            <p data-dc-tpl="44" class="qb-help ct-xtra" style="margin: 0px;"><span class="sc-interp">Type the number printed on the receipt, then press Enter.</span></p>
+          </div>
+        
+        
+        
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Order created, QR failed to load</span></b><span data-dc-tpl="8"><span class="sc-interp">The order exists. Retry the code; do not create again.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">148</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+          <div data-dc-tpl="48" class="qb-card ct-xtra" style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span data-dc-tpl="49" style="flex: 1 1 0%; min-width: 90px;"><span data-dc-tpl="50" class="qb-eye"><span class="sc-interp">Just created</span></span><br data-dc-tpl="51"><span data-dc-tpl="52" class="qb-n" style="font-size: 34px; margin-top: 6px;"><span class="sc-interp">147</span></span></span>
+            <button data-dc-tpl="53" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button>
+          </div>
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">5</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">5</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 147 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">147</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:47</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  
+    <div data-dc-tpl="138" class="qb-scrim">
+      <div data-dc-tpl="139" class="qb-dlg ct-dcol" role="dialog" aria-modal="true" aria-label="Order 147">
+        
+          <div data-dc-tpl="141" style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;"><span data-dc-tpl="142" class="qb-eye"><span class="sc-interp">Order</span></span><span data-dc-tpl="143" class="qb-n" style="font-size: 72px;"><span class="sc-interp">147</span></span></div>
+          
+          
+            <div data-dc-tpl="153" class="qb-ban" data-k="bad" role="alert"><div data-dc-tpl="154" style="flex: 1 1 0%; min-width: 200px;"><b data-dc-tpl="155"><span class="sc-interp">Order 147 was created, but its QR code didn't load.</span></b><div data-dc-tpl="156" style="font-size: 14px;"><span class="sc-interp">Don't create it again. Retry the code.</span></div></div><button data-dc-tpl="157" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Retry QR</span></button></div>
+          
+          <div data-dc-tpl="158" class="ct-drow">
+            <button data-dc-tpl="159" class="qb-btn" data-v="line" disabled=""><span class="sc-interp">Open guest page</span></button>
+            <button data-dc-tpl="160" class="qb-btn" data-v="line" disabled=""><span class="sc-interp">Print</span></button>
+            <button data-dc-tpl="161" class="qb-btn" data-v="ink"><span class="sc-interp">Close</span></button>
+          </div>
+        
+        
+      </div>
+    </div>
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Request in flight</span></b><span data-dc-tpl="8"><span class="sc-interp">The pressed button shows progress and blocks a second submit.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell" disabled=""><span data-dc-tpl="81" class="qb-spin"></span><span class="sc-interp">Sending…</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Cancel · confirmation</span></b><span data-dc-tpl="8"><span class="sc-interp">No undo. History keeps it; the guest link is revoked.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  
+    <div data-dc-tpl="138" class="qb-scrim">
+      <div data-dc-tpl="139" class="qb-dlg ct-dcol" role="dialog" aria-modal="true" aria-label="Cancel order 143?">
+        
+        
+          <h2 data-dc-tpl="163" class="qb-d" style="font-size: 28px;"><span class="sc-interp">Cancel order 143?</span></h2>
+          <p data-dc-tpl="164" style="font-size: 17px;"><span class="sc-interp">This can't be undone. The guest's page stops working and the order moves to History.</span></p>
+          <div data-dc-tpl="165" class="ct-drow">
+            <button data-dc-tpl="167" class="qb-btn" data-v="line"><span class="sc-interp">Keep order</span></button>
+            <button data-dc-tpl="168" class="qb-btn" data-v="danger"><span class="sc-interp">Cancel order</span></button>
+          </div>
+        
+      </div>
+    </div>
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">History</span></b><span data-dc-tpl="8"><span class="sc-interp">Collected and cancelled with completion times. Undo while the 180-second window is open.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="false"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="true"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+
+    
+      <section data-dc-tpl="112" class="ct-hist">
+        <h2 data-dc-tpl="113" class="ct-colh"><span class="sc-interp">History</span><span data-dc-tpl="114" class="qb-muted" style="margin-inline-start: auto; font: 500 14px var(--ft);"><span class="sc-interp">Page 1 of 4</span></span></h2>
+        
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">139</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">Collected</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:31</span></span> · <span class="sc-interp">Collected</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+            <button data-dc-tpl="126" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo 2:41</span></button>
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">138</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">Collected</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:28</span></span> · <span class="sc-interp">Collected</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">140</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="cancelled"><i data-dc-tpl="121" class="qb-g" data-s="cancelled"></i><span class="sc-interp">Cancelled</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:33</span></span> · <span class="sc-interp">Cancelled</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:39</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">137</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">Collected</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:25</span></span> · <span class="sc-interp">Collected</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:37</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">136</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">Collected</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:22</span></span> · <span class="sc-interp">Collected</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:33</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">135</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="cancelled"><i data-dc-tpl="121" class="qb-g" data-s="cancelled"></i><span class="sc-interp">Cancelled</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:20</span></span> · <span class="sc-interp">Cancelled</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:24</span></span></span>
+            
+          </div>
+        
+        <div data-dc-tpl="127" style="display: flex; gap: 10px; justify-content: flex-end; padding-top: 16px;"><button data-dc-tpl="128" class="qb-btn" data-v="line" data-z="sm" disabled=""><span class="sc-interp">Newer</span></button><button data-dc-tpl="129" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Older</span></button></div>
+      </section>
+    
+  </div>
+
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Reset numbering · confirmation</span></b><span data-dc-tpl="8"><span class="sc-interp">Next run starts at 1. History is kept.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">0</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">0</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+          <div data-dc-tpl="70" class="ct-empty"><span class="sc-interp">No open orders. Create one to start.</span></div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+          <div data-dc-tpl="96" class="ct-empty"><span class="sc-interp">Nothing waiting for pickup.</span></div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+
+  
+    <div data-dc-tpl="138" class="qb-scrim">
+      <div data-dc-tpl="139" class="qb-dlg ct-dcol" role="dialog" aria-modal="true" aria-label="Reset numbering?">
+        
+        
+          <h2 data-dc-tpl="163" class="qb-d" style="font-size: 28px;"><span class="sc-interp">Reset numbering?</span></h2>
+          <p data-dc-tpl="164" style="font-size: 17px;"><span class="sc-interp">The next order will be number 1. History is kept.</span></p>
+          <div data-dc-tpl="165" class="ct-drow">
+            <button data-dc-tpl="167" class="qb-btn" data-v="line"><span class="sc-interp">Not now</span></button>
+            <button data-dc-tpl="168" class="qb-btn" data-v="ink"><span class="sc-interp">Reset to 1</span></button>
+          </div>
+        
+      </div>
+    </div>
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Reset numbering · blocked</span></b><span data-dc-tpl="8"><span class="sc-interp">Open orders or a still-undoable collection block the reset.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  
+    <div data-dc-tpl="138" class="qb-scrim">
+      <div data-dc-tpl="139" class="qb-dlg ct-dcol" role="dialog" aria-modal="true" aria-label="Numbering can't be reset yet">
+        
+        
+          <h2 data-dc-tpl="163" class="qb-d" style="font-size: 28px;"><span class="sc-interp">Numbering can't be reset yet</span></h2>
+          <p data-dc-tpl="164" style="font-size: 17px;"><span class="sc-interp">Finish or cancel the open orders first, and wait until collected orders can no longer be undone.</span></p>
+          <div data-dc-tpl="165" class="ct-drow">
+            
+            <button data-dc-tpl="168" class="qb-btn" data-v="ink"><span class="sc-interp">OK</span></button>
+          </div>
+        
+      </div>
+    </div>
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Disconnected, reconnecting</span></b><span data-dc-tpl="8"><span class="sc-interp">SignalR with polling fallback. Creating is paused; nothing asks for a manual refresh.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="off" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Reconnecting…</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+    <div data-dc-tpl="23" class="ct-banner">
+      <div data-dc-tpl="24" class="qb-ban" data-k="warn" role="alert">
+        <span data-dc-tpl="25" style="flex: 1 1 0%; min-width: 200px; font-weight: 500;"><span class="sc-interp">Connection lost. Retrying. Orders may be out of date, and actions wait until we are back.</span></span>
+        
+      </div>
+    </div>
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn" disabled="">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Request failed</span></b><span data-dc-tpl="8"><span class="sc-interp">States what did not happen and offers one retry.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+    <div data-dc-tpl="23" class="ct-banner">
+      <div data-dc-tpl="24" class="qb-ban" data-k="bad" role="alert">
+        <span data-dc-tpl="25" style="flex: 1 1 0%; min-width: 200px; font-weight: 500;"><span class="sc-interp">Couldn't mark 142 ready. Nothing changed.</span></span>
+        <button data-dc-tpl="27" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Try again</span></button>
+      </div>
+    </div>
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Changed by another cashier</span></b><span data-dc-tpl="8"><span class="sc-interp">Stale revision: the card updates and says why.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+    <div data-dc-tpl="23" class="ct-banner">
+      <div data-dc-tpl="24" class="qb-ban" data-k="" role="alert">
+        <span data-dc-tpl="25" style="flex: 1 1 0%; min-width: 200px; font-weight: 500;"><span class="sc-interp">Order 143 was changed on another screen. You're seeing the latest.</span></span>
+        <button data-dc-tpl="27" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Dismiss</span></button>
+      </div>
+    </div>
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Action no longer valid</span></b><span data-dc-tpl="8"><span class="sc-interp">Collection undo attempted after 180 seconds.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+    <div data-dc-tpl="23" class="ct-banner">
+      <div data-dc-tpl="24" class="qb-ban" data-k="warn" role="alert">
+        <span data-dc-tpl="25" style="flex: 1 1 0%; min-width: 200px; font-weight: 500;"><span class="sc-interp">Order 139 can no longer be undone. The 3-minute window has passed.</span></span>
+        <button data-dc-tpl="27" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Dismiss</span></button>
+      </div>
+    </div>
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 142 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 143 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 145 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="Show order 146 on the phone"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">Mark ready</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">Created</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Show QR</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 141 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="Show order 144 on the phone"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">Collected</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">Ready since</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">Undo ready</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">Cancel</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">Just collected</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">Undo 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Empty board</span></b><span data-dc-tpl="8"><span class="sc-interp">One message, and the New order action stays in place.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">0</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">0</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+          <div data-dc-tpl="70" class="ct-empty"><span class="sc-interp">No open orders. Create one to start.</span></div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+          <div data-dc-tpl="96" class="ct-empty"><span class="sc-interp">Nothing waiting for pickup.</span></div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Initial loading</span></b><span data-dc-tpl="8"><span class="sc-interp">Skeleton cards. Counts read zero only after data arrives.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Abdoun branch</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">Sign out</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">New order</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">Next number</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">Reset numbering</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">0</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">0</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+            <div data-dc-tpl="65" class="ct-list" role="status" aria-label="Loading orders"><div data-dc-tpl="66" class="qb-sk" style="height: 112px; border-radius: 14px;"></div><div data-dc-tpl="67" class="qb-sk" style="height: 112px; border-radius: 14px;"></div><div data-dc-tpl="68" class="qb-sk" style="height: 112px; border-radius: 14px;"></div></div>
+          
+          
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+            <div data-dc-tpl="92" class="ct-list"><div data-dc-tpl="93" class="qb-sk" style="height: 112px; border-radius: 14px;"></div><div data-dc-tpl="94" class="qb-sk" style="height: 112px; border-radius: 14px;"></div></div>
+          
+          
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Arabic</span></b><span data-dc-tpl="8"><span class="sc-interp">Mirrored: New order at the inline start, primary action at the inline end of each card.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="ar" dir="rtl" data-theme="light" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">مقهى ليالي</span></b><span data-dc-tpl="10"><span class="sc-interp">فرع عبدون</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">متصل</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">اللوحة</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">السجل</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="Switch to English"><span class="sc-interp">EN</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="تبديل الوضع الفاتح أو الداكن"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">خروج</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+          <button data-dc-tpl="32" class="ct-newbtn">
+            <b data-dc-tpl="33"><span class="sc-interp">طلب جديد</span></b>
+            <span data-dc-tpl="34"><span class="sc-interp">الرقم التالي</span> <span data-dc-tpl="35" class="qb-n" style="font-size: 20px;"><span class="sc-interp">147</span></span><span data-dc-tpl="36" class="ct-kbd ct-xtra" aria-hidden="true">N</span></span>
+          </button>
+        
+        
+        
+        
+        
+          <button data-dc-tpl="55" class="qb-btn ct-xtra" data-v="quiet" data-z="sm" style="margin-top: auto; align-self: flex-start;"><span class="sc-interp">أعد الترقيم</span></button>
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">قيد التحضير</span> · <span class="sc-interp">4</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">جاهز</span> · <span class="sc-interp">2</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">قيد التحضير</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">4</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="72" class="ct-list">
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="اعرض الطلب 142 على الجوال"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">142</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">جاهز</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:38</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">اعرض الرمز</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">إلغاء</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="اعرض الطلب 143 على الجوال"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">143</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">جاهز</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">اعرض الرمز</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">إلغاء</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="اعرض الطلب 145 على الجوال"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">145</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">جاهز</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:43</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">اعرض الرمز</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">إلغاء</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="74" class="ct-card" data-s="preparing" data-sel="0">
+                  <button data-dc-tpl="75" class="ct-numb" disabled="" aria-label="اعرض الطلب 146 على الجوال"><span data-dc-tpl="76" class="qb-n ct-num"><span class="sc-interp">146</span></span></button>
+                  <button data-dc-tpl="79" class="qb-btn ct-main" data-v="bell"><span class="sc-interp">جاهز</span></button>
+                  <span data-dc-tpl="82" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="83" class="qb-ltr"><span class="sc-interp">12:45</span></span></span>
+                  <span data-dc-tpl="84" class="ct-sec"><button data-dc-tpl="85" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">اعرض الرمز</span></button><button data-dc-tpl="86" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">إلغاء</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">جاهز</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">2</span></span></h2>
+          
+          
+          
+            <div data-dc-tpl="98" class="ct-list">
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="اعرض الطلب 141 على الجوال"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">141</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">تم الاستلام</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">جاهز منذ</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:44</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">تراجع عن «جاهز»</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">إلغاء</span></button></span>
+                </article>
+              
+                <article data-dc-tpl="100" class="ct-card" data-s="ready" data-sel="0">
+                  <button data-dc-tpl="101" class="ct-numb" disabled="" aria-label="اعرض الطلب 144 على الجوال"><span data-dc-tpl="102" class="qb-n ct-num"><span class="sc-interp">144</span></span></button>
+                  <button data-dc-tpl="105" class="qb-btn ct-main" data-v="ink"><span class="sc-interp">تم الاستلام</span></button>
+                  <span data-dc-tpl="106" class="ct-meta"><span class="sc-interp">جاهز منذ</span> <span data-dc-tpl="107" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+                  <span data-dc-tpl="108" class="ct-sec"><button data-dc-tpl="109" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">تراجع عن «جاهز»</span></button><button data-dc-tpl="110" class="qb-btn" data-v="quiet" data-z="sm"><span class="sc-interp">إلغاء</span></button></span>
+                </article>
+              
+            </div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+    <footer data-dc-tpl="131" class="ct-just">
+      <b data-dc-tpl="132"><span class="sc-interp">استُلم للتو</span></b>
+      
+        <span data-dc-tpl="134" class="qb-chip" style="min-height: 48px; padding-inline-end: 4px; gap: 10px;"><span data-dc-tpl="135" class="qb-n" style="font-size: 20px;"><span class="sc-interp">139</span></span><button data-dc-tpl="136" class="qb-btn" data-v="ink" data-z="sm" style="border-radius: 999px;"><span class="sc-interp">تراجع 2:41</span></button></span>
+      
+    </footer>
+  
+
+  </div></div></div>
+    </div>
+  
+    <div data-dc-tpl="5" class="bd-cell" data-w="1440">
+      <div data-dc-tpl="6" class="bd-cap"><b data-dc-tpl="7"><span class="sc-interp">Arabic, dark · History</span></b><span data-dc-tpl="8"><span class="sc-interp">Numbers and clock times stay left-to-right.</span></span></div>
+      <div data-dc-tpl="9" class="bd-frame" data-w="1440"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="10"><div data-dc-tpl="3" class="qb ct" lang="ar" dir="rtl" data-theme="dark" style="height: 1000px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">مقهى ليالي</span></b><span data-dc-tpl="10"><span class="sc-interp">فرع عبدون</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">متصل</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="false"><span class="sc-interp">اللوحة</span></button>
+        <button data-dc-tpl="16" aria-pressed="true"><span class="sc-interp">السجل</span></button>
+      </div>
+      
+        <button data-dc-tpl="18" class="qb-tog" aria-label="Switch to English"><span class="sc-interp">EN</span></button>
+        <button data-dc-tpl="19" class="gs-ic" data-ic="theme" aria-label="تبديل الوضع الفاتح أو الداكن"></button>
+        <button data-dc-tpl="20" class="qb-btn ct-hide-s" data-v="quiet" data-z="sm"><span class="sc-interp">خروج</span></button>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+
+    
+      <section data-dc-tpl="112" class="ct-hist">
+        <h2 data-dc-tpl="113" class="ct-colh"><span class="sc-interp">السجل</span><span data-dc-tpl="114" class="qb-muted" style="margin-inline-start: auto; font: 500 14px var(--ft);"><span class="sc-interp">صفحة 1 من 4</span></span></h2>
+        
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">139</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">تم الاستلام</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:31</span></span> · <span class="sc-interp">استُلم</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:46</span></span></span>
+            <button data-dc-tpl="126" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">تراجع 2:41</span></button>
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">138</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">تم الاستلام</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:28</span></span> · <span class="sc-interp">استُلم</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:40</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">140</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="cancelled"><i data-dc-tpl="121" class="qb-g" data-s="cancelled"></i><span class="sc-interp">ملغى</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:33</span></span> · <span class="sc-interp">أُلغي</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:39</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">137</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">تم الاستلام</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:25</span></span> · <span class="sc-interp">استُلم</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:37</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">136</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="collected"><i data-dc-tpl="121" class="qb-g" data-s="collected"></i><span class="sc-interp">تم الاستلام</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:22</span></span> · <span class="sc-interp">استُلم</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:33</span></span></span>
+            
+          </div>
+        
+          <div data-dc-tpl="118" class="ct-hrow">
+            <span data-dc-tpl="119" class="qb-n"><span class="sc-interp">135</span></span>
+            <span data-dc-tpl="120" class="qb-chip" data-s="cancelled"><i data-dc-tpl="121" class="qb-g" data-s="cancelled"></i><span class="sc-interp">ملغى</span></span>
+            <span data-dc-tpl="122" class="ct-meta"><span class="sc-interp">أُنشئ</span> <span data-dc-tpl="123" class="qb-ltr"><span class="sc-interp">12:20</span></span> · <span class="sc-interp">أُلغي</span> <span data-dc-tpl="124" class="qb-ltr"><span class="sc-interp">12:24</span></span></span>
+            
+          </div>
+        
+        <div data-dc-tpl="127" style="display: flex; gap: 10px; justify-content: flex-end; padding-top: 16px;"><button data-dc-tpl="128" class="qb-btn" data-v="line" data-z="sm" disabled=""><span class="sc-interp">الأحدث</span></button><button data-dc-tpl="129" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">الأقدم</span></button></div>
+      </section>
+    
+  </div>
+
+  
+
+  </div></div></div>
+    </div>
+  </div></div></div>
+</body>
+</html>

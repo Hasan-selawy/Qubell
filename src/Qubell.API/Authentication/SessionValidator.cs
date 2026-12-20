@@ -6,7 +6,7 @@ using Qubell.Application.Options;
 using Qubell.Application.Services.Abstractions;
 namespace Qubell.API.Authentication;
 
-public sealed class SessionValidator(IAuthService auth, IOptions<AppOptions> options) : CookieAuthenticationEvents
+public sealed class SessionValidator(IAuthService auth, ICurrentTenant tenant, IOptions<AppOptions> options) : CookieAuthenticationEvents
 {
     public override async Task ValidatePrincipal(CookieValidatePrincipalContext context)
     {
@@ -19,6 +19,7 @@ public sealed class SessionValidator(IAuthService auth, IOptions<AppOptions> opt
         }
         var claims = new List<Claim> { new("session_id", id.ToString()), new(ClaimTypes.NameIdentifier, session.UserId.ToString()), new(ClaimTypes.Role, session.Kind) };
         if (session.BranchId is { } branchId) { claims.Add(new("branch_id", branchId.ToString())); }
+        if (tenant.RestaurantId is { } restaurantId) { claims.Add(new("restaurant_id", restaurantId.ToString())); }
         context.ReplacePrincipal(new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)));
     }
     public override Task RedirectToLogin(RedirectContext<CookieAuthenticationOptions> context) => WriteErrorAsync(context, 401, "auth.required");

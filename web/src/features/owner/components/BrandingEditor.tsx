@@ -6,14 +6,11 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useState, type ChangeEvent } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
-import { brandVariables } from "@/shared/lib/brand";
+import { applyBrandVars, brandVariables } from "@/shared/lib/brand";
 import { applyFieldErrors } from "@/shared/lib/forms";
 import { Button } from "@/shared/ui/Button";
 import { Field, inputClass } from "@/shared/ui/Field";
 import { Notice } from "@/shared/ui/Notice";
-import { KitchenScene } from "@/features/guest/components/KitchenScene";
-import { KITCHEN_SCENES, toKitchenScene } from "@/shared/lib/kitchen";
-import "@/styles/kitchen.css";
 import type { Restaurant } from "../api/ownerApi";
 import { brandingSchema, MAX_LOGO_BYTES, type BrandingValues } from "../schemas/owner";
 import type { components } from "@/shared/api/schema";
@@ -22,10 +19,7 @@ type BrandingRequest = components["schemas"]["BrandingRequest"];
 
 /** Inline custom properties stay CSP-safe (style-src-attr) and update chrome without a reload. */
 export function applyBrandCss(primary: string, secondary: string | null) {
-  const vars = brandVariables(primary, secondary);
-  const root = document.documentElement.style;
-  if (!vars) return;
-  for (const [name, value] of Object.entries(vars)) root.setProperty(name, value);
+  applyBrandVars(brandVariables(primary, secondary));
 }
 
 const FALLBACK_COLOR = "#14bba6";
@@ -81,7 +75,7 @@ interface Props {
   onSaved?: (values: BrandingRequest) => Promise<void> | void;
 }
 
-/** Colours, language, kitchen scene and logo for one restaurant. The owner and the admin both use it. */
+/** Colours, language and logo for one restaurant. The owner and the admin both use it. */
 export function BrandingEditor({ restaurant: data, save, saveLogo, onSaved }: Props) {
   const t = useTranslations("owner");
   const common = useTranslations("common");
@@ -95,7 +89,7 @@ export function BrandingEditor({ restaurant: data, save, saveLogo, onSaved }: Pr
 
   const form = useForm<BrandingValues>({
     resolver: zodResolver(brandingSchema),
-    defaultValues: { primaryColor: FALLBACK_COLOR, secondaryColor: "", defaultLanguage: "Ar", kitchenScene: "GRILL" },
+    defaultValues: { primaryColor: FALLBACK_COLOR, secondaryColor: "", defaultLanguage: "Ar" },
   });
   const { reset } = form;
   useEffect(() => {
@@ -104,7 +98,6 @@ export function BrandingEditor({ restaurant: data, save, saveLogo, onSaved }: Pr
       primaryColor: data.primaryColor ?? FALLBACK_COLOR,
       secondaryColor: data.secondaryColor ?? "",
       defaultLanguage: data.defaultLanguage === "En" ? "En" : "Ar",
-      kitchenScene: toKitchenScene(data.kitchenScene),
     });
   }, [data, reset]);
 
@@ -115,7 +108,6 @@ export function BrandingEditor({ restaurant: data, save, saveLogo, onSaved }: Pr
       primaryColor: values.primaryColor,
       secondaryColor: values.secondaryColor || null,
       defaultLanguage: values.defaultLanguage,
-      kitchenScene: values.kitchenScene,
     };
     try {
       await save(body);
@@ -149,8 +141,12 @@ export function BrandingEditor({ restaurant: data, save, saveLogo, onSaved }: Pr
   const message = (key: string | undefined) => (key ? (tv.has(key) ? tv(key) : key) : undefined);
 
   return (
-    <div className="grid max-w-xl gap-8">
-      <form className="grid gap-5" noValidate onSubmit={(event) => void submit(event)}>
+    <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
+      <form
+        className="grid min-w-0 gap-3 rounded-card border border-line bg-surface p-4"
+        noValidate
+        onSubmit={(event) => void submit(event)}
+      >
         {error ? <Notice>{error}</Notice> : null}
         {saved ? <Notice tone="success">{t("brandingSaved")}</Notice> : null}
         <Controller
@@ -188,23 +184,6 @@ export function BrandingEditor({ restaurant: data, save, saveLogo, onSaved }: Pr
             <option value="En">English</option>
           </select>
         </div>
-        <fieldset className="grid gap-3">
-          <legend className="font-semibold text-strong">{t("kitchenScene")}</legend>
-          <p className="text-sm text-muted">{t("kitchenHint")}</p>
-          <div className="ks-pick">
-            {KITCHEN_SCENES.map((scene) => (
-              <label key={scene} className="ks-option">
-                <span className="ks-preview">
-                  <KitchenScene scene={scene} heat={3} />
-                </span>
-                <span className="ks-option-name">
-                  <input type="radio" value={scene} data-testid={`scene-${scene}`} {...form.register("kitchenScene")} />
-                  {t(`scenes.${scene}`)}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
         <Button type="submit" className="justify-self-start" disabled={form.formState.isSubmitting || !data}>
           {common("save")}
         </Button>

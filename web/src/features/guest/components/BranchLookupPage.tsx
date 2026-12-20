@@ -7,11 +7,10 @@ import { ApiError } from "@/shared/api/errors";
 import { Button } from "@/shared/ui/Button";
 import { Field } from "@/shared/ui/Field";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
-import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { Notice } from "@/shared/ui/Notice";
 import { claimLatestBranchOrder, fetchBranch, lookupBranchOrder } from "../api/guestApi";
 import { BrandSplash } from "./BrandSplash";
-import "@/styles/kitchen.css";
+import "@/styles/queue.css";
 
 export function BranchLookupPage({ branchId, manual }: { branchId: string; manual: boolean }) {
   const t = useTranslations("branchQr");
@@ -51,7 +50,6 @@ export function BranchLookupPage({ branchId, manual }: { branchId: string; manua
       {/* Covers the claim; on success the guest page continues it, on failure it fades to the form. */}
       {manual ? null : <BrandSplash done={!opening} />}
       <div className="flex justify-end gap-2">
-        <ThemeSwitch />
         <LanguageSwitch />
       </div>
       {opening ? null : branch.isPending ? (

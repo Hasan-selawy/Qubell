@@ -13,6 +13,7 @@ internal sealed class BranchConfiguration : IEntityTypeConfiguration<Branch>
         builder.HasKey(b => b.Id);
         builder.Property(b => b.Id).ValueGeneratedNever();
         builder.Property(b => b.ReviewUrl).HasMaxLength(2048);
+        builder.Property(b => b.SocialUrl).HasMaxLength(2048);
         builder.Property(b => b.CreatedAt).HasDefaultValueSql("now()");
         builder.Property(b => b.UpdatedAt).HasDefaultValueSql("now()");
 

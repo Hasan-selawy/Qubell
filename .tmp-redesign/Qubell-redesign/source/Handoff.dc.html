@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Implementation handoff</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb" style="width: 1440px; min-height: 3900px; padding: 56px 64px; display: flex; flex-direction: column; gap: 44px">
+  <header style="display: flex; flex-direction: column; gap: 10px; border-bottom: 3px solid var(--ink); padding-bottom: 20px">
+    <span class="qb-eye">Implementation handoff · a design brief, not a deployment</span>
+    <h1 class="qb-d" style="font-size: 44px">Restyle the components. Leave the behaviour alone.</h1>
+    <p class="qb-muted" style="font-size: 17px; max-width: 900px">Feature architecture, API contracts, auth, CSRF, tenant boundaries, Web Push, order revisions and idempotency, the static branch QR and public-origin handling all stay as they are. The demo keeps reusing the guest component.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="qb-d" style="font-size: 30px">1 · Pages and components</h2>
+    <div>
+      <div class="ho-r" data-h="1" data-c="a"><span>Surface</span><span>Boards on this canvas</span><span>Source to change</span></div>
+      <sc-for list="{{map}}" as="r" hint-placeholder-count="10"><div class="ho-r" data-c="a"><span><b>{{r.a}}</b></span><span>{{r.b}}</span><span><span class="qb-ltr" style="font-size: 14px">{{r.c}}</span></span></div></sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="qb-d" style="font-size: 30px">2 · Responsive, right-to-left and theme rules</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+      <sc-for list="{{rules}}" as="g" hint-placeholder-count="3">
+        <div style="border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+          <b class="qb-d" style="font-size: 20px">{{g.t}}</b>
+          <ul style="margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px"><sc-for list="{{g.items}}" as="i" hint-placeholder-count="5"><li>{{i}}</li></sc-for></ul>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="qb-d" style="font-size: 30px">3 · State matrix</h2>
+    <div>
+      <div class="ho-r" data-h="1" data-c="b"><span>Surface</span><span>States designed</span><span>Where</span></div>
+      <sc-for list="{{states}}" as="r" hint-placeholder-count="6"><div class="ho-r" data-c="b"><span><b>{{r.a}}</b></span><span>{{r.b}}</span><span>{{r.c}}</span></div></sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="qb-d" style="font-size: 30px">4 · Exact action behaviour</h2>
+    <div>
+      <div class="ho-r" data-h="1" data-c="c"><span>Action</span><span>Who</span><span>What it does, and what it must not do</span></div>
+      <sc-for list="{{actions}}" as="r" hint-placeholder-count="14"><div class="ho-r" data-c="c"><span><b>{{r.a}}</b></span><span>{{r.b}}</span><span>{{r.c}}</span></div></sc-for>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 class="qb-d" style="font-size: 30px">5 · Proposals beyond today's app</h2>
+      <sc-for list="{{proposals}}" as="p" hint-placeholder-count="7">
+        <div class="qb-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap"><b>{{p.t}}</b><span class="qb-chip">{{p.k}}</span></div><span class="qb-muted" style="font-size: 14px">{{p.d}}</span></div>
+      </sc-for>
+      <div class="qb-ban" data-k="warn"><span><b>Deliberately not added:</b> pricing, self-service sign-up, a works-with-every-POS claim, time estimates, guest accounts, Add branch, a cashier numbering switch, and any guest button that notifies the counter.</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 class="qb-d" style="font-size: 30px">6 · What this prototype simulates</h2>
+      <ul style="margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><sc-for list="{{sim}}" as="i" hint-placeholder-count="6"><li>{{i}}</li></sc-for></ul>
+      <h2 class="qb-d" style="font-size: 30px; margin-top: 16px">7 · Before shipping</h2>
+      <ul style="margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><sc-for list="{{checks}}" as="i" hint-placeholder-count="5"><li>{{i}}</li></sc-for></ul>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = (a, b, c) => ({ a: a, b: b, c: c });
+    return {
+      map: [
+        T('Landing', 'Landing · desktop and 390, English and Arabic', 'web/src/app/(marketing)/page.tsx · _components/ · styles/landing.css'),
+        T('Guest order page', 'Guest (live), Guest · every state, Guest · small widths', 'features/guest/components/GuestOrderPage.tsx · waiting-game components · guest hooks · styles/guest.css'),
+        T('Branch QR lookup', 'Branch QR lookup (live) and its states', 'features/guest/components/BranchLookupPage.tsx'),
+        T('Cashier', 'Cashier board (live), states, 390', 'features/counter/components/ · hooks and API adapter (unchanged)'),
+        T('Owner', 'Owner workspace (live), views and states, 390', 'features/owner/components/'),
+        T('Open demo', 'Interactive prototype, journey, start/limit/expiry, 390', 'features/demo/components/DemoBoard.tsx (keeps importing the guest component)'),
+        T('Finder and sign-in', 'Restaurant finder and sign-in', 'features/auth/components/'),
+        T('Platform admin', 'Platform admin · restaurants', 'features/admin/components/ (reuses the owner shell, table, dialog and fields)'),
+        T('Tokens and shared UI', 'Design system · Line & Bell', 'styles/tokens.css · globals.css · shared/ui/'),
+        T('Copy', 'The copy table inside each live board', 'i18n/messages/en.json · ar.json (schema.d.ts is generated; never hand-edited)')
+      ],
+      rules: [
+        { t: 'Responsive', items: [
+          'Layouts respond to their container: cashier switches to Preparing and Ready tabs under 720 px and compresses between 720 and 1040; owner stacks under 820; landing under 900; the demo shows one pane under 900 with a live status bar.',
+          'Designed at 390 × 844 and 1440 × 1000; checked at 320, 360, 430 and tablet width.',
+          'No page-level horizontal scroll. Owner rows and cashier history wrap instead of shrinking a table.',
+          'The order number scales with the screen and steps down at five and seven digits.',
+          'Touch targets are 44 px or more; cashier primary actions are 64 px.'
+        ] },
+        { t: 'Arabic and right-to-left', items: [
+          'dir and lang are set on the root; spacing and borders use logical properties only.',
+          'Order numbers, clock times, URLs, emails and hex values are isolated left-to-right.',
+          'The queue rail mirrors: the guest starts at the inline start, the counter is at the inline end.',
+          'Queue wording has five Arabic forms: 0, 1, 2, 3 to 10, and 11 or more.',
+          'No letter-spacing or uppercase on Arabic. Arabic is one pixel larger with 1.8 line height.'
+        ] },
+        { t: 'Theme and branding', items: [
+          'Guest, cashier, owner and demo ship light and dark from one token set.',
+          'Landing: light by default and follows the system setting, with no toggle in the navigation (proposal).',
+          'The Ready surface is the same in both themes.',
+          'The restaurant colour fills the guest band only; its text colour is chosen by contrast.',
+          'Status is always a shape and a word as well as a colour.'
+        ] }
+      ],
+      states: [
+        T('Guest', 'Checking · Preparing with alerts off, setting up, on, denied, unsupported, failed, after reload · queue 3, 2, 1, You\'re next, more than five, unavailable · Ready (followed and not) · Collected (with and without review link) · link unavailable · cancelled (demo) · offline with last known state · Memory Match · Catch It', 'Guest · every state, cells 1 to 27'),
+        T('Branch lookup', 'Empty · invalid · pending · not found · rate limited · connection failure · success · branch unavailable', 'Branch QR lookup · states'),
+        T('Cashier', 'Board with automatic and manual numbering · QR slip · QR failed after create · request pending · cancel confirmation · history with undo · reset confirm and blocked · reconnecting · request failed · changed by another cashier · action no longer valid · empty · loading', 'Cashier · states, 18 cells'),
+        T('Owner', 'Orders: default, filtered, loading, empty, error · Reports: ranges, missing durations, loading, empty, export pending and failed · Branding: default, validation, saved · Branches: default, password dialog and outcome, QR preview and error, none', 'Owner · views and states, 24 cells'),
+        T('Demo', 'Starting · start failed · running through the eight-step journey · review-link example · order limit · expired · ended', 'Journey and Open demo · start, limit and expiry'),
+        T('Auth', 'Finder and not found · cashier and owner sign-in · incorrect credentials · throttled · session expired · forbidden role · restaurant unavailable', 'Restaurant finder and sign-in')
+      ],
+      actions: [
+        T('Try it now', 'Prospect', 'Links to /demo?start=1, where the session is created. The landing page creates nothing when loaded or prefetched. (On this canvas it opens the demo board.)'),
+        T('Talk to us', 'Prospect, owner', 'mailto:info@qubell.store. No WhatsApp number or booking link.'),
+        T('Follow my order', 'Guest', 'The one user gesture that unlocks sound and, where supported, requests notification permission and subscribes. Nothing is requested on page load.'),
+        T('Stop alerts', 'Guest', 'Ends sound and notifications for this order on this phone.'),
+        T('Got it, stop alerts', 'Guest, Ready', 'Replaces the "On my way" wording. Stops alerts only. It does not tell the cashier anything and does not mark the order collected.'),
+        T('New order (automatic)', 'Cashier', 'Assigns the next number and opens the QR slip. Shortcut N outside inputs and dialogs. A retry after a lost response must not create a second order.'),
+        T('Create order (manual)', 'Cashier', 'Validates a positive whole number and keeps the unavailable-number error, then opens the QR slip. The numbering mode is not switchable here.'),
+        T('Mark ready', 'Cashier', 'Preparing to Ready. Alert delivery starts where the guest enabled it.'),
+        T('Undo ready', 'Cashier', 'Ready back to Preparing. Later guests\' counts can go up again, because position follows creation order.'),
+        T('Collected', 'Cashier', 'Ready to Collected and into History. Starts the 180-second undo window, which is never shown as a preparation estimate.'),
+        T('Undo collection', 'Cashier', 'Back to Ready within 180 seconds. At or after 180 seconds the action is gone and a late attempt gets a clear message.'),
+        T('Cancel', 'Cashier', 'Always confirmed. Preparing or Ready to Cancelled, kept in History, guest access revoked. No undo.'),
+        T('Reset numbering', 'Cashier', 'Confirmed. The next run starts at 1 and History is kept. Blocked while orders are open or a collection can still be undone.'),
+        T('Export CSV', 'Owner', 'Exports the selected period and branch. Pending and failure are shown on the button and above the results.'),
+        T('Reset counter password', 'Owner', 'Dialog with validation, then an outcome banner naming the branch.'),
+        T('End demo', 'Prospect', 'Revokes the session\'s cashier access and guest links, then offers a fresh start.')
+      ],
+      proposals: [
+        { t: 'Uploaded logo in the guest header', k: 'Needs wiring', d: 'A logo slot with initials fallback is designed. Upload exists in owner settings, but the stored logo is not yet passed to the guest page.' },
+        { t: 'Complete, searchable admin branch directory', k: 'Needs new API', d: 'Today the branch view relies on branches known on the device or a typed ID. Not drawn as shipped.' },
+        { t: 'Live guest preview in Branding', k: 'Front end only', d: 'Renders the real guest component with unsaved colours and language.' },
+        { t: 'Contrast read-out for the brand colour', k: 'Front end only', d: 'Shows the ratio and which text colour the band will use.' },
+        { t: '"Sound needs one more tap" after a reload', k: 'Front end only', d: 'Uses the existing subscription and audio state; no new permission prompt.' },
+        { t: 'Landing follows the system theme', k: 'Styles only', d: 'The current landing is light-oriented; the tokens already cover dark.' },
+        { t: 'Changa and Rubik typefaces', k: 'Brand decision', d: 'The brand sheet specifies Inter and IBM Plex Sans Arabic. Switching back is two font variables and the font link.' }
+      ],
+      sim: [
+        'There is no server here. Orders live in the page; SignalR, the roughly 3-second demo polling, Web Push and sound are not run.',
+        'Follow my order imitates set-up with a short delay and never asks the browser for permission.',
+        'QR codes are sample patterns marked SAMPLE and cannot be scanned. Tokens, URLs and credentials are placeholders.',
+        'Printing, CSV download, file upload and the N shortcut are drawn but not wired.',
+        'Layali Cafe, its branches and every figure in Reports are fictional.',
+        'The live demo board enforces the 20-order limit; its expiry counter ticks once a minute.'
+      ],
+      checks: [
+        'Read the repository instructions first; use the pinned package versions.',
+        'Run lint, typecheck, build and the existing behaviour tests in web/e2e/.',
+        'Walk the guest, cashier, owner and demo journeys on a phone, in Arabic and in both themes.',
+        'Confirm contrast for the guest band with light and dark restaurant colours.',
+        'Report only the tests and screenshots that were actually run and captured.'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
