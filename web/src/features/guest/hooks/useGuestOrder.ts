@@ -70,12 +70,30 @@ export function useGuestOrder(token: string, demo = false) {
   );
   const invalid = query.error instanceof ApiError && query.error.status === 404;
 
+  useEffect(() => {
+    if (!demo || typeof BroadcastChannel === "undefined") return;
+    const channel = new BroadcastChannel("qubell-demo");
+    channel.onmessage = () => {
+      void client.invalidateQueries({ queryKey: key });
+    };
+    return () => channel.close();
+  }, [demo, client, key]);
+
   useOrdersHub({
     enabled: !demo && Boolean(order) && !invalid && status !== "CANCELLED",
     join: ["FollowOrder", token],
-    onChanged: (_orderId, revision) => {
+    onChanged: (orderId, revision) => {
       const current = client.getQueryData<GuestOrder>(key);
-      if (!current || revision > current.revision) void client.invalidateQueries({ queryKey: key });
+      if (!current || (orderId === current.orderId ? revision > current.revision : current.status === "PREPARING")) {
+        void client.invalidateQueries({ queryKey: key });
+      }
+    },
+    onQueueChanged: () => {
+      const current = client.getQueryData<GuestOrder>(key);
+      if (!current || current.status === "PREPARING") void client.invalidateQueries({ queryKey: key });
+    },
+    onSync: () => {
+      void client.invalidateQueries({ queryKey: key });
     },
   });
 

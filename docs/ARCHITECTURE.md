@@ -53,7 +53,7 @@ Next.js App Router in `web/` is UI only (`output: "standalone"`, `images.unoptim
 
 Server Components render the landing page, the tenant layout's branding, and the guest shell. Signed-in pages are Client Components. They call the API through `openapi-fetch` and the generated `src/shared/api/schema.d.ts` (`pnpm api:types`). Writes send `X-XSRF-TOKEN`; the browser adds `Origin`. The tenant layout loads branding with `node:http` so the restaurant's Host header reaches the API. `fetch` drops that header, and `TenantHostOnly` would answer 404.
 
-The browser connects to `/hubs/orders`. Counters call `JoinBranch`, guests call `FollowOrder`, and `Changed` refetches the TanStack Query cache. A short poll is the safety net when the socket is down.
+The browser connects to `/hubs/orders`. Counters call `JoinBranch`, owners call `JoinRestaurant`, guests call `FollowOrder`, and `Changed` / `QueueChanged` (plus reconnect catch-up) refetch the TanStack Query cache. Polling remains the safety net when the socket is down.
 
 `next-intl` keeps the language out of the URL. Arabic is the default; the choice is the `qubell-locale` cookie. `<html lang dir>` follows it, and layout uses logical Tailwind properties. Light and dark follow the `qubell-theme` cookie and `data-theme`; with no cookie the page is light, whatever the OS setting.
 
@@ -67,10 +67,10 @@ Phases 1–5 are implemented. Playwright covers guest, counter, owner, and admin
 
 ## Phase 4 real-time and workers
 
-- **Hub:** `/hubs/orders`. Counters call `JoinBranch` (cookie Branch role) into `branch:{id}`. Guests call `FollowOrder(token)` into `order:{id}` on the tenant host. Clients receive `Changed(orderId, revision)` and reload from the API (waiting games stay driven by those live updates).
-- **Signals:** `SignalROrderSignals` publishes to both the branch and order groups after each order commit.
+- **Hub:** `/hubs/orders`. Counters call `JoinBranch` (cookie Branch role) into `branch:{id}`. Owners call `JoinRestaurant` (cookie Owner role) into `restaurant:{id}`. Guests call `FollowOrder(token)` into `order:{id}` and `branch-queue:{branchId}` on the tenant host. Clients receive `Changed(orderId, revision)` and `QueueChanged()` and reload from the API (waiting games stay driven by those live updates).
+- **Signals:** `SignalROrderSignals` publishes to the branch, restaurant, order, and branch-queue groups in parallel after each order commit.
 - **Outbox:** READY writes the order, event, and outbox row in one transaction; `UnitOfWork` issues `pg_notify('outbox')` before commit. Claim uses `FOR UPDATE SKIP LOCKED`. Dispatch re-checks READY + revision, sends Web Push, records `push_deliveries`, deletes 404/410 subscriptions, retries 5s/15s/45s up to 5 attempts, and expires after 10 minutes.
-- **Workers:** NotificationWorker listens for notify (15s poll fallback) and runs `IOutboxDispatchService`. MaintenanceWorker runs hourly cleanup for old deliveries, expired subscriptions/guest links/sessions, old throttles, and processed outbox rows.
+- **Workers:** NotificationWorker listens for notify (2s poll fallback) and runs `IOutboxDispatchService`. MaintenanceWorker runs hourly cleanup for old deliveries, expired subscriptions/guest links/sessions, old throttles, and processed outbox rows.
 - **Push payload:** title = restaurant name; body from `PushTexts` resx; icon = public logo URL when present; badge = `/icons/badge-96.png`; tag = order id. Endpoints are never logged.
 
 ## Phase 3 foundation
@@ -87,7 +87,7 @@ Admin provisions tenants and branch accounts, archives/restores, and changes num
 
 ## Phase 3 orders
 
-Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 180 seconds. READY saves event and outbox atomically; NotificationWorker dispatches Web Push. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
+Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 30 seconds (`OrderPolicy.CollectionUndoWindow`, matching `DemoService` and frontend `UNDO_COLLECT_SECONDS`). READY saves event and outbox atomically; NotificationWorker dispatches Web Push. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
 
 ## Phase 3 guests and push subscriptions
 

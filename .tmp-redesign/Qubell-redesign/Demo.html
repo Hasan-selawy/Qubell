@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open demo · interactive prototype · Qubell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&amp;family=El+Messiri:wght@600;700&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="qb.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="Demo"><div data-dc-tpl="3" class="qb dm" lang="en" dir="ltr" data-theme="light" data-pane="counter" style="height: 1000px;">
+  <header data-dc-tpl="4" class="dm-bar">
+    <a data-dc-tpl="5" class="qb-mark" href="Main.html" aria-label="Back to Qubell"><i data-dc-tpl="6"></i>Qubell</a>
+    <span data-dc-tpl="7" class="qb-chip" data-s="ready"><span class="sc-interp">Demo</span></span>
+    <span data-dc-tpl="8" class="qb-muted dm-hide-s" style="font-size: 14px;"><span class="sc-interp">A private sandbox. Nothing here touches a real restaurant.</span></span>
+    <div data-dc-tpl="9" class="ct-end">
+      
+        <span data-dc-tpl="11" class="dm-meter"><span class="sc-interp">Orders 0 of 20</span></span>
+        <span data-dc-tpl="12" class="dm-meter"><span class="sc-interp">Ends in about 28 min</span></span>
+      
+      <button data-dc-tpl="13" class="qb-tog" aria-label="التبديل إلى العربية"><span class="sc-interp">ع</span></button>
+      <button data-dc-tpl="14" class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+      <a data-dc-tpl="15" class="qb-btn dm-hide-s" data-v="quiet" data-z="sm" href="Main.html"><span class="sc-interp">Back to Qubell</span></a>
+      <button data-dc-tpl="17" class="qb-btn" data-v="line" data-z="sm"><span class="sc-interp">End demo</span></button>
+    </div>
+  </header>
+  <div data-dc-tpl="18" class="qb-rule"></div>
+
+  
+
+  
+    <div data-dc-tpl="32" class="dm-body">
+      <div data-dc-tpl="33" class="dm-counter"><div class="sc-host" data-sc-name="Counter" data-dc-tpl="34"><div data-dc-tpl="3" class="qb ct" lang="en" dir="ltr" data-theme="light" style="height: 900px;">
+  <header data-dc-tpl="4" class="ct-bar">
+    <span data-dc-tpl="5" class="qb-mark" style="font-size: 20px;"><i data-dc-tpl="6"></i><span data-dc-tpl="7" class="ct-hide-s">Qubell</span></span>
+    <span data-dc-tpl="8" class="ct-where"><b data-dc-tpl="9"><span class="sc-interp">Layali Cafe</span></b><span data-dc-tpl="10"><span class="sc-interp">Demo counter</span></span></span>
+    <span data-dc-tpl="11" class="ct-conn" data-k="on" role="status"><i data-dc-tpl="12"></i><span class="sc-interp">Live</span></span>
+    <div data-dc-tpl="13" class="ct-end">
+      <div data-dc-tpl="14" class="qb-seg">
+        <button data-dc-tpl="15" aria-pressed="true"><span class="sc-interp">Board</span></button>
+        <button data-dc-tpl="16" aria-pressed="false"><span class="sc-interp">History</span></button>
+      </div>
+      
+    </div>
+  </header>
+  <div data-dc-tpl="21" class="qb-rule"></div>
+
+  
+
+  <div data-dc-tpl="28" class="ct-body">
+    
+      <aside data-dc-tpl="30" class="ct-new">
+        
+        
+          <div data-dc-tpl="38" style="display: flex; flex-direction: column; gap: 10px;">
+            <label data-dc-tpl="39" class="qb-label" style="margin: 0px;"><span class="sc-interp">Receipt number</span>
+              <input data-dc-tpl="40" class="qb-input" inputmode="numeric" autocomplete="off" placeholder="141" aria-invalid="false" value="" style="margin-top: 6px; font: 800 28px var(--fd); min-height: 64px; direction: ltr;">
+            </label>
+            
+            <button data-dc-tpl="43" class="qb-btn" data-v="ink" data-z="xl" data-w="full"><span class="sc-interp">Create order</span></button>
+            <p data-dc-tpl="44" class="qb-help ct-xtra" style="margin: 0px;"><span class="sc-interp">Any number works in the demo. Press Enter to create.</span></p>
+          </div>
+        
+        
+        
+        
+      </aside>
+
+      <section data-dc-tpl="56" class="ct-cols" data-tab="preparing">
+        <div data-dc-tpl="57" class="qb-seg ct-tabs">
+          <button data-dc-tpl="58" aria-pressed="true"><span class="sc-interp">Preparing</span> · <span class="sc-interp">0</span></button>
+          <button data-dc-tpl="59" aria-pressed="false"><span class="sc-interp">Ready</span> · <span class="sc-interp">0</span></button>
+        </div>
+        <div data-dc-tpl="60" class="ct-col" data-c="preparing">
+          <h2 data-dc-tpl="61" class="ct-colh"><i data-dc-tpl="62" class="qb-g" data-s="preparing"></i><span class="sc-interp">Preparing</span><span data-dc-tpl="63" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+          <div data-dc-tpl="70" class="ct-empty"><span class="sc-interp">No open orders. Create one to start.</span></div>
+          
+        </div>
+        <div data-dc-tpl="87" class="ct-col" data-c="ready">
+          <h2 data-dc-tpl="88" class="ct-colh"><i data-dc-tpl="89" class="qb-g" data-s="ready"></i><span class="sc-interp">Ready</span><span data-dc-tpl="90" class="ct-count qb-ltr"><span class="sc-interp">0</span></span></h2>
+          
+          <div data-dc-tpl="96" class="ct-empty"><span class="sc-interp">Nothing waiting for pickup.</span></div>
+          
+        </div>
+      </section>
+    
+
+    
+  </div>
+
+  
+
+  </div></div></div>
+      <aside data-dc-tpl="35" class="dm-phone" aria-label="Guest's phone">
+        <div data-dc-tpl="36" style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+          <span data-dc-tpl="37" class="qb-eye"><span class="sc-interp">Guest's phone</span></span>
+          
+        </div>
+        <div data-dc-tpl="42" class="dm-frame">
+          
+          
+            <div data-dc-tpl="46" class="dm-none">
+              <span data-dc-tpl="47" class="qb-g" data-s="preparing" style="font-size: 40px; align-self: center; color: var(--ink-2);"></span>
+              <h2 data-dc-tpl="48" class="qb-d" style="font-size: 26px;"><span class="sc-interp">No order on this phone yet</span></h2>
+              <p data-dc-tpl="49" class="qb-muted"><span class="sc-interp">Create an order at the counter. Its guest page opens here.</span></p>
+            </div>
+          
+        </div>
+        <a data-dc-tpl="50" class="qb-btn" data-v="line" data-z="sm" href="Guest.html"><span class="sc-interp">No second phone? Open the guest page</span></a>
+        <p data-dc-tpl="51" class="qb-muted" style="font-size: 13px; text-align: center; max-width: 340px;"><span class="sc-interp">Updates about every 3 seconds. The demo plays sound only and never sends notifications. A real phone can scan the QR on any order's slip.</span></p>
+      </aside>
+    </div>
+    <button data-dc-tpl="52" class="dm-peek"><span data-dc-tpl="53"><span class="sc-interp">Guest phone: no order yet</span></span><span data-dc-tpl="54" aria-hidden="true"><span class="sc-interp">›</span></span></button>
+  </div></div></div>
+</body>
+</html>

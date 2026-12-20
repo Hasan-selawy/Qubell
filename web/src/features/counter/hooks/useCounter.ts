@@ -21,6 +21,9 @@ export function useActiveOrders() {
     onChanged: () => {
       void client.invalidateQueries({ queryKey: ["counter"] });
     },
+    onSync: () => {
+      void client.invalidateQueries({ queryKey: ["counter"] });
+    },
   });
   return { query, hub };
 }

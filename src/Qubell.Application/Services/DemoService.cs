@@ -76,7 +76,7 @@ public sealed class DemoService(IDemoRepository repository, IUnitOfWork uow, IDe
             var order = orders.SingleOrDefault(o => o.Id == id);
             if (order is null) return Task.FromResult(Fail<OrderResponse>(ErrorType.NotFound, "order.not_found"));
             if (order.Revision != request.ExpectedRevision) return Task.FromResult(Fail<OrderResponse>(ErrorType.Conflict, "STALE_ORDER"));
-            var valid = action switch { "ready" => order.Status == "PREPARING", "undo-ready" => order.Status == "READY", "collect" => order.Status == "READY", "undo-collect" => order.Status == "COLLECTED" && order.CollectedAt.HasValue && Now < order.CollectedAt.Value.AddMinutes(3), "cancel" => order.Status is "PREPARING" or "READY", _ => false };
+            var valid = action switch { "ready" => order.Status == "PREPARING", "undo-ready" => order.Status == "READY", "collect" => order.Status == "READY", "undo-collect" => order.Status == "COLLECTED" && order.CollectedAt.HasValue && Now < order.CollectedAt.Value + OrderPolicy.CollectionUndoWindow, "cancel" => order.Status is "PREPARING" or "READY", _ => false };
             if (!valid) return Task.FromResult(Fail<OrderResponse>(ErrorType.Conflict, "INVALID_TRANSITION"));
             switch (action)
             {

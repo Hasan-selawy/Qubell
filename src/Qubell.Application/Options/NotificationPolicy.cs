@@ -12,7 +12,7 @@ public static class NotificationPolicy
 
     public static readonly TimeSpan StaleAfter = TimeSpan.FromMinutes(10);
 
-    public static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(15);
+    public static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(2);
 
     public static TimeSpan RetryDelay(int attempt) => attempt switch
     {

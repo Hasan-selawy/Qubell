@@ -16,6 +16,8 @@
   --color-muted: var(--text-muted);
   --color-brand: var(--brand);
   --color-on-brand: var(--on-brand);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
   --color-brand-text: var(--brand-text);
   --color-brand-soft: var(--brand-soft);
   --color-warn: var(--warn-fg);

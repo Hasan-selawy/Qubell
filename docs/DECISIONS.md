@@ -67,7 +67,7 @@ Admin provisions tenants and branch accounts, archives/restores, and changes num
 
 ## Phase 3 orders
 
-Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 180 seconds. READY saves event and outbox atomically; Phase 4 dispatch is deferred. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
+Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 30 seconds (updated 2026-12-20; branch QR claim remains 3 minutes). READY saves event and outbox atomically; Phase 4 dispatch is deferred. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
 
 ## Phase 3 guests and push subscriptions
 
@@ -102,7 +102,7 @@ Phase 3 verification (2026-11-04): exact CI restore, warning-as-error build, for
 - Outbox/cleanup repositories ignore tenant query filters and take explicit restaurant ids so workers can run with `NullCurrentTenant` bypass.
 - Claim uses `Database.SqlQuery` for `UPDATE … RETURNING` because EF cannot compose global filters over non-composable SQL.
 - Push click URL does not embed the guest token (tokens are hashed only); the service worker (Phase 5) opens/focuses the existing `/o/{token}` client using payload `orderId`/`tag`.
-- Hub FollowOrder/JoinBranch behaviour is covered with unit tests (pager.Net style). WebApplicationFactory SignalR clients rewrite Host to localhost, which breaks tenant resolution; broadcast targeting is covered by `SignalROrderSignals` unit tests plus READY signal recording integration tests.
+- Hub FollowOrder/JoinBranch/JoinRestaurant behaviour is covered with unit tests (pager.Net style). WebApplicationFactory SignalR clients rewrite Host to localhost, which breaks tenant resolution; broadcast targeting is covered by `SignalROrderSignals` unit tests plus READY signal recording integration tests.
 - No new package versions beyond section 11; `Lib.Net.Http.WebPush` is referenced from Infrastructure.
 
 ## 2026-11-04 — Phase 5 frontend

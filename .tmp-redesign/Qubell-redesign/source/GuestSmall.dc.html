@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest at small and large phone widths</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 1790px; min-height: 1010px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="4">
+    <div class="bd-cell" data-w="{{c.w}}">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="{{c.w}}"><dc-import name="Guest" cfg="{{c.cfg}}" hint-size="100%,844px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1790,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      cells: [
+        { w: '320', t: '320 · long restaurant name', d: 'Name clamps to two lines; four-digit number.', cfg: { state: 'preparing', ahead: 4, num: '1048', name: 'Layali Cafe & Specialty Roastery', branch: 'Abdoun Circle Terrace', alerts: 'on', h: 760 } },
+        { w: '360', t: '360 · Arabic, six-digit number', d: 'Number steps down a size and stays left-to-right.', cfg: { state: 'ready', num: '104592', lang: 'ar', name: 'مقهى ومحمصة ليالي للقهوة المختصة', branch: 'فرع دوّار عبدون', alerts: 'on', h: 800 } },
+        { w: '430', t: '430 · seven-digit number, dark', d: 'Rail tab abbreviates to the last three digits.', cfg: { state: 'preparing', ahead: 12, num: '1045920', theme: 'dark', h: 844 } },
+        { w: '320', t: '320 · Arabic, alerts denied', d: 'Banner wraps; button drops under the text.', cfg: { state: 'preparing', ahead: 2, lang: 'ar', alerts: 'denied', h: 760 } }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

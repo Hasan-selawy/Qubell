@@ -75,10 +75,10 @@ public sealed class OrderServiceTests
     }
 
     [Theory]
-    [InlineData(179, true)]
-    [InlineData(180, false)]
-    [InlineData(181, false)]
-    public async Task Undo_collection_has_exact_180_second_window(int seconds, bool allowed)
+    [InlineData(29, true)]
+    [InlineData(30, false)]
+    [InlineData(31, false)]
+    public async Task Undo_collection_has_exact_30_second_window(int seconds, bool allowed)
     {
         var ct = TestContext.Current.CancellationToken; var rid = Guid.NewGuid(); var bid = Guid.NewGuid(); var id = Guid.NewGuid();
         var clock = new FakeTimeProvider(); var collected = clock.GetUtcNow(); clock.Advance(TimeSpan.FromSeconds(seconds));
@@ -89,5 +89,37 @@ public sealed class OrderServiceTests
         var service = new OrderService(repo, Substitute.For<IRestaurantRepository>(), Substitute.For<IAccountRepository>(), uow, tenant, user, new CreateOrderRequestValidator(), new OrderChangeRequestValidator(), new ResetRunRequestValidator(), new SetNextNumberRequestValidator(), Options.Create(new AppOptions()), Substitute.For<IQrRenderer>(), signals, clock);
         var result = await service.ChangeAsync(id, "undo-collect", new OrderChangeRequest(0), ct); result.IsSuccess.ShouldBe(allowed);
         if (allowed) { await uow.Received(1).CommitAsync(ct); await signals.Received(1).ChangedAsync(rid, bid, id, 1, ct); } else { result.ErrorType.ShouldBe(ErrorType.Conflict); await uow.DidNotReceive().CommitAsync(ct); }
+    }
+
+    [Fact]
+    public async Task Reset_uses_30_second_undo_cutoff()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var rid = Guid.NewGuid();
+        var bid = Guid.NewGuid();
+        var clock = new FakeTimeProvider();
+        var now = clock.GetUtcNow();
+        var expectedCutoff = now.AddSeconds(-30);
+        var repo = Substitute.For<IOrderRepository>();
+        var uow = Substitute.For<IUnitOfWork>();
+        var user = Substitute.For<ICurrentUser>();
+        user.Kind.Returns("Branch");
+        user.BranchId.Returns(bid);
+        var tenant = Substitute.For<ICurrentTenant>();
+        tenant.RestaurantId.Returns(rid);
+        var counter = new BranchCounter { BranchId = bid, Run = 1, LastNumber = 5 };
+        repo.LockCounterAsync(rid, bid, ct).Returns(counter);
+        repo.BlockersAsync(rid, bid, expectedCutoff, ct).Returns(true, false);
+        var service = new OrderService(repo, Substitute.For<IRestaurantRepository>(), Substitute.For<IAccountRepository>(), uow, tenant, user,
+            new CreateOrderRequestValidator(), new OrderChangeRequestValidator(), new ResetRunRequestValidator(), new SetNextNumberRequestValidator(),
+            Options.Create(new AppOptions()), Substitute.For<IQrRenderer>(), Substitute.For<IOrderSignals>(), clock);
+
+        var blocked = await service.ResetAsync(new ResetRunRequest(1), ct);
+        blocked.IsSuccess.ShouldBeFalse();
+        blocked.Error!.Code.ShouldBe("order.reset_blocked");
+
+        var allowed = await service.ResetAsync(new ResetRunRequest(1), ct);
+        allowed.IsSuccess.ShouldBeTrue();
+        allowed.Data!.Run.ShouldBe(2);
     }
 }

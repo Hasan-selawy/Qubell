@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Restaurant finder and sign-in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 2700px; min-height: 2420px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="8">
+    <div class="bd-cell" data-w="{{c.w}}">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="{{c.w}}">
+        <div class="qb si" lang="{{c.lang}}" dir="{{c.dir}}" data-theme="{{c.theme}}">
+          <div class="si-top">
+            <span class="qb-mark" style="font-size:20px"><i></i>Qubell</span>
+            <span style="display:flex;gap:8px"><button class="qb-tog">{{c.langBtn}}</button><button class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button></span>
+          </div>
+          <div class="qb-rule"></div>
+          <div class="si-main">
+            <sc-if value="{{c.hasEye}}" hint-placeholder-val="{{false}}"><span class="qb-eye">{{c.eye}}</span></sc-if>
+            <h1 class="qb-d" style="font-size:34px">{{c.title}}</h1>
+            <sc-if value="{{c.hasSub}}" hint-placeholder-val="{{true}}"><p class="qb-muted">{{c.sub}}</p></sc-if>
+            <sc-if value="{{c.hasBan}}" hint-placeholder-val="{{false}}"><div class="qb-ban" data-k="{{c.banK}}" role="alert">{{c.ban}}</div></sc-if>
+            <sc-if value="{{c.isFinder}}" hint-placeholder-val="{{false}}">
+              <label class="qb-label" style="margin:0">{{c.f1}}<span class="si-slug"><input class="qb-input" value="{{c.v1}}" aria-invalid="{{c.inv}}"><span>.qubell.store</span></span></label>
+              <sc-if value="{{c.hasErr}}" hint-placeholder-val="{{false}}"><p class="qb-err" role="alert" style="margin:0">{{c.err}}</p></sc-if>
+              <div class="qb-seg" style="align-self:flex-start"><button aria-pressed="true">{{c.r1}}</button><button aria-pressed="false">{{c.r2}}</button></div>
+            </sc-if>
+            <sc-if value="{{c.isLogin}}" hint-placeholder-val="{{true}}">
+              <label class="qb-label" style="margin:0">{{c.f1}}<input class="qb-input" style="margin-top:6px" value="{{c.v1}}"></label>
+              <label class="qb-label" style="margin:0">{{c.f2}}<input class="qb-input" style="margin-top:6px" type="password" value="{{c.v2}}"></label>
+            </sc-if>
+            <button class="qb-btn" data-v="ink" data-z="lg" data-w="full" disabled="{{c.off}}">{{c.btn}}</button>
+            <sc-if value="{{c.hasBtn2}}" hint-placeholder-val="{{false}}"><button class="qb-btn" data-v="quiet" data-w="full">{{c.btn2}}</button></sc-if>
+            <sc-if value="{{c.hasFoot}}" hint-placeholder-val="{{true}}"><p class="qb-help" style="margin:0">{{c.foot}}</p></sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2700,"height":2420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (o) => {
+      const c = Object.assign({ w: '600', lang: 'en', theme: 'light', kind: 'login', eye: '', sub: '', ban: '', banK: '', err: '', foot: '', btn2: '', v1: '', v2: '', off: false }, o);
+      c.dir = c.lang === 'ar' ? 'rtl' : 'ltr';
+      c.langBtn = c.lang === 'ar' ? 'EN' : 'ع';
+      c.hasEye = !!c.eye; c.hasSub = !!c.sub; c.hasBan = !!c.ban; c.hasErr = !!c.err; c.hasFoot = !!c.foot; c.hasBtn2 = !!c.btn2;
+      c.isFinder = c.kind === 'finder'; c.isLogin = c.kind === 'login'; c.inv = c.err ? 'true' : 'false';
+      return c;
+    };
+    const finder = { kind: 'finder', title: 'Find your restaurant', sub: "Enter your restaurant's Qubell address, then choose how you sign in.", f1: 'Restaurant address', v1: 'layali', r1: 'Counter', r2: 'Owner', btn: 'Continue', foot: 'New to Qubell? Write to info@qubell.store.' };
+    const counter = { eye: 'Layali Cafe · layali.qubell.store', title: 'Counter sign-in', f1: 'Branch username', v1: 'abdoun', f2: 'Password', v2: 'samplepass', btn: 'Sign in', foot: 'Forgot the password? Your restaurant owner can reset it from Branches.' };
+    const owner = { eye: 'Layali Cafe · layali.qubell.store', title: 'Owner sign-in', f1: 'Username', v1: 'owner', f2: 'Password', v2: 'samplepass', btn: 'Sign in', foot: 'Forgot the password? Qubell support can reset it: info@qubell.store.' };
+    return {
+      cells: [
+        C(Object.assign({ t: 'Restaurant finder · /login', d: 'Slug plus role, then routed to that restaurant\'s own sign-in host.' }, finder)),
+        C(Object.assign({}, finder, { t: 'Finder · restaurant not found', d: 'Also used for an archived restaurant.', v1: 'layalli', err: "We couldn't find a restaurant at that address. Check the spelling." })),
+        C(Object.assign({ t: 'Cashier sign-in · /counter/login', d: 'Identifier and password. No self-service recovery.' }, counter)),
+        C(Object.assign({}, counter, { t: 'Incorrect credentials', d: 'One message for both fields; the password is cleared.', v2: '', banK: 'bad', ban: "That username or password isn't right." })),
+        C(Object.assign({ t: 'Owner sign-in · /owner/login', d: 'Same layout, different reset path.' }, owner)),
+        C(Object.assign({}, owner, { t: 'Throttled or locked out', d: 'Form disabled while the lock applies.', v2: '', off: true, banK: 'warn', ban: 'Too many attempts. Try again in a few minutes.' })),
+        C(Object.assign({}, counter, { t: 'Session expired', d: 'Returned to sign-in with the reason stated.', v2: '', ban: 'You were signed out after a while. Sign in to carry on.' })),
+        C({ t: 'Forbidden role', d: 'A cashier account opening an owner route.', kind: 'page', eye: 'Layali Cafe', title: "This account can't open the owner workspace", sub: 'You are signed in as counter staff for the Abdoun branch.', btn: 'Go to the counter board', btn2: 'Sign out' }),
+        C({ t: 'Restaurant unavailable', d: 'Unknown or archived tenant host.', kind: 'page', title: "This restaurant isn't available", sub: 'The address may be wrong, or the restaurant is no longer active on Qubell.', btn: 'Find another restaurant', foot: 'Need help? Write to info@qubell.store.' }),
+        C({ w: '390', lang: 'ar', t: '390 · Finder, Arabic', d: 'Address field stays left-to-right.', kind: 'finder', title: 'ابحث عن مطعمك', sub: 'أدخل عنوان مطعمك في Qubell، ثم اختر طريقة الدخول.', f1: 'عنوان المطعم', v1: 'layali', r1: 'الكاونتر', r2: 'المالك', btn: 'متابعة', foot: 'جديد على Qubell؟ راسلنا على info@qubell.store.' }),
+        C({ w: '390', lang: 'ar', theme: 'dark', t: '390 · Cashier sign-in, Arabic dark', d: 'Incorrect credentials.', eye: 'مقهى ليالي', title: 'دخول الكاونتر', f1: 'اسم مستخدم الفرع', v1: 'abdoun', f2: 'كلمة المرور', v2: '', btn: 'دخول', banK: 'bad', ban: 'اسم المستخدم أو كلمة المرور غير صحيحة.', foot: 'نسيت كلمة المرور؟ يستطيع مالك المطعم إعادة تعيينها من صفحة الفروع.' }),
+        C(Object.assign({}, owner, { w: '390', theme: 'dark', t: '390 · Owner sign-in, dark', d: '' }))
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

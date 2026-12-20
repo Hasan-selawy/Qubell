@@ -162,7 +162,7 @@ Admin provisions tenants and branch accounts, archives/restores, and changes num
 
 ## Phase 3 orders
 
-Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 180 seconds. READY saves event and outbox atomically; Phase 4 dispatch is deferred. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
+Order writes lock branch then branch_counters until commit. AUTO skips reserved numbers; MANUAL requires a positive unreserved receipt. Every transition takes expectedRevision. Undo collect expires exactly at 30 seconds (branch QR claim window stays 3 minutes). READY saves event and outbox atomically; Phase 4 dispatch is deferred. Idempotent retries consume no number and issue a fresh hashed guest link, except cancelled orders. QR GET issues a fresh 24-hour link because plaintext tokens are never stored. Reset requires expectedRun and no active/undoable orders. Lists are bounded to 100 rows. Repositories return scoped entities/read rows mapped by Application, preserving the dependency direction rather than referencing Application DTOs from Infrastructure.
 
 ## Phase 3 guests and push subscriptions
 
@@ -209,7 +209,7 @@ dotnet run --project src/Workers/Qubell.NotificationWorker
 dotnet run --project src/Workers/Qubell.MaintenanceWorker
 ```
 
-Hub endpoint: `/hubs/orders` (also routed by Caddy). Counters join `branch:{id}`; guests `FollowOrder` with their token into `order:{id}`.
+Hub endpoint: `/hubs/orders` (also routed by Caddy). Counters join `branch:{id}`; owners join `restaurant:{id}`; guests `FollowOrder` with their token into `order:{id}` and `branch-queue:{branchId}`.
 
 ### Verify READY → push
 

@@ -17,9 +17,9 @@ namespace Qubell.UnitTests.Orders;
 public sealed class DemoServiceTests
 {
     [Theory]
-    [InlineData(179, true)]
-    [InlineData(180, false)]
-    [InlineData(181, false)]
+    [InlineData(29, true)]
+    [InlineData(30, false)]
+    [InlineData(31, false)]
     public async Task Collection_undo_boundary(int seconds, bool allowed)
     {
         var ct = TestContext.Current.CancellationToken; var clock = new FakeTimeProvider(); var collected = clock.GetUtcNow(); clock.Advance(TimeSpan.FromSeconds(seconds));

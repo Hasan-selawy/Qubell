@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sitemap and role boundaries</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb" style="width: 1440px; min-height: 1200px; padding: 56px 64px; display: flex; flex-direction: column; gap: 32px">
+  <header style="display: flex; flex-direction: column; gap: 10px; border-bottom: 3px solid var(--ink); padding-bottom: 20px">
+    <span class="qb-eye">Sitemap · public URL patterns</span>
+    <h1 class="qb-d" style="font-size: 44px">Three hosts, five kinds of people.</h1>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+    <sc-for list="{{hosts}}" as="h" hint-placeholder-count="3">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <div style="background: var(--ink); color: var(--bg); border-radius: 14px; padding: 14px 18px"><b class="qb-ltr" style="font: 700 20px var(--fd)">{{h.host}}</b><div style="font-size: 14px; opacity: 0.85">{{h.note}}</div></div>
+        <sc-for list="{{h.groups}}" as="g" hint-placeholder-count="2">
+          <div class="qb-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap"><b class="qb-d" style="font-size: 20px">{{g.who}}</b><span class="qb-chip">{{g.auth}}</span></div>
+            <sc-for list="{{g.routes}}" as="r" hint-placeholder-count="3">
+              <div style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px">
+                <b class="qb-ltr" style="font-size: 15px">{{r.path}}</b>
+                <span class="qb-muted" style="font-size: 14px">{{r.what}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+
+  <section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+    <sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+      <div style="border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px"><b class="qb-d" style="font-size: 18px">{{r.t}}</b><p class="qb-muted" style="font-size: 14px">{{r.d}}</p></div>
+    </sc-for>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = (who, auth, routes) => ({ who: who, auth: auth, routes: routes.map((r) => ({ path: r[0], what: r[1] })) });
+    return {
+      hosts: [
+        { host: 'qubell.store', note: 'Marketing and the open demo', groups: [
+          G('Restaurant prospect', 'No sign-in', [['/', 'Landing. Cacheable; never creates a demo session.'], ['/demo?start=1 → /demo', 'Start route creates the isolated session, then the cashier and guest preview.'], ['/demo/o/{token}', 'Guest page for one demo order.']]),
+          G('Staff or owner', 'No sign-in yet', [['/login', 'Restaurant finder: slug and role, then on to that restaurant\'s host.']])
+        ] },
+        { host: '{restaurant}.qubell.store', note: 'One isolated tenant per restaurant', groups: [
+          G('Guest', 'No sign-in, ever', [['/o/{token}', 'One order: number, status, orders ahead, alerts. Expires after about 24 hours or on revocation.'], ['/b/{branchId}', 'Permanent branch QR: enter a receipt number to open that order.']]),
+          G('Cashier', 'Branch sign-in', [['/counter/login', 'Identifier and password.'], ['/counter', 'Active board for their own branch.'], ['/counter/history', 'Collected and cancelled orders; collection undo.']]),
+          G('Owner', 'Owner sign-in', [['/owner/login', 'Sign-in.'], ['/owner', 'Orders across branches, read-only.'], ['/owner/reports', 'Per-branch counts and durations; CSV.'], ['/owner/branding', 'Colours, default language, logo.'], ['/owner/branches', 'Review link, counter password, permanent QR.']])
+        ] },
+        { host: 'admin.qubell.store', note: 'Qubell operators only', groups: [
+          G('Platform admin', 'Email and password', [['/login', 'No authenticator step.'], ['/restaurants', 'Create, edit, archive and restore; numbering mode.'], ['/owners', 'Owner accounts: create, reset password, disable.'], ['/branches', 'Branches known on this device or by ID: reset password, archive, QR.']])
+        ] }
+      ],
+      rules: [
+        { t: 'Guests only watch', d: 'A guest never changes an order\'s status and never sees another order.' },
+        { t: 'Cashiers act on one branch', d: 'Create, Ready, Collected, Undo and Cancel, for their own branch only.' },
+        { t: 'Owners see, set and print', d: 'All branches of their restaurant. They do not operate orders or create branches.' },
+        { t: 'Admins provision', d: 'Restaurants, owners, branches and the numbering mode belong to Qubell operators.' },
+        { t: 'Tenants stay apart', d: 'No screen shows another restaurant\'s data. /t/[tenant] and /admin paths are internal, not destinations.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

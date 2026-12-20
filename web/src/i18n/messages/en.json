@@ -437,7 +437,7 @@
       },
       {
         "title": "Made a mistake? Undo it",
-        "body": "Send a ready order back to preparing, and undo a pickup within 3 minutes."
+        "body": "Send a ready order back to preparing, and undo a pickup within 30 seconds."
       }
     ],
     "copyright": "© 2026 Qubell"

@@ -1,6 +1,6 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useSignOut } from "@/features/auth/hooks/useAccount";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
 import { useNow } from "@/shared/hooks/useNow";
+import { useOrdersHub } from "@/shared/hooks/useOrdersHub";
 import { undoSecondsLeft } from "@/shared/lib/orders";
 import { AppHeader } from "@/shared/ui/AppHeader";
 import { Button } from "@/shared/ui/Button";
@@ -28,6 +29,7 @@ export function CounterHistory() {
   const tenant = useTenant();
   const scope = useWorkspacePrefix();
   const signOut = useSignOut("/counter/login");
+  const client = useQueryClient();
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const action = useOrderAction(setError);
@@ -36,6 +38,16 @@ export function CounterHistory() {
     queryFn: () => fetchOrderHistory(page, PAGE_SIZE),
     placeholderData: keepPreviousData,
     refetchInterval: 15000,
+  });
+  useOrdersHub({
+    enabled: history.isSuccess,
+    join: ["JoinBranch"],
+    onChanged: () => {
+      void client.invalidateQueries({ queryKey: HISTORY_KEY });
+    },
+    onSync: () => {
+      void client.invalidateQueries({ queryKey: HISTORY_KEY });
+    },
   });
 
   const items = history.data?.items ?? [];

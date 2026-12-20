@@ -18,6 +18,8 @@
   /* Bell fill with navy text. Teal is a fill only; readable teal text uses --brand-text. */
   --brand: #14bba6;
   --on-brand: #0b1220;
+  --secondary: #f8c437;
+  --on-secondary: #0b1220;
   --brand-text: #0f766e;
   --brand-soft: #d7f5f0;
   --focus: #0f766e;
@@ -53,6 +55,8 @@
     --text-muted: #94a3b8;
     --brand: #14bba6;
     --on-brand: #0b1220;
+    --secondary: #f8c437;
+    --on-secondary: #0b1220;
     --brand-text: #2dd4bf;
     --brand-soft: #0d3534;
     --focus: #22d3ee;
@@ -83,6 +87,8 @@
   --text-muted: #94a3b8;
   --brand: #14bba6;
   --on-brand: #0b1220;
+  --secondary: #f8c437;
+  --on-secondary: #0b1220;
   --brand-text: #2dd4bf;
   --brand-soft: #0d3534;
   --focus: #22d3ee;

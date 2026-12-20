@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useState, type ChangeEvent } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
-import { brandVariables } from "@/shared/lib/brand";
+import { applyBrandVars, brandVariables } from "@/shared/lib/brand";
 import { applyFieldErrors } from "@/shared/lib/forms";
 import { Button } from "@/shared/ui/Button";
 import { Field, inputClass } from "@/shared/ui/Field";
@@ -22,10 +22,7 @@ type BrandingRequest = components["schemas"]["BrandingRequest"];
 
 /** Inline custom properties stay CSP-safe (style-src-attr) and update chrome without a reload. */
 export function applyBrandCss(primary: string, secondary: string | null) {
-  const vars = brandVariables(primary, secondary);
-  const root = document.documentElement.style;
-  if (!vars) return;
-  for (const [name, value] of Object.entries(vars)) root.setProperty(name, value);
+  applyBrandVars(brandVariables(primary, secondary));
 }
 
 const FALLBACK_COLOR = "#14bba6";

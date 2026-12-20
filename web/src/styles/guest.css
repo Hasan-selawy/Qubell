@@ -215,6 +215,7 @@ html[data-theme="dark"] .customer-pager {
   position: relative;
   isolation: isolate;
   background: var(--receipt-paper);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 85%, transparent);
 }
 .customer-receipt {
   container-type: inline-size;

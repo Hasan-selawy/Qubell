@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qubell design system</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb" style="width: 1440px; min-height: 2500px; padding: 56px 64px; display: flex; flex-direction: column; gap: 44px">
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 3px solid var(--ink); padding-bottom: 20px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span class="qb-eye">Design system · Line &amp; Bell</span>
+      <h1 class="qb-d" style="font-size: 54px">One line, one bell, big numbers.</h1>
+    </div>
+    <span class="qb-mark" data-z="lg"><i></i>Qubell</span>
+  </header>
+
+  <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+    <div class="qb-card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+      <span class="qb-eye">Logo</span>
+      <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap"><span class="qb-mark" data-z="lg"><i></i>Qubell</span><span class="gs-by"><span class="qb-mark"><i></i></span></span></div>
+      <p class="qb-muted" style="font-size: 14px">The master logo and icon from brand sheet v1.3, placed as files. Never redrawn, recoloured or retyped. Full logo at 96 px or wider; below that, the icon at 24 px or more beside plain text.</p>
+    </div>
+    <div class="qb-card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+      <span class="qb-eye">The line</span>
+      <div class="qb-rail"><span class="qb-tab" data-me="1">144</span><span class="qb-tab"></span><span class="qb-tab"></span><span class="qb-tab"></span><span class="qb-belldot"></span></div>
+      <p class="qb-muted" style="font-size: 14px; padding-top: 14px">A 3 px navy rule is the pass. The guest's tab stands on it, one blank tab per earlier order still preparing, and the teal bell dot marks the counter. Tabs are counted, never timed.</p>
+    </div>
+    <div class="qb-card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+      <span class="qb-eye">Status: shape and word</span>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <span class="qb-chip" data-s="preparing"><i class="qb-g" data-s="preparing"></i>Preparing</span>
+        <span class="qb-chip" data-s="ready"><i class="qb-g" data-s="ready"></i>Ready</span>
+        <span class="qb-chip" data-s="collected"><i class="qb-g" data-s="collected"></i>Collected</span>
+        <span class="qb-chip" data-s="cancelled"><i class="qb-g" data-s="cancelled"></i>Cancelled</span>
+      </div>
+      <p class="qb-muted" style="font-size: 14px">Quarter-filled ring, ringing teal dot, checked disc, struck ring. Each always travels with its word, so status never rests on colour.</p>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 class="qb-d" style="font-size: 30px">Colour tokens</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <sc-for list="{{themes}}" as="th" hint-placeholder-count="3">
+        <div class="qb {{th.cls}}" data-theme="{{th.theme}}" style="border: 2px solid #0B1220; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <b class="qb-d" style="font-size: 20px">{{th.name}}</b>
+          <sc-for list="{{th.rows}}" as="r" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: 34px 96px 74px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13px">
+              <span style="width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--line-2); background: {{r.hex}}"></span>
+              <b>{{r.token}}</b><span class="qb-ltr">{{r.hex}}</span><span class="qb-muted">{{r.use}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <p class="qb-muted" style="font-size: 14px">Every value comes from brand sheet v1.3. Teal is a fill and never text on light grounds; text on teal is navy. Roughly 65% light, 20% navy, 10% teal, with cyan kept to the dark-theme focus ring.</p>
+  </section>
+
+  <section style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="qb-d" style="font-size: 30px">Type</h2>
+      <sc-for list="{{scale}}" as="s" hint-placeholder-count="7">
+        <div style="display: grid; grid-template-columns: 150px 150px minmax(0, 1fr); gap: 14px; align-items: baseline; border-bottom: 1.5px solid var(--line); padding-bottom: 10px">
+          <b style="font-size: 14px">{{s.name}}</b><span class="qb-muted" style="font-size: 13px">{{s.spec}}</span><span class="{{s.cls}}" style="font-size: {{s.px}}; white-space: nowrap; overflow: hidden">{{s.sample}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div class="qb-card" style="padding: 20px; display: flex; flex-direction: column; gap: 8px">
+        <span class="qb-eye">Display and numerals · Changa 600 to 800</span>
+        <span class="qb-d" style="font-size: 40px">Ready 0123456789</span>
+        <span class="qb-d" lang="ar" dir="rtl" style="font-size: 36px; line-height: 1.4">طلبك جاهز للاستلام</span>
+      </div>
+      <div class="qb-card" style="padding: 20px; display: flex; flex-direction: column; gap: 8px">
+        <span class="qb-eye">Text · Rubik 400 to 700</span>
+        <span style="font-size: 18px">3 orders ahead of yours. Keep this page open.</span>
+        <span lang="ar" dir="rtl" style="font-size: 19px; line-height: 1.8">3 طلبات قبلك. أبقِ هذه الصفحة مفتوحة.</span>
+      </div>
+      <p class="qb-muted" style="font-size: 14px">Proposed evolution. Both families carry Latin and Arabic from one design, and Changa's squared numerals read at arm's length. The brand-sheet faces (Inter, IBM Plex Sans Arabic) return by changing the two font variables. Arabic is set one pixel larger with 1.8 line height and no letter-spacing. Order numbers stay in Western digits, isolated left-to-right.</p>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 class="qb-d" style="font-size: 30px">Components</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+      <div class="qb-card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <span class="qb-eye">Buttons · 44, 48, 56 and 72 px</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+          <button class="qb-btn" data-v="bell" data-z="xl">Mark ready</button>
+          <button class="qb-btn" data-v="ink" data-z="lg">Collected</button>
+          <button class="qb-btn" data-v="line">Show QR</button>
+          <button class="qb-btn" data-v="danger">Cancel order</button>
+          <button class="qb-btn" data-v="quiet" data-z="sm">Cancel</button>
+          <button class="qb-btn" data-v="ink" disabled><span class="qb-spin"></span>Sending…</button>
+        </div>
+        <p class="qb-muted" style="font-size: 14px">Teal fill is the one forward action on a screen. Navy fill confirms. Outline is secondary. Destructive is outlined in danger and always confirmed.</p>
+      </div>
+      <div class="qb-card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <span class="qb-eye">Fields and feedback</span>
+        <label class="qb-label" style="margin: 0">Receipt number<input class="qb-input" style="margin-top: 6px" value="142" aria-invalid="true"></label>
+        <p class="qb-err" role="alert" style="margin: 0">Number 142 is already open at this branch.</p>
+        <div class="qb-ban" data-k="warn">Connection lost. Retrying.</div>
+        <div class="qb-ban" data-k="bad">Couldn't mark 142 ready. Nothing changed.</div>
+      </div>
+      <div class="qb-card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <span class="qb-eye">Controls</span>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+          <div class="qb-seg"><button aria-pressed="true">Preparing · 4</button><button aria-pressed="false">Ready · 2</button></div>
+          <button class="qb-tog">ع</button>
+          <button class="gs-ic" data-ic="theme" aria-label="Switch light or dark"></button>
+        </div>
+        <p class="qb-muted" style="font-size: 14px">Focus is a 3 px ring offset by 3 px: Teal Dark on light, Cyan on dark and on the Ready surface. Touch targets are 44 px or more; counter actions are 64 to 72 px.</p>
+      </div>
+      <div class="qb-card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <span class="qb-eye">Restaurant leads, Qubell signs</span>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{tenants}}" as="tn" hint-placeholder-count="4">
+            <div style="border: 2px solid var(--ink); border-radius: 12px; overflow: hidden">
+              <div style="padding: 10px; font: 700 13px/1.2 var(--fd); background: {{tn.bg}}; color: {{tn.fg}}">{{tn.name}}</div>
+              <div style="height: 3px; background: var(--ink)"></div>
+              <div style="padding: 8px 10px"><span class="qb-n" style="font-size: 26px">144</span></div>
+            </div>
+          </sc-for>
+        </div>
+        <p class="qb-muted" style="font-size: 14px">The restaurant's primary colour fills only the top band; its text flips between white and navy by contrast. Status colours, the Ready surface and the line stay Qubell's in every restaurant.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+    <div style="border-top: 3px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><b class="qb-d" style="font-size: 20px">Space and shape</b><p class="qb-muted" style="font-size: 14px">4 px base: 4, 8, 12, 16, 20, 24, 32, 48. Radius 8 for small parts, 14 for cards and buttons, 22 for dialogs and the largest buttons, full for chips. Borders do the work of shadows: 1.5 px hairlines, 2 px navy for emphasis, 3 px for the line.</p></div>
+    <div style="border-top: 3px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><b class="qb-d" style="font-size: 20px">Motion</b><p class="qb-muted" style="font-size: 14px">Spent on one moment. Ready swaps the surface at once and pulses three teal rings; everything else changes without animation so no cashier action waits on a transition. With reduced motion, the rings are still.</p></div>
+    <div style="border-top: 3px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 6px"><b class="qb-d" style="font-size: 20px">Recognisable without the logo</b><p class="qb-muted" style="font-size: 14px">The ruled line with tabs standing on it; squared, oversized order numbers; a counter side and a guest side in every explanation; outlines instead of soft shadows; one teal action per screen.</p></div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const R = (token, hex, use) => ({ token: token, hex: hex, use: use });
+    return {
+      themes: [
+        { name: 'Light', theme: 'light', cls: '', rows: [R('bg', '#F8FAFC', 'Slate 50 · page'), R('raised', '#FFFFFF', 'cards, dialogs'), R('ink', '#0B1220', 'Navy · text, rules'), R('ink-2', '#64748B', 'Slate 500 · secondary'), R('line-2', '#76859B', 'Border · inputs'), R('bell', '#14BBA6', 'Teal · fills only'), R('bell-text', '#0F766E', 'Teal Dark · text'), R('bell-soft', '#D7F5F0', 'Teal Soft'), R('warn', '#B45309', 'Reminder'), R('danger', '#B91C1C', 'Danger')] },
+        { name: 'Dark', theme: 'dark', cls: '', rows: [R('bg', '#0B1220', 'Navy · page'), R('raised', '#141D2F', 'cards, dialogs'), R('ink', '#F1F5F9', 'text, rules'), R('ink-2', '#94A3B8', 'secondary'), R('line-2', '#5B6B85', 'inputs'), R('bell', '#14BBA6', 'Teal · fills only'), R('bell-text', '#2DD4BF', 'teal text'), R('bell-soft', '#0D3534', 'tint'), R('warn', '#FBBF24', 'Reminder'), R('focus', '#22D3EE', 'Cyan · focus ring')] },
+        { name: 'Ready surface (both themes)', theme: 'light', cls: 'qb-ready', rows: [R('bg', '#04282A', 'brand Ready'), R('raised', '#0A3A3C', 'cards'), R('ink', '#FFFFFF', 'number, title'), R('ink-2', '#A9CFCB', 'supporting'), R('bell', '#14BBA6', 'rings, glyph'), R('focus', '#22D3EE', 'Cyan · focus ring')] }
+      ],
+      scale: [
+        { name: 'Order number', spec: 'Changa 800 · 72–172 px fluid', cls: 'qb-n', px: '64px', sample: '144' },
+        { name: 'Display', spec: 'Changa 800 · 42–90 px', cls: 'qb-d', px: '44px', sample: 'Tap Ready.' },
+        { name: 'Title', spec: 'Changa 700 · 30–34 px', cls: 'qb-d', px: '32px', sample: 'Preparing' },
+        { name: 'Heading', spec: 'Changa 700 · 20–24 px', cls: 'qb-d', px: '22px', sample: 'Play while you wait' },
+        { name: 'Body', spec: 'Rubik 400 · 16–17 px', cls: '', px: '17px', sample: '3 orders ahead of yours' },
+        { name: 'Label', spec: 'Rubik 600 · 14 px', cls: '', px: '14px', sample: 'Alerts are on' },
+        { name: 'Caption', spec: 'Rubik 500 · 12–13 px', cls: 'qb-muted', px: '13px', sample: 'Pickup alerts by Qubell' }
+      ],
+      tenants: [{ name: 'Layali Cafe', bg: '#8C2F39', fg: '#FFFFFF' }, { name: 'Indigo', bg: '#27306E', fg: '#FFFFFF' }, { name: 'Green', bg: '#1F5F4A', fg: '#FFFFFF' }, { name: 'Yellow', bg: '#FFD84D', fg: '#0B1220' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

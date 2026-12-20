@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Branch QR lookup</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="qb gs" lang="{{lang}}" dir="{{dir}}" data-theme="{{theme}}" style="height: {{hpx}}">
+  <header class="gs-band" style="background: #8C2F39; color: #FFFFFF">
+    <span class="gs-logo" aria-hidden="true">{{t.initials}}</span>
+    <span class="gs-name"><b>{{t.rest}}</b><span>{{t.branch}}</span></span>
+    <button class="gs-ic" onClick="{{toggleLang}}" aria-label="{{t.langL}}">{{t.langBtn}}</button>
+    <button class="gs-ic" data-ic="theme" onClick="{{toggleTheme}}" aria-label="{{t.themeL}}"></button>
+  </header>
+  <div class="qb-rule"></div>
+
+  <main class="gs-main">
+    <sc-if value="{{isOff}}" hint-placeholder-val="{{false}}">
+      <div class="gs-center">
+        <h1 class="qb-d" style="font-size:32px">{{t.offT}}</h1>
+        <p class="qb-muted" style="font-size:17px">{{t.offB}}</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{isForm}}" hint-placeholder-val="{{true}}">
+      <div style="display:flex;flex-direction:column;gap:8px;padding-top:12px">
+        <h1 class="qb-d" style="font-size:36px">{{t.title}}</h1>
+        <p class="qb-muted" style="font-size:17px">{{t.sub}}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <label class="qb-label" style="margin:0">{{t.label}}
+          <input class="qb-input" style="margin-top:8px;min-height:84px;font:800 48px var(--fd);direction:ltr;text-align:center" inputmode="numeric" autocomplete="off" placeholder="144" value="{{input}}" onChange="{{onInput}}" onKeyDown="{{onKey}}" aria-invalid="{{errOn}}" disabled="{{locked}}">
+        </label>
+        <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="qb-err" role="alert" style="margin:0">{{err}}</p></sc-if>
+        <button class="qb-btn" data-v="ink" data-z="lg" data-w="full" onClick="{{submit}}" disabled="{{btnOff}}"><sc-if value="{{pending}}" hint-placeholder-val="{{false}}"><span class="qb-spin"></span></sc-if>{{btnLabel}}</button>
+      </div>
+      <sc-if value="{{ban.show}}" hint-placeholder-val="{{false}}">
+        <div class="qb-ban" data-k="{{ban.k}}" role="alert">
+          <i class="qb-g" data-s="{{ban.g}}"></i>
+          <div style="flex:1;min-width:170px"><b>{{ban.title}}</b><div style="font-size:14px">{{ban.body}}</div></div>
+          <sc-if value="{{ban.hasCta}}" hint-placeholder-val="{{false}}"><button class="qb-btn" data-v="line" data-z="sm" onClick="{{submit}}">{{t.retry}}</button></sc-if>
+        </div>
+      </sc-if>
+      <p class="qb-help" style="margin:0">{{t.priv}}</p>
+    </sc-if>
+  </main>
+
+  <footer class="gs-foot">
+    <span></span>
+    <span class="gs-by">{{t.by}} Qubell<span class="qb-mark" aria-hidden="true"><i></i></span></span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["empty","invalid","pending","notfound","branchoff","rate","neterr","success"],"default":"empty"},"lang":{"editor":"enum","options":["en","ar"],"default":"en"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"cfg":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  copy() {
+    return {
+      en: {
+        title: "Find your order", sub: "Enter the number printed on your receipt.", label: "Receipt number", btn: "View my order", looking: "Looking…",
+        errEmpty: "Enter your receipt number.", errNum: "Digits only, please.",
+        nfT: "No open order with number {n}", nfB: "Check the receipt, or ask at the counter.",
+        offT: "This QR code isn't active", offB: "This branch isn't available in Qubell right now. Please ask the staff.",
+        rateT: "Too many tries", rateB: "Wait a minute, then try again.",
+        netT: "No connection", netB: "Check your internet and try again.", retry: "Try again",
+        okT: "Found it", okB: "Opening order {n}…", priv: "Only the order matching this number opens.",
+        by: "Pickup alerts by", langBtn: "ع", langL: "التبديل إلى العربية", themeL: "Switch light or dark", rest: "Layali Cafe", branch: "Abdoun", initials: "LC"
+      },
+      ar: {
+        title: "ابحث عن طلبك", sub: "أدخل الرقم المطبوع على إيصالك.", label: "رقم الإيصال", btn: "اعرض طلبي", looking: "نبحث…",
+        errEmpty: "أدخل رقم إيصالك.", errNum: "أرقام فقط من فضلك.",
+        nfT: "لا يوجد طلب مفتوح بالرقم {n}", nfB: "تأكّد من الإيصال، أو اسأل عند الكاونتر.",
+        offT: "رمز QR هذا غير مفعّل", offB: "هذا الفرع غير متاح في Qubell حالياً. اسأل الموظفين من فضلك.",
+        rateT: "محاولات كثيرة", rateB: "انتظر دقيقة ثم حاول مجدداً.",
+        netT: "لا يوجد اتصال", netB: "تحقّق من الإنترنت وحاول مجدداً.", retry: "حاول مجدداً",
+        okT: "وجدناه", okB: "نفتح الطلب {n}…", priv: "يُفتح فقط الطلب المطابق لهذا الرقم.",
+        by: "تنبيهات الاستلام من", langBtn: "EN", langL: "Switch to English", themeL: "تبديل الوضع الفاتح أو الداكن", rest: "مقهى ليالي", branch: "عبدون", initials: "م ل"
+      }
+    };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const p = this.props || {}, s = this.state || {};
+    const c = Object.assign({ state: p.state || 'empty', lang: p.lang || 'en', theme: p.theme || 'light', h: 844 }, p.cfg || {});
+    const lang = s.lang || c.lang, theme = s.theme || c.theme, t = this.copy()[lang];
+    const st = s.st || c.state;
+    const preset = { invalid: '14a', pending: '144', notfound: '152', rate: '152', neterr: '144', success: '144' };
+    const input = s.input !== undefined ? s.input : (preset[st] || '');
+    const submit = () => {
+      const v = String(input).trim();
+      if (!v) { this.setState({ st: 'invalid', input: v }); return; }
+      if (!/^[0-9]+$/.test(v)) { this.setState({ st: 'invalid', input: v }); return; }
+      this.setState({ st: 'pending', input: v });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this.setState({ st: v === '144' ? 'success' : 'notfound' }), 800);
+    };
+    const bans = {
+      notfound: { k: 'warn', g: 'cancelled', title: t.nfT.replace('{n}', input), body: t.nfB },
+      rate: { k: 'warn', g: 'cancelled', title: t.rateT, body: t.rateB },
+      neterr: { k: 'bad', g: 'cancelled', title: t.netT, body: t.netB, cta: true },
+      success: { k: '', g: 'ready', title: t.okT, body: t.okB.replace('{n}', input) }
+    };
+    const b = bans[st];
+    const err = st === 'invalid' ? (String(input).trim() ? t.errNum : t.errEmpty) : '';
+    return {
+      lang: lang, dir: lang === 'ar' ? 'rtl' : 'ltr', theme: theme, t: t, hpx: c.h + 'px',
+      isOff: st === 'branchoff', isForm: st !== 'branchoff',
+      input: input, err: err, hasErr: !!err, errOn: err ? 'true' : 'false',
+      pending: st === 'pending' || st === 'success', locked: st === 'pending' || st === 'success',
+      btnOff: st === 'pending' || st === 'success' || st === 'rate', btnLabel: st === 'pending' ? t.looking : t.btn,
+      ban: b ? { show: true, k: b.k, g: b.g, title: b.title, body: b.body, hasCta: !!b.cta } : { show: false },
+      onInput: (e) => this.setState({ input: e.target.value, st: 'empty' }),
+      onKey: (e) => { if (e.key === 'Enter') submit(); },
+      submit: submit,
+      toggleLang: () => this.setState({ lang: lang === 'ar' ? 'en' : 'ar' }),
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' })
+    };
+  }
+}
+</script>
+</body>
+</html>

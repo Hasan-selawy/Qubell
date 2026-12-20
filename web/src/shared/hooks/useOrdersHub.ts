@@ -8,42 +8,66 @@ export type HubState = "connecting" | "live" | "offline";
 interface Options {
   enabled: boolean;
   /** The hub method that joins this client's group, with its argument list. */
-  join: readonly [method: "FollowOrder" | "JoinBranch", ...args: string[]];
+  join: readonly [method: "FollowOrder" | "JoinBranch" | "JoinRestaurant", ...args: string[]];
   onChanged: (orderId: string, revision: number) => void;
+  onQueueChanged?: () => void;
+  /** Runs when the connection joins (initial or reconnect) and when the tab becomes visible while live. */
+  onSync?: () => void;
 }
 
+const RECONNECT_RETRY_MS = 3000;
+
 /** Live group membership. Polling in the caller remains the safety net whenever this is not "live". */
-export function useOrdersHub({ enabled, join, onChanged }: Options): HubState {
+export function useOrdersHub({ enabled, join, onChanged, onQueueChanged, onSync }: Options): HubState {
   const [state, setState] = useState<HubState>("connecting");
-  const handler = useRef(onChanged);
+  const changedRef = useRef(onChanged);
+  const queueChangedRef = useRef(onQueueChanged);
+  const syncRef = useRef(onSync);
   useEffect(() => {
-    handler.current = onChanged;
+    changedRef.current = onChanged;
+    queueChangedRef.current = onQueueChanged;
+    syncRef.current = onSync;
   });
   const key = join.join(":");
 
   useEffect(() => {
     if (!enabled) return;
     let stopped = false;
+    let live = false;
     let retry: ReturnType<typeof setTimeout> | undefined;
     let current: Awaited<ReturnType<typeof createOrdersConnection>> | undefined;
     const [method, ...args] = key.split(":") as [string, ...string[]];
 
     async function enter(connection: NonNullable<typeof current>) {
       const accepted = await connection.invoke<boolean>(method, ...args);
-      if (!stopped) setState(accepted ? "live" : "offline");
+      if (stopped) return;
+      live = accepted;
+      setState(accepted ? "live" : "offline");
+      if (accepted) syncRef.current?.();
+    }
+
+    function scheduleRetry() {
+      clearTimeout(retry);
+      retry = setTimeout(() => void open(), RECONNECT_RETRY_MS);
     }
 
     async function open() {
+      clearTimeout(retry);
       try {
         const connection = await createOrdersConnection();
         current = connection;
-        connection.on("Changed", (orderId: string, revision: number) => handler.current(orderId, revision));
-        connection.onreconnecting(() => setState("connecting"));
+        connection.on("Changed", (orderId: string, revision: number) => changedRef.current(orderId, revision));
+        connection.on("QueueChanged", () => queueChangedRef.current?.());
+        connection.onreconnecting(() => {
+          live = false;
+          setState("connecting");
+        });
         connection.onreconnected(() => void enter(connection).catch(() => setState("offline")));
         connection.onclose(() => {
           if (stopped) return;
+          live = false;
           setState("offline");
-          retry = setTimeout(() => void open(), 30000);
+          scheduleRetry();
         });
         await connection.start();
         if (stopped) {
@@ -53,15 +77,36 @@ export function useOrdersHub({ enabled, join, onChanged }: Options): HubState {
         await enter(connection);
       } catch {
         if (stopped) return;
+        live = false;
         setState("offline");
-        retry = setTimeout(() => void open(), 30000);
+        scheduleRetry();
       }
     }
 
+    function resumeNow() {
+      if (stopped) return;
+      if (live) {
+        syncRef.current?.();
+      } else if (retry !== undefined) {
+        clearTimeout(retry);
+        retry = undefined;
+        void open();
+      }
+    }
+
+    function onVisibility() {
+      if (document.visibilityState === "visible") resumeNow();
+    }
+
+    window.addEventListener("online", resumeNow);
+    document.addEventListener("visibilitychange", onVisibility);
     void open();
     return () => {
       stopped = true;
+      live = false;
       clearTimeout(retry);
+      window.removeEventListener("online", resumeNow);
+      document.removeEventListener("visibilitychange", onVisibility);
       void current?.stop().catch(() => undefined);
     };
   }, [enabled, key]);

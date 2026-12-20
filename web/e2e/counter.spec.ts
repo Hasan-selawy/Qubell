@@ -88,7 +88,7 @@ test("runs a manual receipt from creation to undo", async ({ page, request, appL
   await card.getByRole("button", { name: t.counter.collected, exact: true }).click();
   await expect(page.getByTestId("order-142")).toHaveCount(0);
 
-  // Collection can be undone from history within the 180-second window.
+  // Collection can be undone from history within the 30-second window.
   await page.getByRole("link", { name: t.counter.history }).click();
   const row = page.getByTestId("history-142");
   await expect(row).toBeVisible();

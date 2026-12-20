@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitemap and role boundaries · Qubell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&amp;family=El+Messiri:wght@600;700&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="qb.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="Sitemap"><div data-dc-tpl="3" class="qb" style="width: 1440px; min-height: 1200px; padding: 56px 64px; display: flex; flex-direction: column; gap: 32px;">
+  <header data-dc-tpl="4" style="display: flex; flex-direction: column; gap: 10px; border-bottom: 3px solid var(--ink); padding-bottom: 20px;">
+    <span data-dc-tpl="5" class="qb-eye">Sitemap · public URL patterns</span>
+    <h1 data-dc-tpl="6" class="qb-d" style="font-size: 44px;">Three hosts, five kinds of people.</h1>
+  </header>
+
+  <div data-dc-tpl="7" style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px; align-items: start;">
+    
+      <section data-dc-tpl="9" style="display: flex; flex-direction: column; gap: 14px;">
+        <div data-dc-tpl="10" style="background: var(--ink); color: var(--bg); border-radius: 14px; padding: 14px 18px;"><b data-dc-tpl="11" class="qb-ltr" style="font: 700 20px var(--fd);"><span class="sc-interp">qubell.store</span></b><div data-dc-tpl="12" style="font-size: 14px; opacity: 0.85;"><span class="sc-interp">Marketing and the open demo</span></div></div>
+        
+          <div data-dc-tpl="14" class="qb-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div data-dc-tpl="15" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><b data-dc-tpl="16" class="qb-d" style="font-size: 20px;"><span class="sc-interp">Restaurant prospect</span></b><span data-dc-tpl="17" class="qb-chip"><span class="sc-interp">No sign-in</span></span></div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Landing. Cacheable; never creates a demo session.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/demo?start=1 → /demo</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Start route creates the isolated session, then the cashier and guest preview.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/demo/o/{token}</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Guest page for one demo order.</span></span>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="14" class="qb-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div data-dc-tpl="15" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><b data-dc-tpl="16" class="qb-d" style="font-size: 20px;"><span class="sc-interp">Staff or owner</span></b><span data-dc-tpl="17" class="qb-chip"><span class="sc-interp">No sign-in yet</span></span></div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/login</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Restaurant finder: slug and role, then on to that restaurant's host.</span></span>
+              </div>
+            
+          </div>
+        
+      </section>
+    
+      <section data-dc-tpl="9" style="display: flex; flex-direction: column; gap: 14px;">
+        <div data-dc-tpl="10" style="background: var(--ink); color: var(--bg); border-radius: 14px; padding: 14px 18px;"><b data-dc-tpl="11" class="qb-ltr" style="font: 700 20px var(--fd);"><span class="sc-interp">{restaurant}.qubell.store</span></b><div data-dc-tpl="12" style="font-size: 14px; opacity: 0.85;"><span class="sc-interp">One isolated tenant per restaurant</span></div></div>
+        
+          <div data-dc-tpl="14" class="qb-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div data-dc-tpl="15" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><b data-dc-tpl="16" class="qb-d" style="font-size: 20px;"><span class="sc-interp">Guest</span></b><span data-dc-tpl="17" class="qb-chip"><span class="sc-interp">No sign-in, ever</span></span></div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/o/{token}</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">One order: number, status, orders ahead, alerts. Expires after about 24 hours or on revocation.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/b/{branchId}</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Permanent branch QR: enter a receipt number to open that order.</span></span>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="14" class="qb-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div data-dc-tpl="15" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><b data-dc-tpl="16" class="qb-d" style="font-size: 20px;"><span class="sc-interp">Cashier</span></b><span data-dc-tpl="17" class="qb-chip"><span class="sc-interp">Branch sign-in</span></span></div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/counter/login</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Identifier and password.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/counter</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Active board for their own branch.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/counter/history</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Collected and cancelled orders; collection undo.</span></span>
+              </div>
+            
+          </div>
+        
+          <div data-dc-tpl="14" class="qb-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div data-dc-tpl="15" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><b data-dc-tpl="16" class="qb-d" style="font-size: 20px;"><span class="sc-interp">Owner</span></b><span data-dc-tpl="17" class="qb-chip"><span class="sc-interp">Owner sign-in</span></span></div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/owner/login</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Sign-in.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/owner</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Orders across branches, read-only.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/owner/reports</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Per-branch counts and durations; CSV.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/owner/branding</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Colours, default language, logo.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/owner/branches</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Review link, counter password, permanent QR.</span></span>
+              </div>
+            
+          </div>
+        
+      </section>
+    
+      <section data-dc-tpl="9" style="display: flex; flex-direction: column; gap: 14px;">
+        <div data-dc-tpl="10" style="background: var(--ink); color: var(--bg); border-radius: 14px; padding: 14px 18px;"><b data-dc-tpl="11" class="qb-ltr" style="font: 700 20px var(--fd);"><span class="sc-interp">admin.qubell.store</span></b><div data-dc-tpl="12" style="font-size: 14px; opacity: 0.85;"><span class="sc-interp">Qubell operators only</span></div></div>
+        
+          <div data-dc-tpl="14" class="qb-card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div data-dc-tpl="15" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><b data-dc-tpl="16" class="qb-d" style="font-size: 20px;"><span class="sc-interp">Platform admin</span></b><span data-dc-tpl="17" class="qb-chip"><span class="sc-interp">Email and password</span></span></div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/login</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">No authenticator step.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/restaurants</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Create, edit, archive and restore; numbering mode.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/owners</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Owner accounts: create, reset password, disable.</span></span>
+              </div>
+            
+              <div data-dc-tpl="19" style="border-top: 1.5px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px;">
+                <b data-dc-tpl="20" class="qb-ltr" style="font-size: 15px;"><span class="sc-interp">/branches</span></b>
+                <span data-dc-tpl="21" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Branches known on this device or by ID: reset password, archive, QR.</span></span>
+              </div>
+            
+          </div>
+        
+      </section>
+    
+  </div>
+
+  <section data-dc-tpl="22" style="display: grid; grid-template-columns: repeat(5, minmax(0px, 1fr)); gap: 20px;">
+    
+      <div data-dc-tpl="24" style="border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px;"><b data-dc-tpl="25" class="qb-d" style="font-size: 18px;"><span class="sc-interp">Guests only watch</span></b><p data-dc-tpl="26" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">A guest never changes an order's status and never sees another order.</span></p></div>
+    
+      <div data-dc-tpl="24" style="border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px;"><b data-dc-tpl="25" class="qb-d" style="font-size: 18px;"><span class="sc-interp">Cashiers act on one branch</span></b><p data-dc-tpl="26" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Create, Ready, Collected, Undo and Cancel, for their own branch only.</span></p></div>
+    
+      <div data-dc-tpl="24" style="border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px;"><b data-dc-tpl="25" class="qb-d" style="font-size: 18px;"><span class="sc-interp">Owners see, set and print</span></b><p data-dc-tpl="26" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">All branches of their restaurant. They do not operate orders or create branches.</span></p></div>
+    
+      <div data-dc-tpl="24" style="border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px;"><b data-dc-tpl="25" class="qb-d" style="font-size: 18px;"><span class="sc-interp">Admins provision</span></b><p data-dc-tpl="26" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">Restaurants, owners, branches and the numbering mode belong to Qubell operators.</span></p></div>
+    
+      <div data-dc-tpl="24" style="border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px;"><b data-dc-tpl="25" class="qb-d" style="font-size: 18px;"><span class="sc-interp">Tenants stay apart</span></b><p data-dc-tpl="26" class="qb-muted" style="font-size: 14px;"><span class="sc-interp">No screen shows another restaurant's data. /t/[tenant] and /admin paths are internal, not destinations.</span></p></div>
+    
+  </section></div></div></div>
+</body>
+</html>

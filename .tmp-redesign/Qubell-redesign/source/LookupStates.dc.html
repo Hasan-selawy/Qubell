@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Branch QR lookup states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="qb.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bd" style="width: 4030px; min-height: 1010px">
+  <sc-for list="{{cells}}" as="c" hint-placeholder-count="9">
+    <div class="bd-cell" data-w="390">
+      <div class="bd-cap"><b>{{c.t}}</b><span>{{c.d}}</span></div>
+      <div class="bd-frame" data-w="390"><dc-import name="Lookup" cfg="{{c.cfg}}" hint-size="390px,844px"></dc-import></div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4030,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (t, d, cfg) => ({ t: t, d: d, cfg: cfg });
+    return {
+      cells: [
+        C('Empty', 'Permanent branch QR at /b/{branchId}. One numeric field.', { state: 'empty' }),
+        C('Invalid input', 'Inline error tied to the field.', { state: 'invalid' }),
+        C('Lookup pending', 'Field locked, button shows progress.', { state: 'pending' }),
+        C('Not found', 'No active Preparing or Ready order with that number in the current run.', { state: 'notfound' }),
+        C('Rate limited', 'Button disabled until the limit clears.', { state: 'rate' }),
+        C('Connection failure', 'Retry keeps the typed number.', { state: 'neterr' }),
+        C('Success', 'Opens that order\'s own guest link.', { state: 'success' }),
+        C('Branch unavailable', 'Archived or unknown branch.', { state: 'branchoff' }),
+        C('Arabic, dark', 'Number field stays left-to-right.', { state: 'notfound', lang: 'ar', theme: 'dark' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

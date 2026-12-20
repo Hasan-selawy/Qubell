@@ -13,7 +13,16 @@ import { Notice } from "@/shared/ui/Notice";
 import { LanguageSwitch } from "@/shared/ui/LanguageSwitch";
 import { ThemeSwitch } from "@/shared/ui/ThemeSwitch";
 import { ConfirmDialog } from "@/shared/ui/ConfirmDialog";
+import { useNow } from "@/shared/hooks/useNow";
+import { undoSecondsLeft } from "@/shared/lib/orders";
 import { demoRequest, type DemoOrder } from "../api/demoApi";
+
+function notifyDemoChanged() {
+  if (typeof BroadcastChannel === "undefined") return;
+  const channel = new BroadcastChannel("qubell-demo");
+  channel.postMessage("changed");
+  channel.close();
+}
 
 export function DemoBoard({ autoStart }: { autoStart: boolean }) {
   const t = useTranslations("demo");
@@ -21,11 +30,6 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
   const common = useTranslations("common");
   const client = useQueryClient();
   const router = useRouter();
-  const [now, setNow] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, []);
   const started = useRef(false);
   const [active, setActive] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -43,6 +47,8 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
     retry: false,
   });
   const rows = orders.data ?? [];
+  const anyUndoable = rows.some((row) => row.order.status === "COLLECTED");
+  const now = useNow(anyUndoable);
   const current = rows.find((row) => row.order.id === selected) ?? rows.at(-1);
   async function start() {
     setBusy(true);
@@ -83,6 +89,7 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
       setSelected(row.order.id);
       setEntry(false);
       await orders.refetch();
+      notifyDemoChanged();
     } catch {
       setError(t("failed"));
     } finally {
@@ -96,6 +103,7 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
       await demoRequest(`orders/${order.id}/${action}`, { expectedRevision: order.revision });
       setSelected(order.id);
       await orders.refetch();
+      notifyDemoChanged();
     } catch {
       setError(t("failed"));
       await orders.refetch();
@@ -184,24 +192,27 @@ export function DemoBoard({ autoStart }: { autoStart: boolean }) {
               <ul className="grid gap-3">
                 {rows
                   .filter((r) => ["COLLECTED", "CANCELLED"].includes(r.order.status))
-                  .map(({ order }) => (
-                    <li
-                      key={order.id}
-                      className="flex flex-wrap items-center gap-3 rounded-card border border-line p-4"
-                    >
-                      <span>#{order.number}</span>
-                      <span>{counter(order.status === "COLLECTED" ? "collected" : "cancelOrder")}</span>
-                      {order.status === "COLLECTED" &&
-                      order.collectedAt &&
-                      now - Date.parse(order.collectedAt) < 180000 ? (
-                        <Button variant="secondary" disabled={busy} onClick={() => void change(order, "undo-collect")}>
-                          {counter("undoCollect", {
-                            seconds: Math.max(0, 180 - Math.floor((now - Date.parse(order.collectedAt)) / 1000)),
-                          })}
-                        </Button>
-                      ) : null}
-                    </li>
-                  ))}
+                  .map(({ order }) => {
+                    const undoSeconds = order.status === "COLLECTED" ? undoSecondsLeft(order.collectedAt, now) : 0;
+                    return (
+                      <li
+                        key={order.id}
+                        className="flex flex-wrap items-center gap-3 rounded-card border border-line p-4"
+                      >
+                        <span>#{order.number}</span>
+                        <span>{counter(order.status === "COLLECTED" ? "collected" : "cancelOrder")}</span>
+                        {undoSeconds > 0 ? (
+                          <Button
+                            variant="secondary"
+                            disabled={busy}
+                            onClick={() => void change(order, "undo-collect")}
+                          >
+                            {counter("undoCollect", { seconds: undoSeconds })}
+                          </Button>
+                        ) : null}
+                      </li>
+                    );
+                  })}
               </ul>
             </section>
             <aside

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Qubell.Application.ApiModels.AdminDtos;
 using Qubell.Application.ApiModels.BranchDtos;
 using Qubell.Application.Mappers;
+using Qubell.Application.Options;
 using Qubell.Application.Services.Abstractions;
 using Qubell.Infrastructure.Models;
 using Qubell.Infrastructure.Models.Enums;
@@ -42,7 +43,7 @@ public sealed class BranchService(IBranchRepository branches, IRestaurantReposit
         await uow.BeginAsync(ct); await branches.LockAsync(restaurantId, id, ct);
         var branch = await branches.FindAsync(restaurantId, id, true, ct);
         if (branch is null) { await uow.RollbackAsync(ct); return Missing(); }
-        if (archive && await branches.HasBlockersAsync(restaurantId, id, clock.GetUtcNow().AddSeconds(-180), ct)) { await uow.RollbackAsync(ct); return ServiceResult<BranchResponse>.Fail(ErrorType.Conflict, "branch.archive_blocked", "Clear active and undoable orders first."); }
+        if (archive && await branches.HasBlockersAsync(restaurantId, id, clock.GetUtcNow() - OrderPolicy.CollectionUndoWindow, ct)) { await uow.RollbackAsync(ct); return ServiceResult<BranchResponse>.Fail(ErrorType.Conflict, "branch.archive_blocked", "Clear active and undoable orders first."); }
         branch.ArchivedAt = archive ? clock.GetUtcNow() : null;
         if (archive && await branches.AccountAsync(restaurantId, id, true, ct) is { } account) { await accounts.RevokeAsync(account.UserId, clock.GetUtcNow(), ct); }
         Audit(archive ? "branch.archive" : "branch.restore", id);

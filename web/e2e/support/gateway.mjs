@@ -9,7 +9,7 @@ const PORT = Number(process.env.GATEWAY_PORT ?? 4300);
 const WEB_PORT = Number(process.env.WEB_PORT ?? 3100);
 const ROOT = process.env.ROOT_DOMAIN ?? "qubell.localhost";
 const portless = (host) => host?.split(":")[0]?.toLowerCase() ?? "";
-const UNDO_MS = 180000;
+const UNDO_MS = 30000;
 const QR_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
 
 const PASSWORDS = { owner: "Owner-Pass-123!", counter: "Counter-Pass-123!", admin: "Admin-Pass-1234!" };
@@ -99,6 +99,7 @@ function createOrder(tenant, number) {
     cancelledAt: null,
   };
   tenant.orders.push(order);
+  broadcast(tenant, order);
   return order;
 }
 
@@ -141,9 +142,17 @@ function send(connection, message) {
 
 function broadcast(tenant, order) {
   const message = { type: 1, target: "Changed", arguments: [order.id, order.revision] };
+  const queueMessage = { type: 1, target: "QueueChanged", arguments: [] };
   for (const connection of hubConnections.values()) {
-    if (connection.groups.has(`branch:${order.branchId}`) || connection.groups.has(`order:${order.id}`)) {
+    if (
+      connection.groups.has(`branch:${order.branchId}`) ||
+      connection.groups.has(`restaurant:${tenant.restaurant.id}`) ||
+      connection.groups.has(`order:${order.id}`)
+    ) {
       send(connection, message);
+    }
+    if (connection.groups.has(`branch-queue:${order.branchId}`)) {
+      send(connection, queueMessage);
     }
   }
 }
@@ -699,12 +708,20 @@ function invokeHub(connection, { target, arguments: args }) {
     const orderId = tenant.links.get(args[0]);
     if (!orderId) return false;
     connection.groups.add(`order:${orderId}`);
+    const order = tenant.orders.find((entry) => entry.id === orderId);
+    if (order) connection.groups.add(`branch-queue:${order.branchId}`);
     return true;
   }
   if (target === "JoinBranch") {
     const session = sessions.get(connection.cookies["qubell-session"]);
     if (session?.kind !== "Branch") return false;
     connection.groups.add(`branch:${session.branchId}`);
+    return true;
+  }
+  if (target === "JoinRestaurant") {
+    const session = sessions.get(connection.cookies["qubell-session"]);
+    if (session?.kind !== "Owner") return false;
+    connection.groups.add(`restaurant:${tenant.restaurant.id}`);
     return true;
   }
   return false;

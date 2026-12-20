@@ -1,9 +1,10 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useApiErrorText } from "@/shared/hooks/useApiErrorText";
+import { useOrdersHub } from "@/shared/hooks/useOrdersHub";
 import { orderStatuses } from "@/shared/lib/orders";
 import { Button } from "@/shared/ui/Button";
 import { inputClass } from "@/shared/ui/Field";
@@ -21,6 +22,7 @@ export function OwnerOrders() {
   const statusText = useTranslations("status");
   const format = useFormatter();
   const errorText = useApiErrorText();
+  const client = useQueryClient();
   const [branchId, setBranchId] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
@@ -30,6 +32,16 @@ export function OwnerOrders() {
     queryFn: () => fetchOwnerOrders(page, PAGE_SIZE, branchId, status),
     placeholderData: keepPreviousData,
     refetchInterval: 15000,
+  });
+  useOrdersHub({
+    enabled: orders.isSuccess,
+    join: ["JoinRestaurant"],
+    onChanged: () => {
+      void client.invalidateQueries({ queryKey: ["owner", "orders"] });
+    },
+    onSync: () => {
+      void client.invalidateQueries({ queryKey: ["owner", "orders"] });
+    },
   });
   const items = orders.data?.items ?? [];
   const hasNext = (orders.data?.total ?? 0) > page * PAGE_SIZE;
