@@ -119,15 +119,11 @@ export function GuestOrderPage({
             </div>
             <LanguageSwitch className="customer-language" iconOnly />
           </header>
-          <div className="customer-pass">
-            <p className="customer-pass-status" aria-hidden="true">
-              {preparing
-                ? t(showRail ? "liveQueue" : "preparing")
-                : ready
-                  ? t("readyNow")
-                  : t(collected ? "collectedStatus" : "cancelled")}
-            </p>
-            {showRail ? (
+          {showRail ? (
+            <div className="customer-pass">
+              <p className="customer-pass-status" aria-hidden="true">
+                {t(ready ? "readyNow" : "liveQueue")}
+              </p>
               <div className="customer-rail">
                 <TicketRail
                   number={order.number}
@@ -136,12 +132,8 @@ export function GuestOrderPage({
                   stale={connectionProblem}
                 />
               </div>
-            ) : collected || cancelled ? (
-              <div className="customer-idle-rail" aria-hidden="true">
-                <span />
-              </div>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
           <div className="customer-slot" aria-hidden="true" />
         </div>
       ) : null}
@@ -239,21 +231,28 @@ export function GuestOrderPage({
             </div>
           ) : null}
 
-          {socialUrl ? (
-            <a className="customer-social" href={socialUrl} target="_blank" rel="noopener noreferrer">
-              {t("follow")} <ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
-            </a>
-          ) : null}
-          {reviewUrl ? (
-            <a className="customer-review" href={reviewUrl} target="_blank" rel="noopener noreferrer">
-              <span className="customer-review-copy">
-                <span>{t("reviewPrompt")}</span>
-                {t("review")}
-              </span>
-              <span className="customer-review-arrow" aria-hidden="true">
-                <ArrowRight size={20} />
-              </span>
-            </a>
+          {reviewUrl || socialUrl ? (
+            <div className="customer-links">
+              {reviewUrl ? (
+                <a className="customer-review" href={reviewUrl} target="_blank" rel="noopener noreferrer">
+                  <span className="customer-review-copy">
+                    <span>{t("reviewPrompt")}</span>
+                    {t("review")}
+                  </span>
+                  <span className="customer-link-arrow" aria-hidden="true">
+                    <ArrowRight size={20} />
+                  </span>
+                </a>
+              ) : null}
+              {socialUrl ? (
+                <a className="customer-social" href={socialUrl} target="_blank" rel="noopener noreferrer">
+                  {t("follow")}
+                  <span className="customer-link-arrow" aria-hidden="true">
+                    <ArrowRight size={20} />
+                  </span>
+                </a>
+              ) : null}
+            </div>
           ) : null}
 
           {preparing ? (

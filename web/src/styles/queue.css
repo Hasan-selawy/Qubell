@@ -1,21 +1,15 @@
 .customer-pass {
   position: relative;
-  min-block-size: 6.2rem;
-  padding: 0.55rem var(--receipt-inset) 0.2rem;
+  padding: 0.1rem var(--receipt-inset) 0.75rem;
 }
 .customer-pass-status {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   inline-size: fit-content;
   max-inline-size: 100%;
-  margin: 0 auto 0.28rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-  border-radius: var(--r-pill);
-  background: var(--top-bg);
+  margin: 0 auto 0.4rem;
   font-weight: 650;
   font-size: var(--fs-small);
   text-align: center;
@@ -23,62 +17,16 @@
 .customer-pass-status::before {
   content: "";
   flex: none;
-  inline-size: 0.55rem;
-  block-size: 0.55rem;
-  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   border-radius: 50%;
-  background: #31dc91;
-  box-shadow: 0 0 0.5rem #31dc91;
-}
-.customer-pager:is([data-status="COLLECTED"], [data-status="CANCELLED"]) .customer-pass-status::before {
   background: currentColor;
-  box-shadow: none;
-}
-.customer-pager[data-status="COLLECTED"] .customer-pass-status::before {
-  inline-size: 1rem;
-  block-size: 1rem;
-  border: 0;
-  background: #bde9ae;
-  mask: url("/brand/status-collected.svg") center / contain no-repeat;
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, currentColor 22%, transparent);
 }
 .customer-rail {
   position: relative;
   z-index: 2;
   container-type: inline-size;
-}
-.customer-idle-rail {
-  position: relative;
-  block-size: 4.35rem;
-  border-block-start: 2px solid color-mix(in srgb, currentColor 45%, transparent);
-  margin-block-start: 0.55rem;
-}
-.customer-idle-rail::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 1.35rem;
-  inset-inline: 0.4rem 3.35rem;
-  block-size: 0.2rem;
-  border-radius: 1rem;
-  background: currentColor;
-  opacity: 0.24;
-}
-.customer-idle-rail > span {
-  position: absolute;
-  inset-block-start: 0.43rem;
-  inset-inline-end: 0.2rem;
-  display: grid;
-  place-items: center;
-  inline-size: 2.15rem;
-  block-size: 2.15rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, currentColor 16%, transparent);
-}
-.customer-idle-rail > span::before {
-  content: "";
-  inline-size: 60%;
-  block-size: 60%;
-  background: currentColor;
-  mask: url("/brand/status-ready.svg") center / contain no-repeat;
 }
 
 /* ---------- Ticket rail ---------- */
@@ -108,7 +56,6 @@ html[dir="rtl"] .tr {
   block-size: 2px;
   border-radius: 2px;
   background: color-mix(in srgb, currentColor 58%, transparent);
-  box-shadow: 0 1.45rem 0 1px color-mix(in srgb, currentColor 25%, transparent);
 }
 .tr-bell {
   position: absolute;
@@ -179,7 +126,8 @@ html[dir="rtl"] .tr {
   block-size: 4rem;
   padding: 0.95rem 0.2rem 0.15rem;
   background: linear-gradient(var(--printer-accent) 0.85rem, var(--paper) 0.85rem);
-  font: 800 min(1.2rem, calc(4.1rem / (var(--chars, 3) * 0.62)))/1 var(--font-display);
+  font: 800 min(1.2rem, calc(4.1rem / (var(--chars, 3) * 0.66)))/1 var(--font-display);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: -0.01em;
 }

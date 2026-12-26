@@ -262,3 +262,9 @@ Owner and branch passwords accept eight or more characters with the existing fou
 Keep creation and account lists side by side on larger displays. Search owners by login or name and restaurants by name or code. The cashier toolbar leaves the available width for queues, with elapsed minutes measured from creation or readiness.
 
 Pin the existing Microsoft.AspNetCore and EF Core packages at 10.0.16 so restore stays warning-free under TreatWarningsAsErrors. Identity 10.0.14 is covered by GHSA-47j5-f64q-w7xc and GHSA-fq9x-gv3c-8fxr. Keep the other package pins unchanged.
+
+## 2026-12-26 — Polish the guest receipt
+
+Keep the printer, receipt, torn slip and link tickets. Say each state once: the live queue rail shows only while an order is preparing or ready, and the Collected stamp carries that message alone. Print the brand colours flat, without a dark gradient, so the printer matches what the restaurant picked.
+
+Derive the page tint, shadows and stamp ink from the primary colour. Cap the ink's lightness in OKLCH, with the Qubell teal as the fallback, because pale brand colours are unreadable as ink on white paper. Set the order number in Changa to match the rail ticket and the stamps. Put the review link first because it matters most to the restaurant.

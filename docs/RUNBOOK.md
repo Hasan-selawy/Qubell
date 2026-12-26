@@ -292,7 +292,7 @@ Open `/admin/login` for the existing platform administrator, create an owner, re
 
 ## Ready buzzer and staff branding
 
-Visit a guest order in Arabic and English at phone width. Check that the neutral receipt stays dominant, the printer and Follow button use the restaurant's primary colour, and the slot lip, ticket clip, games button and review link use its secondary colour. Follow the order to see the enabled-alert stamp, then mark it Ready and Collected at the cashier to check the receipt stamps and the optional review link. Repeat in the demo phone preview.
+Visit a guest order in Arabic and English at phone width. Check that the neutral receipt stays dominant, the printer and Follow button use the restaurant's primary colour, and the slot lip, ticket clip, games button and review link use its secondary colour. Follow the order to see the enabled-alert stamp, then mark it Ready and Collected at the cashier to check the receipt stamps and the optional review link. Repeat in the demo phone preview. Collected shows no queue rail, and its stamp uses the primary colour's hue. Check a very pale primary colour, a seven-digit receipt number at 320px, and that the Ready stamp stays on one line.
 
 For a guest-only design change, film the landing clips and the two branding stills from `web/` with `pnpm exec playwright test -c scripts/film/playwright.film.config.ts --grep 'guest journey|branding (GRILL|COFFEE)'`, then run `node scripts/film/encode.mjs --guest`. Check the waiting and Ready posters, the guest journey, and the Grill and Coffee stills in Arabic and English.
 
