@@ -72,11 +72,14 @@
   --printer-accent: #f8c437;
   --printer-accent-ink: var(--qb-navy);
   --receipt-paper: var(--surface);
-  --receipt-ground: var(--surface-2);
-  --receipt-shadow: rgba(11, 18, 32, 0.22);
+  /* The page and the shadows carry a trace of the restaurant's colour, so the white paper belongs to its printer. */
+  --receipt-ground: color-mix(in srgb, var(--top-bg) 8%, #f1f2f3);
+  --receipt-shadow: color-mix(in srgb, color-mix(in srgb, var(--top-bg) 30%, #0b1220) 24%, transparent);
   --receipt-width: 27rem;
   --receipt-inset: clamp(0.65rem, 3vw, 1.1rem);
-  --tear: 0.5rem;
+  --tear: 0.42rem;
+  /* How far the paper reaches up into the printer's mouth. */
+  --feed: 1.45rem;
   --stamp-ink: #14655d;
   display: flex;
   flex-direction: column;
@@ -87,6 +90,12 @@
   background: var(--receipt-ground);
   color: var(--text-strong);
   overflow-wrap: anywhere;
+}
+/* Stamps use the restaurant's own hue, held dark enough to read on paper whatever colour it picked. */
+@supports (color: oklch(from red l c h)) {
+  .customer-pager {
+    --stamp-ink: oklch(from var(--top-bg) min(l, 0.46) min(c, 0.17) h);
+  }
 }
 .customer-branded {
   --top-bg: var(--accent);
@@ -104,13 +113,13 @@
   --pass-ink: var(--top-ink);
   position: relative;
   z-index: 1;
-  border-radius: 1.6rem 1.6rem 1rem 1rem;
+  border-radius: 1.6rem 1.6rem 1.15rem 1.15rem;
   background: var(--pass-bg);
-  background-image: linear-gradient(180deg, transparent 38%, rgb(0 0 0 / 20%));
   color: var(--pass-ink);
   box-shadow:
-    inset 0 -3rem 3.5rem -3rem rgb(0 0 0 / 25%),
-    0 0.7rem 1.5rem -0.85rem var(--receipt-shadow);
+    inset 0 1px 0 rgb(255 255 255 / 40%),
+    0 0 0 1px color-mix(in srgb, var(--pass-ink) 7%, transparent),
+    0 1.1rem 1.8rem -1rem var(--receipt-shadow);
 }
 .customer-top :focus-visible {
   outline-color: var(--pass-ink);
@@ -122,12 +131,12 @@
 }
 .customer-brand {
   gap: 0.45rem;
-  padding: clamp(0.8rem, 4vw, 1.3rem) var(--receipt-inset) 0.65rem;
+  padding: clamp(0.85rem, 4vw, 1.2rem) calc(var(--receipt-inset) + 0.15rem);
 }
 .customer-restaurant {
   flex: 1;
   min-inline-size: 0;
-  gap: 0.6rem;
+  gap: 0.75rem;
 }
 .customer-restaurant-name {
   color: inherit;
@@ -140,15 +149,15 @@
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  inline-size: 3rem;
+  block-size: 3rem;
   padding: 0.15rem;
-  border-radius: 0.7rem;
+  border-radius: 0.85rem;
   background: #fff;
   color: var(--qb-navy);
   object-fit: contain;
   font-weight: 850;
-  box-shadow: 0 0.3rem 0.7rem rgb(0 0 0 / 18%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
 }
 .customer-language {
   display: grid;
@@ -156,9 +165,9 @@
   flex: none;
   inline-size: var(--tap);
   block-size: var(--tap);
-  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  background: transparent;
   color: inherit;
   cursor: pointer;
 }
@@ -166,55 +175,59 @@
   border-color: currentColor;
 }
 
+/* The printer's lip. The mouth is a deeper shade of the lip itself, so any second colour works. */
 .customer-slot {
   position: relative;
-  z-index: 1;
-  block-size: 2.5rem;
-  border-radius: 0.9rem 0.9rem 0.75rem 0.75rem;
+  block-size: 2.6rem;
+  border-radius: 0 0 1.15rem 1.15rem;
   background: var(--printer-accent);
   box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 23%),
-    inset 0 -4px 5px rgb(0 0 0 / 13%);
+    inset 0 1px 0 rgb(255 255 255 / 26%),
+    inset 0 -3px 0 rgb(0 0 0 / 14%),
+    0 -1px 0 rgb(0 0 0 / 22%);
 }
 .customer-slot::before {
   content: "";
   position: absolute;
-  inset-inline: 0.55rem;
-  inset-block: 1rem 0.5rem;
-  border-radius: 0.33rem;
-  background: #182133;
+  inset-inline: calc(var(--receipt-inset) - 0.35rem);
+  inset-block-start: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--printer-accent) 20%, #000);
   box-shadow:
-    inset 0 3px 4px #070b13,
-    0 1px 0 rgb(255 255 255 / 24%);
-}
-.customer-slot::after {
-  content: "";
-  position: absolute;
-  inset-inline: var(--receipt-inset);
-  inset-block: 1.6rem -1px;
-  background: linear-gradient(color-mix(in srgb, #182133 34%, var(--receipt-paper)), var(--receipt-paper));
+    inset 0 2px 3px rgb(0 0 0 / 55%),
+    0 1px 0 rgb(255 255 255 / 22%);
 }
 
 .customer-bottom {
   position: relative;
-  margin-block-start: -0.8rem;
+  z-index: 2;
 }
-.customer-receipt,
-.customer-collected-slip,
-.customer-review {
-  margin-inline: var(--receipt-inset);
-  filter: drop-shadow(0 0.65rem 0.55rem var(--receipt-shadow));
+.customer-top + .customer-bottom {
+  margin-block-start: calc(-1 * var(--feed));
 }
 .customer-receipt,
 .customer-collected-slip {
   position: relative;
   isolation: isolate;
+  margin-inline: var(--receipt-inset);
   background: var(--receipt-paper);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 85%, transparent);
+  filter: drop-shadow(0 0 0.5px var(--receipt-shadow)) drop-shadow(0 0.6rem 0.6rem var(--receipt-shadow));
 }
 .customer-receipt {
   container-type: inline-size;
 }
+/* The mouth shades the paper as it comes out. It is one sheet, so there is no join below the lip. */
+.customer-top + .customer-bottom > .customer-receipt::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 1.15rem;
+  background: linear-gradient(rgb(0 0 0 / 46%), rgb(0 0 0 / 12%) 38%, transparent);
+  pointer-events: none;
+}
+/* Whole teeth only: the pitch stretches to fit the paper instead of cutting the last tooth. */
 .customer-receipt::after,
 .customer-collected-slip::before,
 .customer-collected-slip::after {
@@ -223,7 +236,8 @@
   inset-inline: 0;
   block-size: var(--tear);
   background: var(--receipt-paper);
-  mask: conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) 0 0 / calc(2 * var(--tear)) 100% repeat-x;
+  mask: conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) 0 0 / calc(2 * var(--tear)) 100% round
+    no-repeat;
   pointer-events: none;
 }
 .customer-receipt::after,
@@ -244,25 +258,24 @@
 .customer-overview {
   display: grid;
   gap: 0.75rem;
-  padding: clamp(1.8rem, 9vw, 2.85rem) clamp(1rem, 5vw, 1.8rem) 1.25rem;
+  padding: calc(var(--feed) + clamp(1.1rem, 6vw, 1.75rem)) clamp(1rem, 5vw, 1.8rem) 1.35rem;
 }
 .customer-order-number {
   display: grid;
   justify-items: start;
-  gap: 0.45rem;
+  gap: 0.3rem;
   color: inherit;
 }
 .customer-order-number > span {
-  font-weight: 550;
-  font-size: clamp(0.95rem, 4vw, 1.2rem);
+  color: var(--collected-fg);
+  font: 600 var(--fs-body) / 1.4 var(--font);
 }
+/* The same face as the number on the guest's rail ticket and the stamps. */
 .customer-order-number > bdi {
   /* Fit the maximum receipt number inside the actual paper, even in the demo iframe. */
-  font:
-    560 min(5.7rem, calc((100cqi - 3.7rem) / (var(--chars, 3) * 0.65)))/1 system-ui,
-    sans-serif;
+  font: 700 min(5.9rem, calc((100cqi - 3.7rem) / (var(--chars, 3) * 0.62))) / 0.98 var(--font-display);
   font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .customer-signal {
@@ -276,7 +289,7 @@
   gap: 0.45rem;
   padding: 0.32rem 0.85rem;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--printer-accent) 22%, var(--receipt-paper));
+  background: color-mix(in srgb, var(--top-bg) 24%, var(--receipt-paper));
   color: var(--text-strong);
   font-size: var(--fs-body);
   font-weight: 700;
@@ -303,11 +316,8 @@
   justify-items: center;
   text-align: center;
 }
-.customer-pager[data-status="COLLECTED"] {
-  --stamp-ink: var(--collected-fg);
-}
-.customer-pager[data-status="COLLECTED"] .customer-order-number {
-  color: var(--text-muted);
+.customer-pager[data-status="COLLECTED"] .customer-overview {
+  padding-block-end: 1.5rem;
 }
 .customer-pager[data-status="COLLECTED"] .customer-state-line {
   font-size: var(--fs-h3);
@@ -344,7 +354,7 @@
   position: absolute;
   inset-inline: 0.8rem;
   inset-block-start: 0;
-  border-block-start: 2px dashed var(--line-strong);
+  border-block-start: 2px dashed color-mix(in srgb, var(--top-bg) 30%, #868c95);
 }
 .customer-stub::after {
   content: "";
@@ -352,9 +362,11 @@
   inset-inline: 0;
   inset-block-start: -0.68rem;
   block-size: 1.36rem;
+  /* A touch darker than the page, like the shadow that falls around the paper. */
+  --notch: color-mix(in srgb, #0b1220 9%, var(--receipt-ground));
   background:
-    radial-gradient(circle at 0 50%, var(--receipt-ground) 0.64rem, transparent 0.69rem) left / 50% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, var(--receipt-ground) 0.64rem, transparent 0.69rem) right / 50% 100% no-repeat;
+    radial-gradient(circle at 0 50%, var(--notch) 0.64rem, transparent 0.69rem) left / 50% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, var(--notch) 0.64rem, transparent 0.69rem) right / 50% 100% no-repeat;
   pointer-events: none;
 }
 .customer-alert-controls {
@@ -416,23 +428,33 @@
 .customer-stamp-row {
   display: grid;
   justify-items: center;
-  margin-block: 0.35rem 1rem;
+  margin-block: 0.7rem 1.5rem;
 }
+/* A rubber stamp: ink straight on the paper, a heavy frame with a fine line inside, hugging its words. */
 .customer-stamp {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4em;
-  padding: 0.34em 0.58em;
-  border: 0.36rem double currentColor;
-  border-radius: 0.55rem;
-  background: color-mix(in srgb, var(--stamp-ink) 9%, var(--receipt-paper));
+  gap: 0.35em;
+  max-inline-size: 100%;
+  padding: 0.5em 0.95em;
+  border: 0.2rem solid currentColor;
+  border-radius: 0.6rem;
+  background: transparent;
   color: var(--stamp-ink);
-  font-size: clamp(1.2rem, 5.6vw, 1.75rem);
-  font-weight: 850;
-  line-height: 1.2;
+  font: 800 clamp(1.2rem, 5.6vw, 1.75rem) / 1.2 var(--font-display);
   text-align: center;
-  rotate: -7deg;
+  rotate: -4deg;
+  animation: customer-stamp 0.42s var(--ease) 0.2s backwards;
+}
+.customer-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 0.17rem;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  pointer-events: none;
 }
 .customer-stamp > svg {
   flex: none;
@@ -441,65 +463,130 @@
   stroke-width: 3;
   order: 1;
 }
+/* A status change moves focus here so screen readers announce it. It is not a control, so it needs no ring. */
+.customer-signal > h2:focus-visible,
+h2.customer-stamp:focus-visible {
+  outline: none;
+}
+/* The stamp comes down once, when the state it reports arrives. It is never seen half faded. */
+@keyframes customer-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.45;
+  }
+  1% {
+    opacity: 1;
+  }
+  55% {
+    scale: 0.96;
+  }
+  100% {
+    scale: 1;
+  }
+}
 .customer-armed {
   flex: 1;
   min-block-size: var(--tap-lg);
-  font-size: clamp(0.9rem, 3.8vw, 1.15rem);
+  padding-inline: 0.6em;
+  font-size: clamp(0.95rem, 4vw, 1.15rem);
+  rotate: -2deg;
   cursor: pointer;
 }
 .customer-armed:hover {
-  background: color-mix(in srgb, var(--stamp-ink) 18%, var(--receipt-paper));
+  background: color-mix(in srgb, var(--stamp-ink) 9%, var(--receipt-paper));
 }
+/* Torn off the receipt above it, so it is the same width of paper, dropped slightly askew. */
 .customer-collected-slip {
   display: grid;
   justify-items: center;
-  padding: 1.1rem 0.7rem;
-  margin-block: 2.2rem 1.45rem;
-  rotate: -4deg;
+  padding: 1.35rem 1rem 1.3rem;
+  margin-block: 1.75rem 2rem;
+  rotate: -2deg;
+  animation: customer-tear 0.5s var(--ease) backwards;
+}
+@keyframes customer-tear {
+  from {
+    translate: 0 -1.3rem;
+    rotate: 0deg;
+  }
 }
 .customer-stamp-row > .customer-stamp,
 .customer-collected-slip > .customer-stamp {
-  inline-size: min(calc(100% - 1.1rem), 21rem);
-  padding-block: 0.45em;
-  font-size: clamp(1.25rem, 6.2vw, 2rem);
+  font-size: clamp(1.15rem, 6.6vw, 1.9rem);
 }
-.customer-collected-slip .customer-stamp {
-  rotate: -3deg;
+/* On the receipt the longest stamp has to stay on one line, down to the narrowest phone. */
+.customer-stamp-row > .customer-stamp {
+  font-size: clamp(1.05rem, 7.5cqi, 1.8rem);
 }
-.customer-review {
+
+/* Two matching tickets. The shadow sits on the group because each ticket's notches are cut with a mask. */
+.customer-links {
+  display: grid;
+  gap: 0.7rem;
+  margin-inline: var(--receipt-inset);
+  filter: drop-shadow(0 0 0.5px var(--receipt-shadow)) drop-shadow(0 0.35rem 0.45rem var(--receipt-shadow));
+}
+.customer-review,
+.customer-social {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-block-size: var(--tap-lg);
-  padding: 0.65rem 1rem;
-  border-radius: 0.55rem;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-block-size: 4rem;
+  padding-block: 0.65rem;
+  padding-inline: 1.4rem 1.15rem;
+  border-radius: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 0.45rem, #000 0.49rem),
+    radial-gradient(circle at 100% 50%, transparent 0.45rem, #000 0.49rem);
+  mask-composite: intersect;
+}
+.customer-review {
   background: var(--printer-accent);
   color: var(--printer-accent-ink);
-  font-weight: 750;
-  text-align: center;
-  mask:
-    radial-gradient(circle at 0 50%, transparent 0.45rem, #000 0.49rem) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 50%, transparent 0.45rem, #000 0.49rem) right / 51% 100% no-repeat;
 }
-.customer-review:hover {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+.customer-social {
+  background: var(--receipt-paper);
+  color: var(--text-strong);
+}
+/* The mask would cut an outer focus ring, so it is drawn inside the ticket. */
+:is(.customer-review, .customer-social):focus-visible {
+  outline-color: currentColor;
+  outline-offset: -0.4rem;
 }
 .customer-review-copy {
   display: grid;
-  line-height: 1.3;
 }
-.customer-review-arrow {
+.customer-review-copy > span {
+  font-weight: 500;
+  font-size: var(--fs-small);
+}
+.customer-link-arrow {
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: 1.9rem;
-  block-size: 1.9rem;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
   border-radius: 50%;
+  background: color-mix(in srgb, var(--top-bg) 24%, #eceef0);
+  color: var(--text-strong);
+  transition: translate var(--dur-1) var(--ease);
+}
+.customer-review .customer-link-arrow {
   background: var(--printer-accent-ink);
   color: var(--printer-accent);
 }
-html[dir="rtl"] .customer-review svg {
+:is(.customer-review, .customer-social):hover .customer-link-arrow {
+  translate: 0.2rem 0;
+}
+html[dir="rtl"] :is(.customer-review, .customer-social):hover .customer-link-arrow {
+  translate: -0.2rem 0;
+}
+html[dir="rtl"] .customer-link-arrow > svg {
   transform: scaleX(-1);
 }
 .customer-bottom > .qb-powered {
@@ -798,19 +885,4 @@ html[dir="rtl"] .customer-review svg {
   .memory-card {
     transition: none;
   }
-}
-
-.customer-social {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: var(--tap);
-  margin: 1rem var(--receipt-inset) 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--text-strong);
-  font-weight: 650;
-  text-decoration: none;
 }
